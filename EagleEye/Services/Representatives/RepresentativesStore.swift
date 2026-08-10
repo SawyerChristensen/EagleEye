@@ -164,6 +164,7 @@ final class RepresentativesStore {
                 if !silent {
                     #if DEBUG
                     representatives = SampleData.representatives
+                    governor = SampleData.governor
                     statusMessage = "Showing sample data — add a Congress.gov API key to load live representatives."
                     #else
                     statusMessage = "Representatives are temporarily unavailable. Please try again later."
@@ -178,6 +179,7 @@ final class RepresentativesStore {
                     #if DEBUG
                     if representatives.isEmpty {
                         representatives = SampleData.representatives
+                        governor = SampleData.governor
                     }
                     #endif
                     loadState = .ready
