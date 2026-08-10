@@ -98,8 +98,7 @@ struct ContentView: View {
             Tab("Your Reps", systemImage: "person.2", value: .representatives) {
                 RepresentativesView(
                     representatives: store.representatives,
-                    // Governor disabled until v1.1.
-                    // governor: store.governor,
+                    governor: store.governor,
                     isLoading: store.loadState == .loading
                 )
             }

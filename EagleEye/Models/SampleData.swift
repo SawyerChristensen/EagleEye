@@ -181,5 +181,14 @@ enum SampleData {
             ),
         ]
     }()
+
+    /// The user's state governor (placeholder), matching the sample
+    /// delegation's state so `RepresentativesView` previews show both
+    /// sections at once.
+    static let governor = Governor(
+        name: "Morgan Reyes",
+        party: .democrat,
+        state: "CA"
+    )
 }
 #endif

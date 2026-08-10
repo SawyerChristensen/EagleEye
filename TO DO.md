@@ -2,10 +2,9 @@
 ---
 ## Post Launch
 - [ ] Modify ReadME
-- [x] Add a search function that searches title, descriptions, and has tags that include progress pills & topics
+- [ ] 
 - [ ] Organize the project's functions and file structure for maximum maintainability and understanding
 - [ ] Test if notifications works
-- [ ] Re-add governor information
 - [ ] Load "No representatives found" if there is some error retrieving the representatives and "Error collecting recent bill information" if there is an error loading bills. If there is an error finding representatives, offer the user to type in a zip code to load representatives with the text "On vacation? Type in your home zip code to find your representatives:"
 - [ ] Organize the map code into different files with clear purposes and outline a feature for adding state flags after being zoomed out, but dont implement it. Just add filler files for that task and keep hte current approach while cleaning up the files/organizing them. Keeping the project organized, modular, and maintainable is a priority
 - [ ] Refactor the loading district detail section to just check if the variables we are loading have information in them yet. while they are nil, we should show the progress bar. When they are loaded but empty, skip displaying the section (ie, no universities in the district) or populated, show the data. Be sure to test

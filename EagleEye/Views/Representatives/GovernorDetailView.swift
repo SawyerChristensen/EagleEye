@@ -1,6 +1,3 @@
-// NOTE: Governor feature disabled until v1.1. The entire file is commented
-// out below; re-enable by removing this note and the surrounding /* ... */.
-/*
 //
 //  GovernorDetailView.swift
 //  EagleEye
@@ -33,7 +30,7 @@ struct GovernorDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(spacing: 12) {
-                    GovernorPortrait(governor: governor, size: 140)
+                    GovernorPortrait(governor: governor, size: 140, style: .shadow)
 
                     VStack(spacing: 4) {
                         Text(governor.name)
@@ -189,4 +186,3 @@ private struct StateLawRow: View {
         GovernorDetailView(governor: GovernorDirectory.all[0])
     }
 }
-*/

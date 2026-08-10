@@ -1,6 +1,3 @@
-// NOTE: Governor feature disabled until v1.1. The entire file is commented
-// out below; re-enable by removing this note and the surrounding /* ... */.
-/*
 //
 //  Governor.swift
 //  EagleEye
@@ -38,7 +35,6 @@ struct Governor: Identifiable, Codable, Hashable {
     /// The state's capital city, e.g. "Sacramento" for "CA".
     var capitalCity: String { MapBoundary.capitalCity(for: state) }
 
-    /// e.g. "Governor of California".
-    var roleDescription: String { "Governor of \(stateName)" }
+    /// e.g. "Governor of California, Democrat".
+    var roleDescription: String { "Governor of \(stateName), \(party.rawValue)" }
 }
-*/

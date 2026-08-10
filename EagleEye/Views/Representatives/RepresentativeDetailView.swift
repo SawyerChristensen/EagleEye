@@ -169,7 +169,7 @@ struct RepresentativeDetailView: View {
 
     private var header: some View {
         VStack(spacing: 12) {
-            RepresentativePortrait(representative: member, size: 140)
+            RepresentativePortrait(representative: member, size: 140, style: .shadow)
 
             VStack(spacing: 4) {
                 Text(member.name)

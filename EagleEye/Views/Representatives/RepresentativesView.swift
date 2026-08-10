@@ -6,12 +6,12 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct RepresentativesView: View {
     let representatives: [Representative]
-    // Governor disabled until v1.1.
-    // /// The user's state governor, shown at the bottom of the delegation list.
-    // var governor: Governor?
+    /// The user's state governor, shown at the bottom of the delegation list.
+    var governor: Governor?
     /// True while the delegation is being resolved and there's nothing to show
     /// yet, so the grid shows a spinner instead of a blank screen.
     var isLoading: Bool = false
@@ -32,42 +32,50 @@ struct RepresentativesView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                if representatives.isEmpty && isLoading {
-                    ProgressView("Finding your representatives…")
-                } else {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 0) {
-                            // Section subheaders disabled until v1.1, when the
-                            // governor section returns beneath the delegation.
-                            // if !orderedRepresentatives.isEmpty {
-                            //     SectionSubheader(title: "In Congress")
-                            // }
+            VStack(spacing: 0) {
+                RowDivider()
+                    .padding(.horizontal)
 
-                            ForEach(orderedRepresentatives.indices, id: \.self) { index in
-                                NavigationLink(value: orderedRepresentatives[index]) {
-                                    RepresentativeRow(representative: orderedRepresentatives[index])
+                Group {
+                    if representatives.isEmpty && isLoading {
+                        ProgressView("Finding your representatives…")
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else {
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 0) {
+                                if !orderedRepresentatives.isEmpty {
+                                    SectionSubheader(title: "In Congress")
                                 }
-                                .buttonStyle(.plain)
 
-                                if index < orderedRepresentatives.count - 1 {
-                                    Divider()
+                                ForEach(orderedRepresentatives.indices, id: \.self) { index in
+                                    NavigationLink(value: orderedRepresentatives[index]) {
+                                        RepresentativeRow(representative: orderedRepresentatives[index])
+                                    }
+                                    .buttonStyle(.plain)
+
+                                    if index < orderedRepresentatives.count - 1 {
+                                        RowDivider()
+                                    }
+                                }
+
+                                if let governor {
+                                    if !orderedRepresentatives.isEmpty {
+                                        RowDivider()
+                                            .padding(.top, 4)
+                                            .padding(.bottom, 12)
+                                    }
+
+                                    SectionSubheader(title: "In \(governor.capitalCity)")
+
+                                    NavigationLink(value: governor) {
+                                        GovernorRow(governor: governor)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
                             }
-
-                            // Governor section disabled until v1.1.
-                            // if let governor {
-                            //     SectionSubheader(title: "In \(governor.capitalCity)")
-                            //         .padding(.top, 8)
-                            //
-                            //     NavigationLink(value: governor) {
-                            //         GovernorRow(governor: governor)
-                            //     }
-                            //     .buttonStyle(.plain)
-                            // }
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 12)
                         }
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 12)
                     }
                 }
             }
@@ -76,10 +84,9 @@ struct RepresentativesView: View {
             .navigationDestination(for: Representative.self) { rep in
                 RepresentativeDetailView(representative: rep)
             }
-            // Governor destination disabled until v1.1.
-            // .navigationDestination(for: Governor.self) { governor in
-            //     GovernorDetailView(governor: governor)
-            // }
+            .navigationDestination(for: Governor.self) { governor in
+                GovernorDetailView(governor: governor)
+            }
             .navigationDestination(for: LegislationRef.self) { bill in
                 MemberBillDetailView(reference: bill)
             }
@@ -134,6 +141,19 @@ struct SectionSubheader: View {
             .font(.footnote.weight(.semibold))
             .foregroundStyle(.secondary)
             .padding(.bottom, 6)
+            .padding(.top, 8)
+    }
+}
+
+/// A hairline matching `List`'s row separator. Plain SwiftUI `Divider()`
+/// scales its height to a single native pixel, so on high-density displays it
+/// renders visibly thinner than a `List`'s fixed 1pt separator; this stays a
+/// consistent 1pt so the two styles read the same.
+struct RowDivider: View {
+    var body: some View {
+        Rectangle()
+            .fill(Color(uiColor: .separator))
+            .frame(height: 1)
     }
 }
 
@@ -151,9 +171,7 @@ struct RepresentativeRow: View {
                 Text(representative.name)
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(.primary)
-                Text(representative.roleDescription)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
+                RoleDescriptionText(representative.roleDescription)
             }
 
             Spacer()
@@ -167,8 +185,6 @@ struct RepresentativeRow: View {
     }
 }
 
-// Governor row disabled until v1.1.
-/*
 /// A single tappable governor, styled the same as `RepresentativeRow` so the
 /// governor reads as part of the same list.
 struct GovernorRow: View {
@@ -182,9 +198,7 @@ struct GovernorRow: View {
                 Text(governor.name)
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(.primary)
-                Text(governor.roleDescription)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
+                RoleDescriptionText(governor.roleDescription)
             }
 
             Spacer()
@@ -197,7 +211,88 @@ struct GovernorRow: View {
         .contentShape(Rectangle())
     }
 }
-*/
+
+/// The secondary "Senator, Democrat" / "Governor of California, Democrat"
+/// line under a name in `RepresentativeRow` and `GovernorRow`. Stays on one
+/// line; if it doesn't fit, the last ~14pt fades into transparency toward
+/// the chevron instead of wrapping or ending in SwiftUI's "…". Text short
+/// enough to fit renders with no fade at all.
+///
+/// A plain, compressible `Text` reports its own short natural width
+/// whenever the string comfortably fits — that's indistinguishable, by
+/// measurement alone, from "this is exactly the floor space available."
+/// So the width `.background` reads off the base `Text` below is only
+/// trustworthy as the true available width in the one case where the text
+/// is actually being squeezed: when the string's true, unconstrained width
+/// (computed directly from its `UIFont`) exceeds what got rendered. That
+/// comparison is what gates the fade; otherwise the base renders plain and
+/// un-faded, same as any other `Text`. Once gated on, the base is hidden
+/// and a second copy takes over in `.overlay` (which, like `.background`,
+/// can't influence the base's reported size): it draws the text at its own
+/// natural width via `.fixedSize` and clips it to the measured floor
+/// instead of letting `.lineLimit` truncate it with "…", so nothing but
+/// the fade itself ever marks the cut point.
+private struct RoleDescriptionText: View {
+    let text: String
+
+    @State private var isTruncated = false
+    @State private var renderedWidth: CGFloat = 0
+
+    init(_ text: String) {
+        self.text = text
+    }
+
+    private static let uiFont = UIFont.preferredFont(forTextStyle: .body)
+    private static let fadeWidth: CGFloat = 14
+
+    private var fadeStart: CGFloat {
+        guard renderedWidth > 0 else { return 1 }
+        return max(0, 1 - Self.fadeWidth / renderedWidth)
+    }
+
+    var body: some View {
+        Text(text)
+            .font(.body)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .opacity(isTruncated ? 0 : 1)
+            .background {
+                GeometryReader { proxy in
+                    Color.clear
+                        .onAppear { measure(renderedWidth: proxy.size.width) }
+                        .onChange(of: proxy.size.width) { _, newWidth in measure(renderedWidth: newWidth) }
+                }
+            }
+            .overlay(alignment: .leading) {
+                if isTruncated {
+                    Text(text)
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
+                        .frame(width: renderedWidth, alignment: .leading)
+                        .clipped()
+                        .mask(
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .black, location: 0),
+                                    .init(color: .black, location: fadeStart),
+                                    .init(color: .clear, location: 1),
+                                ],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                }
+            }
+    }
+
+    private func measure(renderedWidth: CGFloat) {
+        self.renderedWidth = renderedWidth
+        let intrinsicWidth = (text as NSString).size(withAttributes: [.font: Self.uiFont]).width
+        isTruncated = intrinsicWidth > renderedWidth
+    }
+}
 
 // MARK: - Previous two-per-row grid cell
 //
@@ -293,8 +388,6 @@ struct RepresentativePortrait: View {
     }
 }
 
-// Governor portrait disabled until v1.1.
-/*
 /// A governor's official NGA headshot, falling back to colored initials when
 /// no image is available. Mirrors `RepresentativePortrait`.
 struct GovernorPortrait: View {
@@ -355,10 +448,9 @@ struct GovernorPortrait: View {
         }
     }
 }
-*/
 
 #if DEBUG
 #Preview {
-    RepresentativesView(representatives: SampleData.representatives)
+    RepresentativesView(representatives: SampleData.representatives, governor: SampleData.governor)
 }
 #endif

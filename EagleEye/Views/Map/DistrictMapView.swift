@@ -1158,10 +1158,9 @@ private struct StateDetailSheet: View {
     let cityDirectory: StateCityDirectory
     let universityDirectory: StateUniversityDirectory
 
-    // Governor disabled until v1.1.
-    // private var governor: Governor? {
-    //     GovernorDirectory.governor(forState: boundary.state)
-    // }
+    private var governor: Governor? {
+        GovernorDirectory.governor(forState: boundary.state)
+    }
 
     private var population: Int? {
         populationDirectory.cachedPopulation(state: boundary.state)
@@ -1248,15 +1247,14 @@ private struct StateDetailSheet: View {
                         }
                     }
 
-                    // Governor row disabled until v1.1.
-                    // if let governor {
-                    //     Divider()
-                    //
-                    //     NavigationLink(value: governor) {
-                    //         GovernorRow(governor: governor)
-                    //     }
-                    //     .buttonStyle(.plain)
-                    // }
+                    if let governor {
+                        Divider()
+
+                        NavigationLink(value: governor) {
+                            GovernorRow(governor: governor)
+                        }
+                        .buttonStyle(.plain)
+                    }
 
                     if !senators.isEmpty {
                         Divider()
@@ -1299,10 +1297,9 @@ private struct StateDetailSheet: View {
                 .padding()
                 .padding(.top, 16)
             }
-            // Governor destination disabled until v1.1.
-            // .navigationDestination(for: Governor.self) { governor in
-            //     GovernorDetailView(governor: governor)
-            // }
+            .navigationDestination(for: Governor.self) { governor in
+                GovernorDetailView(governor: governor)
+            }
             .navigationDestination(for: Representative.self) { rep in
                 RepresentativeDetailView(representative: rep)
             }
