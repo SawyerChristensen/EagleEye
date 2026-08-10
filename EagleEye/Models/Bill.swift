@@ -163,6 +163,14 @@ struct Bill: Identifiable, Codable, Hashable {
     /// stands for (e.g. "Kids Internet and Digital Safety Act"), surfaced as a
     /// subtitle. `nil` when the bill isn't acronym-named.
     let acronymExpansion: String?
+    /// The bill's title just before a "gut and amend" — a floor amendment that
+    /// swapped in unrelated substitute text (and usually a new title) while the
+    /// bill kept its number. `nil` for bills that haven't been amended this way.
+    let previousTitle: String?
+    /// The plain-language summary of the bill's content under `previousTitle`,
+    /// when CRS had published one. `nil` when there's no `previousTitle`, or no
+    /// summary was published before the swap.
+    let previousSummary: String?
     let chamber: Chamber
     let status: BillStatus
     /// The date of the most recent action on the bill.
@@ -204,6 +212,8 @@ struct Bill: Identifiable, Codable, Hashable {
         title: String,
         summary: String,
         acronymExpansion: String? = nil,
+        previousTitle: String? = nil,
+        previousSummary: String? = nil,
         chamber: Chamber,
         status: BillStatus,
         latestActionDate: Date,
@@ -217,6 +227,8 @@ struct Bill: Identifiable, Codable, Hashable {
         self.title = title
         self.summary = summary
         self.acronymExpansion = acronymExpansion
+        self.previousTitle = previousTitle
+        self.previousSummary = previousSummary
         self.chamber = chamber
         self.status = status
         self.latestActionDate = latestActionDate

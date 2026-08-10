@@ -2,6 +2,7 @@
 ---
 ## Post Launch
 - [ ] Modify ReadME
+- [x] Add a search function that searches title, descriptions, and has tags that include progress pills & topics
 - [ ] Organize the project's functions and file structure for maximum maintainability and understanding
 - [ ] Test if notifications works
 - [ ] Re-add governor information

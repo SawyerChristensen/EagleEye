@@ -478,6 +478,10 @@ struct CongressService {
             return nil
         }
 
+        if Self.isSubstituteAmendment(actionText: response.bill.latestAction?.text) {
+            return await priorVersion(of: base, currentTitle: response.bill.title ?? base.title, path: path)
+        }
+
         async let summary = latestSummaryText(path: path)
         async let policyArea = policyAreaName(path: path)
 
@@ -703,6 +707,21 @@ struct CongressService {
         return lowercased.hasPrefix("to designate the") || lowercased.hasPrefix("to name the")
     }
 
+    /// Whether the latest action is a "gut and amend": a floor amendment swaps
+    /// in substitute text (often with a new title) while the bill keeps its
+    /// number, e.g. a Senate sanctions bill fast-tracked through an unrelated
+    /// House vehicle. Congress.gov's clerks record this in the action text
+    /// itself — "…with an amendment to the Title" or "…amendment in the nature
+    /// of a substitute". When it fires, any CRS summary already on file almost
+    /// certainly still describes the pre-amendment bill, so it shouldn't be
+    /// shown as this bill's description.
+    private static func isSubstituteAmendment(actionText: String?) -> Bool {
+        guard let actionText else { return false }
+        let lowercased = actionText.lowercased()
+        return lowercased.contains("amendment to the title")
+            || lowercased.contains("amendment in the nature of a substitute")
+    }
+
     /// Enriches a list-level bill with its real plain-language summary and
     /// policy area, each of which lives behind a separate detail request. If
     /// either lookup fails the base bill (latest-action text, no topics) stands.
@@ -711,8 +730,15 @@ struct CongressService {
         guard let congress = dto.congress, let type = dto.type, let number = dto.number else {
             return base
         }
-
         let path = "bill/\(congress)/\(type.lowercased())/\(number)"
+
+        // A CRS summary published before a gut-and-amend describes a different
+        // bill in substance; surface it (and the title it went with) as the
+        // bill's prior version rather than showing it as the current description.
+        if Self.isSubstituteAmendment(actionText: dto.latestAction?.text) {
+            return await priorVersion(of: base, currentTitle: dto.title ?? base.title, path: path)
+        }
+
         async let summary = latestSummaryText(path: path)
         async let policyArea = policyAreaName(path: path)
 
@@ -724,6 +750,48 @@ struct CongressService {
             },
             topics: (await policyArea).map { [$0] } ?? []
         )
+    }
+
+    /// Fills in a gut-and-amended bill's prior title and, when CRS had
+    /// published one, its prior summary — the name and description it carried
+    /// immediately before the floor amendment swapped in unrelated text.
+    private func priorVersion(of base: Bill, currentTitle: String, path: String) async -> Bill {
+        async let previousTitle = previousDisplayTitle(currentTitle: currentTitle, path: path)
+        async let priorSummary = latestSummaryText(path: path)
+
+        let resolvedTitle = await previousTitle
+        return base.withDetails(
+            summary: nil,
+            previousTitle: resolvedTitle,
+            previousSummary: (await priorSummary).map { Self.cleanedSummary($0, title: resolvedTitle) },
+            topics: []
+        )
+    }
+
+    /// Resolves the bill's title as it read just before a gut-and-amend, from
+    /// Congress.gov's full title history. Only short titles are considered —
+    /// the "Official Title…" entries read like statutory text, not a name a
+    /// user would recognize — and among the titles tied to the version right
+    /// before the current one, the longest is preferred over any bare acronym
+    /// alongside it (e.g. "Supporting Early-childhood Educators' Deductions
+    /// Act" over "SEED Act"), matching how the bill's own `title` field read
+    /// before the swap. Returns `nil` when no prior short title is found.
+    private func previousDisplayTitle(currentTitle: String, path: String) async -> String? {
+        guard let response = try? await getJSON(BillTitlesResponse.self, path: "\(path)/titles") else {
+            return nil
+        }
+        let priorShortTitles = response.titles.filter { dto in
+            guard let title = dto.title, let type = dto.titleType else { return false }
+            return type.hasPrefix("Short Title")
+                && title.localizedCaseInsensitiveCompare(currentTitle) != .orderedSame
+        }
+        guard let mostRecentDate = priorShortTitles.compactMap(\.updateDate).max() else {
+            return nil
+        }
+        return priorShortTitles
+            .filter { $0.updateDate == mostRecentDate }
+            .compactMap(\.title)
+            .max { $0.count < $1.count }
     }
 
     /// Tidies a CRS summary for display by stripping content the feed already
@@ -1170,6 +1238,19 @@ private struct SummariesResponse: Decodable {
     }
 }
 
+/// The bill titles endpoint's payload: every title the bill has carried,
+/// tagged by which bill-text version introduced it (e.g. "Short Title(s) as
+/// Introduced", "Official Titles as Amended by Senate").
+private struct BillTitlesResponse: Decodable {
+    let titles: [TitleDTO]
+
+    struct TitleDTO: Decodable {
+        let title: String?
+        let titleType: String?
+        let updateDate: String?
+    }
+}
+
 private struct BillDetailResponse: Decodable {
     let bill: BillDetail
 
@@ -1227,10 +1308,13 @@ extension Bill {
 
     /// Returns a copy of the bill with its summary and topics replaced by the
     /// enriched detail-endpoint values, keeping the latest-action text only when
-    /// no real summary is available.
+    /// no real summary is available. `previousTitle`/`previousSummary` carry the
+    /// bill's pre-gut-and-amend name and description, when one was found.
     func withDetails(
         summary newSummary: String?,
         acronymExpansion newExpansion: String? = nil,
+        previousTitle: String? = nil,
+        previousSummary: String? = nil,
         topics: [String]
     ) -> Bill {
         Bill(
@@ -1238,6 +1322,8 @@ extension Bill {
             title: title,
             summary: (newSummary?.isEmpty == false) ? newSummary! : summary,
             acronymExpansion: newExpansion ?? acronymExpansion,
+            previousTitle: previousTitle,
+            previousSummary: previousSummary,
             chamber: chamber,
             status: status,
             latestActionDate: latestActionDate,

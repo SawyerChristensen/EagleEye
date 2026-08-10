@@ -73,6 +73,22 @@ struct BillDetailView: View {
 
                 Divider()
 
+                // A gut-and-amend swapped in this bill's current text; show what
+                // it used to be, since the summary below now describes something
+                // the user may not recognize as the "same" bill they last saw.
+                if let previousTitle = bill.previousTitle {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Previously the \(previousTitle)")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                        if let previousSummary = bill.previousSummary, !previousSummary.isEmpty {
+                            Text(previousSummary)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+
                 if !bill.topics.isEmpty {
                     HStack(spacing: 6) {
                         Text("Topic:")

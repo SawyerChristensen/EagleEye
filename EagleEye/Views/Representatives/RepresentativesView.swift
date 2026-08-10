@@ -72,6 +72,7 @@ struct RepresentativesView: View {
                 }
             }
             .navigationTitle("Your Representatives")
+            .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: Representative.self) { rep in
                 RepresentativeDetailView(representative: rep)
             }

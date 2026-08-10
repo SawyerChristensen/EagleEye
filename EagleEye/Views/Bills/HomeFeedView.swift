@@ -20,6 +20,7 @@ struct HomeFeedView: View {
     @Binding var deepLinkedBill: LegislationRef?
 
     @State private var path = NavigationPath()
+    @State private var isSearchPresented = false
 
     init(
         bills: [Bill],
@@ -85,6 +86,17 @@ struct HomeFeedView: View {
                 }
             }
             .navigationTitle("Recent Bills")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        isSearchPresented = true
+                    } label: {
+                        Image(systemName: "magnifyingglass")
+                    }
+                    .accessibilityLabel("Search Bills")
+                }
+            }
             .navigationDestination(for: Bill.self) { bill in
                 BillDetailView(bill: bill)
             }
@@ -96,6 +108,9 @@ struct HomeFeedView: View {
             guard let newValue else { return }
             path.append(newValue)
             deepLinkedBill = nil
+        }
+        .sheet(isPresented: $isSearchPresented) {
+            BillSearchView(bills: bills)
         }
     }
 }
@@ -120,7 +135,8 @@ private struct FeedStatusBanner: View {
 }
 
 /// A single row in the home feed: bill name as the title, summary as the description.
-private struct BillRow: View {
+/// Also reused by `BillSearchView`, so results read identically to the feed.
+struct BillRow: View {
     let bill: Bill
 
     var body: some View {
