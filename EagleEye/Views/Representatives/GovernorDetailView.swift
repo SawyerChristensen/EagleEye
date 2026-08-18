@@ -6,13 +6,20 @@
 //  list. Governors carry none of `Representative`'s congressional data (no
 //  committees or sponsored bills — see `Governor`), so in place of those
 //  sections this shows the notable bills the governor has signed into law,
-//  pulled from `StateLawDirectory`.
+//  loaded live from `LegiScanService` and cached in `StateLawCache`.
 //
 
 import SwiftUI
 
 struct GovernorDetailView: View {
     let governor: Governor
+
+    private let legiScanService = LegiScanService()
+
+    /// Starts filled from `StateLawCache` (if a previous fetch cached this
+    /// state) so the section shows instantly on repeat visits, then replaced
+    /// once `loadLaws()` returns a fresh list.
+    @State private var laws: [StateLaw] = []
 
     private var partyColor: Color {
         switch governor.party {
@@ -22,7 +29,6 @@ struct GovernorDetailView: View {
         }
     }
 
-    private var laws: [StateLaw] { StateLawDirectory.laws(forState: governor.state) }
     private var pacFunders: [Funder] { GovernorFunderDirectory.pacFunders(forState: governor.state) }
     private var individualFunders: [Funder] { GovernorFunderDirectory.individualFunders(forState: governor.state) }
 
@@ -50,6 +56,22 @@ struct GovernorDetailView: View {
         }
         .navigationTitle(governor.name)
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: governor.state) {
+            laws = StateLawCache.cachedLaws(forState: governor.state) ?? []
+            await loadLaws()
+        }
+    }
+
+    /// Fetches this governor's state's recently enacted bills from LegiScan
+    /// and caches them to disk. Silently keeps whatever was already showing
+    /// (cached or empty) when no key is configured or the request fails —
+    /// same "fail quiet" behavior as the funders sections.
+    private func loadLaws() async {
+        guard let fetched = try? await legiScanService.signedLaws(forState: governor.state) else {
+            return
+        }
+        laws = fetched
+        StateLawCache.cacheLaws(fetched, forState: governor.state)
     }
 
     /// The "Laws Passed" section: notable bills this governor has signed,
