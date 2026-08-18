@@ -1,7 +1,7 @@
 # To Do
 ---
 ## Post Launch
-- [ ] Modify project ReadME
+- [x] Modify project ReadME
 - [ ] "Beats the market" quantitative metric — parse each PTR PDF into transactions (ticker, buy/sell, amount range, date) + pull historical prices to compute returns vs. a benchmark *(backend job: PDF parsing + a historical price data source; moved here from 0.3)*
   - [ ] Compute offline if we dont have access to third party sources like UnusualWhales
   - [ ] OpenFEC API duplication? 

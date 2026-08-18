@@ -4,10 +4,11 @@
 
 ## Features
 
-* **Local Representative Tracking:** See who represents you — your House member and both senators — based on your location (precise location, approximate location, or a manually entered ZIP code).
-* **Legislative Activity Feed:** A ranked feed of recent bills, weighted by how far each got (introduced → committee → passed a chamber → president's desk → enacted) and by recency, including notable bills that failed.
+* **Local Representative Tracking:** See who represents you — your House member, both senators, and your state's governor — based on your location (precise location, approximate location, or a manually entered ZIP code).
+* **Legislative Activity Feed:** A ranked feed of recent bills, weighted by how far each got (introduced → committee → passed a chamber → president's desk → enacted) and by recency, including notable bills that failed. Searchable by title, description, progress, and topic.
 * **Bill Detail & Roll Calls:** Full bill summaries with House and Senate roll-call tallies, your representatives' votes surfaced first, and bill bookmarking with local notifications when a bookmarked bill's status changes.
 * **Representative Profiles:** Three tabs per representative — About (committees, sponsored/cosponsored bills, office contact info, social media), Votes (full voting history), and Money (supporting PACs).
+* **Governor Profiles:** Your state's governor, with a "Laws Passed" section pulled live from LegiScan covering everything enacted in the current legislative session.
 * **Campaign Finance & Trading Transparency:** Top PAC and individual funders (via OpenFEC), plus a trading-activity indicator built from House Periodic Transaction Reports and the Senate eFD portal.
 * **Interactive Congressional Map:** Explore every U.S. congressional district as colored outlines across the country. The map opens centered on your district, and tapping any district reveals who represents it alongside demographic data — population, primary industries, average income, and local universities. Zooming out fades district outlines into a state-level view.
 * **Home Screen Widget:** A widget that surfaces the top bill in Congress and deep-links straight into its detail screen when tapped.
@@ -23,6 +24,7 @@
 * **Data Sources:**
   * [Congress.gov API](https://api.congress.gov/sign-up/) — bills, member data, House roll calls
   * senate.gov roll-call XML — Senate roll calls (Congress.gov roll calls are House-only)
+  * [LegiScan API](https://legiscan.com/legiscan) — state legislative session data powering governors' "Laws Passed" section
   * [OpenFEC API](https://api.open.fec.gov/developers/) — campaign finance / top funders
   * House Clerk financial disclosure index (on-device ZIP/TSV parsing) and efdsearch.senate.gov — trading-activity disclosures
   * Apple's `CLGeocoder`/Census geocoding — representative lookup by location
@@ -34,12 +36,12 @@
 ### Prerequisites
 * macOS running Xcode 16+
 * iOS 17.0+ deployment target
-* A free [Congress.gov API key](https://api.congress.gov/sign-up/); optionally a free [OpenFEC API key](https://api.data.gov/signup/) for the Top Funders section and a free [Census Bureau API key](https://api.census.gov/data/key_signup.html) for the map's district demographics
+* A free [Congress.gov API key](https://api.congress.gov/sign-up/); optionally a free [OpenFEC API key](https://api.data.gov/signup/) for the Top Funders section, a free [Census Bureau API key](https://api.census.gov/data/key_signup.html) for the map's district demographics, and a free [LegiScan API key](https://legiscan.com/legiscan) for governors' "Laws Passed" section
 
 ### Installation
 1.  Clone the repository.
 2.  Open `EagleEye.xcodeproj` in Xcode.
-3.  Duplicate `EagleEye/Secrets.example.plist`, rename the copy to `Secrets.plist`, and add your Congress.gov API key (and OpenFEC and Census Bureau keys, if you have them).
+3.  Duplicate `EagleEye/Secrets.example.plist`, rename the copy to `Secrets.plist`, and add your Congress.gov API key (and OpenFEC, Census Bureau, and LegiScan keys, if you have them).
 4.  Select your target simulator or device and hit **Build and Run** (`Cmd + R`).
 
 Without a `Secrets.plist` key, the app falls back to bundled sample data.
