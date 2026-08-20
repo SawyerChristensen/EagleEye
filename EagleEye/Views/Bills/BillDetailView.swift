@@ -58,6 +58,7 @@ struct BillDetailView: View {
                             .font(.title.bold())
                             //.fontDesign(.serif)
                             .multilineTextAlignment(.center)
+                            .accessibilityAddTraits(.isHeader)
 
                         if let expansion = bill.acronymExpansion {
                             Text(expansion)
@@ -107,6 +108,7 @@ struct BillDetailView: View {
                 Text("Summary")
                     .font(.headline)
                     .underline()
+                    .accessibilityAddTraits(.isHeader)
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(Array(summaryParagraphs.enumerated()), id: \.offset) { _, paragraph in
                         Text("\t\(paragraph)")
@@ -159,6 +161,7 @@ struct BillDetailView: View {
     private var votesSection: some View {
         Text(voteSectionTitle)
             .font(.headline)
+            .accessibilityAddTraits(.isHeader)
 
         switch voteLoad {
         case .loading:
@@ -168,6 +171,7 @@ struct BillDetailView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
+            .accessibilityElement(children: .combine)
         case .recorded(let tallies):
             VStack(alignment: .leading, spacing: 24) {
                 let userVotes = combinedUserVotes(in: tallies)
@@ -176,6 +180,7 @@ struct BillDetailView: View {
                         Text("Your Representatives")
                             .font(.subheadline.bold())
                             .foregroundStyle(.secondary)
+                            .accessibilityAddTraits(.isHeader)
                         ForEach(userVotes) { vote in
                             MemberVoteRow(vote: vote, highlighted: true)
                         }
@@ -189,6 +194,7 @@ struct BillDetailView: View {
                         Text("\(tally.chamber.rawValue) Vote")
                             .font(.subheadline.bold())
                             .foregroundStyle(.secondary)
+                            .accessibilityAddTraits(.isHeader)
                         VoteTallyView(tally: tally, userRepIDs: userIDs(for: tally.chamber))
                     }
                 }
@@ -304,6 +310,7 @@ private struct BillTitleLabel: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -398,6 +405,7 @@ private struct StepPill: View {
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: symbolName)
+                .accessibilityHidden(true)
             Text(label)
         }
         .font(.caption.weight(.medium))
@@ -507,6 +515,7 @@ private struct VoteTallyView: View {
                 }
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
     private var legend: some View {
@@ -526,6 +535,7 @@ private struct VoteTallyView: View {
     private func legendItem(_ label: String, _ count: Int, _ color: Color) -> some View {
         HStack(spacing: 4) {
             Circle().fill(color).frame(width: 7, height: 7)
+                .accessibilityHidden(true)
             Text("\(count) \(label)").foregroundStyle(.secondary)
         }
     }
@@ -559,6 +569,9 @@ private struct TallyBar: View {
         }
         .frame(height: 10)
         .clipShape(Capsule())
+        // Purely decorative — the legend just below states the same Yea/Nay/
+        // Present/Not-Voting counts as text, which is what VoiceOver should read.
+        .accessibilityHidden(true)
     }
 
     @ViewBuilder
@@ -580,6 +593,7 @@ private struct MemberVoteRow: View {
             Circle()
                 .fill(partyColor(vote.party))
                 .frame(width: 8, height: 8)
+                .accessibilityHidden(true)
 
             Text(vote.name)
                 .font(.subheadline)
@@ -605,6 +619,7 @@ private struct MemberVoteRow: View {
                     .fill(Color.yellow.opacity(0.12))
             }
         }
+        .accessibilityElement(children: .combine)
     }
 }
 

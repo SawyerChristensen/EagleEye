@@ -125,6 +125,7 @@ struct BillSearchView: View {
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
             TextField("Search title or description", text: $searchText)
                 .textFieldStyle(.plain)
             if !searchText.isEmpty {
@@ -135,6 +136,7 @@ struct BillSearchView: View {
                         .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Clear search")
             }
         }
         .padding(.horizontal, 10)
@@ -182,6 +184,7 @@ private struct FilterChipRow<Item: Hashable>: View {
             HStack(spacing: 4) {
                 if let systemImage {
                     Image(systemName: systemImage)
+                        .accessibilityHidden(true)
                 }
                 Text(title)
             }
@@ -193,6 +196,7 @@ private struct FilterChipRow<Item: Hashable>: View {
             .background(isSelected ? Color.accentColor : Color.secondary.opacity(0.12), in: .capsule)
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

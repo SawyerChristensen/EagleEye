@@ -72,6 +72,7 @@ struct HomeFeedView: View {
                                 Spacer()
                             }
                             .listRowSeparator(.hidden)
+                            .accessibilityLabel("Loading more bills")
                         }
                     }
                     .listStyle(.plain)
@@ -123,6 +124,7 @@ private struct FeedStatusBanner: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
+                .accessibilityHidden(true)
             Text(text)
                 .font(.footnote)
             Spacer(minLength: 0)
@@ -168,6 +170,7 @@ struct BillRow: View {
                 .lineLimit(3)
         }
         .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -197,6 +200,7 @@ private struct TopicPillStrip: View {
                     ForEach(topics, id: \.self) { topic in
                         HStack(spacing: 4) {
                             Image(systemName: PolicyArea.symbolName(for: topic))
+                                .accessibilityHidden(true)
                             Text(topic)
                         }
                         .font(.caption)
@@ -274,6 +278,7 @@ struct StatusBadge: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: symbolName)
+                .accessibilityHidden(true)
             Text(label)
         }
         .font(.caption.weight(.semibold))
