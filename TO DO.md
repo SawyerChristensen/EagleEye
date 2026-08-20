@@ -2,7 +2,11 @@
 ---
 ## Post Launch
 - [x] Modify project ReadME
-- [ ] "Beats the market" quantitative metric — parse each PTR PDF into transactions (ticker, buy/sell, amount range, date) + pull historical prices to compute returns vs. a benchmark *(backend job: PDF parsing + a historical price data source; moved here from 0.3)*
+- [~] "Beats the market" quantitative metric — parse each PTR PDF into transactions (ticker, buy/sell, amount range, date) + pull historical prices to compute returns vs. a benchmark *(backend job: PDF parsing + a historical price data source; moved here from 0.3)*
+  - [x] Parse a PTR PDF's extracted text into structured transactions (ticker, asset name, transaction type, dates, amount range) — see `PTRDocumentParser`/`PTRTransaction`, verified against real House filings including one with a corrupted/case-scrambled font
+  - [ ] Add a historical stock price lookup service (free, keyless source) that returns a closing price for a ticker on a given date
+  - [ ] Compute an estimated per-member portfolio return from parsed transactions + historical prices, using the same start/end-of-year methodology as the existing Unusual Whales snapshot in `MarketPerformanceService`
+  - [ ] Wire the computed return into `MarketPerformanceService` as a fallback for members not in the hand-curated snapshot, with on-device caching (PDF parsing + price lookups are expensive to redo per view)
   - [ ] Compute offline if we dont have access to third party sources like UnusualWhales
   - [ ] OpenFEC API duplication? 
 - [ ] Add accessibility labeling
