@@ -1,0 +1,151 @@
+//
+//  StateLegislatorsView.swift
+//  EagleEye
+//
+//  A state's legislature roster, both chambers, pushed from the "Your
+//  Representatives" tab's State Legislature section (behind Politica+). Mirrors
+//  `RepresentativesView`'s list conventions (`RowDivider`, `SectionSubheader`).
+//
+
+import SwiftUI
+
+/// Identifies which state's legislature to load — the navigation value pushed
+/// from `RepresentativesView`'s State Legislature row.
+struct StateLegislatureDestination: Hashable {
+    /// Two-letter postal code, matching `Governor.state`.
+    let state: String
+}
+
+struct StateLegislatorsView: View {
+    let state: String
+
+    @State private var store = StateLegislatorsStore()
+
+    private var upperChamber: [StateLegislator] {
+        store.legislators.filter { $0.chamber == .upper }
+    }
+
+    private var lowerChamber: [StateLegislator] {
+        store.legislators.filter { $0.chamber == .lower }
+    }
+
+    var body: some View {
+        Group {
+            if store.legislators.isEmpty && store.isLoading {
+                ProgressView("Loading legislature…")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if store.legislators.isEmpty {
+                noLegislatorsFound
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        chamberSection(title: "Senate", members: upperChamber)
+                        chamberSection(title: "House", members: lowerChamber)
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                }
+            }
+        }
+        .navigationTitle("\(MapBoundary.stateName(for: state)) Legislature")
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(for: StateLegislator.self) { legislator in
+            StateLegislatorDetailView(legislator: legislator)
+        }
+        .task(id: state) {
+            await store.load(forState: state)
+        }
+    }
+
+    @ViewBuilder
+    private func chamberSection(title: String, members: [StateLegislator]) -> some View {
+        if !members.isEmpty {
+            SectionSubheader(title: title)
+
+            ForEach(members.indices, id: \.self) { index in
+                NavigationLink(value: members[index]) {
+                    StateLegislatorRow(legislator: members[index])
+                }
+                .buttonStyle(.plain)
+
+                if index < members.count - 1 {
+                    RowDivider()
+                }
+            }
+        }
+    }
+
+    /// Shown when the roster failed to load (no API key configured, or
+    /// LegiScan has no session on file for this state).
+    private var noLegislatorsFound: some View {
+        VStack(spacing: 6) {
+            Text("No legislature information found")
+                .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+
+            if let statusMessage = store.statusMessage {
+                Text(statusMessage)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .padding(.horizontal, 32)
+    }
+}
+
+/// A single tappable state legislator, styled like `RepresentativeRow` but
+/// with an initials-only avatar since `StateLegislator` carries no portrait.
+private struct StateLegislatorRow: View {
+    let legislator: StateLegislator
+
+    private var initials: String {
+        legislator.name
+            .split(separator: " ")
+            .prefix(2)
+            .compactMap { $0.first }
+            .map(String.init)
+            .joined()
+    }
+
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(legislator.party.color.gradient)
+                Text(initials)
+                    .font(.system(size: 28, weight: .semibold))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 64, height: 64)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(legislator.name)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("District \(legislator.district) · \(legislator.party.abbreviation)")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(legislator.name), \(legislator.roleDescription), District \(legislator.district)")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+#if DEBUG
+#Preview {
+    NavigationStack {
+        StateLegislatorsView(state: "CA")
+    }
+}
+#endif

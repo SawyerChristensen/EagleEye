@@ -19,6 +19,7 @@ struct ContentView: View {
     @State private var billsStore = BillsStore()
     @State private var mapData = MapDataStore()
     @State private var bookmarksStore = BookmarksStore()
+    @State private var politicaPlusStore = PoliticaPlusStore()
     @State private var enactedLawsNotifier = EnactedLawsNotifier()
     @State private var location = LocationManager()
     /// A bill referenced by the home screen widget's tap URL, forwarded to the
@@ -101,7 +102,8 @@ struct ContentView: View {
                     governor: store.governor,
                     isLoading: store.loadState == .loading,
                     statusMessage: store.statusMessage,
-                    onSubmitZIP: store.loadDelegation(forZIP:)
+                    onSubmitZIP: store.loadDelegation(forZIP:),
+                    politicaPlusStore: politicaPlusStore
                 )
             }
 

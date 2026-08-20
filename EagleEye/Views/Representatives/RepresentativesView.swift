@@ -21,6 +21,9 @@ struct RepresentativesView: View {
     /// Looks up the delegation for a manually entered ZIP code, offered as a
     /// recovery path when the delegation failed to load.
     var onSubmitZIP: ((String) async -> Void)? = nil
+    /// Gates the State Legislature section, shown once a governor (and so a
+    /// state) is known.
+    var politicaPlusStore: PoliticaPlusStore
 
     private var senators: [Representative] {
         representatives.filter { $0.office == .senator }
@@ -80,6 +83,23 @@ struct RepresentativesView: View {
                                         GovernorRow(governor: governor)
                                     }
                                     .buttonStyle(.plain)
+
+                                    RowDivider()
+                                        .padding(.top, 4)
+                                        .padding(.bottom, 12)
+
+                                    SectionSubheader(title: "State Legislature")
+
+                                    PoliticaPlusGate(
+                                        store: politicaPlusStore,
+                                        title: "\(MapBoundary.stateName(for: governor.state)) Legislature",
+                                        systemImage: "building.columns.fill"
+                                    ) {
+                                        NavigationLink(value: StateLegislatureDestination(state: governor.state)) {
+                                            StateLegislatureRow(stateName: MapBoundary.stateName(for: governor.state))
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
                                 }
                             }
                             .padding(.horizontal, 20)
@@ -98,6 +118,9 @@ struct RepresentativesView: View {
             }
             .navigationDestination(for: LegislationRef.self) { bill in
                 MemberBillDetailView(reference: bill)
+            }
+            .navigationDestination(for: StateLegislatureDestination.self) { destination in
+                StateLegislatorsView(state: destination.state)
             }
         }
     }
@@ -256,6 +279,45 @@ struct GovernorRow: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(governor.name), \(governor.roleDescription)")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "State Legislature" row, styled to match `RepresentativeRow`/
+/// `GovernorRow` even though it links to a whole roster rather than a single
+/// person.
+struct StateLegislatureRow: View {
+    let stateName: String
+
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "building.columns.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("\(stateName) Legislature")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("State senators & representatives")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(stateName) Legislature, State senators & representatives")
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -499,6 +561,10 @@ struct GovernorPortrait: View {
 
 #if DEBUG
 #Preview {
-    RepresentativesView(representatives: SampleData.representatives, governor: SampleData.governor)
+    RepresentativesView(
+        representatives: SampleData.representatives,
+        governor: SampleData.governor,
+        politicaPlusStore: PoliticaPlusStore()
+    )
 }
 #endif
