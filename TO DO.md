@@ -4,11 +4,12 @@
 - [x] Modify project ReadME
 - [~] "Beats the market" quantitative metric — parse each PTR PDF into transactions (ticker, buy/sell, amount range, date) + pull historical prices to compute returns vs. a benchmark *(backend job: PDF parsing + a historical price data source; moved here from 0.3)*
   - [x] Parse a PTR PDF's extracted text into structured transactions (ticker, asset name, transaction type, dates, amount range) — see `PTRDocumentParser`/`PTRTransaction`, verified against real House filings including one with a corrupted/case-scrambled font
-  - [ ] Add a historical stock price lookup service (free, keyless source) that returns a closing price for a ticker on a given date
+  - [x] Add a historical stock price lookup service (free, keyless source) that returns a closing price for a ticker on a given date — see `HistoricalStockPriceService`, backed by Stooq's free CSV feed (no signup), with a lookback window to cover weekends/holidays around the requested date
   - [ ] Compute an estimated per-member portfolio return from parsed transactions + historical prices, using the same start/end-of-year methodology as the existing Unusual Whales snapshot in `MarketPerformanceService`
   - [ ] Wire the computed return into `MarketPerformanceService` as a fallback for members not in the hand-curated snapshot, with on-device caching (PDF parsing + price lookups are expensive to redo per view)
   - [ ] Compute offline if we dont have access to third party sources like UnusualWhales
   - [ ] OpenFEC API duplication? 
+  - [ ] Validate the computed returns: for a handful of well-known members, compare our computed "beats the market" figures against real public estimates from other sources (e.g. Quiver Quantitative, Capitol Trades, Unusual Whales' own published numbers, news coverage of congressional trading performance) and document how closely they line up. If our numbers are significantly off, investigate why (methodology mismatch, benchmark choice, data gaps) before considering this metric done.
 - [ ] Add accessibility labeling
 - [ ] Refactor the loading district detail section to just check if the variables we are loading have information in them yet. while they are nil, we should show the progress bar. When they are loaded but empty, skip displaying the section (ie, no universities in the district) or populated, show the data. Be sure to test
 - [ ] Load "No representatives found" if there is some error retrieving the representatives and "Error collecting recent bill information" if there is an error loading bills. If there is an error finding representatives, offer the user to type in a zip code to load representatives with the text "On vacation? Type in your home zip code to find your representatives:"
