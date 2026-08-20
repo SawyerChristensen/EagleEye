@@ -23,22 +23,49 @@
 //  whose amounts are reported as ranges — so the figures are approximate and
 //  described that way in the UI.
 //
+//  For members the report doesn't list, `performance(for:houseReports:)` falls
+//  back to computing an estimate in-app from the member's own House PTR
+//  filings — see `PTRDocumentParser` and `EstimatedPortfolioReturnCalculator`.
+//  That fallback is House-only: the Senate's eFD portal doesn't offer a stable
+//  per-filing PDF link the way the Clerk's index does (some Senate filings are
+//  scanned paper forms rather than structured PDFs). The computed result is
+//  cached on-device by `EstimatedPerformanceCache`, keyed to the filings it
+//  was computed from, since re-parsing every PTR PDF and re-fetching every
+//  price on each view/refresh would be far too expensive.
+//
 
 import Foundation
 
 /// Matches a representative against the bundled year-end trading-performance
-/// snapshot and builds their `MarketPerformance`, if listed.
+/// snapshot, falling back to an in-app computed estimate, and builds their
+/// `MarketPerformance`.
 struct MarketPerformanceService {
+    var session: URLSession = .shared
+    var priceService: HistoricalStockPriceService = HistoricalStockPriceService()
+
     /// The report year these figures cover.
     private static let year = 2025
     /// The S&P 500's total return for that year, the bar for "beating the market".
     private static let benchmarkPercent = 16.6
     /// The published report the figures come from.
     private static let sourceURL = URL(string: "https://unusualwhales.com/congress-trading-report-2025")
+    /// Where a computed (non-curated) estimate points to, since there's no
+    /// published report backing it — the Clerk's general disclosure search.
+    private static let computedSourceURL = URL(string: "https://disclosures-clerk.house.gov/FinancialDisclosure")
 
-    /// Returns the member's annual performance estimate, or `nil` when they
-    /// aren't among the members the report lists.
-    func performance(for representative: Representative) -> MarketPerformance? {
+    /// Returns the member's annual performance estimate: the hand-curated
+    /// snapshot when they're listed there, otherwise an estimate computed
+    /// from their own House PTR filings, or `nil` when neither is available.
+    func performance(for representative: Representative, houseReports: [FilingRecord]) async -> MarketPerformance? {
+        if let curated = curatedPerformance(for: representative) {
+            return curated
+        }
+        return await computedPerformance(for: representative, houseReports: houseReports)
+    }
+
+    /// The hand-curated snapshot lookup, or `nil` when they aren't among the
+    /// members the report lists.
+    private func curatedPerformance(for representative: Representative) -> MarketPerformance? {
         guard let record = Self.records.first(where: { $0.matches(representative) }) else {
             return nil
         }
@@ -49,6 +76,62 @@ struct MarketPerformanceService {
             sourceURL: Self.sourceURL
         )
     }
+
+    /// Computes an estimate from the member's own disclosed House PTR filings
+    /// for the report year, reusing a cached result when nothing's changed
+    /// since it was last computed. Returns `nil` for senators, members with no
+    /// matching filings, or when the transactions in those filings don't yield
+    /// a usable estimate (see `EstimatedPortfolioReturnCalculator`).
+    private func computedPerformance(
+        for representative: Representative, houseReports: [FilingRecord]
+    ) async -> MarketPerformance? {
+        guard representative.office == .representative,
+              let bioguideID = representative.bioguideID else { return nil }
+
+        let filings = houseReports.filter {
+            $0.matches(representative) && Self.reportYears.contains($0.year)
+        }
+        guard !filings.isEmpty else { return nil }
+        let docIDs = filings.map(\.docID).sorted()
+
+        if let cached = EstimatedPerformanceCache.returnPercent(
+            bioguideID: bioguideID, year: Self.year, docIDs: docIDs
+        ) {
+            return MarketPerformance(
+                year: Self.year,
+                returnPercent: cached,
+                benchmarkPercent: Self.benchmarkPercent,
+                sourceURL: Self.computedSourceURL
+            )
+        }
+
+        var transactions: [PTRTransaction] = []
+        for filing in filings {
+            guard let url = filing.ptrURL,
+                  let (data, response) = try? await session.data(from: url),
+                  let http = response as? HTTPURLResponse, 200..<300 ~= http.statusCode else { continue }
+            transactions.append(contentsOf: PTRDocumentParser.transactions(from: data))
+        }
+
+        guard let returnPercent = await EstimatedPortfolioReturnCalculator.estimatedReturnPercent(
+            for: transactions, year: Self.year, priceService: priceService
+        ) else { return nil }
+
+        EstimatedPerformanceCache.store(
+            returnPercent: returnPercent, bioguideID: bioguideID, year: Self.year, docIDs: docIDs
+        )
+        return MarketPerformance(
+            year: Self.year,
+            returnPercent: returnPercent,
+            benchmarkPercent: Self.benchmarkPercent,
+            sourceURL: Self.computedSourceURL
+        )
+    }
+
+    /// The filing-index years that can carry a transaction dated within the
+    /// report year — a PTR filed in January can still report trades from the
+    /// tail of the previous year, and `houseReports` spans both.
+    private static let reportYears: Set<String> = [String(year), String(year - 1)]
 
     /// If the member is publicly known not to trade individual stocks — because
     /// they hold a blind trust or only diversified funds — returns a short note
@@ -131,4 +214,42 @@ struct MarketPerformanceService {
             note: "Holds no individual stocks — lead sponsor of the Senate bill to ban congressional stock trading."
         ),
     ]
+}
+
+/// On-device cache of computed portfolio returns, keyed by member and year, so
+/// `MarketPerformanceService`'s computed fallback doesn't re-parse every PTR
+/// PDF and re-fetch every price on each view or silent background refresh. A
+/// cached entry is keyed to the exact set of filings it was computed from, so
+/// a newly disclosed PTR for the year invalidates it automatically.
+private enum EstimatedPerformanceCache {
+    private struct Entry: Codable {
+        let returnPercent: Double
+        let docIDs: [String]
+    }
+
+    private static let key = "estimatedMarketPerformanceCache"
+
+    /// The cached return, if one exists for this member/year and was computed
+    /// from exactly this set of filing document IDs.
+    static func returnPercent(bioguideID: String, year: Int, docIDs: [String]) -> Double? {
+        let entry = load()["\(bioguideID)|\(year)"]
+        guard entry?.docIDs == docIDs else { return nil }
+        return entry?.returnPercent
+    }
+
+    static func store(returnPercent: Double, bioguideID: String, year: Int, docIDs: [String]) {
+        var entries = load()
+        entries["\(bioguideID)|\(year)"] = Entry(returnPercent: returnPercent, docIDs: docIDs)
+        if let data = try? JSONEncoder().encode(entries) {
+            UserDefaults.standard.set(data, forKey: key)
+        }
+    }
+
+    private static func load() -> [String: Entry] {
+        guard let data = UserDefaults.standard.data(forKey: key),
+              let decoded = try? JSONDecoder().decode([String: Entry].self, from: data) else {
+            return [:]
+        }
+        return decoded
+    }
 }

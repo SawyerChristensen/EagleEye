@@ -354,6 +354,23 @@ final class RepresentativesStore {
             return collected
         }
 
+        // Look up each member's "beats the market" figure concurrently — the
+        // hand-curated snapshot is instant, but the computed fallback parses
+        // PTR PDFs and fetches prices, so it shouldn't block the members that
+        // don't need it.
+        let marketPerformanceByIndex = await withTaskGroup(of: (Int, MarketPerformance?).self) { group in
+            for (index, rep) in billEnriched.enumerated() {
+                group.addTask {
+                    (index, await marketService.performance(for: rep, houseReports: reports))
+                }
+            }
+            var collected: [Int: MarketPerformance] = [:]
+            for await (index, performance) in group {
+                collected[index] = performance
+            }
+            return collected
+        }
+
         return billEnriched.enumerated().map { index, rep in
             let funders = fundersByIndex[index] ?? (pac: [], individual: [])
             var rep = funders.pac.isEmpty && funders.individual.isEmpty
@@ -362,7 +379,7 @@ final class RepresentativesStore {
             rep = rep.withTradingActivity(
                 disclosureService.tradingActivity(for: rep, houseReports: reports, senateReports: senateFilings)
             )
-            if let performance = marketService.performance(for: rep) {
+            if let performance = marketPerformanceByIndex[index] {
                 rep = rep.withMarketPerformance(performance)
             }
             let withCommittees: Representative = {
