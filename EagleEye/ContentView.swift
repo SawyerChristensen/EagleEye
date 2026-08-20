@@ -161,31 +161,35 @@ struct ContentView: View {
                             .foregroundColor(.white)
                             .multilineTextAlignment(.center)
                             .shadow(color: .black.opacity(0.4), radius: 4, x: 4, y: 4)
-                        
+                            .accessibilityAddTraits(.isHeader)
+
                         // Feature List
                         VStack(alignment: .leading, spacing: 24) {
                             HStack(spacing: 16) {
                                 Image(systemName: "person.2.fill")
                                     .font(.title2)
                                     .frame(width: 32)
+                                    .accessibilityHidden(true)
                                 Text("Meet your representatives")
                                     .font(.title3)
                                     .fontWeight(.medium)
                             }
-                            
+
                             HStack(spacing: 16) {
                                 Image(systemName: "checkmark.seal.fill")
                                     .font(.title2)
                                     .frame(width: 32)
+                                    .accessibilityHidden(true)
                                 Text("See how they vote")
                                     .font(.title3)
                                     .fontWeight(.medium)
                             }
-                            
+
                             HStack(spacing: 16) {
                                 Image(systemName: "bookmark.fill") //alternative: "scroll.fill"
                                     .font(.title2)
                                     .frame(width: 32)
+                                    .accessibilityHidden(true)
                                 Text("Track individual bills")
                                     .font(.title3)
                                     .fontWeight(.medium)
@@ -210,6 +214,7 @@ struct ContentView: View {
                         .frame(width: geo.size.width)
                         .shadow(color: .black.opacity(0.4), radius: 4, x: 4, y: 4)
                         .scaleEffect(dragOnboardingUp ? 2.75 : 1.0, anchor: .bottom)
+                        .accessibilityHidden(true)
                 }
                 .frame(height: geo.size.height * 0.85)
                 
@@ -231,6 +236,7 @@ struct ContentView: View {
                         HStack(spacing: 8) {
                             Text("Get Started")
                             Image(systemName: "arrow.forward")
+                                .accessibilityHidden(true)
                         }
                         .font(.title2)
                         .fontWeight(.bold)

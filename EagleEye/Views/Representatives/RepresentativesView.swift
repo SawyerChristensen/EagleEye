@@ -142,6 +142,7 @@ struct SectionSubheader: View {
             .foregroundStyle(.secondary)
             .padding(.bottom, 6)
             .padding(.top, 8)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -182,6 +183,9 @@ struct RepresentativeRow: View {
         }
         .padding(.vertical, 12)
         .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(representative.name), \(representative.roleDescription)")
+        .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -209,6 +213,9 @@ struct GovernorRow: View {
         }
         .padding(.vertical, 12)
         .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(governor.name), \(governor.roleDescription)")
+        .accessibilityAddTraits(.isButton)
     }
 }
 
