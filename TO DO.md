@@ -5,7 +5,7 @@
 - [~] "Beats the market" quantitative metric — parse each PTR PDF into transactions (ticker, buy/sell, amount range, date) + pull historical prices to compute returns vs. a benchmark *(backend job: PDF parsing + a historical price data source; moved here from 0.3)*
   - [x] Parse a PTR PDF's extracted text into structured transactions (ticker, asset name, transaction type, dates, amount range) — see `PTRDocumentParser`/`PTRTransaction`, verified against real House filings including one with a corrupted/case-scrambled font
   - [x] Add a historical stock price lookup service (free, keyless source) that returns a closing price for a ticker on a given date — see `HistoricalStockPriceService`, backed by Stooq's free CSV feed (no signup), with a lookback window to cover weekends/holidays around the requested date
-  - [ ] Compute an estimated per-member portfolio return from parsed transactions + historical prices, using the same start/end-of-year methodology as the existing Unusual Whales snapshot in `MarketPerformanceService`
+  - [x] Compute an estimated per-member portfolio return from parsed transactions + historical prices, using the same start/end-of-year methodology as the existing Unusual Whales snapshot in `MarketPerformanceService` — see `EstimatedPortfolioReturnCalculator`: dollar-weights each transaction (by its disclosed amount-range midpoint) between its start/end-of-year price pair via `HistoricalStockPriceService`, purchases held to year-end and sales held from year-start, exchanges skipped
   - [ ] Wire the computed return into `MarketPerformanceService` as a fallback for members not in the hand-curated snapshot, with on-device caching (PDF parsing + price lookups are expensive to redo per view)
   - [ ] Compute offline if we dont have access to third party sources like UnusualWhales
   - [ ] OpenFEC API duplication? 
@@ -37,3 +37,8 @@
 
 Include
 "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau." somewhere in the app
+
+---
+
+## 🔁 Standing task (repeatable — read carefully before picking)
+- [ ] Review the whole project for improvement opportunities and new feature ideas. This task is a permanent fixture at the bottom of the list, not a one-and-done item — it will only ever be reached once every other task above it is checked off or blocked, i.e. it's filler for otherwise-idle runs. Each time you pick it: look at the project from a fresh angle (code quality/tech debt, UX polish, missing features vs. competitors, accessibility, performance, monetization, localization gaps, App Store positioning — vary the angle across picks), then add 1-3 new concrete, actionable "- [ ]" tasks to the appropriate section(s) above based on what you find. After adding those, leave THIS line exactly as "- [ ]" — do NOT check it off — so it remains available to be picked again the next time the rest of the list is exhausted.
