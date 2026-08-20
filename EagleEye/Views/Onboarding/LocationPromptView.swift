@@ -53,11 +53,13 @@ struct LocationPromptView: View {
                     .font(.system(size: 72))
                     .foregroundStyle(.tint)
                     .symbolRenderingMode(.hierarchical)
+                    .accessibilityHidden(true)
 
                 VStack(spacing: 8) {
                     Text("Find Your Representatives")
                         .font(.title.weight(.semibold))
                         .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("Politica uses your location to find your two senators and your district's House representative.")
                         .font(.body)
@@ -124,11 +126,13 @@ struct LocationPromptView: View {
         VStack(spacing: 10) {
             HStack {
                 Rectangle().fill(.quaternary).frame(height: 1)
+                    .accessibilityHidden(true)
                 Text("or enter your ZIP code")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize()
                 Rectangle().fill(.quaternary).frame(height: 1)
+                    .accessibilityHidden(true)
             }
 
             HStack(spacing: 10) {
