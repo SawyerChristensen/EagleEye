@@ -254,10 +254,12 @@ struct DistrictMapView: View {
             }
             .foregroundStyle(showIcons ? Color.primary : Color.secondary)
             .contentTransition(.symbolEffect(.replace))
-            
+            .accessibilityLabel(showIcons ? "Hide representative pins" : "Show representative pins")
+
             Divider()
                 .frame(height: 16)
-            
+                .accessibilityHidden(true)
+
             Button {
                 isCenteredOnUserDistrict = true
                 recenterTrigger += 1
@@ -268,6 +270,7 @@ struct DistrictMapView: View {
             }
             .foregroundStyle(Color.primary) //isCenteredOnUserDistrict ? Color.blue : Color.primary)
             .contentTransition(.symbolEffect(.replace))
+            .accessibilityLabel("Center on my district")
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
@@ -684,6 +687,8 @@ final class RepresentativePortraitAnnotationView: MKAnnotationView {
         frame = bounds
         backgroundColor = .clear
         centerOffset = .zero
+        isAccessibilityElement = true
+        accessibilityTraits = .button
 
         // Placeholder: a party-colored circle with white initials.
         placeholderView.frame = bounds
@@ -725,6 +730,7 @@ final class RepresentativePortraitAnnotationView: MKAnnotationView {
         placeholderView.layer.borderColor = ringColor
         imageView.layer.borderColor = ringColor
         initialsLabel.text = Self.initials(for: representative.name)
+        accessibilityLabel = "\(representative.name), \(representative.roleDescription)"
 
         let url = representative.portraitURL
         // Reused for the same subject — keep whatever's loaded or in flight.
@@ -870,6 +876,7 @@ private func spacedStatRow(_ entry: String) -> some View {
     }
     .font(.subheadline)
     .foregroundStyle(.secondary)
+    .accessibilityElement(children: .combine)
 }
 
 /// outline, with the district's representative underneath.
@@ -954,6 +961,7 @@ private struct DistrictDetailSheet: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Demographics")
                     .font(.subheadline.bold())
+                    .accessibilityAddTraits(.isHeader)
                 ForEach(rows, id: \.label) { row in
                     HStack {
                         Text(row.label)
@@ -962,6 +970,7 @@ private struct DistrictDetailSheet: View {
                     }
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                    .accessibilityElement(children: .combine)
                 }
             }
         }
@@ -983,7 +992,8 @@ private struct DistrictDetailSheet: View {
                             .fill(color.opacity(0.3))
                             .overlay(DistrictOutlineShape(rings: boundary.rings).stroke(color, lineWidth: 1.5))
                             .frame(width: outlineSize.width, height: outlineSize.height)
-                        
+                            .accessibilityHidden(true)
+
                         Group {
                             if titleIsMultiLine {
                                 Text(boundary.displayName)
@@ -994,6 +1004,7 @@ private struct DistrictDetailSheet: View {
                         .font(.title2.bold())
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity, alignment: .center)
+                        .accessibilityAddTraits(.isHeader)
                         .background {
                             // Measurement logic moved to the background. Backgrounds don't participate in the layout sequence, completely nullifying the unwanted 16 spacing.
                             ViewThatFits(in: .horizontal) {
@@ -1026,6 +1037,7 @@ private struct DistrictDetailSheet: View {
                         } else if let topCities, !topCities.isEmpty {
                             Text("Top Cities")
                                 .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
                             ForEach(topCities, id: \.self) { city in
                                 spacedStatRow(city)
                                     .flowGap(4)
@@ -1053,6 +1065,7 @@ private struct DistrictDetailSheet: View {
                         } else if let topIndustries, !topIndustries.isEmpty {
                             Text("Top Industries")
                                 .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
                             ForEach(topIndustries, id: \.name) { industry in
                                 HStack {
                                     Text(industry.name)
@@ -1062,6 +1075,7 @@ private struct DistrictDetailSheet: View {
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .flowGap(4)
+                                .accessibilityElement(children: .combine)
                             }
                         }
                         
@@ -1075,6 +1089,7 @@ private struct DistrictDetailSheet: View {
                         } else if let topUniversities, !topUniversities.isEmpty {
                             Text("Top Universities")
                                 .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
                             ForEach(topUniversities, id: \.self) { university in
                                 spacedStatRow(university)
                                     .flowGap(4)
@@ -1192,6 +1207,7 @@ private struct StateDetailSheet: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(MapBoundary.stateName(for: boundary.state))
                                 .font(.title2.bold())
+                                .accessibilityAddTraits(.isHeader)
                             if let population {
                                 Text("Population: \(Self.populationFormatter.string(from: NSNumber(value: population)) ?? "\(population)")")
                                     .font(.subheadline)
@@ -1207,6 +1223,7 @@ private struct StateDetailSheet: View {
                                 DistrictOutlineShape(rings: boundary.rings)
                                     .stroke(.primary.opacity(0.85), lineWidth: 1.5)
                             )
+                            .accessibilityHidden(true)
                     }
                     .task {
                         await populationDirectory.loadIfNeeded(state: boundary.state)
@@ -1219,6 +1236,7 @@ private struct StateDetailSheet: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Top Industries")
                                 .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
                             ForEach(topIndustries, id: \.self) { industry in
                                 Text(industry)
                                     .font(.subheadline)
@@ -1231,6 +1249,7 @@ private struct StateDetailSheet: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Top Cities")
                                 .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
                             ForEach(topCities, id: \.self) { city in
                                 spacedStatRow(city)
                             }
@@ -1241,6 +1260,7 @@ private struct StateDetailSheet: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Top Universities")
                                 .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
                             ForEach(topUniversities, id: \.self) { university in
                                 spacedStatRow(university)
                             }
@@ -1279,6 +1299,7 @@ private struct StateDetailSheet: View {
                         Text("House Delegation")
                             .font(.subheadline.bold())
                             .foregroundStyle(.secondary)
+                            .accessibilityAddTraits(.isHeader)
 
                         VStack(alignment: .leading, spacing: 0) {
                             ForEach(representatives.indices, id: \.self) { index in
