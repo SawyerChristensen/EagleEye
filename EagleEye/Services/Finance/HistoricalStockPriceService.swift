@@ -12,6 +12,14 @@
 //  preference for keyless sources over the paid services (e.g. Quiver) that
 //  otherwise offer this.
 //
+//  Resolved prices are cached on-device (`HistoricalPriceCache`) keyed by
+//  ticker + requested date, since a historical closing price never changes
+//  once fetched. Beyond avoiding redundant requests, this lets the
+//  "beats the market" computation for one member reuse a price another
+//  member's computation already fetched (many members trade the same
+//  handful of tickers around the same start/end-of-year dates), and lets
+//  already-cached members' figures keep computing when Stooq is unreachable.
+//
 
 import Foundation
 
@@ -48,6 +56,12 @@ struct HistoricalStockPriceService {
     func closingPrice(forTicker ticker: String, on date: Date) async throws -> Double {
         let symbol = ticker.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !symbol.isEmpty else { throw ServiceError.invalidTicker }
+
+        let cacheKey = Self.cacheKey(ticker: symbol, date: date)
+        if let cached = HistoricalPriceCache.price(forKey: cacheKey) {
+            return cached
+        }
+
         guard let start = Self.calendar.date(byAdding: .day, value: -Self.windowDays, to: date) else {
             throw ServiceError.invalidTicker
         }
@@ -69,7 +83,15 @@ struct HistoricalStockPriceService {
         guard let closest = Self.parseCSV(text).filter({ $0.date <= date }).max(by: { $0.date < $1.date }) else {
             throw ServiceError.noData
         }
+        HistoricalPriceCache.store(price: closest.close, forKey: cacheKey)
         return closest.close
+    }
+
+    /// A stable per-ticker/date identifier for `HistoricalPriceCache`, reusing
+    /// the existing `yyyyMMdd` formatter since it's already exact-day and
+    /// timezone-consistent.
+    private static func cacheKey(ticker: String, date: Date) -> String {
+        "\(ticker.uppercased())|\(queryDateFormatter.string(from: date))"
     }
 
     /// Parses Stooq's `Date,Open,High,Low,Close,Volume` CSV into rows.
@@ -109,4 +131,33 @@ struct HistoricalStockPriceService {
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter
     }()
+}
+
+/// On-device cache of resolved closing prices, keyed by ticker + requested
+/// date, so `HistoricalStockPriceService` doesn't re-fetch a price that
+/// never changes and so members whose portfolios share a ticker can compute
+/// even when Stooq can't be reached, as long as that ticker/date pair has
+/// been resolved before.
+private enum HistoricalPriceCache {
+    private static let key = "historicalStockPriceCache"
+
+    static func price(forKey cacheKey: String) -> Double? {
+        load()[cacheKey]
+    }
+
+    static func store(price: Double, forKey cacheKey: String) {
+        var entries = load()
+        entries[cacheKey] = price
+        if let data = try? JSONEncoder().encode(entries) {
+            UserDefaults.standard.set(data, forKey: key)
+        }
+    }
+
+    private static func load() -> [String: Double] {
+        guard let data = UserDefaults.standard.data(forKey: key),
+              let decoded = try? JSONDecoder().decode([String: Double].self, from: data) else {
+            return [:]
+        }
+        return decoded
+    }
 }
