@@ -1,0 +1,159 @@
+//
+//  StateBillsFeedView.swift
+//  EagleEye
+//
+//  A state's current-session bill feed, pushed from the "Your Representatives"
+//  tab's State Legislature section (behind Politica+). Mirrors `HomeFeedView`'s
+//  loading/empty/error conventions, scoped to one state and without the
+//  federal feed's pagination/search/deep-link machinery.
+//
+
+import SwiftUI
+
+/// Identifies which state's bill feed to load — the navigation value pushed
+/// from `RepresentativesView`'s State Legislature Bills row.
+struct StateBillsDestination: Hashable {
+    /// Two-letter postal code, matching `Governor.state`.
+    let state: String
+}
+
+struct StateBillsFeedView: View {
+    let state: String
+
+    @State private var store = StateBillsStore()
+
+    var body: some View {
+        Group {
+            if store.bills.isEmpty && store.isLoading {
+                ProgressView("Loading bills…")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if store.bills.isEmpty {
+                errorCollectingBills
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                List(store.bills) { bill in
+                    NavigationLink(value: bill) {
+                        StateBillRow(bill: bill)
+                    }
+                    // Pin the row separator to the leading edge so it spans
+                    // the full width, matching `HomeFeedView`.
+                    .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+                }
+                .listStyle(.plain)
+                .refreshable {
+                    await store.load(forState: state)
+                }
+            }
+        }
+        .navigationTitle("\(MapBoundary.stateName(for: state)) Bills")
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(for: StateBill.self) { bill in
+            StateBillDetailView(bill: bill)
+        }
+        .task(id: state) {
+            await store.load(forState: state)
+        }
+    }
+
+    /// Shown when the feed failed to load (no API key configured, or
+    /// LegiScan has no session on file for this state).
+    private var errorCollectingBills: some View {
+        VStack(spacing: 6) {
+            Text("Error collecting bill information")
+                .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+
+            if let statusMessage = store.statusMessage {
+                Text(statusMessage)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .padding(.horizontal, 32)
+    }
+}
+
+/// A single row in the state bill feed: bill name as the title, summary as
+/// the description, mirroring `BillRow`'s layout.
+private struct StateBillRow: View {
+    let bill: StateBill
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                StateBillStatusBadge(status: bill.status)
+                Spacer(minLength: 8)
+                Text(bill.statusDate, format: .dateTime.month().day())
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Text(bill.title)
+                .font(.headline)
+
+            Text(bill.summary.replacingOccurrences(of: "\n", with: " "))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .lineLimit(3)
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A colored pill describing a state bill's LegiScan status, mirroring
+/// `StatusBadge`'s look. Also used by `StateBillDetailView`.
+struct StateBillStatusBadge: View {
+    let status: StateBillStatus
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    /// A brighter blue in dark mode, where the stock system blue reads too
+    /// dark against the near-black feed background.
+    private var blue: Color {
+        colorScheme == .dark ? Color(red: 0.40, green: 0.66, blue: 1.0) : .blue
+    }
+
+    private var foregroundColor: Color {
+        switch status.tint {
+        case "green": .green
+        case "red": .red
+        case "blue": blue
+        default: .secondary
+        }
+    }
+
+    private var backgroundColor: Color {
+        switch status.tint {
+        case "green": .green.opacity(0.1)
+        case "red": .red.opacity(colorScheme == .dark ? 0.18 : 0.1)
+        case "blue": blue.opacity(colorScheme == .dark ? 0.18 : 0.1)
+        // Distinct gray for the fallback; systemGray5 reads too bright in dark
+        // mode, so drop to the darker systemGray6 there.
+        default: colorScheme == .dark ? Color(.systemGray6) : Color(.systemGray5)
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: status.symbolName)
+                .accessibilityHidden(true)
+            Text(status.displayLabel)
+        }
+        .font(.caption.weight(.semibold))
+        .lineLimit(1)
+        .foregroundStyle(foregroundColor)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 4)
+        .background(backgroundColor, in: .capsule)
+    }
+}
+
+#if DEBUG
+#Preview {
+    NavigationStack {
+        StateBillsFeedView(state: "CA")
+    }
+}
+#endif

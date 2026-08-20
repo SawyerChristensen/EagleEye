@@ -100,6 +100,19 @@ struct RepresentativesView: View {
                                         }
                                         .buttonStyle(.plain)
                                     }
+
+                                    RowDivider()
+
+                                    PoliticaPlusGate(
+                                        store: politicaPlusStore,
+                                        title: "\(MapBoundary.stateName(for: governor.state)) Legislature Bills",
+                                        systemImage: "doc.text.fill"
+                                    ) {
+                                        NavigationLink(value: StateBillsDestination(state: governor.state)) {
+                                            StateBillsRow(stateName: MapBoundary.stateName(for: governor.state))
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
                                 }
                             }
                             .padding(.horizontal, 20)
@@ -121,6 +134,9 @@ struct RepresentativesView: View {
             }
             .navigationDestination(for: StateLegislatureDestination.self) { destination in
                 StateLegislatorsView(state: destination.state)
+            }
+            .navigationDestination(for: StateBillsDestination.self) { destination in
+                StateBillsFeedView(state: destination.state)
             }
         }
     }
@@ -318,6 +334,45 @@ struct StateLegislatureRow: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(stateName) Legislature, State senators & representatives")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "State Legislature Bills" row, styled to match
+/// `StateLegislatureRow` even though it links to a bill feed rather than a
+/// roster.
+struct StateBillsRow: View {
+    let stateName: String
+
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("\(stateName) Legislature Bills")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Bills moving through the legislature")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(stateName) Legislature Bills, Bills moving through the legislature")
         .accessibilityAddTraits(.isButton)
     }
 }

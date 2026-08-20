@@ -96,6 +96,40 @@ struct LegiScanService {
             .sorted { $0.dateSigned > $1.dateSigned }
     }
 
+    /// Every bill on the state's current session master list, at whatever
+    /// stage it's currently at — unlike `signedLaws`, which filters to
+    /// passed-only. Powers `StateBillsFeedView`.
+    func masterList(forState state: String, limit: Int = 150) async throws -> [StateBill] {
+        guard !apiKey.isEmpty, apiKey != Self.apiKeyPlaceholder else {
+            throw ServiceError.missingAPIKey
+        }
+
+        var components = URLComponents(string: "https://api.legiscan.com/")!
+        components.queryItems = [
+            URLQueryItem(name: "key", value: apiKey),
+            URLQueryItem(name: "op", value: "getMasterList"),
+            URLQueryItem(name: "state", value: state),
+        ]
+        guard let url = components.url else { throw URLError(.badURL) }
+
+        let (data, response) = try await session.data(from: url)
+
+        guard let http = response as? HTTPURLResponse else {
+            throw ServiceError.badResponse(-1)
+        }
+        guard 200..<300 ~= http.statusCode else {
+            throw ServiceError.badResponse(http.statusCode)
+        }
+
+        let payload = try JSONDecoder().decode(MasterListResponse.self, from: data)
+
+        return (payload.masterlist ?? [:]).values
+            .compactMap { StateBill(masterListEntry: $0, state: state) }
+            .sorted { $0.statusDate > $1.statusDate }
+            .prefix(limit)
+            .map { $0 }
+    }
+
     /// Resolves the API key the same way `CongressService.configuredAPIKey`
     /// does: an env var, then a key pool drawn from `Secrets.plist` (or
     /// Info.plist), randomly assigned per install so no single key hits its
@@ -185,6 +219,34 @@ private extension StateLaw {
             title: title,
             summary: (summaryText?.isEmpty == false) ? summaryText! : rawTitle,
             dateSigned: date,
+            state: state,
+            sourceURL: entry.url.flatMap(URL.init(string:))
+        )
+    }
+}
+
+private extension StateBill {
+    /// - Returns: `nil` when the entry is missing the fields a bill row needs
+    ///   to display, or carries a status code this app doesn't recognize
+    ///   (this is also how the mixed-in `session` dictionary entry gets
+    ///   filtered out, since it has none of these fields).
+    init?(masterListEntry entry: MasterListBillDTO, state: String) {
+        guard let rawTitle = entry.title, !rawTitle.isEmpty,
+              let dateString = entry.status_date,
+              let date = legiScanDateFormatter.date(from: dateString),
+              let statusCode = entry.statusCode,
+              let status = StateBillStatus(rawValue: statusCode) else {
+            return nil
+        }
+
+        let title = entry.number.map { "\(rawTitle) — \($0)" } ?? rawTitle
+        let summaryText = entry.description?.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        self.init(
+            title: title,
+            summary: (summaryText?.isEmpty == false) ? summaryText! : rawTitle,
+            statusDate: date,
+            status: status,
             state: state,
             sourceURL: entry.url.flatMap(URL.init(string:))
         )
