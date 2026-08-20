@@ -20,6 +20,18 @@
 //  handful of tickers around the same start/end-of-year dates), and lets
 //  already-cached members' figures keep computing when Stooq is unreachable.
 //
+//  KNOWN ISSUE (found 2026-08-20, validating computed returns against real
+//  filings — see TO DO.md): Stooq's `/q/d/l/` CSV endpoint now sits behind a
+//  client-side JS proof-of-work challenge on every request (confirmed on both
+//  stooq.com and stooq.pl), returning an HTML/JS page instead of CSV to any
+//  plain HTTP client — curl, `URLSession`, this app. `parseCSV` sees no rows,
+//  `closingPrice` throws `.noData`, and every non-cached lookup silently fails,
+//  which makes `EstimatedPortfolioReturnCalculator` return nil even when a
+//  member's transactions parse cleanly. This isn't a methodology bug — it's an
+//  upstream outage of the only free, keyless source this was built on — but it
+//  means the computed fallback currently can't resolve any ticker/date it
+//  hasn't already cached. Needs a replacement price source.
+//
 
 import Foundation
 
