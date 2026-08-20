@@ -2,9 +2,10 @@
 //  HistoricalStockPriceServiceTests.swift
 //  EagleEyeTests
 //
-//  Covers `parseCSV`, the pure piece of `HistoricalStockPriceService` that
-//  doesn't require a network fixture. The row shape mirrors what Stooq's
-//  `/q/d/l/` endpoint actually returns for a daily series.
+//  Covers `parseChartJSON`, the pure piece of `HistoricalStockPriceService`
+//  that doesn't require a network fixture. The payload shape mirrors what
+//  Yahoo Finance's `/v8/finance/chart/` endpoint actually returns for a
+//  daily series.
 //
 
 import Testing
@@ -14,30 +15,37 @@ import Foundation
 struct HistoricalStockPriceServiceTests {
 
     @Test func parsesDailyRows() {
-        let csv = """
-        Date,Open,High,Low,Close,Volume
-        2025-03-03,10.00,10.50,9.80,10.20,1000000
-        2025-03-04,10.20,10.90,10.10,10.75,1200000
+        let json = """
+        {"chart":{"result":[{"timestamp":[1741003800,1741090200],
+        "indicators":{"quote":[{"close":[10.20,10.75]}]}}],"error":null}}
         """
-        let rows = HistoricalStockPriceService.parseCSV(csv)
+        let rows = HistoricalStockPriceService.parseChartJSON(Data(json.utf8))
         #expect(rows.count == 2)
         #expect(rows[0].close == 10.20)
         #expect(rows[1].close == 10.75)
     }
 
-    @Test func skipsNoDataResponse() {
-        // What Stooq returns in place of a CSV for an unrecognized ticker.
-        let rows = HistoricalStockPriceService.parseCSV("No data")
+    @Test func skipsErrorResponse() {
+        // What Yahoo returns for an unrecognized ticker.
+        let json = """
+        {"chart":{"result":null,"error":{"code":"Not Found","description":"No data found, symbol may be delisted"}}}
+        """
+        let rows = HistoricalStockPriceService.parseChartJSON(Data(json.utf8))
         #expect(rows.isEmpty)
     }
 
-    @Test func skipsMalformedRows() {
-        let csv = """
-        Date,Open,High,Low,Close,Volume
-        2025-03-03,10.00,10.50,9.80,10.20,1000000
-        not,a,valid,row
+    @Test func skipsNullCloses() {
+        let json = """
+        {"chart":{"result":[{"timestamp":[1741003800,1741090200],
+        "indicators":{"quote":[{"close":[10.20,null]}]}}],"error":null}}
         """
-        let rows = HistoricalStockPriceService.parseCSV(csv)
+        let rows = HistoricalStockPriceService.parseChartJSON(Data(json.utf8))
         #expect(rows.count == 1)
+        #expect(rows[0].close == 10.20)
+    }
+
+    @Test func skipsMalformedPayload() {
+        let rows = HistoricalStockPriceService.parseChartJSON(Data("not json".utf8))
+        #expect(rows.isEmpty)
     }
 }
