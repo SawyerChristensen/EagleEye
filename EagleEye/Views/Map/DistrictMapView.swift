@@ -977,11 +977,7 @@ private struct DistrictDetailSheet: View {
     }
     
     @State private var titleIsMultiLine = false
-    @State private var isLoadingCities = true
-    @State private var isLoadingDemographics = true
-    @State private var isLoadingIndustries = true
-    @State private var isLoadingUniversities = true
-    
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -1027,100 +1023,108 @@ private struct DistrictDetailSheet: View {
                          .foregroundStyle(.secondary)
                          }*/
                         
-                        // Cities Section
-                        if isLoadingCities {
+                        // Cities Section: nil while the fetch is in flight (show
+                        // the spinner); non-nil but empty once loaded means the
+                        // district has no data for this field (show nothing).
+                        if let topCities {
+                            if !topCities.isEmpty {
+                                Text("Top Cities")
+                                    .font(.subheadline.bold())
+                                    .accessibilityAddTraits(.isHeader)
+                                ForEach(topCities, id: \.self) { city in
+                                    spacedStatRow(city)
+                                        .flowGap(4)
+                                }
+                            }
+                        } else {
                             ProgressView("Loading cities...")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .center)
                                 .padding(.vertical, 8)
-                        } else if let topCities, !topCities.isEmpty {
-                            Text("Top Cities")
-                                .font(.subheadline.bold())
-                                .accessibilityAddTraits(.isHeader)
-                            ForEach(topCities, id: \.self) { city in
-                                spacedStatRow(city)
-                                    .flowGap(4)
-                            }
                         }
-                        
+
                         // Demographics Section
-                        if isLoadingDemographics {
+                        if let demographics {
+                            demographicsSection(demographics)
+                        } else {
                             ProgressView("Loading demographics...")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .center)
                                 .padding(.vertical, 8)
-                        } else if let demographics {
-                            demographicsSection(demographics)
                         }
-                        
+
                         // Industries Section
-                        if isLoadingIndustries {
+                        if let topIndustries {
+                            if !topIndustries.isEmpty {
+                                Text("Top Industries")
+                                    .font(.subheadline.bold())
+                                    .accessibilityAddTraits(.isHeader)
+                                ForEach(topIndustries, id: \.name) { industry in
+                                    HStack {
+                                        Text(industry.name)
+                                        Spacer()
+                                        Text(industry.share, format: .percent.precision(.fractionLength(0)))
+                                    }
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .flowGap(4)
+                                    .accessibilityElement(children: .combine)
+                                }
+                            }
+                        } else {
                             ProgressView("Loading industries...")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .center)
                                 .padding(.vertical, 8)
-                        } else if let topIndustries, !topIndustries.isEmpty {
-                            Text("Top Industries")
-                                .font(.subheadline.bold())
-                                .accessibilityAddTraits(.isHeader)
-                            ForEach(topIndustries, id: \.name) { industry in
-                                HStack {
-                                    Text(industry.name)
-                                    Spacer()
-                                    Text(industry.share, format: .percent.precision(.fractionLength(0)))
-                                }
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .flowGap(4)
-                                .accessibilityElement(children: .combine)
-                            }
                         }
-                        
+
                         // Universities Section
-                        if isLoadingUniversities {
+                        if let topUniversities {
+                            if !topUniversities.isEmpty {
+                                Text("Top Universities")
+                                    .font(.subheadline.bold())
+                                    .accessibilityAddTraits(.isHeader)
+                                ForEach(topUniversities, id: \.self) { university in
+                                    spacedStatRow(university)
+                                        .flowGap(4)
+                                }
+                            }
+                        } else {
                             ProgressView("Loading universities...")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .center)
                                 .padding(.vertical, 8)
-                        } else if let topUniversities, !topUniversities.isEmpty {
-                            Text("Top Universities")
-                                .font(.subheadline.bold())
-                                .accessibilityAddTraits(.isHeader)
-                            ForEach(topUniversities, id: \.self) { university in
-                                spacedStatRow(university)
-                                    .flowGap(4)
-                            }
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .animation(.default, value: topCities)
+                    .animation(.default, value: demographics)
+                    .animation(.default, value: topIndustries)
+                    .animation(.default, value: topUniversities)
                     .task {
                         await withTaskGroup(of: Void.self) { group in
                             group.addTask {
                                 await populationDirectory.loadIfNeeded(state: boundary.state, district: boundary.district ?? 0)
                             }
-                            
+
                             group.addTask {
                                 await demographicsDirectory.loadIfNeeded(state: boundary.state, district: boundary.district ?? 0)
-                                await MainActor.run { withAnimation { isLoadingDemographics = false } }
                             }
-                            
+
                             group.addTask {
                                 await industryDirectory.loadIfNeeded(state: boundary.state, district: boundary.district ?? 0)
-                                await MainActor.run { withAnimation { isLoadingIndustries = false } }
                             }
-                            
+
                             group.addTask {
                                 await cityDirectory.loadIfNeeded(boundary: boundary)
-                                await MainActor.run { withAnimation { isLoadingCities = false } }
                             }
-                            
+
                             group.addTask {
                                 await universityDirectory.loadIfNeeded(boundary: boundary)
-                                await MainActor.run { withAnimation { isLoadingUniversities = false } }
                             }
                         }
                     }
