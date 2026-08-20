@@ -37,10 +37,12 @@ struct GovernorDetailView: View {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(spacing: 12) {
                     GovernorPortrait(governor: governor, size: 140, style: .shadow)
+                        .accessibilityHidden(true)
 
                     VStack(spacing: 4) {
                         Text(governor.name)
                             .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
                         Text(governor.roleDescription)
                             .font(.headline)
                             .foregroundStyle(partyColor)
@@ -81,6 +83,7 @@ struct GovernorDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Laws Passed", systemImage: "checkmark.seal")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             if laws.isEmpty {
                 Text("No signed laws on record.")
@@ -105,6 +108,7 @@ struct GovernorDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Top PAC Funders", systemImage: "dollarsign.circle")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             if pacFunders.isEmpty {
                 Text("Funding data unavailable.")
@@ -132,6 +136,7 @@ struct GovernorDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Top Individual Funders", systemImage: "person.2")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             if individualFunders.isEmpty {
                 Text("Individual contributor data unavailable.")
@@ -175,6 +180,7 @@ private struct GovernorFunderRow: View {
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 

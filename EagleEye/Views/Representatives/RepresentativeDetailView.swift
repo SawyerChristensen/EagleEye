@@ -170,10 +170,12 @@ struct RepresentativeDetailView: View {
     private var header: some View {
         VStack(spacing: 12) {
             RepresentativePortrait(representative: member, size: 140, style: .shadow)
+                .accessibilityHidden(true)
 
             VStack(spacing: 4) {
                 Text(member.name)
                     .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
                 Text(member.roleDescription)
                     .font(.headline)
                     .foregroundStyle(partyColor)
@@ -384,6 +386,7 @@ struct RepresentativeDetailView: View {
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
+                        .accessibilityElement(children: .combine)
                         if let date = activity.latestReportDate {
                             Text("Most recent: \(date.formatted(.dateTime.month().day().year()))")
                                 .font(.caption)
@@ -467,6 +470,7 @@ private struct ProfileSection<Content: View>: View {
         VStack(alignment: .leading, spacing: 12) {
             Label(title, systemImage: systemImage)
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             content
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -535,6 +539,7 @@ private struct BillGroup: View {
                     Image(systemName: "chevron.right")
                         .font(.caption.bold())
                         .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
                 }
             }
             .buttonStyle(.plain)
@@ -661,8 +666,10 @@ private struct VoteRow: View {
                     .font(.caption.bold())
                     .foregroundStyle(.tertiary)
                     .padding(.top, 4)
+                    .accessibilityHidden(true)
             }
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -748,6 +755,7 @@ private struct ContactRow: View {
                 .font(.subheadline)
                 .foregroundStyle(highlighted ? Color.accentColor : .secondary)
                 .frame(width: 20, alignment: .center)
+                .accessibilityHidden(true)
             Text(text)
                 .font(.subheadline)
                 .foregroundStyle(highlighted ? Color.accentColor : .primary)
@@ -865,6 +873,7 @@ private struct FunderRow: View {
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
