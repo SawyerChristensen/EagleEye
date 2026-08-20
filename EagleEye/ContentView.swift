@@ -99,7 +99,9 @@ struct ContentView: View {
                 RepresentativesView(
                     representatives: store.representatives,
                     governor: store.governor,
-                    isLoading: store.loadState == .loading
+                    isLoading: store.loadState == .loading,
+                    statusMessage: store.statusMessage,
+                    onSubmitZIP: store.loadDelegation(forZIP:)
                 )
             }
 

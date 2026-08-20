@@ -33,14 +33,9 @@ struct LocationPromptView: View {
     /// Looks up the delegation for a manually entered ZIP code.
     let onSubmitZIP: (String) async -> Void
 
-    @State private var zip = ""
     /// True while a tapped location request is in flight, so the choice buttons
     /// give way to a spinner until the request resolves (or drops us back here).
     @State private var isLocating = false
-
-    private var isValidZIP: Bool {
-        zip.count == 5 && zip.allSatisfy(\.isNumber)
-    }
 
     var body: some View {
         ZStack(alignment: Alignment(horizontal: .center, vertical: .locationDescription)) {
@@ -135,28 +130,46 @@ struct LocationPromptView: View {
                     .accessibilityHidden(true)
             }
 
-            HStack(spacing: 10) {
-                TextField("ZIP code", text: $zip)
-                    .textFieldStyle(.roundedBorder)
-                    .keyboardType(.numberPad)
-                    .textContentType(.postalCode)
-                    .onChange(of: zip) { _, newValue in
-                        // Keep only the first five digits as the user types.
-                        let digits = String(newValue.filter(\.isNumber).prefix(5))
-                        if digits != newValue { zip = digits }
-                    }
-
-                Button {
-                    Task { await onSubmitZIP(zip) }
-                } label: {
-                    Text("Find")
-                        .padding(.horizontal, 4)
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(!isValidZIP)
-            }
+            ZIPCodeField(onSubmit: onSubmitZIP)
         }
         .padding(.top, 4)
+    }
+}
+
+/// A ZIP-code text field plus "Find" button, shared by any screen offering a
+/// manual ZIP-code fallback for finding a delegation (this location prompt,
+/// and the "no representatives found" empty state).
+struct ZIPCodeField: View {
+    /// Looks up the delegation for a manually entered ZIP code.
+    let onSubmit: (String) async -> Void
+
+    @State private var zip = ""
+
+    private var isValidZIP: Bool {
+        zip.count == 5 && zip.allSatisfy(\.isNumber)
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            TextField("ZIP code", text: $zip)
+                .textFieldStyle(.roundedBorder)
+                .keyboardType(.numberPad)
+                .textContentType(.postalCode)
+                .onChange(of: zip) { _, newValue in
+                    // Keep only the first five digits as the user types.
+                    let digits = String(newValue.filter(\.isNumber).prefix(5))
+                    if digits != newValue { zip = digits }
+                }
+
+            Button {
+                Task { await onSubmit(zip) }
+            } label: {
+                Text("Find")
+                    .padding(.horizontal, 4)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(!isValidZIP)
+        }
     }
 }
 

@@ -45,6 +45,8 @@ struct HomeFeedView: View {
             Group {
                 if bills.isEmpty && isLoading {
                     ProgressView("Loading bills…")
+                } else if bills.isEmpty {
+                    errorCollectingBills
                 } else {
                     List {
                         ForEach(bills) { bill in
@@ -82,7 +84,10 @@ struct HomeFeedView: View {
                 }
             }
             .safeAreaInset(edge: .top) {
-                if let statusMessage {
+                // The empty-state below already surfaces `statusMessage` itself,
+                // so the banner is only needed when there are bills on screen
+                // for it to sit above.
+                if let statusMessage, !bills.isEmpty {
                     FeedStatusBanner(text: statusMessage)
                 }
             }
@@ -113,6 +118,39 @@ struct HomeFeedView: View {
         .sheet(isPresented: $isSearchPresented) {
             BillSearchView(bills: bills)
         }
+    }
+
+    /// Shown when the feed failed to load and there's nothing cached to fall
+    /// back on.
+    private var errorCollectingBills: some View {
+        VStack(spacing: 16) {
+            VStack(spacing: 6) {
+                Text("Error collecting recent bill information")
+                    .font(.title3.weight(.semibold))
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+
+                if let statusMessage {
+                    Text(statusMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+            }
+
+            if let onRefresh {
+                Button {
+                    Task { await onRefresh() }
+                } label: {
+                    Text("Try Again")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .frame(maxWidth: 200)
+            }
+        }
+        .padding(.horizontal, 32)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

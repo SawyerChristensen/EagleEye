@@ -15,6 +15,12 @@ struct RepresentativesView: View {
     /// True while the delegation is being resolved and there's nothing to show
     /// yet, so the grid shows a spinner instead of a blank screen.
     var isLoading: Bool = false
+    /// A user-facing note when the delegation failed to load, shown under
+    /// "No representatives found".
+    var statusMessage: String? = nil
+    /// Looks up the delegation for a manually entered ZIP code, offered as a
+    /// recovery path when the delegation failed to load.
+    var onSubmitZIP: ((String) async -> Void)? = nil
 
     private var senators: [Representative] {
         representatives.filter { $0.office == .senator }
@@ -39,6 +45,9 @@ struct RepresentativesView: View {
                 Group {
                     if representatives.isEmpty && isLoading {
                         ProgressView("Finding your representatives…")
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else if representatives.isEmpty {
+                        noRepresentativesFound
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
                         ScrollView {
@@ -91,6 +100,38 @@ struct RepresentativesView: View {
                 MemberBillDetailView(reference: bill)
             }
         }
+    }
+
+    /// Shown when the delegation failed to load (or came back empty), with a
+    /// ZIP-code fallback since Apple's location can be fuzzed for privacy or
+    /// otherwise resolve the wrong district.
+    private var noRepresentativesFound: some View {
+        VStack(spacing: 16) {
+            VStack(spacing: 6) {
+                Text("No representatives found")
+                    .font(.title3.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+
+                if let statusMessage {
+                    Text(statusMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+            }
+
+            if let onSubmitZIP {
+                VStack(spacing: 10) {
+                    Text("On vacation? Type in your home zip code to find your representatives:")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+
+                    ZIPCodeField(onSubmit: onSubmitZIP)
+                }
+            }
+        }
+        .padding(.horizontal, 32)
     }
 
     // MARK: - Previous two-per-row grid layout
