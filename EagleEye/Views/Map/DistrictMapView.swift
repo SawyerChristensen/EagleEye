@@ -415,8 +415,9 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         }
         coordinator.updateWorldOverlayVisibility(on: mapView)
 
-        // Rebuild annotations only when the pinned members change.
-        let annotationSignature = "\(allRepresentatives.count)-\(districtBoundaries.count)-\(stateBoundaries.count)"
+        // Rebuild annotations only when the pinned members change (or the
+        // world map's leader pins become available/unavailable).
+        let annotationSignature = "\(allRepresentatives.count)-\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(showWorldMap)"
         if annotationSignature != coordinator.annotationSignature {
             coordinator.annotationSignature = annotationSignature
             coordinator.rebuildAnnotations(on: mapView)
@@ -475,6 +476,12 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         private var countryOverlayList: [MKMultiPolygon] = []
         private var disputedBorderOverlayList: [MKPolyline] = []
         private var worldOverlaysVisible = false
+
+        /// One pin per country with a curated leader on record, built by the
+        /// last `rebuildAnnotations` and held here (rather than added to the
+        /// map immediately) so they can be added/removed together with the
+        /// world outlines as the camera crosses `worldOutlineZoomThreshold`.
+        private var leaderAnnotationList: [CountryLeaderAnnotation] = []
         
         /// Pre-clipped flag bitmaps keyed by state, kept so they survive an overlay
         /// rebuild (color-scheme change) without re-clipping.
@@ -495,6 +502,11 @@ struct DistrictMapRepresentable: UIViewRepresentable {
 
         func rebuildOverlays(on mapView: MKMapView) {
             mapView.removeOverlays(mapView.overlays)
+            // Also drop any leader pins added by a prior `updateWorldOverlayVisibility`
+            // pass — otherwise resetting `worldOverlaysVisible` below would let a
+            // later visibility check re-add the same annotation instances on top
+            // of themselves.
+            mapView.removeAnnotations(leaderAnnotationList)
             overlayRoles.removeAll()
             renderers.removeAll()
             countryOverlayList.removeAll()
@@ -547,11 +559,11 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             }
         }
 
-        /// Adds or removes the country-outline and disputed-border overlays
-        /// together as the camera crosses `worldOutlineZoomThreshold`, so they
-        /// only compete for attention once the user is zoomed out far enough
-        /// to actually be looking at the rest of the world rather than a
-        /// single US district or state.
+        /// Adds or removes the country-outline overlays, disputed-border
+        /// overlays, and leader pins together as the camera crosses
+        /// `worldOutlineZoomThreshold`, so they only compete for attention
+        /// once the user is zoomed out far enough to actually be looking at
+        /// the rest of the world rather than a single US district or state.
         func updateWorldOverlayVisibility(on mapView: MKMapView) {
             guard parent.showWorldMap, !countryOverlayList.isEmpty else { return }
             let shouldShow = mapView.region.span.latitudeDelta > DistrictMapView.worldOutlineZoomThreshold
@@ -560,9 +572,11 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             if shouldShow {
                 mapView.addOverlays(countryOverlayList, level: .aboveLabels)
                 mapView.addOverlays(disputedBorderOverlayList, level: .aboveLabels)
+                mapView.addAnnotations(leaderAnnotationList)
             } else {
                 mapView.removeOverlays(countryOverlayList)
                 mapView.removeOverlays(disputedBorderOverlayList)
+                mapView.removeAnnotations(leaderAnnotationList)
             }
         }
 
@@ -671,6 +685,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         func rebuildAnnotations(on mapView: MKMapView) {
             let stale = mapView.annotations.filter { !($0 is MKUserLocation) }
             mapView.removeAnnotations(stale)
+            leaderAnnotationList.removeAll()
 
             // The user's own House delegation, pinned at the district's middle.
             for rep in parent.allRepresentatives {
@@ -681,10 +696,35 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 mapView.addAnnotation(RepresentativeAnnotation(representative: rep, coordinate: boundary.centroid))
             }
             // Note: Governors loop removed.
+
+            // Country-leader pins: built here but not added to the map unless
+            // the world outlines are already showing — mirrors
+            // `rebuildOverlays`/`updateWorldOverlayVisibility`'s held-list
+            // pattern so they toggle with the outlines as the camera crosses
+            // `worldOutlineZoomThreshold`.
+            guard parent.showWorldMap else { return }
+            for boundary in parent.countryBoundaries {
+                guard let leader = CountryLeaderDirectory.leader(forCountryID: boundary.id) else { continue }
+                leaderAnnotationList.append(CountryLeaderAnnotation(leader: leader, coordinate: boundary.centroid))
+            }
+            if worldOverlaysVisible {
+                mapView.addAnnotations(leaderAnnotationList)
+            }
         }
 
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
             if annotation is MKUserLocation { return nil }
+
+            if let leaderAnnotation = annotation as? CountryLeaderAnnotation {
+                let view = mapView.dequeueReusableAnnotationView(withIdentifier: LeaderAnnotationView.reuseIdentifier)
+                    as? LeaderAnnotationView
+                    ?? LeaderAnnotationView(annotation: annotation, reuseIdentifier: LeaderAnnotationView.reuseIdentifier)
+                view.annotation = annotation
+                view.configure(with: leaderAnnotation.leader)
+                view.alpha = parent.showIcons ? 1.0 : 0.0
+                return view
+            }
+
             guard let rep = annotation as? RepresentativeAnnotation else { return nil }
 
             let view = mapView.dequeueReusableAnnotationView(withIdentifier: RepresentativePortraitAnnotationView.reuseIdentifier)
@@ -916,6 +956,71 @@ final class RepresentativePortraitAnnotationView: MKAnnotationView {
             .compactMap { $0.first }
             .map(String.init)
             .joined()
+    }
+}
+
+/// A pin for a country's current head of state/government, shown at world
+/// zoom level alongside the country outlines — see `CountryLeaderDirectory`.
+final class CountryLeaderAnnotation: NSObject, MKAnnotation {
+    let leader: CountryLeader
+    let coordinate: CLLocationCoordinate2D
+    var title: String? { leader.name }
+    var subtitle: String? { leader.title }
+
+    init(leader: CountryLeader, coordinate: CLLocationCoordinate2D) {
+        self.leader = leader
+        self.coordinate = coordinate
+    }
+}
+
+/// The annotation view for a country-leader pin: a generic person icon in a
+/// neutral circle. Unlike the representative pins there's no portrait to
+/// fetch, so the leader's name/title are shown via MapKit's own callout
+/// (tapping the pin) instead of always-on labels, keeping the world map
+/// legible with a pin in nearly every country.
+@MainActor
+final class LeaderAnnotationView: MKAnnotationView {
+    static let reuseIdentifier = "CountryLeader"
+    private static let diameter: CGFloat = 26
+
+    private let circleView = UIView()
+    private let iconView = UIImageView()
+
+    override init(annotation: MKAnnotation?, reuseIdentifier: String?) {
+        super.init(annotation: annotation, reuseIdentifier: reuseIdentifier)
+        let bounds = CGRect(x: 0, y: 0, width: Self.diameter, height: Self.diameter)
+        frame = bounds
+        backgroundColor = .clear
+        centerOffset = .zero
+        canShowCallout = true
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+
+        circleView.frame = bounds
+        circleView.backgroundColor = .systemGray
+        circleView.layer.cornerRadius = Self.diameter / 2
+        circleView.layer.borderWidth = 2
+        circleView.layer.borderColor = UIColor.white.withAlphaComponent(0.85).cgColor
+        circleView.clipsToBounds = true
+        addSubview(circleView)
+
+        iconView.frame = bounds.insetBy(dx: Self.diameter * 0.22, dy: Self.diameter * 0.22)
+        iconView.contentMode = .scaleAspectFit
+        iconView.tintColor = .white
+        iconView.image = UIImage(systemName: "person.fill")
+        circleView.addSubview(iconView)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    /// Points the view at `leader`: sets the VoiceOver label. The name/title
+    /// callout text itself comes straight from `CountryLeaderAnnotation.title`/
+    /// `.subtitle`, which MapKit reads automatically when `canShowCallout`.
+    func configure(with leader: CountryLeader) {
+        accessibilityLabel = "\(leader.name), \(leader.title)"
     }
 }
 /*
