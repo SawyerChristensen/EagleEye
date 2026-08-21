@@ -642,9 +642,16 @@ enum CountryPoliticalProfileDirectory {
         "SYR": CountryPoliticalProfile(
             countryID: "SYR",
             governmentType: "Transitional republic, reorganizing since the Assad government's fall in late 2024",
-            executiveBranch: "An interim president leads a transitional government formed after the armed opposition's 2024 offensive ended over five decades of Assad family rule, with a permanent constitutional and electoral framework still being negotiated.",
-            legislativeBranch: "A transitional legislative body is being assembled to represent the country's factions and regions pending permanent elections; no nationwide vote has yet been held under the new government.",
+            executiveBranch: "A transitional president, declared in early 2025 after the armed opposition's offensive ended over five decades of Assad family rule, leads the government under an interim constitutional declaration adopted in March 2025; a full permanent constitution remains years away.",
+            legislativeBranch: "A transitional People's Assembly seats 210 members on a renewable term — most chosen via indirect elections held in late 2025 through an electoral college, with the remainder directly appointed by the president — while seats in areas still stabilizing after renewed unrest remain vacant pending later voting.",
             judicialBranch: "The judiciary is being reconstituted alongside the rest of the transitional state, with pre-existing courts continuing to operate in the interim."
+        ),
+        "THA": CountryPoliticalProfile(
+            countryID: "THA",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The king is head of state with significant ceremonial and reserve authority; the prime minister, chosen by the House of Representatives, heads the government, in a system that has seen recurring periods of military intervention.",
+            legislativeBranch: "A bicameral National Assembly: the directly elected House of Representatives and a Senate chosen through a restricted professional-group election process.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Court ruling on the constitutionality of laws."
         ),
         "TJK": CountryPoliticalProfile(
             countryID: "TJK",
