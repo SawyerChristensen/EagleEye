@@ -7,11 +7,11 @@
 //  when tapping a country outline on the world map. Mirrors
 //  `CountryLeaderDirectory`'s bundled-lookup pattern.
 //
-//  This starter batch covers a deliberately varied cross-section — G20
-//  economies plus a few less-common government forms (absolute monarchy,
-//  one-party state, direct democracy) — to prove out the detail sheet
-//  end-to-end. The remaining `WorldBoundaries.json` countries are left for
-//  follow-up curation passes; `CountryDetailSheet` falls back to a "no
+//  Started as a deliberately varied G20-plus-outliers cross-section to
+//  prove out the detail sheet end-to-end, then filled in region by region
+//  (Europe, Asia & Oceania, Africa). The remaining `WorldBoundaries.json`
+//  countries (the Americas & Caribbean, plus a final audit pass) are left
+//  for follow-up curation; `CountryDetailSheet` falls back to a "no
 //  profile on record yet" state for any country not yet in this dictionary.
 //
 //  Like `CountryLeaderDirectory`, this is a hand-curated snapshot rather
@@ -720,6 +720,321 @@ enum CountryPoliticalProfileDirectory {
             executiveBranch: "The president, chosen by an electoral college of Parliament and provincial council presidents, is a largely ceremonial head of state; the prime minister, elected by Parliament from among its members, heads the government.",
             legislativeBranch: "A unicameral Parliament, directly elected.",
             judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed through the Judicial Service Commission."
+        ),
+        "DZA": CountryPoliticalProfile(
+            countryID: "DZA",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president holds substantial executive power over foreign and defense policy and appoints a prime minister to run day-to-day government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National People's Assembly and the Council of the Nation, chosen partly by local officials and partly by presidential appointment.",
+            judicialBranch: "A judiciary formally independent but with significant executive influence, topped by a Supreme Court and a separate Constitutional Court."
+        ),
+        "AGO": CountryPoliticalProfile(
+            countryID: "AGO",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "The leader of the party that wins the most seats in the National Assembly automatically becomes president, serving as both head of state and head of government rather than through a separate direct election.",
+            legislativeBranch: "A unicameral National Assembly, directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose judges are appointed by the president on the Superior Council of Judiciary's recommendation."
+        ),
+        "BEN": CountryPoliticalProfile(
+            countryID: "BEN",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a five-year term, renewable once.",
+            legislativeBranch: "A unicameral National Assembly, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Court reviewing laws' constitutionality."
+        ),
+        "BWA": CountryPoliticalProfile(
+            countryID: "BWA",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected indirectly by the National Assembly from among its members rather than by direct popular vote, serves as both head of state and head of government.",
+            legislativeBranch: "A National Assembly, directly elected, advised by a House of Chiefs representing traditional leadership.",
+            judicialBranch: "An independent judiciary topped by the Court of Appeal, with judges appointed by the president on the Judicial Service Commission's recommendation."
+        ),
+        "BFA": CountryPoliticalProfile(
+            countryID: "BFA",
+            governmentType: "Military-ruled transitional state",
+            executiveBranch: "Since seizing power in a 2022 coup, a military captain has led a transitional government as president, with the prior constitution suspended and no elections held since.",
+            legislativeBranch: "An appointed Transitional Legislative Assembly stands in for an elected parliament pending a return to civilian rule.",
+            judicialBranch: "Courts continue to operate but under substantial oversight from the transitional military authorities."
+        ),
+        "BDI": CountryPoliticalProfile(
+            countryID: "BDI",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a seven-year term, appointing a prime minister to assist in running government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the Senate, both structured to balance representation between the country's ethnic communities.",
+            judicialBranch: "A judiciary nominally independent but operating within a tightly controlled political system, topped by the Supreme Court."
+        ),
+        "CMR": CountryPoliticalProfile(
+            countryID: "CMR",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president holds dominant executive power and appoints a prime minister to run day-to-day administration.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the Senate, mostly chosen by regional councils with some presidential appointees.",
+            judicialBranch: "A judiciary formally independent but subject to substantial executive influence, topped by the Supreme Court."
+        ),
+        "CAF": CountryPoliticalProfile(
+            countryID: "CAF",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing a prime minister to run the Cabinet.",
+            legislativeBranch: "A unicameral National Assembly, directly elected, though its reach outside the capital has been strained by an ongoing conflict with armed groups controlling parts of the country.",
+            judicialBranch: "Courts, topped by the Supreme Court and a separate Constitutional Court, operate with limited independence amid continued instability."
+        ),
+        "TCD": CountryPoliticalProfile(
+            countryID: "TCD",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president holds broad executive power and appoints a prime minister, following a 2021-2024 military-led transition after the previous president's death.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and a newly established Senate created under the 2023 constitution.",
+            judicialBranch: "A judiciary formally independent but subject to significant executive influence, topped by the Supreme Court."
+        ),
+        "COD": CountryPoliticalProfile(
+            countryID: "COD",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president appoints a prime minister, who must command a majority in the National Assembly to run day-to-day government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the Senate, chosen by the provincial assemblies.",
+            judicialBranch: "A judiciary nominally independent, topped by the Constitutional Court and Court of Cassation, with state authority strained by ongoing conflict in the eastern provinces."
+        ),
+        "DJI": CountryPoliticalProfile(
+            countryID: "DJI",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president, in office since 1999 after term limits were removed, serves as both head of state and head of government, appointing a prime minister to assist in administration.",
+            legislativeBranch: "A unicameral National Assembly, directly elected in a system dominated by the ruling coalition.",
+            judicialBranch: "A judiciary formally independent but with limited practical independence, topped by the Supreme Court."
+        ),
+        "GNQ": CountryPoliticalProfile(
+            countryID: "GNQ",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president, in office since 1979 through polls widely regarded as neither free nor fair, holds sweeping executive power and appoints a prime minister to run the Cabinet.",
+            legislativeBranch: "A bicameral Parliament: the Chamber of Deputies and the Senate, both directly elected but dominated by the long-ruling party.",
+            judicialBranch: "A judiciary subject to substantial presidential control, topped by the Supreme Tribunal of Justice."
+        ),
+        "ERI": CountryPoliticalProfile(
+            countryID: "ERI",
+            governmentType: "Unitary one-party presidential state",
+            executiveBranch: "The president, in office since independence in 1993, holds unchecked executive authority; no national elections have been held and the constitution ratified in 1997 has never been implemented.",
+            legislativeBranch: "The National Assembly, last seated in the 1990s, has not convened in decades, leaving governance by presidential decree.",
+            judicialBranch: "Courts operate as an arm of the executive rather than an independent branch, with no meaningful judicial independence."
+        ),
+        "ETH": CountryPoliticalProfile(
+            countryID: "ETH",
+            governmentType: "Federal parliamentary republic",
+            executiveBranch: "The prime minister, chosen by the House of Peoples' Representatives majority, holds executive power; the president is a largely ceremonial head of state elected by a joint session of Parliament.",
+            legislativeBranch: "A bicameral Federal Parliamentary Assembly: the directly elected House of Peoples' Representatives and the House of Federation, whose members are chosen by the regional state councils.",
+            judicialBranch: "A judiciary topped by the Federal Supreme Court, formally independent but operating within a system of ethnic federalism strained by recent internal conflict."
+        ),
+        "GAB": CountryPoliticalProfile(
+            countryID: "GAB",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as head of state and head of government, appointing a prime minister to run the Cabinet, under a new constitution adopted after the 2023 coup that ended over five decades of Bongo family rule.",
+            legislativeBranch: "A bicameral Parliament — the National Assembly and the Senate — was reestablished under the new constitution following the transition's elections.",
+            judicialBranch: "A judiciary topped by the Constitutional Court and Supreme Court, formally independent under the new constitutional order."
+        ),
+        "GMB": CountryPoliticalProfile(
+            countryID: "GMB",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing the Cabinet.",
+            legislativeBranch: "A unicameral National Assembly, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the president on the Judicial Service Commission's recommendation."
+        ),
+        "GHA": CountryPoliticalProfile(
+            countryID: "GHA",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a four-year term, renewable once.",
+            legislativeBranch: "A unicameral Parliament, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the president on the Judicial Council's recommendation and confirmed by Parliament."
+        ),
+        "GIN": CountryPoliticalProfile(
+            countryID: "GIN",
+            governmentType: "Military-ruled transitional state",
+            executiveBranch: "Since seizing power in a 2021 coup, a junta leader has headed a transitional government as president, with the prior constitution suspended pending a return to elected civilian rule.",
+            legislativeBranch: "An appointed National Transitional Council stands in for an elected parliament during the transition.",
+            judicialBranch: "Courts continue to operate but under substantial oversight from the transitional military authorities."
+        ),
+        "GNB": CountryPoliticalProfile(
+            countryID: "GNB",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president shares executive power with a prime minister, whom the president appoints and who is subject to the National People's Assembly's confidence — a balance that has repeatedly broken down into political crises and coups since independence.",
+            legislativeBranch: "A unicameral National People's Assembly, directly elected.",
+            judicialBranch: "A judiciary topped by the Supreme Court, with limited independence amid recurring political instability."
+        ),
+        "CIV": CountryPoliticalProfile(
+            countryID: "CIV",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing a prime minister to assist in running the Cabinet.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the Senate, chosen partly by local councils and partly by presidential appointment.",
+            judicialBranch: "An independent judiciary topped by the Court of Cassation, with a separate Constitutional Council reviewing laws' constitutionality."
+        ),
+        "KEN": CountryPoliticalProfile(
+            countryID: "KEN",
+            governmentType: "Presidential republic with devolved counties",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a five-year term, renewable once, appointing Cabinet secretaries.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the Senate, representing the country's 47 counties.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed by the president on the Judicial Service Commission's recommendation."
+        ),
+        "LSO": CountryPoliticalProfile(
+            countryID: "LSO",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The king is a largely ceremonial head of state; the prime minister, leader of the National Assembly's majority, heads the government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the Senate, made up of principal chiefs and royal appointees.",
+            judicialBranch: "An independent judiciary topped by the Court of Appeal, with judges appointed by the king on the prime minister's advice."
+        ),
+        "LBR": CountryPoliticalProfile(
+            countryID: "LBR",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a six-year term.",
+            legislativeBranch: "A bicameral Legislature: the directly elected House of Representatives and the directly elected Senate.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are nominated by the president and confirmed by the Senate."
+        ),
+        "LBY": CountryPoliticalProfile(
+            countryID: "LBY",
+            governmentType: "Divided state with no single unified government since 2011",
+            executiveBranch: "A UN-recognized Government of National Unity, led by a prime minister, administers the west from Tripoli, while a rival administration backed by an eastern-based military commander contests authority over the rest of the country.",
+            legislativeBranch: "A House of Representatives elected in 2014 sits in the east and disputes legitimacy with bodies aligned with the Tripoli government; long-promised unifying elections have repeatedly been delayed.",
+            judicialBranch: "The court system remains fragmented along the same political and territorial divide as the rival governments."
+        ),
+        "MDG": CountryPoliticalProfile(
+            countryID: "MDG",
+            governmentType: "Transitional state, reorganizing since a late-2025 military-backed change of power",
+            executiveBranch: "A transitional president, installed with military backing after the elected president's removal from office, leads an interim government pending a return to constitutional order.",
+            legislativeBranch: "The prior elected legislature's status is unsettled during the transition, with a permanent framework for representation still to be determined.",
+            judicialBranch: "Courts continue to operate but under the oversight of the transitional authorities."
+        ),
+        "MWI": CountryPoliticalProfile(
+            countryID: "MWI",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a five-year term.",
+            legislativeBranch: "A unicameral National Assembly, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court of Appeal, with the High Court handling most first-instance matters."
+        ),
+        "MLI": CountryPoliticalProfile(
+            countryID: "MLI",
+            governmentType: "Military-ruled transitional state",
+            executiveBranch: "Since a pair of 2020-2021 coups, a junta leader has headed a transitional government as president, with a return to elected civilian rule repeatedly postponed.",
+            legislativeBranch: "An appointed National Transitional Council stands in for an elected parliament during the transition.",
+            judicialBranch: "Courts continue to operate but under substantial oversight from the transitional military authorities."
+        ),
+        "MRT": CountryPoliticalProfile(
+            countryID: "MRT",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing a prime minister to run the Cabinet.",
+            legislativeBranch: "A unicameral National Assembly, directly elected, after a 2017 referendum abolished the previous Senate.",
+            judicialBranch: "A judiciary formally independent but with some executive influence, topped by the Supreme Court."
+        ),
+        "MAR": CountryPoliticalProfile(
+            countryID: "MAR",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The king holds substantial executive and religious authority beyond a ceremonial role, appointing the prime minister from the party that wins the most seats in the House of Representatives.",
+            legislativeBranch: "A bicameral Parliament: the directly elected House of Representatives and the House of Councillors, chosen indirectly by local councils and professional bodies.",
+            judicialBranch: "A judiciary formally independent, overseen by the Supreme Judicial Council, which the king chairs."
+        ),
+        "MOZ": CountryPoliticalProfile(
+            countryID: "MOZ",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing a prime minister to run the Cabinet.",
+            legislativeBranch: "A unicameral Assembly of the Republic, directly elected, historically dominated by the ruling Frelimo party since independence.",
+            judicialBranch: "A judiciary formally independent, topped by the Supreme Court, with substantial ruling-party influence."
+        ),
+        "NAM": CountryPoliticalProfile(
+            countryID: "NAM",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a five-year term.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the National Council, representing the country's regional councils.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose judges are appointed by the president on the Judicial Service Commission's recommendation."
+        ),
+        "NER": CountryPoliticalProfile(
+            countryID: "NER",
+            governmentType: "Military-ruled transitional state",
+            executiveBranch: "Since seizing power in a 2023 coup, a junta leader has headed a transitional government as president, with the constitution suspended and the elected National Assembly dissolved.",
+            legislativeBranch: "No elected legislature currently sits; the transitional military council governs by decree pending a new constitutional framework.",
+            judicialBranch: "Courts continue to operate but under substantial oversight from the transitional military authorities."
+        ),
+        "COG": CountryPoliticalProfile(
+            countryID: "COG",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president, in office for most of the period since 1979, holds dominant executive power and appoints a prime minister to run the Cabinet.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the Senate, chosen by local councils.",
+            judicialBranch: "A judiciary formally independent but with limited practical independence, topped by the Supreme Court."
+        ),
+        "RWA": CountryPoliticalProfile(
+            countryID: "RWA",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president, in office since 2000, holds dominant executive power and appoints a prime minister to run the Cabinet.",
+            legislativeBranch: "A bicameral Parliament: the Chamber of Deputies, elected through a mix of direct election and reserved seats, and the Senate, chosen through a mix of indirect election and appointment.",
+            judicialBranch: "A judiciary formally independent, topped by the Supreme Court, operating within a tightly controlled political system."
+        ),
+        "SEN": CountryPoliticalProfile(
+            countryID: "SEN",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing a prime minister to run the Cabinet.",
+            legislativeBranch: "A unicameral National Assembly, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Council reviewing laws' constitutionality."
+        ),
+        "SLE": CountryPoliticalProfile(
+            countryID: "SLE",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a five-year term.",
+            legislativeBranch: "A Parliament made up mostly of directly elected members alongside seats reserved for paramount chiefs.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the president on the Judicial and Legal Service Commission's recommendation."
+        ),
+        "SOM": CountryPoliticalProfile(
+            countryID: "SOM",
+            governmentType: "Federal parliamentary republic, still consolidating state authority",
+            executiveBranch: "The president, elected indirectly by Parliament, appoints a prime minister who must win Parliament's confidence to run day-to-day government.",
+            legislativeBranch: "A bicameral Federal Parliament: the House of the People and the Upper House, representing the federal member states — both currently chosen mostly through clan-based delegate processes rather than direct popular elections, given ongoing security constraints.",
+            judicialBranch: "A judiciary formally independent but with limited reach, particularly in areas contested by the al-Shabaab insurgency."
+        ),
+        "SDS": CountryPoliticalProfile(
+            countryID: "SDS",
+            governmentType: "Federal presidential republic under a fragile transitional power-sharing government",
+            executiveBranch: "The president shares executive authority with a first vice president under a 2018 peace agreement that ended a civil war, with promised elections repeatedly postponed.",
+            legislativeBranch: "A Transitional National Legislative Assembly, seated by allocating members among the peace agreement's signatory parties rather than through a fresh direct election.",
+            judicialBranch: "A judiciary topped by the Supreme Court, with limited independence amid continued political instability."
+        ),
+        "SDN": CountryPoliticalProfile(
+            countryID: "SDN",
+            governmentType: "Contested transitional state amid civil war since 2023",
+            executiveBranch: "A military-led Transitional Sovereignty Council, chaired by an army general, exercises nominal executive authority for the government side, while the rival paramilitary Rapid Support Forces control large parts of the country and have declared a competing administration.",
+            legislativeBranch: "No functioning national legislature currently sits amid the ongoing conflict.",
+            judicialBranch: "The court system is fragmented along the same lines as the conflict, with limited functioning in contested areas."
+        ),
+        "TGO": CountryPoliticalProfile(
+            countryID: "TGO",
+            governmentType: "Unitary parliamentary republic, restructured under a 2024 constitutional overhaul",
+            executiveBranch: "Executive authority now centers on the President of the Council of Ministers, elected by Parliament and held by the country's long-time former president; a separate, largely ceremonial president serves as head of state, also chosen by Parliament.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and a Senate, mostly chosen by regional and local councils, introduced under the 2024 reform.",
+            judicialBranch: "A judiciary formally independent but with limited practical independence, topped by the Supreme Court."
+        ),
+        "TUN": CountryPoliticalProfile(
+            countryID: "TUN",
+            governmentType: "Unitary presidential republic, after a 2022 constitution greatly expanded presidential power",
+            executiveBranch: "A directly elected president holds dominant executive authority and appoints a prime minister who answers to the president rather than to Parliament.",
+            legislativeBranch: "An Assembly of the Representatives of the People, directly elected, alongside a newer, indirectly elected National Council of Regions and Districts — both significantly weakened relative to the presidency under the 2022 constitution.",
+            judicialBranch: "A judiciary nominally independent, though the president has moved to bring the Supreme Judicial Council under greater executive control."
+        ),
+        "UGA": CountryPoliticalProfile(
+            countryID: "UGA",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president, in office since 1986, serves as both head of state and head of government.",
+            legislativeBranch: "A Parliament made up mostly of directly elected members alongside seats reserved for women, youth, and other designated groups.",
+            judicialBranch: "A judiciary formally independent, topped by the Supreme Court, with periodic executive pressure on its rulings."
+        ),
+        "TZA": CountryPoliticalProfile(
+            countryID: "TZA",
+            governmentType: "Unitary presidential republic (a union of mainland Tanganyika and semi-autonomous Zanzibar)",
+            executiveBranch: "A directly elected union president serves as both head of state and head of government, appointing a prime minister; Zanzibar retains its own president and government for internal matters under the union arrangement.",
+            legislativeBranch: "A unicameral National Assembly, directly elected, alongside a separate Zanzibar House of Representatives handling the archipelago's internal affairs.",
+            judicialBranch: "A judiciary formally independent, topped by the Court of Appeal."
+        ),
+        "ZMB": CountryPoliticalProfile(
+            countryID: "ZMB",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing Cabinet ministers from among elected legislators.",
+            legislativeBranch: "A unicameral National Assembly, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Constitutional Court and Supreme Court."
+        ),
+        "ZWE": CountryPoliticalProfile(
+            countryID: "ZWE",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president holds dominant executive power under the long-ruling ZANU-PF party, serving as both head of state and head of government.",
+            legislativeBranch: "A bicameral Parliament: the National Assembly, mostly directly elected with some reserved women's seats, and the Senate, made up of directly elected members, traditional chiefs, and presidential appointees.",
+            judicialBranch: "A judiciary nominally independent, topped by the Constitutional Court and Supreme Court, subject to substantial executive influence."
         ),
     ]
 
