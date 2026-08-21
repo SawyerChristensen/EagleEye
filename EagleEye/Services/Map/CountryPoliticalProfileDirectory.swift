@@ -448,6 +448,279 @@ enum CountryPoliticalProfileDirectory {
             legislativeBranch: "A bicameral Parliament: the directly elected National Assembly, which holds most legislative power, and the indirectly elected National Council, representing social, economic, and local interests in an advisory role.",
             judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Court reviewing laws' constitutionality."
         ),
+        "AFG": CountryPoliticalProfile(
+            countryID: "AFG",
+            governmentType: "Unrecognized Islamic emirate under Taliban rule",
+            executiveBranch: "The Taliban's supreme leader holds ultimate religious and political authority from outside the capital; a Taliban-appointed prime minister and caretaker Cabinet run day-to-day administration, with no elections held since the 2021 takeover.",
+            legislativeBranch: "No elected legislature exists; the Taliban's supreme leader issues decrees advised by an inner council of religious scholars.",
+            judicialBranch: "Courts apply the Taliban's interpretation of Sharia law, with judges appointed by the movement rather than through an independent process."
+        ),
+        "ARE": CountryPoliticalProfile(
+            countryID: "ARE",
+            governmentType: "Federal absolute monarchy",
+            executiveBranch: "The president, hereditary ruler of Abu Dhabi, is head of state and is chosen by the Federal Supreme Council of the seven emirate rulers; the prime minister, hereditary ruler of Dubai, heads the Cabinet.",
+            legislativeBranch: "A partly elected, partly appointed Federal National Council advises on legislation but cannot independently pass binding laws.",
+            judicialBranch: "Federal and emirate-level courts operate under rulers' appointment, with the Federal Supreme Court as the highest federal judicial authority."
+        ),
+        "ARM": CountryPoliticalProfile(
+            countryID: "ARM",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by the National Assembly, is a largely ceremonial head of state; the prime minister, typically the leader of the Assembly's largest coalition, heads the government.",
+            legislativeBranch: "A unicameral National Assembly, directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Court of Cassation, with a separate Constitutional Court reviewing laws' constitutionality."
+        ),
+        "AZE": CountryPoliticalProfile(
+            countryID: "AZE",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president holds sweeping executive power in polls widely regarded as neither free nor fair, appointing a prime minister to run the Cabinet.",
+            legislativeBranch: "A unicameral National Assembly (Milli Majlis), elected in races tightly controlled by the ruling party.",
+            judicialBranch: "A judiciary nominally independent but subject to substantial presidential influence, topped by the Supreme Court."
+        ),
+        "BGD": CountryPoliticalProfile(
+            countryID: "BGD",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by Parliament, is a largely ceremonial head of state; the prime minister, leader of the Jatiya Sangsad's largest party, holds most executive power.",
+            legislativeBranch: "A unicameral Jatiya Sangsad (300 directly elected seats plus reserved women's seats), directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose chief justice and judges are appointed by the president."
+        ),
+        "BRN": CountryPoliticalProfile(
+            countryID: "BRN",
+            governmentType: "Unitary absolute monarchy",
+            executiveBranch: "The sultan is both head of state and head of government, ruling by decree and holding the additional role of prime minister himself.",
+            legislativeBranch: "A mostly appointed Legislative Council advises the sultan on legislation but cannot override his authority.",
+            judicialBranch: "Courts apply a mix of English common law and Sharia law, with judges appointed under the sultan's authority."
+        ),
+        "BTN": CountryPoliticalProfile(
+            countryID: "BTN",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The king is head of state with significant reserve influence; the prime minister, leader of the National Assembly's largest party, heads the government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the National Council, mostly directly elected with a few royal appointees.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the king."
+        ),
+        "GEO": CountryPoliticalProfile(
+            countryID: "GEO",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, chosen by an electoral college of parliamentarians and regional representatives since a 2017 constitutional reform, is a largely ceremonial head of state; the prime minister, typically the leader of Parliament's largest party, heads the government.",
+            legislativeBranch: "A unicameral Parliament, directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Court reviewing laws' constitutionality."
+        ),
+        "IRN": CountryPoliticalProfile(
+            countryID: "IRN",
+            governmentType: "Unitary theocratic republic",
+            executiveBranch: "A Supreme Leader, chosen by the Assembly of Experts, holds ultimate authority over the military, judiciary, and state media; a directly elected president, with candidates vetted by the Guardian Council, heads the government subject to the Supreme Leader's oversight.",
+            legislativeBranch: "A unicameral Islamic Consultative Assembly (Majlis), directly elected from candidates vetted by the Guardian Council.",
+            judicialBranch: "A judiciary headed by a chief justice appointed by the Supreme Leader, applying Sharia-based law."
+        ),
+        "IRQ": CountryPoliticalProfile(
+            countryID: "IRQ",
+            governmentType: "Federal parliamentary republic",
+            executiveBranch: "The president, elected by the Council of Representatives, is a largely ceremonial head of state; the prime minister, typically nominated by the largest parliamentary bloc, heads the government.",
+            legislativeBranch: "A unicameral Council of Representatives, directly elected with seats reserved for minority communities.",
+            judicialBranch: "An independent judiciary topped by the Federal Supreme Court, which also rules on the constitutionality of laws."
+        ),
+        "KAZ": CountryPoliticalProfile(
+            countryID: "KAZ",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president holds substantial executive power and appoints a prime minister to run the Cabinet.",
+            legislativeBranch: "A bicameral Parliament: the directly elected Mazhilis and the Senate, chosen partly by regional assemblies and partly by presidential appointment.",
+            judicialBranch: "A judiciary nominally independent but with significant presidential influence over appointments, topped by the Supreme Court."
+        ),
+        "KGZ": CountryPoliticalProfile(
+            countryID: "KGZ",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president holds broad executive authority, strengthened by a 2021 constitutional overhaul, and appoints a Cabinet chairman to run day-to-day government.",
+            legislativeBranch: "A unicameral Supreme Council (Jogorku Kenesh), directly elected.",
+            judicialBranch: "A judiciary formally independent, topped by the Supreme Court, with judges appointed through a Council of Judges nomination process."
+        ),
+        "KHM": CountryPoliticalProfile(
+            countryID: "KHM",
+            governmentType: "Unitary parliamentary constitutional monarchy under dominant one-party rule",
+            executiveBranch: "The king is a largely ceremonial head of state, chosen by a Royal Throne Council; the prime minister, leader of the long-ruling Cambodian People's Party, holds most executive power.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the mostly indirectly elected Senate, both dominated by the ruling party.",
+            judicialBranch: "A judiciary formally independent but subject to substantial executive influence, topped by the Supreme Court."
+        ),
+        "KWT": CountryPoliticalProfile(
+            countryID: "KWT",
+            governmentType: "Unitary constitutional emirate",
+            executiveBranch: "The emir is hereditary head of state with broad executive authority and appoints a prime minister, typically a senior member of the ruling family, to head the Cabinet.",
+            legislativeBranch: "A unicameral National Assembly, directly elected and holding more independent legislative power than most Gulf legislatures, though the emir can dissolve it.",
+            judicialBranch: "Courts operate under appointments made by Emiri decree, with the Court of Cassation at the top of the system."
+        ),
+        "LAO": CountryPoliticalProfile(
+            countryID: "LAO",
+            governmentType: "Unitary one-party socialist republic",
+            executiveBranch: "The Lao People's Revolutionary Party's general secretary, concurrently state president, holds ultimate authority; the prime minister runs the government's day-to-day administration.",
+            legislativeBranch: "The National Assembly is the nominal legislature, with candidates selected through a process controlled by the Party.",
+            judicialBranch: "Courts operate under Party oversight rather than as an independent branch, with the People's Supreme Court at the top of the system."
+        ),
+        "LBN": CountryPoliticalProfile(
+            countryID: "LBN",
+            governmentType: "Unitary parliamentary republic with confessional power-sharing",
+            executiveBranch: "By constitutional convention the president, elected by Parliament, is a Maronite Christian, and the prime minister, appointed by the president and confirmed by Parliament, is a Sunni Muslim who runs day-to-day government.",
+            legislativeBranch: "A unicameral Parliament, directly elected with seats allocated evenly between Christian and Muslim confessional groups.",
+            judicialBranch: "A judiciary formally independent but subject to significant sectarian and political influence, with a separate Constitutional Council reviewing laws' constitutionality."
+        ),
+        "LKA": CountryPoliticalProfile(
+            countryID: "LKA",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing a prime minister to assist in running the Cabinet.",
+            legislativeBranch: "A unicameral Parliament, directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose judges are appointed by the president on the Constitutional Council's recommendation."
+        ),
+        "MMR": CountryPoliticalProfile(
+            countryID: "MMR",
+            governmentType: "Military-ruled state under a State Administration Council",
+            executiveBranch: "Since seizing power in a 2021 coup, the military's commander-in-chief has headed a State Administration Council holding executive authority, having deposed the elected civilian government.",
+            legislativeBranch: "The elected Assembly of the Union has been suspended since the coup, with legislative and executive power concentrated in the military council.",
+            judicialBranch: "Courts, topped by the Supreme Court, operate under substantial military oversight since the 2021 takeover."
+        ),
+        "MNG": CountryPoliticalProfile(
+            countryID: "MNG",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president holds authority over foreign and security policy but is otherwise limited by Parliament; the prime minister, typically the leader of the State Great Khural's majority, runs day-to-day government.",
+            legislativeBranch: "A unicameral State Great Khural, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed through the General Council of Courts."
+        ),
+        "MYS": CountryPoliticalProfile(
+            countryID: "MYS",
+            governmentType: "Federal parliamentary constitutional monarchy",
+            executiveBranch: "The Yang di-Pertuan Agong, a largely ceremonial head of state, is elected for a five-year term by and among the nine hereditary state rulers; the prime minister, leader of the House of Representatives' majority, heads the government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected House of Representatives and the Senate, whose members are chosen by state legislatures and federal appointment.",
+            judicialBranch: "An independent judiciary topped by the Federal Court, whose judges are appointed by the monarch on the prime minister's advice."
+        ),
+        "NPL": CountryPoliticalProfile(
+            countryID: "NPL",
+            governmentType: "Federal parliamentary republic",
+            executiveBranch: "The president, elected by an electoral college, is a largely ceremonial head of state; the prime minister, typically the leader of the House of Representatives' largest coalition, heads the government.",
+            legislativeBranch: "A bicameral Federal Parliament: the directly elected House of Representatives and the National Assembly, chosen by provincial assemblies and presidential appointment.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed through the Judicial Council."
+        ),
+        "NZL": CountryPoliticalProfile(
+            countryID: "NZL",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The British monarch is head of state, represented domestically by a governor-general; the prime minister, leader of the House of Representatives' majority, heads the government.",
+            legislativeBranch: "A unicameral House of Representatives, elected by a mixed-member proportional system.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the governor-general on the government's advice."
+        ),
+        "OMN": CountryPoliticalProfile(
+            countryID: "OMN",
+            governmentType: "Unitary absolute monarchy",
+            executiveBranch: "The sultan is both head of state and head of government, ruling by decree and directly appointing the Cabinet.",
+            legislativeBranch: "A bicameral Council of Oman: the elected, advisory Consultative Assembly and the appointed State Council.",
+            judicialBranch: "Courts operate under the sultan's authority via the Supreme Judicial Council, which appoints and oversees judges."
+        ),
+        "PAK": CountryPoliticalProfile(
+            countryID: "PAK",
+            governmentType: "Federal parliamentary republic",
+            executiveBranch: "The president, elected by an electoral college, is a largely ceremonial head of state; the prime minister, leader of the National Assembly's majority, holds most executive power.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the Senate, chosen by the provincial assemblies.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed through a Judicial Commission."
+        ),
+        "PHL": CountryPoliticalProfile(
+            countryID: "PHL",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves a single six-year term as both head of state and head of government.",
+            legislativeBranch: "A bicameral Congress: the Senate, elected nationwide, and the House of Representatives, elected by district and party-list seats.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the president from nominees of the Judicial and Bar Council."
+        ),
+        "PSX": CountryPoliticalProfile(
+            countryID: "PSX",
+            governmentType: "Semi-autonomous territories under the Palestinian Authority, with no fully sovereign government",
+            executiveBranch: "The Palestinian Authority's president, whose term has continued without a new election since 2005, appoints a prime minister; governance has been split since 2007 between the Fatah-led Authority administering parts of the West Bank and Hamas administering Gaza.",
+            legislativeBranch: "The Palestinian Legislative Council, last elected in 2006, has not functioned since the Fatah-Hamas split, leaving most law made by presidential decree.",
+            judicialBranch: "A limited, divided judiciary operates separately in Authority- and Hamas-administered areas, alongside Israeli military courts in parts of the West Bank."
+        ),
+        "QAT": CountryPoliticalProfile(
+            countryID: "QAT",
+            governmentType: "Unitary absolute monarchy",
+            executiveBranch: "The emir is hereditary head of state and head of government, ruling with an appointed prime minister and Cabinet.",
+            legislativeBranch: "An advisory Shura Council, partly elected and partly appointed, can propose and review legislation but cannot override the emir.",
+            judicialBranch: "Courts operate under appointments made through the Supreme Judiciary Council, subject to the emir's ultimate authority."
+        ),
+        "SYR": CountryPoliticalProfile(
+            countryID: "SYR",
+            governmentType: "Transitional republic, reorganizing since the Assad government's fall in late 2024",
+            executiveBranch: "An interim president leads a transitional government formed after the armed opposition's 2024 offensive ended over five decades of Assad family rule, with a permanent constitutional and electoral framework still being negotiated.",
+            legislativeBranch: "A transitional legislative body is being assembled to represent the country's factions and regions pending permanent elections; no nationwide vote has yet been held under the new government.",
+            judicialBranch: "The judiciary is being reconstituted alongside the rest of the transitional state, with pre-existing courts continuing to operate in the interim."
+        ),
+        "TJK": CountryPoliticalProfile(
+            countryID: "TJK",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president holds sweeping executive power in a tightly controlled political system and appoints a prime minister to run the Cabinet.",
+            legislativeBranch: "A bicameral Assembly: the directly elected Assembly of Representatives and the National Assembly, chosen by local councils and presidential appointment.",
+            judicialBranch: "A judiciary subject to substantial presidential influence, topped by the Supreme Court."
+        ),
+        "TKM": CountryPoliticalProfile(
+            countryID: "TKM",
+            governmentType: "Unitary presidential republic under dominant one-party rule",
+            executiveBranch: "A directly elected president holds near-absolute executive power in one of the world's most tightly controlled political systems, appointing the Cabinet directly.",
+            legislativeBranch: "A unicameral Assembly (Mejlis) is elected in races tightly controlled by the ruling party.",
+            judicialBranch: "Courts are appointed by and subordinate to the president, with no meaningful judicial independence."
+        ),
+        "TLS": CountryPoliticalProfile(
+            countryID: "TLS",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president shares executive authority with the government and can veto legislation; the prime minister, typically the leader of Parliament's largest coalition, runs day-to-day government.",
+            legislativeBranch: "A unicameral National Parliament, directly elected by proportional representation.",
+            judicialBranch: "A Court of Appeal serves as the highest court pending the establishment of a permanent Supreme Court, with judges appointed through the Superior Council for the Judiciary."
+        ),
+        "TWN": CountryPoliticalProfile(
+            countryID: "TWN",
+            governmentType: "Semi-presidential republic",
+            executiveBranch: "A directly elected president serves as head of state and appoints a premier to head the Executive Yuan and run day-to-day government.",
+            legislativeBranch: "A unicameral Legislative Yuan, directly elected.",
+            judicialBranch: "An independent Judicial Yuan, including a Constitutional Court, whose justices are nominated by the president and confirmed by the Legislative Yuan."
+        ),
+        "UZB": CountryPoliticalProfile(
+            countryID: "UZB",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president holds sweeping executive power and appoints a prime minister to run the Cabinet.",
+            legislativeBranch: "A bicameral Supreme Assembly: the directly elected Legislative Chamber and the Senate, chosen by regional councils and presidential appointment.",
+            judicialBranch: "A judiciary subject to substantial executive influence, topped by the Supreme Court."
+        ),
+        "VNM": CountryPoliticalProfile(
+            countryID: "VNM",
+            governmentType: "Unitary one-party socialist republic",
+            executiveBranch: "The Communist Party's general secretary holds top political authority; the president serves as a largely ceremonial head of state while the prime minister runs the government's day-to-day administration.",
+            legislativeBranch: "The National Assembly is the nominal legislature, with most candidates vetted through a process controlled by the Party.",
+            judicialBranch: "Courts operate under Party oversight rather than as an independent branch, with the Supreme People's Court at the top of the system."
+        ),
+        "YEM": CountryPoliticalProfile(
+            countryID: "YEM",
+            governmentType: "Internationally recognized presidential republic contested by a rival administration amid ongoing civil war",
+            executiveBranch: "A Presidential Leadership Council exercises executive authority for the internationally recognized government in areas outside Houthi control, while the Houthi movement runs a parallel administration over Sanaa and much of the north.",
+            legislativeBranch: "The House of Representatives has not convened as a unified body since the civil war began in 2014-2015.",
+            judicialBranch: "The court system is split along the same lines as the conflict, with separate judiciaries operating in government- and Houthi-held territory."
+        ),
+        "FJI": CountryPoliticalProfile(
+            countryID: "FJI",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by Parliament, is a largely ceremonial head of state; the prime minister, leader of Parliament's majority, heads the government.",
+            legislativeBranch: "A unicameral Parliament, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose judges are appointed by the president on the Judicial Service Commission's recommendation."
+        ),
+        "PNG": CountryPoliticalProfile(
+            countryID: "PNG",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The British monarch is head of state, represented domestically by a governor-general; the prime minister, leader of the National Parliament's majority, heads the government.",
+            legislativeBranch: "A unicameral National Parliament, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose judges are appointed through the Judicial and Legal Services Commission."
+        ),
+        "SLB": CountryPoliticalProfile(
+            countryID: "SLB",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The British monarch is head of state, represented domestically by a governor-general; the prime minister, elected by the National Parliament from among its members, heads the government.",
+            legislativeBranch: "A unicameral National Parliament, directly elected.",
+            judicialBranch: "An independent judiciary topped by the High Court, whose judges are appointed by the governor-general on the Judicial and Legal Service Commission's advice."
+        ),
+        "VUT": CountryPoliticalProfile(
+            countryID: "VUT",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, chosen by an electoral college of Parliament and provincial council presidents, is a largely ceremonial head of state; the prime minister, elected by Parliament from among its members, heads the government.",
+            legislativeBranch: "A unicameral Parliament, directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed through the Judicial Service Commission."
+        ),
     ]
 
     /// The curated profile on record for a country, if any.
