@@ -42,6 +42,7 @@ struct DistrictMapView: View {
 
     @State private var selectedDistrict: MapBoundary?
     @State private var selectedState: MapBoundary?
+    @State private var selectedCountry: CountryBoundary?
     @State private var hasSetInitialRegion = false
     @State private var hasCenteredOnUserDistrict = false
     @State private var isCenteredOnUserDistrict = false
@@ -132,6 +133,7 @@ struct DistrictMapView: View {
                 showWorldMap: showWorldMap,
                 selectedDistrict: $selectedDistrict,
                 selectedState: $selectedState,
+                selectedCountry: $selectedCountry,
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
@@ -188,6 +190,15 @@ struct DistrictMapView: View {
                     industryDirectory: stateIndustryDirectory,
                     cityDirectory: stateCityDirectory,
                     universityDirectory: stateUniversityDirectory
+                )
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $selectedCountry) { boundary in
+                CountryDetailSheet(
+                    boundary: boundary,
+                    leader: CountryLeaderDirectory.leader(forCountryID: boundary.id),
+                    profile: CountryPoliticalProfileDirectory.profile(forCountryID: boundary.id)
                 )
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
@@ -355,6 +366,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     let showWorldMap: Bool
     @Binding var selectedDistrict: MapBoundary?
     @Binding var selectedState: MapBoundary?
+    @Binding var selectedCountry: CountryBoundary?
     @Binding var isCentered: Bool
 
     func makeCoordinator() -> Coordinator {
@@ -778,17 +790,28 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             guard let mapView = gesture.view as? MKMapView else { return }
             let point = gesture.location(in: mapView)
             let coordinate = mapView.convert(point, toCoordinateFrom: mapView)
-            
+
             // Convert the GPS coordinate into a 2D map point for the MKMapRect check
             let tapMapPoint = MKMapPoint(coordinate)
-            
+
+            // Once zoomed out past the world-outline threshold, districts are
+            // no longer on screen — a tap there selects a country instead,
+            // mirroring the same bounding-box-then-raycast fast path.
+            if parent.showWorldMap, mapView.region.span.latitudeDelta > DistrictMapView.worldOutlineZoomThreshold {
+                parent.selectedCountry = parent.countryBoundaries.first { boundary in
+                    guard boundary.boundingBox.contains(tapMapPoint) else { return false }
+                    return boundary.contains(coordinate)
+                }
+                return
+            }
+
             parent.selectedDistrict = parent.districtBoundaries.first { boundary in
                 // FAST PATH: Does the tap fall inside the district's rough bounding box?
                 // This takes nanoseconds and eliminates ~433 districts immediately.
                 guard boundary.boundingBox.contains(tapMapPoint) else {
                     return false
                 }
-                
+
                 // SLOW PATH: Run the heavy raycasting math only on the 1 or 2
                 // districts whose bounding boxes actually encompass the tap.
                 return boundary.contains(coordinate)
@@ -1559,6 +1582,71 @@ private struct StateDetailSheet: View {
                 RepresentativeDetailView(representative: rep)
             }
         }
+    }
+}
+
+/// Shown when tapping a country's outline on the world map: its flag, name,
+/// curated leader (if any), and a political-process summary broken into the
+/// same four topics for every country — government type, executive,
+/// legislature, judiciary — so the sheet reads consistently no matter which
+/// country was tapped. Falls back to a plain "no profile yet" message for
+/// countries `CountryPoliticalProfileDirectory` hasn't been curated for.
+private struct CountryDetailSheet: View {
+    let boundary: CountryBoundary
+    let leader: CountryLeader?
+    let profile: CountryPoliticalProfile?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(alignment: .top, spacing: 16) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(boundary.name)
+                                .font(.title2.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            if let leader {
+                                Text("\(leader.title): \(leader.name)")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                        if let flagEmoji = CountryFlagDirectory.flagEmoji(forCountryID: boundary.id) {
+                            Text(flagEmoji)
+                                .font(.system(size: 56))
+                                .accessibilityHidden(true)
+                        }
+                    }
+
+                    if let profile {
+                        profileSection(title: "Government Type", text: profile.governmentType)
+                        profileSection(title: "Executive Branch", text: profile.executiveBranch)
+                        profileSection(title: "Legislature", text: profile.legislativeBranch)
+                        profileSection(title: "Judiciary", text: profile.judicialBranch)
+                    } else {
+                        Text("No political-process summary is on record for this country yet.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+    }
+
+    private func profileSection(title: String, text: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.subheadline.bold())
+                .accessibilityAddTraits(.isHeader)
+            Text(text)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

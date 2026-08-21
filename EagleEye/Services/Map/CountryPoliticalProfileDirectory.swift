@@ -1,0 +1,247 @@
+//
+//  CountryPoliticalProfileDirectory.swift
+//  EagleEye
+//
+//  Curated political-process summaries for a starter set of bundled
+//  countries, shown in `CountryDetailSheet` (see `DistrictMapView.swift`)
+//  when tapping a country outline on the world map. Mirrors
+//  `CountryLeaderDirectory`'s bundled-lookup pattern.
+//
+//  This starter batch covers a deliberately varied cross-section — G20
+//  economies plus a few less-common government forms (absolute monarchy,
+//  one-party state, direct democracy) — to prove out the detail sheet
+//  end-to-end. The remaining `WorldBoundaries.json` countries are left for
+//  follow-up curation passes; `CountryDetailSheet` falls back to a "no
+//  profile on record yet" state for any country not yet in this dictionary.
+//
+//  Like `CountryLeaderDirectory`, this is a hand-curated snapshot rather
+//  than a live feed. Unlike leader names, a country's government
+//  structure (how the executive/legislature/judiciary are organized)
+//  changes far less often, so this data should stay accurate much longer —
+//  but it's still worth an occasional spot-check rather than treating it
+//  as permanently current.
+//
+
+import Foundation
+
+enum CountryPoliticalProfileDirectory {
+    /// Political-process summary, keyed by `CountryBoundary.id` (ISO
+    /// 3166-1 alpha-3).
+    static let profilesByCountryID: [String: CountryPoliticalProfile] = [
+        "USA": CountryPoliticalProfile(
+            countryID: "USA",
+            governmentType: "Federal presidential constitutional republic",
+            executiveBranch: "The president is directly elected (via the Electoral College) to a four-year term, serving as both head of state and head of government, capped at two elected terms.",
+            legislativeBranch: "A bicameral Congress: a 100-seat Senate (two per state, six-year terms) and a 435-seat House of Representatives (apportioned by population, two-year terms).",
+            judicialBranch: "An independent federal judiciary topped by a nine-justice Supreme Court, nominated by the president and confirmed by the Senate to serve for life."
+        ),
+        "GBR": CountryPoliticalProfile(
+            countryID: "GBR",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The monarch is head of state in a largely ceremonial role; the prime minister, typically the leader of the House of Commons' largest party, heads the government and appoints the Cabinet.",
+            legislativeBranch: "A bicameral Parliament: the elected House of Commons (650 seats) and the largely unelected House of Lords (life peers, hereditary peers, and bishops).",
+            judicialBranch: "An independent judiciary topped by the UK Supreme Court, with justices appointed by the monarch on the advice of an independent selection commission."
+        ),
+        "FRA": CountryPoliticalProfile(
+            countryID: "FRA",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president (five-year term) sets national policy and appoints a prime minister, who runs day-to-day government and answers to Parliament.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly (577 seats) and the indirectly elected Senate, chosen by local officials.",
+            judicialBranch: "An independent judiciary, with a separate Constitutional Council reviewing laws' constitutionality and a Council of State overseeing administrative matters."
+        ),
+        "DEU": CountryPoliticalProfile(
+            countryID: "DEU",
+            governmentType: "Federal parliamentary republic",
+            executiveBranch: "The chancellor, elected by the Bundestag, heads the government; the president is a largely ceremonial head of state elected by a special Federal Convention.",
+            legislativeBranch: "A bicameral legislature: the directly elected Bundestag and the Bundesrat, whose members represent the 16 state governments.",
+            judicialBranch: "An independent judiciary topped by the Federal Constitutional Court, whose judges are elected jointly by the Bundestag and Bundesrat."
+        ),
+        "CHN": CountryPoliticalProfile(
+            countryID: "CHN",
+            governmentType: "Unitary one-party socialist republic",
+            executiveBranch: "The Chinese Communist Party's general secretary (concurrently state president) holds ultimate authority; the premier, appointed by the National People's Congress, runs the State Council's day-to-day administration.",
+            legislativeBranch: "The National People's Congress is the nominal top state body, elected indirectly through provincial congresses and meeting briefly once a year; most authority sits with the Party's Politburo Standing Committee.",
+            judicialBranch: "Courts operate under Communist Party oversight rather than as an independent branch, with the Supreme People's Court at the top of the system."
+        ),
+        "RUS": CountryPoliticalProfile(
+            countryID: "RUS",
+            governmentType: "Federal semi-presidential republic",
+            executiveBranch: "A directly elected president holds broad executive power over defense and foreign policy and appoints a prime minister to run domestic administration, subject to Duma confirmation.",
+            legislativeBranch: "A bicameral Federal Assembly: the directly elected State Duma and the Federation Council, representing the country's federal regions.",
+            judicialBranch: "A judiciary nominally independent but subject to significant executive influence, topped by the Constitutional Court and Supreme Court."
+        ),
+        "IND": CountryPoliticalProfile(
+            countryID: "IND",
+            governmentType: "Federal parliamentary republic",
+            executiveBranch: "The prime minister, leader of the party or coalition commanding a Lok Sabha majority, heads the government; the president is a largely ceremonial head of state elected by an electoral college of legislators.",
+            legislativeBranch: "A bicameral Parliament: the directly elected Lok Sabha (House of the People) and the indirectly elected Rajya Sabha (Council of States), representing the states.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose judges are appointed by the president on the recommendation of a collegium of senior judges."
+        ),
+        "JPN": CountryPoliticalProfile(
+            countryID: "JPN",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The emperor is a symbolic head of state with no political power; the prime minister, elected by the Diet from among its members, heads the government.",
+            legislativeBranch: "A bicameral Diet: the more powerful House of Representatives and the House of Councillors, both directly elected.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose chief justice is appointed by the emperor on Cabinet nomination and whose other justices are appointed by the Cabinet."
+        ),
+        "BRA": CountryPoliticalProfile(
+            countryID: "BRA",
+            governmentType: "Federal presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a four-year term, renewable once.",
+            legislativeBranch: "A bicameral National Congress: the directly elected Chamber of Deputies (apportioned by state population) and the Federal Senate (three senators per state).",
+            judicialBranch: "An independent judiciary topped by the Supreme Federal Court, whose justices are nominated by the president and confirmed by the Senate."
+        ),
+        "CAN": CountryPoliticalProfile(
+            countryID: "CAN",
+            governmentType: "Federal parliamentary constitutional monarchy",
+            executiveBranch: "The British monarch is head of state, represented domestically by a governor general; the prime minister, leader of the party commanding a House of Commons majority, heads the government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected House of Commons and the appointed Senate, whose members are named by the governor general on the prime minister's advice.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court of Canada, whose justices are appointed by the governor general on the prime minister's advice."
+        ),
+        "AUS": CountryPoliticalProfile(
+            countryID: "AUS",
+            governmentType: "Federal parliamentary constitutional monarchy",
+            executiveBranch: "The British monarch is head of state, represented domestically by a governor-general; the prime minister, leader of the party commanding a House of Representatives majority, heads the government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected House of Representatives and the directly elected Senate, with equal representation per state.",
+            judicialBranch: "An independent judiciary topped by the High Court of Australia, whose justices are appointed by the governor-general on the government's advice."
+        ),
+        "MEX": CountryPoliticalProfile(
+            countryID: "MEX",
+            governmentType: "Federal presidential republic",
+            executiveBranch: "A directly elected president serves a single six-year term as both head of state and head of government.",
+            legislativeBranch: "A bicameral Congress: the directly elected Chamber of Deputies and the directly elected Senate, representing the states.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court of Justice, whose justices are nominated by the president and confirmed by the Senate."
+        ),
+        "ITA": CountryPoliticalProfile(
+            countryID: "ITA",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The prime minister, appointed by the president and confirmed by Parliament, heads the government; the president is a largely ceremonial head of state elected by Parliament and regional delegates.",
+            legislativeBranch: "A bicameral Parliament: the directly elected Chamber of Deputies and the directly elected Senate, with near-equal powers.",
+            judicialBranch: "An independent judiciary topped by the Constitutional Court, whose judges are appointed jointly by the president, Parliament, and the judiciary itself."
+        ),
+        "KOR": CountryPoliticalProfile(
+            countryID: "KOR",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves a single five-year term as head of state and head of government, appointing a prime minister to assist in running the Cabinet.",
+            legislativeBranch: "A unicameral National Assembly, directly elected to four-year terms.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Court that rules on the constitutionality of laws."
+        ),
+        "IDN": CountryPoliticalProfile(
+            countryID: "IDN",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a five-year term, renewable once.",
+            legislativeBranch: "A bicameral People's Consultative Assembly: the directly elected House of Representatives and the House of Regional Representatives.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Court that rules on the constitutionality of laws."
+        ),
+        "SAU": CountryPoliticalProfile(
+            countryID: "SAU",
+            governmentType: "Unitary absolute monarchy",
+            executiveBranch: "The king is both head of state and head of government, ruling by royal decree with the assistance of an appointed Council of Ministers.",
+            legislativeBranch: "An appointed Consultative Assembly (Shura Council) advises the king on legislation but cannot pass binding laws on its own.",
+            judicialBranch: "Courts apply Sharia-based law under the king's ultimate authority, with judges appointed by royal decree."
+        ),
+        "ZAF": CountryPoliticalProfile(
+            countryID: "ZAF",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by the National Assembly from among its members, serves as both head of state and head of government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly and the National Council of Provinces, representing the provinces.",
+            judicialBranch: "An independent judiciary topped by the Constitutional Court, whose judges are appointed by the president from a list nominated by the Judicial Service Commission."
+        ),
+        "TUR": CountryPoliticalProfile(
+            countryID: "TUR",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing the Cabinet without a separate prime minister.",
+            legislativeBranch: "A unicameral Grand National Assembly, directly elected to five-year terms.",
+            judicialBranch: "A judiciary formally independent but with judges and prosecutors overseen by a council whose members are substantially appointed by the president and Parliament."
+        ),
+        "ARG": CountryPoliticalProfile(
+            countryID: "ARG",
+            governmentType: "Federal presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a four-year term, renewable once.",
+            legislativeBranch: "A bicameral National Congress: the directly elected Chamber of Deputies and the directly elected Senate, representing the provinces.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court of Justice, whose justices are nominated by the president and confirmed by the Senate."
+        ),
+        "ESP": CountryPoliticalProfile(
+            countryID: "ESP",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The king is a largely ceremonial head of state; the prime minister, invested by the Congress of Deputies, heads the government.",
+            legislativeBranch: "A bicameral Cortes Generales: the directly elected Congress of Deputies and the mostly directly elected Senate.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Court ruling on the constitutionality of laws."
+        ),
+        "JOR": CountryPoliticalProfile(
+            countryID: "JOR",
+            governmentType: "Unitary constitutional monarchy",
+            executiveBranch: "The king is head of state with broad executive authority, including appointing the prime minister, who heads the Cabinet and day-to-day government.",
+            legislativeBranch: "A bicameral National Assembly: the directly elected House of Representatives and the Senate, whose members are appointed by the king.",
+            judicialBranch: "An independent judiciary topped by the Court of Cassation, with judges appointed by royal decree on the Judicial Council's recommendation."
+        ),
+        "SWZ": CountryPoliticalProfile(
+            countryID: "SWZ",
+            governmentType: "Unitary absolute monarchy",
+            executiveBranch: "The king is both head of state and head of government, appointing the prime minister and Cabinet and holding final authority over legislation.",
+            legislativeBranch: "A bicameral Parliament, most of whose members are elected on a non-party basis, with the remainder appointed by the king; it advises but cannot override royal authority.",
+            judicialBranch: "Courts operate under both Roman-Dutch statutory law and Swazi customary law, with judges appointed by the king."
+        ),
+        "PRK": CountryPoliticalProfile(
+            countryID: "PRK",
+            governmentType: "Unitary one-party socialist state",
+            executiveBranch: "The Workers' Party of Korea's general secretary holds ultimate authority as supreme leader; a nominal premier oversees the Cabinet's administration.",
+            legislativeBranch: "The Supreme People's Assembly is the nominal legislature, elected from single-candidate slates and meeting briefly to ratify Party decisions.",
+            judicialBranch: "Courts operate under Workers' Party oversight rather than as an independent branch, with the Central Court at the top of the system."
+        ),
+        "ISR": CountryPoliticalProfile(
+            countryID: "ISR",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The prime minister, typically the leader of the party or coalition commanding a Knesset majority, heads the government; the president is a largely ceremonial head of state elected by the Knesset.",
+            legislativeBranch: "A unicameral Knesset (120 seats), elected by nationwide proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by a committee of judges, lawmakers, and bar representatives."
+        ),
+        "EGY": CountryPoliticalProfile(
+            countryID: "EGY",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing a prime minister to run the Cabinet.",
+            legislativeBranch: "A bicameral Parliament: the directly elected House of Representatives and the partly elected, partly appointed Senate.",
+            judicialBranch: "A judiciary formally independent, topped by the Court of Cassation and a separate Supreme Constitutional Court."
+        ),
+        "NGA": CountryPoliticalProfile(
+            countryID: "NGA",
+            governmentType: "Federal presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government for a four-year term, renewable once.",
+            legislativeBranch: "A bicameral National Assembly: the directly elected House of Representatives and the directly elected Senate, representing the states.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the president on the recommendation of the National Judicial Council."
+        ),
+        "UKR": CountryPoliticalProfile(
+            countryID: "UKR",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president sets foreign and defense policy and appoints a prime minister, subject to parliamentary approval, to run domestic government.",
+            legislativeBranch: "A unicameral Verkhovna Rada (450 seats), elected by a mix of party-list and constituency seats.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Court ruling on the constitutionality of laws."
+        ),
+        "NLD": CountryPoliticalProfile(
+            countryID: "NLD",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The king is a largely ceremonial head of state; the prime minister, typically the leader of the largest coalition party, heads the government.",
+            legislativeBranch: "A bicameral States General: the directly elected House of Representatives and the indirectly elected Senate, chosen by provincial legislators.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the monarch from a list nominated by the House of Representatives."
+        ),
+        "CHE": CountryPoliticalProfile(
+            countryID: "CHE",
+            governmentType: "Federal semi-direct democratic republic",
+            executiveBranch: "A seven-member Federal Council, elected by the Federal Assembly, jointly heads the government, with its presidency rotating annually among its members.",
+            legislativeBranch: "A bicameral Federal Assembly: the directly elected National Council and the Council of States, representing the cantons; citizens can also force referendums on laws directly.",
+            judicialBranch: "An independent judiciary topped by the Federal Supreme Court, whose judges are elected by the Federal Assembly."
+        ),
+        "SWE": CountryPoliticalProfile(
+            countryID: "SWE",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The king is a purely ceremonial head of state with no political power; the prime minister, approved by the Riksdag, heads the government.",
+            legislativeBranch: "A unicameral Riksdag (349 seats), elected by nationwide proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are formally appointed by the government."
+        ),
+    ]
+
+    /// The curated profile on record for a country, if any.
+    static func profile(forCountryID id: String) -> CountryPoliticalProfile? {
+        profilesByCountryID[id]
+    }
+}

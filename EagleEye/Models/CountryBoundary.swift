@@ -64,6 +64,30 @@ struct CountryBoundary: Identifiable {
         return Self.centroid(of: largestRing)
     }
 
+    /// Whether `point` falls inside any of this boundary's rings, via
+    /// ray-casting. Mirrors `MapBoundary.contains(_:)`.
+    func contains(_ point: CLLocationCoordinate2D) -> Bool {
+        rings.contains { Self.ringContains(point, $0) }
+    }
+
+    private static func ringContains(_ point: CLLocationCoordinate2D, _ ring: [CLLocationCoordinate2D]) -> Bool {
+        var inside = false
+        var j = ring.count - 1
+        for i in 0..<ring.count {
+            let pi = ring[i]
+            let pj = ring[j]
+            if (pi.latitude > point.latitude) != (pj.latitude > point.latitude) {
+                let slope = (pj.longitude - pi.longitude) / (pj.latitude - pi.latitude)
+                let intersectLongitude = pi.longitude + slope * (point.latitude - pi.latitude)
+                if point.longitude < intersectLongitude {
+                    inside.toggle()
+                }
+            }
+            j = i
+        }
+        return inside
+    }
+
     /// Signed area of a ring via the shoelace formula (positive/negative
     /// indicates winding order; magnitude is what matters for ring size).
     private static func signedArea(_ ring: [CLLocationCoordinate2D]) -> Double {
