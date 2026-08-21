@@ -460,7 +460,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         private enum Role {
             case fill(Party)
             case stateOutline
-            case countryOutline
+            case countryOutline(String)
             case disputedBorder
         }
         private var overlayRoles: [ObjectIdentifier: Role] = [:]
@@ -537,7 +537,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             for boundary in parent.countryBoundaries {
                 guard !boundary.fillPolygons.isEmpty else { continue }
                 let overlay = MKMultiPolygon(boundary.fillPolygons)
-                overlayRoles[ObjectIdentifier(overlay)] = .countryOutline
+                overlayRoles[ObjectIdentifier(overlay)] = .countryOutline(boundary.id)
                 countryOverlayList.append(overlay)
             }
             for border in parent.disputedBorders {
@@ -594,9 +594,18 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 r.lineWidth = 2
                 r.alpha = 1.0
                 renderer = r
-            case .countryOutline:
+            case .countryOutline(let countryID):
                 let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
-                r.fillColor = nil
+                // Tiles the country's flag emoji across its outline instead of a
+                // flat fill. The pattern's phase isn't tied to map coordinates
+                // (MapKit resets the drawing context per tile), so it can drift a
+                // pixel or two between redraws — acceptable at the very-zoomed-out
+                // level this overlay only shows at.
+                if let flagImage = CountryFlagDirectory.flagImage(forCountryID: countryID) {
+                    r.fillColor = UIColor(patternImage: flagImage)
+                } else {
+                    r.fillColor = nil
+                }
                 r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.6)
                 r.lineWidth = 1
                 r.alpha = 1.0
