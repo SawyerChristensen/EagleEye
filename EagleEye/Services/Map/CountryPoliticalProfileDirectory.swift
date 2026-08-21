@@ -238,6 +238,216 @@ enum CountryPoliticalProfileDirectory {
             legislativeBranch: "A unicameral Riksdag (349 seats), elected by nationwide proportional representation.",
             judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are formally appointed by the government."
         ),
+        "ALB": CountryPoliticalProfile(
+            countryID: "ALB",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by Parliament, is a largely ceremonial head of state; the prime minister, leader of the party or coalition commanding a parliamentary majority, heads the government.",
+            legislativeBranch: "A unicameral Kuvendi (140 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by a Supreme Court and separate Constitutional Court, with judges vetted and appointed by the High Judicial Council."
+        ),
+        "AUT": CountryPoliticalProfile(
+            countryID: "AUT",
+            governmentType: "Federal parliamentary republic",
+            executiveBranch: "A directly elected president is head of state with mostly ceremonial but some reserve powers; the chancellor, typically the leader of the Nationalrat's largest party, heads the government.",
+            legislativeBranch: "A bicameral Federal Assembly: the directly elected Nationalrat and the Bundesrat, representing the nine federal states.",
+            judicialBranch: "An independent judiciary, with a separate Constitutional Court (Verfassungsgerichtshof) reviewing laws' constitutionality."
+        ),
+        "BEL": CountryPoliticalProfile(
+            countryID: "BEL",
+            governmentType: "Federal parliamentary constitutional monarchy",
+            executiveBranch: "The king is a largely ceremonial head of state; the prime minister, typically the leader of the governing coalition, heads the government.",
+            legislativeBranch: "A bicameral Federal Parliament: the directly elected Chamber of Representatives (150 seats) and a Senate mostly appointed by regional and community parliaments.",
+            judicialBranch: "An independent judiciary topped by the Court of Cassation, with a separate Constitutional Court reviewing laws' constitutionality."
+        ),
+        "BGR": CountryPoliticalProfile(
+            countryID: "BGR",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president is head of state with limited powers, including appointing a caretaker government when needed; the prime minister, leader of the coalition commanding a National Assembly majority, heads the government.",
+            legislativeBranch: "A unicameral National Assembly (240 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court of Cassation and a separate Supreme Administrative Court, with judges appointed by the Supreme Judicial Council."
+        ),
+        "BIH": CountryPoliticalProfile(
+            countryID: "BIH",
+            governmentType: "Federal parliamentary republic with a power-sharing tripartite presidency",
+            executiveBranch: "A three-member presidency — one Bosniak, one Croat, one Serb, each directly elected and rotating the chairmanship — serves as collective head of state; a Council of Ministers, led by a chairman confirmed by Parliament, runs day-to-day government.",
+            legislativeBranch: "A bicameral Parliamentary Assembly: the directly elected House of Representatives and the House of Peoples, whose members are chosen by the entity-level legislatures.",
+            judicialBranch: "A Constitutional Court with both domestic judges and, uniquely, several international judges appointed to help arbitrate between the country's ethnic communities."
+        ),
+        "BLR": CountryPoliticalProfile(
+            countryID: "BLR",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A president elected in polls widely regarded as neither free nor fair holds sweeping executive power and appoints a prime minister to run the Council of Ministers.",
+            legislativeBranch: "A bicameral National Assembly: the House of Representatives, elected in races tightly controlled by the state, and the Council of the Republic, chosen partly by local councils and partly by presidential appointment.",
+            judicialBranch: "A judiciary that is nominally independent but subject to substantial presidential control, topped by the Supreme Court."
+        ),
+        "CYP": CountryPoliticalProfile(
+            countryID: "CYP",
+            governmentType: "Unitary presidential republic",
+            executiveBranch: "A directly elected president serves as both head of state and head of government, appointing a Council of Ministers.",
+            legislativeBranch: "A unicameral House of Representatives, directly elected; the seats reserved for Turkish Cypriots have gone unfilled since the island's division in 1963.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose judges are appointed by the president on the Supreme Council of Judicature's recommendation."
+        ),
+        "CZE": CountryPoliticalProfile(
+            countryID: "CZE",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president is head of state with mostly ceremonial but some appointive powers; the prime minister, typically the leader of the Chamber of Deputies' largest coalition, heads the government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected Chamber of Deputies (200 seats) and the directly elected Senate (81 seats, staggered six-year terms).",
+            judicialBranch: "An independent judiciary, with a separate Constitutional Court reviewing laws' constitutionality and a Supreme Court topping the ordinary courts."
+        ),
+        "DNK": CountryPoliticalProfile(
+            countryID: "DNK",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The monarch is a largely ceremonial head of state; the prime minister, typically the leader of the governing coalition, heads the government.",
+            legislativeBranch: "A unicameral Folketing (179 seats, including members representing Greenland and the Faroe Islands), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the monarch on ministerial recommendation."
+        ),
+        "EST": CountryPoliticalProfile(
+            countryID: "EST",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by Parliament (or a broader electoral college if Parliament deadlocks), is a largely ceremonial head of state; the prime minister, typically the leader of the governing coalition, heads the government.",
+            legislativeBranch: "A unicameral Riigikogu (101 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose chief justice is nominated by the president and confirmed by the Riigikogu."
+        ),
+        "FIN": CountryPoliticalProfile(
+            countryID: "FIN",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president leads foreign and security policy alongside the government but is otherwise largely ceremonial; the prime minister, typically the leader of the governing coalition, runs day-to-day government.",
+            legislativeBranch: "A unicameral Eduskunta (200 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary split between a Supreme Court and a separate Supreme Administrative Court, with judges appointed by the president."
+        ),
+        "GRC": CountryPoliticalProfile(
+            countryID: "GRC",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by Parliament, is a largely ceremonial head of state; the prime minister, typically the leader of the Hellenic Parliament's largest party, heads the government.",
+            legislativeBranch: "A unicameral Hellenic Parliament (300 seats), directly elected under a reinforced proportional system that awards a seat bonus to the leading party.",
+            judicialBranch: "An independent judiciary split across three supreme courts — the Council of State, the Court of Cassation, and the Court of Audit — with judges appointed by the president on Cabinet's recommendation."
+        ),
+        "HRV": CountryPoliticalProfile(
+            countryID: "HRV",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president is head of state with influence over foreign and defense policy but is otherwise largely ceremonial; the prime minister, typically the leader of the Croatian Parliament's largest coalition, heads the government.",
+            legislativeBranch: "A unicameral Croatian Parliament (Sabor, around 150 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed by the National Judicial Council."
+        ),
+        "HUN": CountryPoliticalProfile(
+            countryID: "HUN",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by the National Assembly, is a largely ceremonial head of state; the prime minister, typically the leader of the National Assembly's largest party, holds most executive power.",
+            legislativeBranch: "A unicameral National Assembly (199 seats), directly elected by a mixed constituency and party-list system.",
+            judicialBranch: "A judiciary formally independent, topped by the Curia (supreme court) and a separate Constitutional Court, though recent court and judicial-appointment reforms have drawn European Union rule-of-law scrutiny."
+        ),
+        "IRL": CountryPoliticalProfile(
+            countryID: "IRL",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president is a largely ceremonial head of state; the Taoiseach (prime minister), nominated by the Dáil and typically leading a coalition, heads the government.",
+            legislativeBranch: "A bicameral Oireachtas: the directly elected Dáil Éireann and the mostly indirectly elected Seanad Éireann.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose judges are appointed by the president on the government's advice."
+        ),
+        "ISL": CountryPoliticalProfile(
+            countryID: "ISL",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president is a largely ceremonial head of state; the prime minister, typically the leader of the governing coalition, heads the government.",
+            legislativeBranch: "A unicameral Althing (63 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose judges are appointed by the minister of justice on the Judicial Appointments Committee's recommendation."
+        ),
+        "KOS": CountryPoliticalProfile(
+            countryID: "KOS",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by the Assembly, is a largely ceremonial head of state; the prime minister, typically the leader of the Assembly's largest coalition, heads the government.",
+            legislativeBranch: "A unicameral Assembly of Kosovo (120 seats, including seats reserved for ethnic minorities), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed by the president on the Kosovo Judicial Council's nomination."
+        ),
+        "LTU": CountryPoliticalProfile(
+            countryID: "LTU",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president leads foreign and security policy and can veto legislation; the prime minister, nominated by the president and approved by the Seimas, runs day-to-day government.",
+            legislativeBranch: "A unicameral Seimas (141 seats), directly elected by a mixed constituency and party-list system.",
+            judicialBranch: "An independent judiciary, with a separate Constitutional Court reviewing laws' constitutionality and judges appointed by the president with Seimas approval."
+        ),
+        "LUX": CountryPoliticalProfile(
+            countryID: "LUX",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The grand duke is a largely ceremonial head of state; the prime minister, typically the leader of the governing coalition, heads the government.",
+            legislativeBranch: "A unicameral Chamber of Deputies (60 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Superior Court of Justice, whose judges are appointed by the grand duke."
+        ),
+        "LVA": CountryPoliticalProfile(
+            countryID: "LVA",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "The president, elected by the Saeima, is a largely ceremonial head of state; the prime minister, typically the leader of the Saeima's largest coalition, heads the government.",
+            legislativeBranch: "A unicameral Saeima (100 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary, with a separate Constitutional Court reviewing laws' constitutionality and judges elected by the Saeima."
+        ),
+        "MDA": CountryPoliticalProfile(
+            countryID: "MDA",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president has some foreign-policy influence but is largely ceremonial; the prime minister, typically the leader of the Parliament's largest coalition, heads the government.",
+            legislativeBranch: "A unicameral Parliament (101 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary, with a separate Constitutional Court reviewing laws' constitutionality and judges appointed by the president on the Superior Council of Magistracy's nomination."
+        ),
+        "MKD": CountryPoliticalProfile(
+            countryID: "MKD",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president is a largely ceremonial head of state; the prime minister, typically the leader of the Assembly's largest coalition, heads the government.",
+            legislativeBranch: "A unicameral Assembly (120 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed by the Judicial Council."
+        ),
+        "MNE": CountryPoliticalProfile(
+            countryID: "MNE",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president is a largely ceremonial head of state; the prime minister, typically the leader of the Parliament's largest coalition, heads the government.",
+            legislativeBranch: "A unicameral Parliament (81 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with judges appointed by the Judicial Council."
+        ),
+        "NOR": CountryPoliticalProfile(
+            countryID: "NOR",
+            governmentType: "Unitary parliamentary constitutional monarchy",
+            executiveBranch: "The king is a largely ceremonial head of state; the prime minister, typically the leader of the governing coalition, heads the government.",
+            legislativeBranch: "A unicameral Storting (169 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, whose justices are appointed by the king in council on the Judicial Appointments Board's recommendation."
+        ),
+        "POL": CountryPoliticalProfile(
+            countryID: "POL",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president holds veto power and leads foreign and defense policy; the prime minister, nominated by the president and approved by the Sejm, runs day-to-day government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected Sejm (460 seats) and the directly elected Senate (100 seats).",
+            judicialBranch: "A judiciary formally independent, topped by the Supreme Court and a separate Constitutional Tribunal, though recent judicial-appointment reforms have drawn European Union rule-of-law scrutiny."
+        ),
+        "PRT": CountryPoliticalProfile(
+            countryID: "PRT",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president can dissolve Parliament and veto legislation; the prime minister, typically the leader of the Assembly's largest coalition, runs day-to-day government.",
+            legislativeBranch: "A unicameral Assembly of the Republic (230 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary, with a separate Constitutional Court reviewing laws' constitutionality and a Supreme Court of Justice topping the ordinary courts."
+        ),
+        "ROU": CountryPoliticalProfile(
+            countryID: "ROU",
+            governmentType: "Unitary semi-presidential republic",
+            executiveBranch: "A directly elected president leads foreign and defense policy and nominates the prime minister; the prime minister, typically the leader of the Parliament's largest coalition, runs day-to-day government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected Chamber of Deputies and the directly elected Senate.",
+            judicialBranch: "An independent judiciary, with a separate Constitutional Court reviewing laws' constitutionality and a High Court of Cassation and Justice topping the ordinary courts."
+        ),
+        "SRB": CountryPoliticalProfile(
+            countryID: "SRB",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president formally holds foreign and defense powers and wields substantial de facto influence beyond that ceremonial role; the prime minister, typically the leader of the National Assembly's largest coalition, runs day-to-day government.",
+            legislativeBranch: "A unicameral National Assembly (250 seats), directly elected by proportional representation.",
+            judicialBranch: "A judiciary formally independent, topped by the Supreme Court of Cassation, with judges appointed by the High Judicial Council."
+        ),
+        "SVK": CountryPoliticalProfile(
+            countryID: "SVK",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president is head of state with mostly ceremonial but some appointive powers; the prime minister, typically the leader of the National Council's largest coalition, heads the government.",
+            legislativeBranch: "A unicameral National Council (150 seats), directly elected by proportional representation.",
+            judicialBranch: "An independent judiciary, with a separate Constitutional Court reviewing laws' constitutionality and judges appointed by the president on the Judicial Council's nomination."
+        ),
+        "SVN": CountryPoliticalProfile(
+            countryID: "SVN",
+            governmentType: "Unitary parliamentary republic",
+            executiveBranch: "A directly elected president is a largely ceremonial head of state; the prime minister, typically the leader of the National Assembly's largest coalition, heads the government.",
+            legislativeBranch: "A bicameral Parliament: the directly elected National Assembly, which holds most legislative power, and the indirectly elected National Council, representing social, economic, and local interests in an advisory role.",
+            judicialBranch: "An independent judiciary topped by the Supreme Court, with a separate Constitutional Court reviewing laws' constitutionality."
+        ),
     ]
 
     /// The curated profile on record for a country, if any.
