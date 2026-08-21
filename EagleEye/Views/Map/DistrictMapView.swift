@@ -25,11 +25,19 @@ struct DistrictMapView: View {
     /// `ContentView` in the background so this tab opens instantly. The rest of
     /// the view reads it through the accessors below and is otherwise unchanged.
     let mapData: MapDataStore
+    /// Gates the "other countries" world outline overlay — see
+    /// `showWorldMap` below.
+    let politicaPlusStore: PoliticaPlusStore
 
     private var stateBoundaries: [MapBoundary] { mapData.stateBoundaries }
     private var districtBoundaries: [MapBoundary] { mapData.districtBoundaries }
+    private var countryBoundaries: [CountryBoundary] { mapData.countryBoundaries }
     private var nationalHouseDirectory: NationalHouseDirectory { mapData.nationalHouseDirectory }
     private var nationalSenateDirectory: NationalSenateDirectory { mapData.nationalSenateDirectory }
+
+    /// Whether the world country-outline overlay (and the wider camera range
+    /// it needs to be visible) is available — gated behind Politica+.
+    private var showWorldMap: Bool { politicaPlusStore.isUnlocked }
 
     @State private var selectedDistrict: MapBoundary?
     @State private var selectedState: MapBoundary?
@@ -69,6 +77,20 @@ struct DistrictMapView: View {
     )
     static let maxCenterDistance: CLLocationDistance = 12_000_000
 
+    /// The wider camera bounds used once the Politica+ world outline overlay
+    /// is showing, so the user can actually pan/zoom out far enough to see
+    /// other countries instead of staying locked to the US bounding box.
+    static let worldCameraBoundsRegion = MKCoordinateRegion(
+        center: CLLocationCoordinate2D(latitude: 15, longitude: 10),
+        span: MKCoordinateSpan(latitudeDelta: 170, longitudeDelta: 340)
+    )
+    static let worldMaxCenterDistance: CLLocationDistance = 20_000_000
+
+    /// The camera's latitude span, past which the country-outline overlay
+    /// switches on — zoomed in past this the map shows US districts/states
+    /// as usual, with no world outlines competing for attention.
+    static let worldOutlineZoomThreshold: CLLocationDegrees = 20
+
     /// Members to show as pins. Senators are excluded — they represent a whole
     /// state rather than a single district, so they have no "middle of the
     /// district" point to pin at.
@@ -97,6 +119,7 @@ struct DistrictMapView: View {
             DistrictMapRepresentable(
                 districtBoundaries: districtBoundaries,
                 stateBoundaries: stateBoundaries,
+                countryBoundaries: countryBoundaries,
                 partyByDistrict: partyByDistrictCache,
                 allRepresentatives: nationalHouseDirectory.members,
                 colorSchemeIsDark: colorScheme == .dark,
@@ -104,6 +127,7 @@ struct DistrictMapView: View {
                 recenterRegion: recenterRegion,
                 recenterTrigger: recenterTrigger,
                 showIcons: showIcons,
+                showWorldMap: showWorldMap,
                 selectedDistrict: $selectedDistrict,
                 selectedState: $selectedState,
                 isCentered: $isCenteredOnUserDistrict
@@ -312,6 +336,7 @@ enum DistrictMapPalette {
 struct DistrictMapRepresentable: UIViewRepresentable {
     let districtBoundaries: [MapBoundary]
     let stateBoundaries: [MapBoundary]
+    let countryBoundaries: [CountryBoundary]
     let partyByDistrict: [String: Party]
     let allRepresentatives: [Representative]
     let colorSchemeIsDark: Bool
@@ -319,6 +344,10 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     let recenterRegion: MKCoordinateRegion?
     let recenterTrigger: Int
     let showIcons: Bool
+    /// Whether the Politica+ world-outline overlay is unlocked. When false the
+    /// camera stays bounded to the US as before and no country geometry is
+    /// ever added to the map.
+    let showWorldMap: Bool
     @Binding var selectedDistrict: MapBoundary?
     @Binding var selectedState: MapBoundary?
     @Binding var isCentered: Bool
@@ -361,13 +390,25 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         coordinator.parent = self
         coordinator.hostMapView = mapView
 
+        // Widen (or restore) the camera bounds when the Politica+ world map
+        // unlocks or locks, so only an unlocked user can actually pan/zoom out
+        // far enough to see other countries.
+        if showWorldMap != coordinator.lastShowWorldMap {
+            coordinator.lastShowWorldMap = showWorldMap
+            let boundsRegion = showWorldMap ? DistrictMapView.worldCameraBoundsRegion : DistrictMapView.cameraBoundsRegion
+            let maxDistance = showWorldMap ? DistrictMapView.worldMaxCenterDistance : DistrictMapView.maxCenterDistance
+            mapView.setCameraBoundary(MKMapView.CameraBoundary(coordinateRegion: boundsRegion), animated: false)
+            mapView.setCameraZoomRange(MKMapView.CameraZoomRange(maxCenterCoordinateDistance: maxDistance), animated: false)
+        }
+
         // Rebuild the polygon overlays only when the geometry, party roster, or
         // color scheme changes — never on a camera move.
-        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)"
+        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)-\(showWorldMap)"
         if overlaySignature != coordinator.overlaySignature {
             coordinator.overlaySignature = overlaySignature
             coordinator.rebuildOverlays(on: mapView)
         }
+        coordinator.updateCountryOverlayVisibility(on: mapView)
 
         // Rebuild annotations only when the pinned members change.
         let annotationSignature = "\(allRepresentatives.count)-\(districtBoundaries.count)-\(stateBoundaries.count)"
@@ -405,6 +446,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         var didApplyInitialRegion = false
         var lastRecenterTrigger = 0
         var lastShowIcons: Bool?
+        var lastShowWorldMap: Bool?
         
         var arePinsVisible: Bool?
 
@@ -413,9 +455,17 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         private enum Role {
             case fill(Party)
             case stateOutline
+            case countryOutline
         }
         private var overlayRoles: [ObjectIdentifier: Role] = [:]
         private var renderers: [ObjectIdentifier: MKOverlayRenderer] = [:]
+
+        /// The country-outline overlays built by the last `rebuildOverlays`,
+        /// held here (rather than added to the map immediately) so they can be
+        /// added/removed as the camera crosses `worldOutlineZoomThreshold`
+        /// without rebuilding the geometry each time.
+        private var countryOverlayList: [MKMultiPolygon] = []
+        private var countryOverlaysVisible = false
         
         /// Pre-clipped flag bitmaps keyed by state, kept so they survive an overlay
         /// rebuild (color-scheme change) without re-clipping.
@@ -438,6 +488,8 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             mapView.removeOverlays(mapView.overlays)
             overlayRoles.removeAll()
             renderers.removeAll()
+            countryOverlayList.removeAll()
+            countryOverlaysVisible = false
 
             // The polygons themselves were already built off the main thread when
             // the boundaries loaded (see `MapBoundary.fillPolygons`). Here we only
@@ -465,6 +517,34 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 stateOverlays.append(overlay)
             }
             mapView.addOverlays(stateOverlays, level: .aboveLabels)
+
+            // World country outlines: built here but not added to the map yet
+            // — `updateCountryOverlayVisibility` adds them once the camera is
+            // zoomed out past `worldOutlineZoomThreshold`, and only when the
+            // Politica+ world map is unlocked.
+            guard parent.showWorldMap else { return }
+            for boundary in parent.countryBoundaries {
+                guard !boundary.fillPolygons.isEmpty else { continue }
+                let overlay = MKMultiPolygon(boundary.fillPolygons)
+                overlayRoles[ObjectIdentifier(overlay)] = .countryOutline
+                countryOverlayList.append(overlay)
+            }
+        }
+
+        /// Adds or removes the country-outline overlays as the camera crosses
+        /// `worldOutlineZoomThreshold`, so they only compete for attention once
+        /// the user is zoomed out far enough to actually be looking at the rest
+        /// of the world rather than a single US district or state.
+        func updateCountryOverlayVisibility(on mapView: MKMapView) {
+            guard parent.showWorldMap, !countryOverlayList.isEmpty else { return }
+            let shouldShow = mapView.region.span.latitudeDelta > DistrictMapView.worldOutlineZoomThreshold
+            guard shouldShow != countryOverlaysVisible else { return }
+            countryOverlaysVisible = shouldShow
+            if shouldShow {
+                mapView.addOverlays(countryOverlayList, level: .aboveLabels)
+            } else {
+                mapView.removeOverlays(countryOverlayList)
+            }
         }
 
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
@@ -493,6 +573,13 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 r.fillColor = nil
                 r.strokeColor = UIColor.label.withAlphaComponent(0.85)
                 r.lineWidth = 2
+                r.alpha = 1.0
+                renderer = r
+            case .countryOutline:
+                let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
+                r.fillColor = nil
+                r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.6)
+                r.lineWidth = 1
                 r.alpha = 1.0
                 renderer = r
             }
@@ -594,6 +681,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
 
         func mapViewDidChangeVisibleRegion(_ mapView: MKMapView) {
             updateAnnotationVisibility(on: mapView)
+            updateCountryOverlayVisibility(on: mapView)
         }
 
         private func updateCenteredState(for region: MKCoordinateRegion) {
@@ -1518,6 +1606,6 @@ private struct DistrictOutlineShape: Shape {
 
 #if DEBUG
 #Preview {
-    DistrictMapView(representatives: SampleData.representatives, userCoordinate: nil, mapData: MapDataStore())
+    DistrictMapView(representatives: SampleData.representatives, userCoordinate: nil, mapData: MapDataStore(), politicaPlusStore: PoliticaPlusStore())
 }
 #endif

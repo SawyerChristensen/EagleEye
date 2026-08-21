@@ -19,6 +19,9 @@ import Observation
 final class MapDataStore {
     private(set) var stateBoundaries: [MapBoundary] = []
     private(set) var districtBoundaries: [MapBoundary] = []
+    /// World country border geometry for the Politica+ "other countries" map
+    /// overlay — see `CountryBoundaryLoader`.
+    private(set) var countryBoundaries: [CountryBoundary] = []
 
     /// Every current House member nationwide (party colors for each district).
     let nationalHouseDirectory = NationalHouseDirectory()
@@ -49,7 +52,11 @@ final class MapDataStore {
         async let states = Task.detached(priority: .utility) {
             BoundaryLoader.loadStatesCached()
         }.value
+        async let countries = Task.detached(priority: .utility) {
+            CountryBoundaryLoader.loadCountriesCached()
+        }.value
         districtBoundaries = await districts
         stateBoundaries = await states
+        countryBoundaries = await countries
     }
 }
