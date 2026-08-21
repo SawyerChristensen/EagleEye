@@ -32,6 +32,7 @@ struct DistrictMapView: View {
     private var stateBoundaries: [MapBoundary] { mapData.stateBoundaries }
     private var districtBoundaries: [MapBoundary] { mapData.districtBoundaries }
     private var countryBoundaries: [CountryBoundary] { mapData.countryBoundaries }
+    private var disputedBorders: [DisputedBorder] { mapData.disputedBorders }
     private var nationalHouseDirectory: NationalHouseDirectory { mapData.nationalHouseDirectory }
     private var nationalSenateDirectory: NationalSenateDirectory { mapData.nationalSenateDirectory }
 
@@ -120,6 +121,7 @@ struct DistrictMapView: View {
                 districtBoundaries: districtBoundaries,
                 stateBoundaries: stateBoundaries,
                 countryBoundaries: countryBoundaries,
+                disputedBorders: disputedBorders,
                 partyByDistrict: partyByDistrictCache,
                 allRepresentatives: nationalHouseDirectory.members,
                 colorSchemeIsDark: colorScheme == .dark,
@@ -337,6 +339,9 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     let districtBoundaries: [MapBoundary]
     let stateBoundaries: [MapBoundary]
     let countryBoundaries: [CountryBoundary]
+    /// Disputed border lines, drawn dashed on top of `countryBoundaries` at
+    /// the same zoom threshold — see `DisputedBorderLoader`.
+    let disputedBorders: [DisputedBorder]
     let partyByDistrict: [String: Party]
     let allRepresentatives: [Representative]
     let colorSchemeIsDark: Bool
@@ -403,12 +408,12 @@ struct DistrictMapRepresentable: UIViewRepresentable {
 
         // Rebuild the polygon overlays only when the geometry, party roster, or
         // color scheme changes — never on a camera move.
-        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)-\(showWorldMap)"
+        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(disputedBorders.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)-\(showWorldMap)"
         if overlaySignature != coordinator.overlaySignature {
             coordinator.overlaySignature = overlaySignature
             coordinator.rebuildOverlays(on: mapView)
         }
-        coordinator.updateCountryOverlayVisibility(on: mapView)
+        coordinator.updateWorldOverlayVisibility(on: mapView)
 
         // Rebuild annotations only when the pinned members change.
         let annotationSignature = "\(allRepresentatives.count)-\(districtBoundaries.count)-\(stateBoundaries.count)"
@@ -456,16 +461,20 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             case fill(Party)
             case stateOutline
             case countryOutline
+            case disputedBorder
         }
         private var overlayRoles: [ObjectIdentifier: Role] = [:]
         private var renderers: [ObjectIdentifier: MKOverlayRenderer] = [:]
 
-        /// The country-outline overlays built by the last `rebuildOverlays`,
-        /// held here (rather than added to the map immediately) so they can be
-        /// added/removed as the camera crosses `worldOutlineZoomThreshold`
-        /// without rebuilding the geometry each time.
+        /// The country-outline and disputed-border overlays built by the last
+        /// `rebuildOverlays`, held here (rather than added to the map
+        /// immediately) so they can be added/removed together as the camera
+        /// crosses `worldOutlineZoomThreshold` without rebuilding the geometry
+        /// each time. Disputed borders are added after country outlines so
+        /// they draw on top of them.
         private var countryOverlayList: [MKMultiPolygon] = []
-        private var countryOverlaysVisible = false
+        private var disputedBorderOverlayList: [MKPolyline] = []
+        private var worldOverlaysVisible = false
         
         /// Pre-clipped flag bitmaps keyed by state, kept so they survive an overlay
         /// rebuild (color-scheme change) without re-clipping.
@@ -489,7 +498,8 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             overlayRoles.removeAll()
             renderers.removeAll()
             countryOverlayList.removeAll()
-            countryOverlaysVisible = false
+            disputedBorderOverlayList.removeAll()
+            worldOverlaysVisible = false
 
             // The polygons themselves were already built off the main thread when
             // the boundaries loaded (see `MapBoundary.fillPolygons`). Here we only
@@ -518,10 +528,11 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             }
             mapView.addOverlays(stateOverlays, level: .aboveLabels)
 
-            // World country outlines: built here but not added to the map yet
-            // — `updateCountryOverlayVisibility` adds them once the camera is
-            // zoomed out past `worldOutlineZoomThreshold`, and only when the
-            // Politica+ world map is unlocked.
+            // World country outlines + disputed border lines: built here but
+            // not added to the map yet — `updateWorldOverlayVisibility` adds
+            // them once the camera is zoomed out past
+            // `worldOutlineZoomThreshold`, and only when the Politica+ world
+            // map is unlocked.
             guard parent.showWorldMap else { return }
             for boundary in parent.countryBoundaries {
                 guard !boundary.fillPolygons.isEmpty else { continue }
@@ -529,21 +540,29 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 overlayRoles[ObjectIdentifier(overlay)] = .countryOutline
                 countryOverlayList.append(overlay)
             }
+            for border in parent.disputedBorders {
+                guard border.points.count > 1 else { continue }
+                overlayRoles[ObjectIdentifier(border.polyline)] = .disputedBorder
+                disputedBorderOverlayList.append(border.polyline)
+            }
         }
 
-        /// Adds or removes the country-outline overlays as the camera crosses
-        /// `worldOutlineZoomThreshold`, so they only compete for attention once
-        /// the user is zoomed out far enough to actually be looking at the rest
-        /// of the world rather than a single US district or state.
-        func updateCountryOverlayVisibility(on mapView: MKMapView) {
+        /// Adds or removes the country-outline and disputed-border overlays
+        /// together as the camera crosses `worldOutlineZoomThreshold`, so they
+        /// only compete for attention once the user is zoomed out far enough
+        /// to actually be looking at the rest of the world rather than a
+        /// single US district or state.
+        func updateWorldOverlayVisibility(on mapView: MKMapView) {
             guard parent.showWorldMap, !countryOverlayList.isEmpty else { return }
             let shouldShow = mapView.region.span.latitudeDelta > DistrictMapView.worldOutlineZoomThreshold
-            guard shouldShow != countryOverlaysVisible else { return }
-            countryOverlaysVisible = shouldShow
+            guard shouldShow != worldOverlaysVisible else { return }
+            worldOverlaysVisible = shouldShow
             if shouldShow {
                 mapView.addOverlays(countryOverlayList, level: .aboveLabels)
+                mapView.addOverlays(disputedBorderOverlayList, level: .aboveLabels)
             } else {
                 mapView.removeOverlays(countryOverlayList)
+                mapView.removeOverlays(disputedBorderOverlayList)
             }
         }
 
@@ -580,6 +599,15 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 r.fillColor = nil
                 r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.6)
                 r.lineWidth = 1
+                r.alpha = 1.0
+                renderer = r
+            case .disputedBorder:
+                // Dashed, mirroring how Google Maps distinguishes contested
+                // borders from settled ones.
+                let r = MKPolylineRenderer(polyline: overlay as! MKPolyline)
+                r.strokeColor = UIColor.systemOrange.withAlphaComponent(0.85)
+                r.lineWidth = 1.5
+                r.lineDashPattern = [4, 3]
                 r.alpha = 1.0
                 renderer = r
             }
@@ -681,7 +709,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
 
         func mapViewDidChangeVisibleRegion(_ mapView: MKMapView) {
             updateAnnotationVisibility(on: mapView)
-            updateCountryOverlayVisibility(on: mapView)
+            updateWorldOverlayVisibility(on: mapView)
         }
 
         private func updateCenteredState(for region: MKCoordinateRegion) {

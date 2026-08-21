@@ -22,6 +22,9 @@ final class MapDataStore {
     /// World country border geometry for the Politica+ "other countries" map
     /// overlay — see `CountryBoundaryLoader`.
     private(set) var countryBoundaries: [CountryBoundary] = []
+    /// Disputed border lines drawn on top of `countryBoundaries`, gated
+    /// alongside them — see `DisputedBorderLoader`.
+    private(set) var disputedBorders: [DisputedBorder] = []
 
     /// Every current House member nationwide (party colors for each district).
     let nationalHouseDirectory = NationalHouseDirectory()
@@ -55,8 +58,12 @@ final class MapDataStore {
         async let countries = Task.detached(priority: .utility) {
             CountryBoundaryLoader.loadCountriesCached()
         }.value
+        async let disputed = Task.detached(priority: .utility) {
+            DisputedBorderLoader.loadDisputedBorders()
+        }.value
         districtBoundaries = await districts
         stateBoundaries = await states
         countryBoundaries = await countries
+        disputedBorders = await disputed
     }
 }
