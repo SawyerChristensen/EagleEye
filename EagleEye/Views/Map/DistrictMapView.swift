@@ -40,9 +40,19 @@ struct DistrictMapView: View {
     /// it needs to be visible) is available — gated behind Politica+.
     private var showWorldMap: Bool { politicaPlusStore.isUnlocked }
 
+    /// The election counted as ongoing right now, if any, surfaced as a
+    /// banner over the map (see `electionBanner`). The app only has
+    /// delegation data for U.S. users, so "the user's country" is always
+    /// "USA" here, matching `ContentView`'s same hardcoding.
+    private var ongoingElection: Election? {
+        ElectionDirectory.ongoingElection(forCountryID: "USA")
+    }
+
     @State private var selectedDistrict: MapBoundary?
     @State private var selectedState: MapBoundary?
     @State private var selectedCountry: CountryBoundary?
+    @State private var selectedElection: Election?
+    @State private var isPresentingElectionPaywall = false
     @State private var hasSetInitialRegion = false
     @State private var hasCenteredOnUserDistrict = false
     @State private var isCenteredOnUserDistrict = false
@@ -143,6 +153,18 @@ struct DistrictMapView: View {
                 glassToolbar
                     .padding()
             }
+            .overlay(alignment: .top) {
+                if let ongoingElection {
+                    ElectionBanner(election: ongoingElection, isUnlocked: politicaPlusStore.isUnlocked) {
+                        if politicaPlusStore.isUnlocked {
+                            selectedElection = ongoingElection
+                        } else {
+                            isPresentingElectionPaywall = true
+                        }
+                    }
+                    .padding()
+                }
+            }
             .navigationTitle("District Map")
             .navigationBarTitleDisplayMode(.inline)
             .task {
@@ -202,6 +224,14 @@ struct DistrictMapView: View {
                 )
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $selectedElection) { election in
+                ElectionDetailSheet(election: election)
+                    .presentationDetents([.medium])
+                    .presentationDragIndicator(.visible)
+            }
+            .sheet(isPresented: $isPresentingElectionPaywall) {
+                PoliticaPlusPaywallView(store: politicaPlusStore)
             }
         }
     }
@@ -1647,6 +1677,100 @@ private struct CountryDetailSheet: View {
                 .foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// A floating banner surfaced over the map when `ElectionDirectory` reports
+/// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
+/// Reveals the election's office/date only once Politica+ is unlocked — a
+/// locked viewer sees a generic teaser instead, matching how `PoliticaPlusGate`
+/// hides gated content elsewhere in the app.
+private struct ElectionBanner: View {
+    let election: Election
+    let isUnlocked: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: isUnlocked ? "checkmark.seal.fill" : "lock.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    if isUnlocked {
+                        Text(election.office)
+                            .font(.subheadline.bold())
+                            .lineLimit(1)
+                        Text(election.date, style: .date)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("An Election Is Underway")
+                            .font(.subheadline.bold())
+                        Text("Unlock with Politica+")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(.ultraThinMaterial)
+            .clipShape(Capsule())
+            .overlay(Capsule().strokeBorder(.separator.opacity(0.4), lineWidth: 0.5))
+            .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(
+            isUnlocked
+                ? "\(election.office). View election details."
+                : "An election is underway. Unlock election details with Politica+."
+        )
+    }
+}
+
+/// Sheet showing a curated election's full office/date/summary, presented
+/// when a Politica+ user taps `ElectionBanner`.
+private struct ElectionDetailSheet: View {
+    let election: Election
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(election.office)
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text(election.date, style: .date)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("What's on the Ballot")
+                            .font(.subheadline.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text(election.summary)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
     }
 }
 
