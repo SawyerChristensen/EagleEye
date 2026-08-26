@@ -32,6 +32,16 @@ struct ContentView: View {
 
     @Environment(\.scenePhase) private var scenePhase
 
+    /// Defaults to the map tab when an election is ongoing (see
+    /// `ElectionDirectory`) so users land somewhere relevant to what's
+    /// happening right now. The app only has delegation data for U.S.
+    /// users, so "the user's country" is always "USA" here.
+    init() {
+        if ElectionDirectory.isElectionOngoing(forCountryID: "USA") {
+            _selection = State(initialValue: .map)
+        }
+    }
+
     var body: some View {
         ZStack {
             content
