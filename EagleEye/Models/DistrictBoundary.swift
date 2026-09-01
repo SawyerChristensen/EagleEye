@@ -65,12 +65,14 @@ struct MapBoundary: Identifiable {
     /// A point near the geometric middle of this boundary, used to pin a
     /// representative on the map. Uses the largest ring by area — rather than
     /// averaging every ring — so a district with small offshore islands or
-    /// exclaves still centers on its mainland body.
+    /// exclaves still centers on its mainland body. Guaranteed to fall inside
+    /// that ring even when the district is strongly concave (see
+    /// `interiorPoint(of:)`).
     var centroid: CLLocationCoordinate2D {
         guard let largestRing = rings.max(by: { abs(Self.signedArea($0)) < abs(Self.signedArea($1)) }) else {
             return CLLocationCoordinate2D(latitude: 0, longitude: 0)
         }
-        return Self.centroid(of: largestRing)
+        return Self.interiorPoint(of: largestRing)
     }
 
     /// A human-readable label for this boundary, e.g. "California's 12th
@@ -180,6 +182,52 @@ struct MapBoundary: Identifiable {
             sum += p0.longitude * p1.latitude - p1.longitude * p0.latitude
         }
         return sum / 2
+    }
+
+    /// A point that is guaranteed to lie inside `ring`, as close to its visual
+    /// middle as is cheap to get. The area-weighted `centroid` is used whenever
+    /// it actually falls within the ring, but for a strongly concave district —
+    /// e.g. one shaped like a "U" wrapping around another district — the
+    /// centroid can land in the enclosed gap, which belongs to a *different*
+    /// district, pinning the representative outside their own seat. In that
+    /// case fall back to the midpoint of the widest interior horizontal span,
+    /// scanning a handful of latitudes across the ring's bounding box.
+    static func interiorPoint(of ring: [CLLocationCoordinate2D]) -> CLLocationCoordinate2D {
+        let center = centroid(of: ring)
+        if ringContains(center, ring) { return center }
+
+        let latitudes = ring.map(\.latitude)
+        guard ring.count > 2,
+              let minLat = latitudes.min(), let maxLat = latitudes.max(),
+              maxLat > minLat else { return center }
+
+        let rows = 32
+        var best: (width: Double, point: CLLocationCoordinate2D)?
+        for step in 1..<rows {
+            let lat = minLat + (maxLat - minLat) * Double(step) / Double(rows)
+            var crossings: [Double] = []
+            var j = ring.count - 1
+            for i in 0..<ring.count {
+                let pi = ring[i]
+                let pj = ring[j]
+                if (pi.latitude > lat) != (pj.latitude > lat) {
+                    let t = (lat - pi.latitude) / (pj.latitude - pi.latitude)
+                    crossings.append(pi.longitude + t * (pj.longitude - pi.longitude))
+                }
+                j = i
+            }
+            crossings.sort()
+            var k = 0
+            while k + 1 < crossings.count {
+                let width = crossings[k + 1] - crossings[k]
+                if width > (best?.width ?? -1) {
+                    let lon = (crossings[k] + crossings[k + 1]) / 2
+                    best = (width, CLLocationCoordinate2D(latitude: lat, longitude: lon))
+                }
+                k += 2
+            }
+        }
+        return best?.point ?? center
     }
 
     /// Area-weighted centroid of a polygon ring, which lands inside the shape
