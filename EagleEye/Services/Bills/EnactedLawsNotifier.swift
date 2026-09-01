@@ -10,7 +10,6 @@
 
 import Foundation
 import Observation
-import UserNotifications
 
 @MainActor
 @Observable
@@ -29,8 +28,9 @@ final class EnactedLawsNotifier {
 
     /// Compares freshly fetched bills against their last known status and
     /// notifies about any that transitioned to "Enacted" since the previous
-    /// refresh.
-    func checkForNewlyEnacted(in bills: [Bill]) {
+    /// refresh. Awaits each notification so a background refresh doesn't return
+    /// (and let the app suspend) before the alerts are actually scheduled.
+    func checkForNewlyEnacted(in bills: [Bill]) async {
         var newlyEnacted: [Bill] = []
         for bill in bills {
             guard let key = bill.stableKey else { continue }
@@ -41,23 +41,12 @@ final class EnactedLawsNotifier {
         }
         Self.saveStatuses(lastKnownStatuses)
 
-        guard !newlyEnacted.isEmpty else { return }
-        requestNotificationAuthorizationIfNeeded()
-        newlyEnacted.forEach(notify(about:))
-    }
-
-    private func requestNotificationAuthorizationIfNeeded() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
-    }
-
-    private func notify(about bill: Bill) {
-        let content = UNMutableNotificationContent()
-        content.title = String(localized: "New Law", comment: "Local notification title when a bill in the feed is signed into law.")
-        content.body = bill.displayName
-        content.sound = .default
-
-        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-        UNUserNotificationCenter.current().add(request)
+        for bill in newlyEnacted {
+            await LocalNotifications.post(
+                title: String(localized: "New Law", comment: "Local notification title when a bill in the feed is signed into law."),
+                body: bill.displayName
+            )
+        }
     }
 
     // MARK: - Persistence

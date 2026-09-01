@@ -9,7 +9,6 @@
 
 import Foundation
 import Observation
-import UserNotifications
 
 @MainActor
 @Observable
@@ -46,7 +45,7 @@ final class BookmarksStore {
             // Record the bill's current standing so the next refresh only
             // notifies about changes that happen *after* bookmarking it.
             lastKnownSnapshots[key] = Self.snapshot(for: bill)
-            requestNotificationAuthorizationIfNeeded()
+            Task { await LocalNotifications.ensureAuthorized() }
         }
         Self.saveBookmarks(bookmarkedKeys)
         Self.saveSnapshots(lastKnownSnapshots)
@@ -75,7 +74,7 @@ final class BookmarksStore {
                 bills.append(fetched)
             }
         }
-        checkForUpdates(in: bills)
+        await checkForUpdates(in: bills)
     }
 
     /// Compares freshly fetched bills against the last known status of each
@@ -83,14 +82,14 @@ final class BookmarksStore {
     /// Once a bookmarked bill reaches a dead end — defeated on the floor, or
     /// signed into law — its bookmark is dropped after the user is notified of
     /// the outcome, since there's no further progress left to track.
-    func checkForUpdates(in bills: [Bill]) {
+    func checkForUpdates(in bills: [Bill]) async {
         guard !bookmarkedKeys.isEmpty else { return }
         var terminalKeys: [String] = []
         for bill in bills {
             guard let key = bill.stableKey, bookmarkedKeys.contains(key) else { continue }
             let current = Self.snapshot(for: bill)
             if let previous = lastKnownSnapshots[key], previous != current {
-                notify(about: bill)
+                await LocalNotifications.post(title: bill.displayName, body: Self.notificationBody(for: bill))
                 if bill.failed || bill.status == .enacted {
                     terminalKeys.append(key)
                 }
@@ -113,20 +112,12 @@ final class BookmarksStore {
         "\(bill.status.rawValue)|\(bill.failedChamber?.rawValue ?? "")"
     }
 
-    private func requestNotificationAuthorizationIfNeeded() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
-    }
-
-    private func notify(about bill: Bill) {
-        let content = UNMutableNotificationContent()
-        content.title = bill.displayName
-        content.body = bill.failedChamber.map {
+    /// The notification body for a changed bookmarked bill: which chamber
+    /// defeated it, or its new stage label.
+    private static func notificationBody(for bill: Bill) -> String {
+        bill.failedChamber.map {
             String(localized: "Failed in \($0.rawValue)", comment: "Local notification body for a bookmarked bill defeated on the floor of a chamber.")
         } ?? bill.status.displayLabel(chamber: bill.chamber)
-        content.sound = .default
-
-        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-        UNUserNotificationCenter.current().add(request)
     }
 
     /// Rebuilds a `LegislationRef` from a persisted bookmark key (e.g.

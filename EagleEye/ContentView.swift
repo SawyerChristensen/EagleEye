@@ -292,7 +292,7 @@ struct ContentView: View {
         // Also re-fetches bookmarked bills that have dropped out of the feed, so
         // their tracking stays current even when they're no longer recent.
         await bookmarksStore.refresh(feedBills: billsStore.bills)
-        enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
+        await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
     }
 
     /// Handles the `eagleeye://bill?congress=…&type=…&number=…` URL the top

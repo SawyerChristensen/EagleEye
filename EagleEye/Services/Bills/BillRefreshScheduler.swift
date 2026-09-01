@@ -47,6 +47,6 @@ enum BillRefreshScheduler {
 
         await billsStore.load()
         await bookmarksStore.refresh(feedBills: billsStore.bills)
-        enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
+        await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
     }
 }
