@@ -30,6 +30,15 @@ struct ContentView: View {
     @State private var hideOnboardingText = false
     @State private var dragOnboardingUp = false
 
+    /// On every relaunch past the one-time onboarding, a trimmed-down replay of
+    /// the onboarding slide-up briefly covers the screen while the home feed's
+    /// first refresh runs, then slides away. Seeded in `init` from the persisted
+    /// onboarding flag so it never flashes for brand-new users — they get the
+    /// real onboarding instead.
+    @State private var showLaunchCover = false
+    @State private var launchCoverFade = false
+    @State private var launchCoverDragUp = false
+
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
 
@@ -41,6 +50,8 @@ struct ContentView: View {
         if ElectionDirectory.isElectionOngoing(forCountryID: "USA") {
             _selection = State(initialValue: .map)
         }
+        _showLaunchCover = State(initialValue:
+            UserDefaults.standard.bool(forKey: "hasCompletedOnboarding"))
     }
 
     var body: some View {
@@ -50,6 +61,8 @@ struct ContentView: View {
 
             if !hasCompletedOnboarding {
                 onboardingView
+            } else if showLaunchCover {
+                launchCoverView
             }
         }
         .onChange(of: scenePhase) { _, newPhase in
@@ -77,6 +90,9 @@ struct ContentView: View {
                 onRequestLocation: resolveLocation,
                 onSubmitZIP: store.loadDelegation(forZIP:)
             )
+            // No feed to wait on here — drop the launch cover right away so the
+            // prompt is interactive instead of sitting behind it for the timeout.
+            .onAppear(perform: dismissLaunchCover)
         case .loading, .ready:
             mainTabs
                 .task {
@@ -85,6 +101,9 @@ struct ContentView: View {
                     // from the API) so the tab the user is looking at wins the
                     // main thread and the network.
                     await refreshBills()
+                    // The feed is as fresh as it's going to get — slide the
+                    // per-launch cover away (no-op if the timeout beat us here).
+                    dismissLaunchCover()
                 }
                 .task(priority: .utility) {
                     // Stages 2 & 3 — warm the other tabs in the background at a
@@ -150,21 +169,27 @@ struct ContentView: View {
         .environment(bookmarksStore)
     }
     
+    /// The blue diagonal gradient behind both the first-run onboarding and the
+    /// per-launch loading cover.
+    private var brandGradient: LinearGradient {
+        LinearGradient(
+            colors: [
+                Color(hue: 207 / 360.0, saturation: 1.0, brightness: 0.9),
+                Color(hue: 213 / 360.0, saturation: 1.0, brightness: 0.25)
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+    }
+
     private var onboardingView: some View {
         GeometryReader { geo in
             VStack(spacing: -2) {
-                
+
                 // TOP SECTION (80% of screen)
                 ZStack(alignment: .bottom) {
                     // Moved the gradient here so it doesn't bleed behind the white section
-                    LinearGradient(
-                        colors: [
-                            Color(hue: 207 / 360.0, saturation: 1.0, brightness: 0.9),
-                            Color(hue: 213 / 360.0, saturation: 1.0, brightness: 0.25)
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
+                    brandGradient
                     
                     VStack(spacing: 24) {
                         Spacer()
@@ -280,13 +305,73 @@ struct ContentView: View {
         withAnimation(.easeOut(duration: 0.6)) {
             hideOnboardingText = true
         }
-        
+
         withAnimation(.easeInOut(duration: 0.9).delay(0.2)) {
             dragOnboardingUp = true
         }
         // Remove the layer once it is fully cleared.
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
             hasCompletedOnboarding = true
+        }
+    }
+
+    /// A trimmed-down replay of the onboarding slide-up — same gradient, icon,
+    /// and exit motion, but no feature list or button — shown on every relaunch
+    /// to mask the initial home-feed refresh.
+    private var launchCoverView: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .bottom) {
+                brandGradient
+
+                VStack(spacing: 12) {
+                    Spacer()
+                    Text("Politica")
+                        .font(.largeTitle)
+                        .fontWeight(.bold)
+                        .fontDesign(.serif)
+                        .foregroundColor(.white)
+                        .shadow(color: .black.opacity(0.4), radius: 4, x: 4, y: 4)
+                    ProgressView()
+                        .tint(.white)
+                    Spacer()
+                    Spacer()
+                }
+                .opacity(launchCoverFade ? 0 : 1)
+                .offset(y: launchCoverDragUp ? (geo.size.height * 1.5) : 0)
+
+                Image("CongressIconExtended")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: geo.size.width)
+                    .shadow(color: .black.opacity(0.4), radius: 4, x: 4, y: 4)
+                    .scaleEffect(launchCoverDragUp ? 2.75 : 1.0, anchor: .bottom)
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .offset(y: launchCoverDragUp ? -(geo.size.height * 1.5) : 0)
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+        .task {
+            // Safety valve: never let a stalled network trap the user behind the
+            // cover. `dismissLaunchCover` is idempotent with the refresh path.
+            try? await Task.sleep(for: .seconds(4))
+            dismissLaunchCover()
+        }
+    }
+
+    /// Slides the per-launch loading cover up and off, then removes it. Safe to
+    /// call more than once — whichever of the feed refresh or the timeout
+    /// finishes first wins and later calls no-op.
+    private func dismissLaunchCover() {
+        guard showLaunchCover, !launchCoverDragUp else { return }
+        withAnimation(.easeOut(duration: 0.4)) {
+            launchCoverFade = true
+        }
+        withAnimation(.easeInOut(duration: 0.8).delay(0.1)) {
+            launchCoverDragUp = true
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            showLaunchCover = false
         }
     }
 
