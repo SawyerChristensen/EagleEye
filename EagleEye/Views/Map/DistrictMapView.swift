@@ -1730,10 +1730,14 @@ private struct ElectionBanner: View {
             .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
+        // A Button already forms a single accessibility element and keeps its
+        // button trait; an explicit label (matching `glassToolbar`'s icon
+        // buttons) is all that's needed — `.accessibilityElement(children:)`
+        // here would strip the trait so VoiceOver no longer announces it as
+        // actionable.
         .accessibilityLabel(
             isUnlocked
-                ? "\(election.office). View election details."
+                ? "\(election.office), \(election.date.formatted(date: .abbreviated, time: .omitted)). View election details."
                 : "An election is underway. Unlock election details with Politica+."
         )
     }
