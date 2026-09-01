@@ -3,9 +3,8 @@
 //  EagleEye
 //
 //  The right "Map" tab: colored congressional-district outlines across the US,
-//  fading to governor pins when zoomed out. State flags to be added in a future update
-//
-//
+//  fading to governor pins when zoomed out. State flags to be added in a future
+//  update.
 //
 
 import SwiftUI
@@ -483,7 +482,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         }
     }
 
-    // MARK: Coordinator
+    // MARK: - Coordinator
 
     final class Coordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDelegate {
         var parent: DistrictMapRepresentable
@@ -540,7 +539,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             self.parent = parent
         }
 
-        // MARK: Overlays
+        // MARK: - Overlays
 
         func rebuildOverlays(on mapView: MKMapView) {
             mapView.removeOverlays(mapView.overlays)
@@ -684,7 +683,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             UIColor(DistrictMapPalette.color(for: party, dark: dark))
         }
 
-        // MARK: Flag loading
+        // MARK: - Flag loading
         // (Omitted unchanged flag clipping logic for brevity: loadFlagIfNeeded, clippedFlag, prefetchFlags, loadClippedFlag)
 
         private static let flagPixelsPerMapPoint: CGFloat = 1.0e-4
@@ -700,7 +699,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             mapView.addOverlay(overlay, level: .aboveRoads)
         }*/
 
-        // MARK: Annotations
+        // MARK: - Annotations
         func updateAnnotationVisibility(on mapView: MKMapView) {
             let shouldShow = parent.showIcons //&& distance < 2_000_000
 
@@ -792,7 +791,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             return view*/
         }
 
-        // MARK: Camera
+        // MARK: - Camera
 
         func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) {
             updateCenteredState(for: mapView.region)
@@ -814,7 +813,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             }
         }
 
-        // MARK: Tap handling
+        // MARK: - Tap handling
 
         @objc func handleTap(_ gesture: UITapGestureRecognizer) {
             guard let mapView = gesture.view as? MKMapView else { return }
