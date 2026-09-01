@@ -15,6 +15,7 @@
 		D37396D1CB292BD239CEB8CE /* TopBillWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086B23FDA18FBE1D53B95AD8 /* TopBillWidget.swift */; };
 		D5E91942C1937F891E049668 /* PoliticaWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 96636A2B7D60CEDA95AEBC7E /* PoliticaWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeaderFile, ); }; };
 		E337A5590D5860F297E59422 /* EagleEye/Services/Representatives/CongressService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12D838790D522B322BAB1145 /* EagleEye/Services/Representatives/CongressService.swift */; };
+		AF01C0FFEE01BEEF10240002 /* EagleEye/Services/Representatives/CongressService+WireFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF01C0FFEE01BEEF10240001 /* EagleEye/Services/Representatives/CongressService+WireFormat.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,6 +45,7 @@
 /* Begin PBXFileReference section */
 		086B23FDA18FBE1D53B95AD8 /* TopBillWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBillWidget.swift; sourceTree = "<group>"; };
 		12D838790D522B322BAB1145 /* EagleEye/Services/Representatives/CongressService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Services/Representatives/CongressService.swift; sourceTree = SOURCE_ROOT; };
+		AF01C0FFEE01BEEF10240001 /* EagleEye/Services/Representatives/CongressService+WireFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EagleEye/Services/Representatives/CongressService+WireFormat.swift"; sourceTree = SOURCE_ROOT; };
 		32A5F89DAFF48F5A381EE153 /* EagleEye/Services/Representatives/SenateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Services/Representatives/SenateService.swift; sourceTree = SOURCE_ROOT; };
 		4A1E0F26589124F137552525 /* EagleEyeWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEyeWidgetBundle.swift; sourceTree = "<group>"; };
 		7B9A2E5BBC7EFE52F4AB0CD4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -118,6 +120,7 @@
 			children = (
 				FCE025ADD4CD955F782E96B4 /* EagleEye/Models/Bill.swift */,
 				12D838790D522B322BAB1145 /* EagleEye/Services/Representatives/CongressService.swift */,
+				AF01C0FFEE01BEEF10240001 /* EagleEye/Services/Representatives/CongressService+WireFormat.swift */,
 				32A5F89DAFF48F5A381EE153 /* EagleEye/Services/Representatives/SenateService.swift */,
 				F7D0B29BC7BC65D443ECBD02 /* EagleEye/Models/Representative.swift */,
 			);
@@ -258,6 +261,7 @@
 				D37396D1CB292BD239CEB8CE /* TopBillWidget.swift in Sources */,
 				ADA87801532AE17FF7D6A692 /* EagleEye/Models/Bill.swift in Sources */,
 				E337A5590D5860F297E59422 /* EagleEye/Services/Representatives/CongressService.swift in Sources */,
+				AF01C0FFEE01BEEF10240002 /* EagleEye/Services/Representatives/CongressService+WireFormat.swift in Sources */,
 				2E97C301C54C39D40871233C /* EagleEye/Services/Representatives/SenateService.swift in Sources */,
 				2A7FF58DEAB0A97CEE6BA6CF /* EagleEye/Models/Representative.swift in Sources */,
 			);
