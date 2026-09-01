@@ -1,0 +1,647 @@
+//
+//  DistrictMapSheets.swift
+//  EagleEye
+//
+//  The sheets and floating overlays presented from the "Map" tab: the
+//  district / state / country tap sheets and the ongoing-election banner and
+//  detail sheet. Extracted from DistrictMapView.swift; presentation logic lives
+//  with the map screen, these are the content it shows.
+//
+
+import SwiftUI
+
+/// Renders one `"Name — Value"` entry (the format the city and university
+/// directories produce) with the name and value pushed to opposite edges via a
+/// `Spacer`, matching the demographics and industries rows. Entries without a
+/// value separator render as a plain leading label.
+@ViewBuilder
+private func spacedStatRow(_ entry: String) -> some View {
+    let parts = entry.components(separatedBy: " — ")
+    HStack {
+        Text(parts[0])
+        if parts.count > 1 {
+            Spacer()
+            Text(parts.dropFirst().joined(separator: " — "))
+        }
+    }
+    .font(.subheadline)
+    .foregroundStyle(.secondary)
+    .accessibilityElement(children: .combine)
+}
+
+/// The sheet shown when a district is tapped: its name beside a copy of its
+/// outline, with the district's representative underneath.
+struct DistrictDetailSheet: View {
+    let boundary: MapBoundary
+    let color: Color
+    let representative: Representative?
+    let populationDirectory: DistrictPopulationDirectory
+    let demographicsDirectory: DistrictDemographicsDirectory
+    let industryDirectory: DistrictIndustryDirectory
+    let cityDirectory: DistrictCityDirectory
+    let universityDirectory: DistrictUniversityDirectory
+
+    private var population: Int? {
+        populationDirectory.cachedPopulation(state: boundary.state, district: boundary.district ?? 0)
+    }
+
+    private var demographics: DistrictDemographics? {
+        demographicsDirectory.cachedDemographics(state: boundary.state, district: boundary.district ?? 0)
+    }
+
+    private var topIndustries: [IndustryShare]? {
+        industryDirectory.cachedTopIndustries(state: boundary.state, district: boundary.district ?? 0)
+    }
+
+    private var topCities: [String]? {
+        cityDirectory.cachedTopCities(state: boundary.state, district: boundary.district ?? 0)
+    }
+
+    private var topUniversities: [String]? {
+        universityDirectory.cachedTopUniversities(state: boundary.state, district: boundary.district ?? 0)
+    }
+
+    private static let populationFormatter: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        return formatter
+    }()
+
+    /// The outline's on-screen size: scaled to fill a 100pt box on its longer
+    /// axis while keeping the district's true proportions, then trimmed to the
+    /// outline's actual extent on the shorter axis. Sizing the frame to this (vs.
+    /// a fixed 100×100) leaves no slack, so the outline sits flush in the corner
+    /// and `FloatingCornerLayout`'s wrap zone matches its real height.
+    private var outlineSize: CGSize {
+        let maxDimension: CGFloat = 100
+        let aspect = DistrictOutlineShape.aspectRatio(for: boundary.rings)
+        guard aspect.isFinite, aspect > 0 else {
+            return CGSize(width: maxDimension, height: maxDimension)
+        }
+        return aspect >= 1
+            ? CGSize(width: maxDimension, height: maxDimension / aspect)
+            : CGSize(width: maxDimension * aspect, height: maxDimension)
+    }
+
+    /// A labeled list of the district's headline Census demographics, with any
+    /// figures the API couldn't compute omitted.
+    @ViewBuilder
+    private func demographicsSection(_ demographics: DistrictDemographics) -> some View {
+        let rows: [(label: String, value: String)] = [
+            demographics.medianHouseholdIncome.map {
+                ("Median household income", $0.formatted(.currency(code: "USD").precision(.fractionLength(0))))
+            },
+            demographics.medianAge.map {
+                ("Median age", "\($0.formatted(.number.precision(.fractionLength(1)))) years")
+            },
+            demographics.bachelorsOrHigherShare.map {
+                ("Bachelor's degree or higher", $0.formatted(.percent.precision(.fractionLength(0))))
+            },
+            demographics.povertyShare.map {
+                ("Poverty rate", $0.formatted(.percent.precision(.fractionLength(0))))
+            },
+            demographics.unemploymentShare.map {
+                ("Unemployment rate", $0.formatted(.percent.precision(.fractionLength(0))))
+            },
+        ].compactMap { $0 }
+
+        // Header and rows are wrapped in a tightly-spaced VStack so the section
+        // reads as one group, with the surrounding stack providing the wider gap
+        // that separates it from neighboring sections.
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Demographics")
+                    .font(.subheadline.bold())
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(rows, id: \.label) { row in
+                    HStack {
+                        Text(row.label)
+                        Spacer()
+                        Text(row.value)
+                    }
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        }
+    }
+
+    @State private var titleIsMultiLine = false
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    FloatingCornerLayout(spacing: 16, floatSpacing: 16) {
+
+                        DistrictOutlineShape(rings: boundary.rings) // First subview is the floater, pinned to the top-right corner
+                            .fill(color.opacity(0.3))
+                            .overlay(DistrictOutlineShape(rings: boundary.rings).stroke(color, lineWidth: 1.5))
+                            .frame(width: outlineSize.width, height: outlineSize.height)
+                            .accessibilityHidden(true)
+
+                        Group {
+                            if titleIsMultiLine {
+                                Text(boundary.displayName)
+                            } else {
+                                Text(splitAfterFirstWord(boundary.displayName))
+                            }
+                        }
+                        .font(.title2.bold())
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .accessibilityAddTraits(.isHeader)
+                        .background {
+                            // Measurement logic moved to the background. Backgrounds don't participate in the layout sequence, completely nullifying the unwanted 16 spacing.
+                            ViewThatFits(in: .horizontal) {
+                                Text(boundary.displayName) // Option A: Fits completely on one line
+                                    .font(.title2.bold())
+                                    .lineLimit(1)
+                                    .onAppear { titleIsMultiLine = false }
+
+                                Color.clear // Option B: Text wraps, fallback triggered
+                                    .onAppear { titleIsMultiLine = true }
+                            }
+                            .hidden() // Hides it visually, but still evaluates the sizing
+                        }
+
+                        Divider()
+
+                        /*if let population {
+                         Text("Population: \(Self.populationFormatter.string(from: NSNumber(value: population)) ?? "\(population)")")
+                         .font(.subheadline)
+                         .foregroundStyle(.secondary)
+                         }*/
+
+                        // Cities Section: nil while the fetch is in flight (show
+                        // the spinner); non-nil but empty once loaded means the
+                        // district has no data for this field (show nothing).
+                        if let topCities {
+                            if !topCities.isEmpty {
+                                Text("Top Cities")
+                                    .font(.subheadline.bold())
+                                    .accessibilityAddTraits(.isHeader)
+                                ForEach(topCities, id: \.self) { city in
+                                    spacedStatRow(city)
+                                        .flowGap(4)
+                                }
+                            }
+                        } else {
+                            ProgressView("Loading cities...")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .padding(.vertical, 8)
+                        }
+
+                        // Demographics Section
+                        if let demographics {
+                            demographicsSection(demographics)
+                        } else {
+                            ProgressView("Loading demographics...")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .padding(.vertical, 8)
+                        }
+
+                        // Industries Section
+                        if let topIndustries {
+                            if !topIndustries.isEmpty {
+                                Text("Top Industries")
+                                    .font(.subheadline.bold())
+                                    .accessibilityAddTraits(.isHeader)
+                                ForEach(topIndustries, id: \.name) { industry in
+                                    HStack {
+                                        Text(industry.name)
+                                        Spacer()
+                                        Text(industry.share, format: .percent.precision(.fractionLength(0)))
+                                    }
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .flowGap(4)
+                                    .accessibilityElement(children: .combine)
+                                }
+                            }
+                        } else {
+                            ProgressView("Loading industries...")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .padding(.vertical, 8)
+                        }
+
+                        // Universities Section
+                        if let topUniversities {
+                            if !topUniversities.isEmpty {
+                                Text("Top Universities")
+                                    .font(.subheadline.bold())
+                                    .accessibilityAddTraits(.isHeader)
+                                ForEach(topUniversities, id: \.self) { university in
+                                    spacedStatRow(university)
+                                        .flowGap(4)
+                                }
+                            }
+                        } else {
+                            ProgressView("Loading universities...")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .padding(.vertical, 8)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .animation(.default, value: topCities)
+                    .animation(.default, value: demographics)
+                    .animation(.default, value: topIndustries)
+                    .animation(.default, value: topUniversities)
+                    .task {
+                        await withTaskGroup(of: Void.self) { group in
+                            group.addTask {
+                                await populationDirectory.loadIfNeeded(state: boundary.state, district: boundary.district ?? 0)
+                            }
+
+                            group.addTask {
+                                await demographicsDirectory.loadIfNeeded(state: boundary.state, district: boundary.district ?? 0)
+                            }
+
+                            group.addTask {
+                                await industryDirectory.loadIfNeeded(state: boundary.state, district: boundary.district ?? 0)
+                            }
+
+                            group.addTask {
+                                await cityDirectory.loadIfNeeded(boundary: boundary)
+                            }
+
+                            group.addTask {
+                                await universityDirectory.loadIfNeeded(boundary: boundary)
+                            }
+                        }
+                    }
+
+                    Divider()
+
+                    if let representative {
+                        NavigationLink(value: representative) {
+                            RepresentativeRow(representative: representative)
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        Text("No representative currently on file for this district.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.horizontal, 28)
+                .padding(.top, 24)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .navigationDestination(for: Representative.self) { rep in
+                RepresentativeDetailView(representative: rep)
+            }
+        }
+    }
+
+    func splitAfterFirstWord(_ text: String) -> String {
+        // Find the first space in the string
+        if let firstSpaceIndex = text.firstIndex(of: " ") {
+            var modifiedText = text
+            // Replace the space at that position with a newline character
+            modifiedText.replaceSubrange(firstSpaceIndex...firstSpaceIndex, with: "\n")
+            return modifiedText
+        }
+        // Return original text if it is only one word long
+        return text
+    }
+
+}
+
+/// The sheet shown when a state is tapped at state-level zoom: its name beside a
+/// copy of its outline filled with its flag.
+struct StateDetailSheet: View {
+    let boundary: MapBoundary
+    let senators: [Representative]
+    let representatives: [Representative]
+    let populationDirectory: StatePopulationDirectory
+    let industryDirectory: StateIndustryDirectory
+    let cityDirectory: StateCityDirectory
+    let universityDirectory: StateUniversityDirectory
+
+    private var governor: Governor? {
+        GovernorDirectory.governor(forState: boundary.state)
+    }
+
+    private var population: Int? {
+        populationDirectory.cachedPopulation(state: boundary.state)
+    }
+
+    private var topIndustries: [String]? {
+        industryDirectory.cachedTopIndustries(state: boundary.state)
+    }
+
+    private var topCities: [String]? {
+        cityDirectory.cachedTopCities(state: boundary.state)
+    }
+
+    private var topUniversities: [String]? {
+        universityDirectory.cachedTopUniversities(state: boundary.state)
+    }
+
+    private static let populationFormatter: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        return formatter
+    }()
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(alignment: .top, spacing: 16) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(MapBoundary.stateName(for: boundary.state))
+                                .font(.title2.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            if let population {
+                                Text("Population: \(Self.populationFormatter.string(from: NSNumber(value: population)) ?? "\(population)")")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                        StateFlagImage(state: boundary.state)
+                            .frame(width: 90, height: 90)
+                            .clipShape(DistrictOutlineShape(rings: boundary.rings))
+                            .overlay(
+                                DistrictOutlineShape(rings: boundary.rings)
+                                    .stroke(.primary.opacity(0.85), lineWidth: 1.5)
+                            )
+                            .accessibilityHidden(true)
+                    }
+                    .task {
+                        await populationDirectory.loadIfNeeded(state: boundary.state)
+                        await industryDirectory.loadIfNeeded(state: boundary.state)
+                        await cityDirectory.loadIfNeeded(state: boundary.state)
+                        await universityDirectory.loadIfNeeded(state: boundary.state)
+                    }
+
+                    if let topIndustries, !topIndustries.isEmpty {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Top Industries")
+                                .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            ForEach(topIndustries, id: \.self) { industry in
+                                Text(industry)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+
+                    if let topCities, !topCities.isEmpty {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Top Cities")
+                                .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            ForEach(topCities, id: \.self) { city in
+                                spacedStatRow(city)
+                            }
+                        }
+                    }
+
+                    if let topUniversities, !topUniversities.isEmpty {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Top Universities")
+                                .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            ForEach(topUniversities, id: \.self) { university in
+                                spacedStatRow(university)
+                            }
+                        }
+                    }
+
+                    if let governor {
+                        Divider()
+
+                        NavigationLink(value: governor) {
+                            GovernorRow(governor: governor)
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    if !senators.isEmpty {
+                        Divider()
+
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(senators.indices, id: \.self) { index in
+                                NavigationLink(value: senators[index]) {
+                                    RepresentativeRow(representative: senators[index])
+                                }
+                                .buttonStyle(.plain)
+
+                                if index < senators.count - 1 {
+                                    Divider()
+                                }
+                            }
+                        }
+                    }
+
+                    if !representatives.isEmpty {
+                        Divider()
+
+                        Text("House Delegation")
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.secondary)
+                            .accessibilityAddTraits(.isHeader)
+
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(representatives.indices, id: \.self) { index in
+                                NavigationLink(value: representatives[index]) {
+                                    RepresentativeRow(representative: representatives[index])
+                                }
+                                .buttonStyle(.plain)
+
+                                if index < representatives.count - 1 {
+                                    Divider()
+                                }
+                            }
+                        }
+                    }
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+            .navigationDestination(for: Governor.self) { governor in
+                GovernorDetailView(governor: governor)
+            }
+            .navigationDestination(for: Representative.self) { rep in
+                RepresentativeDetailView(representative: rep)
+            }
+        }
+    }
+}
+
+/// Shown when tapping a country's outline on the world map: its flag, name,
+/// curated leader (if any), and a political-process summary broken into the
+/// same four topics for every country — government type, executive,
+/// legislature, judiciary — so the sheet reads consistently no matter which
+/// country was tapped. Falls back to a plain "no profile yet" message for
+/// countries `CountryPoliticalProfileDirectory` hasn't been curated for.
+struct CountryDetailSheet: View {
+    let boundary: CountryBoundary
+    let leader: CountryLeader?
+    let profile: CountryPoliticalProfile?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(alignment: .top, spacing: 16) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(boundary.name)
+                                .font(.title2.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            if let leader {
+                                Text("\(leader.title): \(leader.name)")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                        if let flagEmoji = CountryFlagDirectory.flagEmoji(forCountryID: boundary.id) {
+                            Text(flagEmoji)
+                                .font(.system(size: 56))
+                                .accessibilityHidden(true)
+                        }
+                    }
+
+                    if let profile {
+                        profileSection(title: "Government Type", text: profile.governmentType)
+                        profileSection(title: "Executive Branch", text: profile.executiveBranch)
+                        profileSection(title: "Legislature", text: profile.legislativeBranch)
+                        profileSection(title: "Judiciary", text: profile.judicialBranch)
+                    } else {
+                        Text("No political-process summary is on record for this country yet.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+    }
+
+    private func profileSection(title: String, text: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.subheadline.bold())
+                .accessibilityAddTraits(.isHeader)
+            Text(text)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A floating banner surfaced over the map when `ElectionDirectory` reports
+/// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
+/// Reveals the election's office/date only once Politica+ is unlocked — a
+/// locked viewer sees a generic teaser instead, matching how `PoliticaPlusGate`
+/// hides gated content elsewhere in the app.
+struct ElectionBanner: View {
+    let election: Election
+    let isUnlocked: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: isUnlocked ? "checkmark.seal.fill" : "lock.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    if isUnlocked {
+                        Text(election.office)
+                            .font(.subheadline.bold())
+                            .lineLimit(1)
+                        Text(election.date, style: .date)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("An Election Is Underway")
+                            .font(.subheadline.bold())
+                        Text("Unlock with Politica+")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(.ultraThinMaterial)
+            .clipShape(Capsule())
+            .overlay(Capsule().strokeBorder(.separator.opacity(0.4), lineWidth: 0.5))
+            .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+        }
+        .buttonStyle(.plain)
+        // A Button already forms a single accessibility element and keeps its
+        // button trait; an explicit label (matching `glassToolbar`'s icon
+        // buttons) is all that's needed — `.accessibilityElement(children:)`
+        // here would strip the trait so VoiceOver no longer announces it as
+        // actionable.
+        .accessibilityLabel(
+            isUnlocked
+                ? "\(election.office), \(election.date.formatted(date: .abbreviated, time: .omitted)). View election details."
+                : "An election is underway. Unlock election details with Politica+."
+        )
+    }
+}
+
+/// Sheet showing a curated election's full office/date/summary, presented
+/// when a Politica+ user taps `ElectionBanner`.
+struct ElectionDetailSheet: View {
+    let election: Election
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(election.office)
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text(election.date, style: .date)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("What's on the Ballot")
+                            .font(.subheadline.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text(election.summary)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+    }
+}
