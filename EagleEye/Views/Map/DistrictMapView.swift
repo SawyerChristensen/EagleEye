@@ -143,6 +143,28 @@ struct DistrictMapView: View {
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
+            // Replaces the default opaque nav-bar background (hidden below) with
+            // a glass scrim that is full material at the very top and fades to
+            // fully transparent lower down, so the map shows through underneath
+            // while the "District Map" title stays legible.
+            .overlay(alignment: .top) {
+                Rectangle()
+                    .fill(.ultraThinMaterial)
+                    .mask(
+                        LinearGradient(
+                            stops: [
+                                .init(color: .black, location: 0),
+                                .init(color: .black, location: 0.5),
+                                .init(color: .clear, location: 1)
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                    .frame(height: 96)
+                    .ignoresSafeArea(edges: .top)
+                    .allowsHitTesting(false)
+            }
             // The recenter control lives outside the ignored safe area so it
             // stays clear of the home indicator and nav bar.
             .overlay(alignment: .topTrailing) {
@@ -163,6 +185,7 @@ struct DistrictMapView: View {
             }
             .navigationTitle("District Map")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .task {
                 if !hasSetInitialRegion, let userCoordinate {
                     hasSetInitialRegion = true
