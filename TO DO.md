@@ -1,5 +1,43 @@
 # To Do
 ---
+## Feature Summary (what's actually shipped)
+*A high-level index of completed work, so the detailed per-task notes below don't have to be re-read to see what exists. Each bullet maps to one or more checked items in "Post Launch".*
+
+### Financial disclosure / "beats the market"
+- PTR PDF text is parsed into structured transactions (ticker, asset name, buy/sell/exchange, dates, amount range) via `PTRDocumentParser`/`PTRTransaction`, verified against real House filings.
+- `HistoricalStockPriceService` looks up a ticker's closing price on a date (Yahoo Finance's keyless `/v8/finance/chart/` JSON endpoint) with on-device `HistoricalPriceCache`.
+- `EstimatedPortfolioReturnCalculator` computes a dollar-weighted per-member yearly return from parsed transactions + historical prices.
+- `MarketPerformanceService.performance(for:houseReports:)` falls back to this computed return for members not in the hand-curated Unusual Whales snapshot, cached via `EstimatedPerformanceCache`. (Senate out of scope — no stable per-filing PDF link.)
+
+### Accessibility
+- VoiceOver labels/traits audited and added across the main list surfaces, representative/governor detail screens, all Bills views, the map (annotations, toolbar controls, tap sheets), and the onboarding/location-prompt screens: combined multi-`Text` rows into single stops, hidden decorative icons/chevrons, `.isHeader` traits on titles/section headers, labels for icon-only controls.
+
+### Representatives / bills UX
+- District detail sections render off their cached `Optional` (nil → progress bar, empty → hidden, populated → data).
+- Error/empty states: "No representatives found" with a "type your home ZIP" fallback (shared `ZIPCodeField`); "Error collecting recent bill information" with a retry button.
+
+### Governors
+- "Laws Passed" pulls live from LegiScan (`LegiScanService`). Funder data stays empty (no viable free API post-OpenSecrets shutdown).
+
+### Politica+ (StoreKit 2 IAP) — gated features
+- `PoliticaPlusStore` (non-consumable purchase/restore/entitlement) + `PoliticaPlusPaywallView`/`PoliticaPlusGate`.
+- State legislature: `StateLegislatorService` (LegiScan session people) + roster/detail UI, and a state legislature bill feed (`StateBillsStore` + feed/detail UI). Both gated behind Politica+.
+- Other countries: world country outlines on the map (bundled Natural Earth boundaries), disputed-border rendering (dashed style), each country's flag as a pattern fill, per-country leader annotation pins (curated `CountryLeaderDirectory`), and a `CountryDetailSheet` with a fixed four-topic political-process profile (`CountryPoliticalProfileDirectory`, ~168 countries curated).
+- Elections: `Election` model + curated `ElectionDirectory` (U.S. only for now); `ContentView` defaults to the map tab during an ongoing election; a Politica+-gated `ElectionBanner`/`ElectionDetailSheet` over the map.
+
+### Maintainability / structure
+- Large view files split into slim screens + component/extension files: `RepresentativeDetailView`, `BillDetailView`, `RepresentativesView`.
+- `CongressService.swift` (1526 lines) split into `+WireFormat`, `+Members`, `+Voting`, `+Bills` extensions (all wired into both the app and widget targets).
+- Map code split out of `DistrictMapView.swift` into `DistrictMapSheets`, `DistrictMapLayoutPrimitives`, `MapAnnotationViews`, `MapFlagOverlay`, `DistrictMapRepresentable`; stub files added outlining a future "state flags when zoomed out" layer (not implemented).
+- Uniform file headers / `// MARK: -` organization pass across Models/Services/Views.
+
+### Fixes / polish
+- Local-notification pipeline audited; fixed a delivery bug (pre-authorization enqueue / early return) via `LocalNotifications.swift` (`ensureAuthorized()` / `post(title:body:)`). On-device banner confirmation still needs a human.
+- Representative pin for a concave "U"-shaped district now placed via `MapBoundary.interiorPoint(of:)` so it can't land in an enclosed district that isn't theirs.
+- Onboarding slide-up is replayed as a per-launch `launchCoverView` loading cover (brand gradient + spinner, no feature list/button); brand-new users still get the real onboarding.
+- The map's "District Map" header is a custom fading glass scrim (full material at top → transparent at bottom) instead of the default nav-bar background.
+
+---
 ## Post Launch
 - [x] Modify project ReadME
 - [x] "Beats the market" quantitative metric — parse each PTR PDF into transactions (ticker, buy/sell, amount range, date) + pull historical prices to compute returns vs. a benchmark *(backend job: PDF parsing + a historical price data source; moved here from 0.3)*
@@ -72,7 +110,7 @@
   - [x] UNDO THAT ^ — reverted the "Adapt onboarding overlay to dark mode" change in `ContentView.onboardingView`: the bottom strip/fade are back to hard `Color.white` (from `Color(.systemBackground)`) and the "Get Started" label is back to the fixed dark-blue `Color(red: 17/255, green: 101/255, blue: 172/255)` (dropping the `colorScheme == .dark` branch); also removed the now-unused `@Environment(\.colorScheme)` property. The later per-launch `launchCoverView` work (next line) is untouched. `EagleEye` scheme builds clean (Debug), no compiler warnings.
 - [x] Reuse the onboarding animation every app open to cover while the app loads new information? — `ContentView` now shows a `launchCoverView` on every relaunch past the one-time onboarding: a trimmed-down replay of the onboarding slide-up (same `brandGradient` — extracted from the inline onboarding gradient and now shared — same `CongressIconExtended` image and same fade/slide/scale exit motion, but no feature list or "Get Started" button, plus a white `ProgressView`). `showLaunchCover` is seeded in `init()` from the persisted `hasCompletedOnboarding` flag so brand-new users never see it (they get the real onboarding). It slides away via `dismissLaunchCover()` — called after the stage-1 `refreshBills()` completes, with a 4s `Task.sleep` safety-valve timeout and an `.onAppear` dismiss on the location-prompt branch (no feed to wait on there); the function is idempotent so whichever path fires first wins. Cover is `.accessibilityHidden(true)` since it's a transient decorative splash. `EagleEye` scheme builds clean (Debug), no compiler warnings.
 - [x] Undo the glass header under "District Map" in the map view. If anything, make it a glass gradient that starts at 0 opacity on the bottom and ends at 100 opacity glass material at the top — `DistrictMapView` now hides the default navigation-bar background (`.toolbarBackground(.hidden, for: .navigationBar)`) and draws its own top scrim instead: a `Rectangle().fill(.ultraThinMaterial)` masked by a vertical `LinearGradient` that is full glass material from the top through the mid-point, then fades to fully transparent at the bottom, so the map shows through underneath while the "District Map" title stays legible. The scrim `.ignoresSafeArea(edges: .top)` to cover the status bar, is `.allowsHitTesting(false)`, and is layered beneath the existing glass toolbar / election banner overlays. `EagleEye` scheme builds clean (Debug), no compiler warnings.
-- [ ] Summarize the TO DO so that its easier to reivew which features have actually been added
+- [x] Summarize the TO DO so that its easier to reivew which features have actually been added — added a "Feature Summary (what's actually shipped)" section at the top of this file: a grouped, high-level index (financial disclosure, accessibility, representatives/bills UX, governors, Politica+ gated features, maintainability/structure, fixes/polish) mapping each shipped capability back to the checked "Post Launch" items, so the detailed per-task completion notes don't have to be re-read to see what exists.
 
 ---
 Low priority legal work 
