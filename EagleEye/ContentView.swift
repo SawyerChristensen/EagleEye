@@ -40,7 +40,6 @@ struct ContentView: View {
     @State private var launchCoverDragUp = false
 
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.colorScheme) private var colorScheme
 
     /// Defaults to the map tab when an election is ongoing (see
     /// `ElectionDirectory`) so users land somewhere relevant to what's
@@ -261,14 +260,11 @@ struct ContentView: View {
                 // BOTTOM SECTION (Auto-fills the remaining 20%)
                 ZStack(alignment: .top) {
                     VStack(spacing: -2) {
-                        // Adapts to the color scheme so the strip blends into
-                        // the app's own background (black in dark mode) as the
-                        // onboarding layer slides up to reveal it.
-                        Color(.systemBackground)
+                        Color.white
                             .frame(height: geo.size.height * 0.15)
 
                         LinearGradient(
-                            colors: [Color(.systemBackground), Color(.systemBackground).opacity(0)],
+                            colors: [.white, .white.opacity(0)],
                             startPoint: .top,
                             endPoint: .bottom
                         )
@@ -283,9 +279,7 @@ struct ContentView: View {
                         }
                         .font(.title2)
                         .fontWeight(.bold)
-                        .foregroundColor(colorScheme == .dark
-                            ? Color(red: 0.40, green: 0.66, blue: 1.0)
-                            : Color(red: 17 / 255.0, green: 101 / 255.0, blue: 172 / 255.0))
+                        .foregroundColor(Color(red: 17 / 255.0, green: 101 / 255.0, blue: 172 / 255.0))
                     }
                     //.padding(.top, 5)
                     .opacity(hideOnboardingText ? 0 : 1)
