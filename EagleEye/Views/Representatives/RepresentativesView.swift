@@ -24,6 +24,8 @@ struct RepresentativesView: View {
     /// state) is known.
     var politicaPlusStore: PoliticaPlusStore
 
+    @State private var isSettingsPresented = false
+
     private var senators: [Representative] {
         representatives.filter { $0.office == .senator }
     }
@@ -214,6 +216,19 @@ struct RepresentativesView: View {
             }
             .navigationTitle("Your Representatives")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        isSettingsPresented = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel("Settings")
+                }
+            }
+            .sheet(isPresented: $isSettingsPresented) {
+                SettingsView(politicaPlusStore: politicaPlusStore)
+            }
             .navigationDestination(for: Representative.self) { rep in
                 RepresentativeDetailView(representative: rep)
             }
