@@ -249,6 +249,78 @@ struct UKBillsRow: View {
     }
 }
 
+/// The unlocked "Canada" row, styled to match `UKMembersRow` even though it
+/// links to the House of Commons roster.
+struct CanadaMembersRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "building.columns.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Parliament of Canada")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Members of the House of Commons")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Parliament of Canada, Members of the House of Commons")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "Canada Bills" row, styled to match `UKBillsRow` even though it
+/// links to a national bill feed rather than the UK's.
+struct CanadaBillsRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Parliament of Canada Bills")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Bills moving through Parliament")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Parliament of Canada Bills, Bills moving through Parliament")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The secondary "Senator, Democrat" / "Governor of California, Democrat"
 /// line under a name in `RepresentativeRow` and `GovernorRow`. Stays on one
 /// line; if it doesn't fit, the last ~14pt fades into transparency toward

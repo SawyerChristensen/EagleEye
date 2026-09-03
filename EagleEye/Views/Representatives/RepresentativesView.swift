@@ -145,6 +145,36 @@ struct RepresentativesView: View {
                                     }
                                     .buttonStyle(.plain)
                                 }
+
+                                RowDivider()
+                                    .padding(.top, 4)
+                                    .padding(.bottom, 12)
+
+                                SectionSubheader(title: "Canada")
+
+                                PoliticaPlusGate(
+                                    store: politicaPlusStore,
+                                    title: "Parliament of Canada",
+                                    systemImage: "building.columns.fill"
+                                ) {
+                                    NavigationLink(value: CanadaMembersDestination()) {
+                                        CanadaMembersRow()
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+
+                                RowDivider()
+
+                                PoliticaPlusGate(
+                                    store: politicaPlusStore,
+                                    title: "Parliament of Canada Bills",
+                                    systemImage: "doc.text.fill"
+                                ) {
+                                    NavigationLink(value: CanadaBillsDestination()) {
+                                        CanadaBillsRow()
+                                    }
+                                    .buttonStyle(.plain)
+                                }
                             }
                             .padding(.horizontal, 20)
                             .padding(.vertical, 12)
@@ -174,6 +204,12 @@ struct RepresentativesView: View {
             }
             .navigationDestination(for: UKBillsDestination.self) { _ in
                 UKBillsFeedView()
+            }
+            .navigationDestination(for: CanadaMembersDestination.self) { _ in
+                CanadaMembersView()
+            }
+            .navigationDestination(for: CanadaBillsDestination.self) { _ in
+                CanadaBillsFeedView()
             }
         }
     }
