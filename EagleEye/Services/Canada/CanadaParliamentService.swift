@@ -195,6 +195,63 @@ struct CanadaParliamentService {
     }
 }
 
+// MARK: - Testable decoding
+//
+// Pure `Data` -> mapped-model seams over the file-private wire-format DTOs and
+// XML parsers, mirroring `UKParliamentService`'s equivalents (and, further back,
+// `HistoricalStockPriceService.parseChartJSON`): the DTOs / `XMLParser`
+// delegates stay file-private, but the decode + mapping path each endpoint runs
+// is reachable from `CanadaParliamentServiceTests` without a live network
+// fixture. Malformed input yields an empty array / `nil` rather than throwing,
+// so one bad page can't crash a caller.
+
+extension CanadaParliamentService {
+    /// Decodes a LEGISinfo `bills/json` array into feed rows (unsorted).
+    static func decodeBills(_ data: Data) -> [CanadaBill] {
+        guard let dtos = try? JSONDecoder().decode([CanadaBillDTO].self, from: data) else { return [] }
+        return dtos.compactMap { CanadaBill(dto: $0) }
+    }
+
+    /// Decodes a single LEGISinfo `bill/.../json` record (still a one-element
+    /// array on the wire), including its legislative summary.
+    static func decodeBillDetail(_ data: Data) -> CanadaBill? {
+        guard let dtos = try? JSONDecoder().decode([CanadaBillDTO].self, from: data),
+              let dto = dtos.first else { return nil }
+        return CanadaBill(dto: dto)
+    }
+
+    /// Decodes the ourcommons.ca `members/.../xml` roster export into members.
+    static func decodeMembers(_ data: Data) -> [CanadaMember] {
+        CanadaMemberParser.parse(data)
+    }
+
+    /// Decodes the ourcommons.ca `votes/xml` division-list export into
+    /// tally-only divisions, mapping each list row exactly as `recentVotes`
+    /// does (minus its sort + limit).
+    static func decodeVotes(_ data: Data) -> [CanadaVote] {
+        CanadaVoteListParser.parse(data).map { summary in
+            CanadaVote(
+                number: summary.number,
+                parliamentNumber: summary.parliamentNumber,
+                sessionNumber: summary.sessionNumber,
+                subject: summary.subject,
+                result: summary.result,
+                date: summary.date,
+                yeas: summary.yeas,
+                nays: summary.nays,
+                paired: summary.paired,
+                relatedBillNumber: summary.relatedBillNumber
+            )
+        }
+    }
+
+    /// Decodes the ourcommons.ca per-division `votes/.../xml` export into the
+    /// member-by-member Yea/Nay/Paired breakdown.
+    static func decodeVoteDetail(_ data: Data) -> [CanadaMemberVote] {
+        CanadaVoteDetailParser.parse(data)
+    }
+}
+
 // MARK: - Date parsing
 
 /// LEGISinfo and the ourcommons.ca exports return timezone-less timestamps in
