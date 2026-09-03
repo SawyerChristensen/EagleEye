@@ -43,12 +43,15 @@ struct PoliticaPlusPaywallView: View {
                         .font(.title.weight(.semibold))
                         .accessibilityAddTraits(.isHeader)
 
-                    Text("Unlock state legislature representatives and bills, world leaders and legislatures, and live election coverage.")
+                    Text("One purchase unlocks:")
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
                 .padding(.horizontal)
+
+                benefitList
+                    .padding(.horizontal, 32)
 
                 Spacer()
 
@@ -108,6 +111,43 @@ struct PoliticaPlusPaywallView: View {
             }
         }
         .task { await store.loadProduct() }
+    }
+
+    /// The gated surfaces, one scannable row each, in place of a single
+    /// run-on value-proposition sentence.
+    private var benefitList: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            benefitRow(
+                systemImage: "building.columns",
+                text: "State legislature representatives and bill feeds"
+            )
+            benefitRow(
+                systemImage: "globe",
+                text: "World map: national leaders, legislatures, disputed borders, and country political-process profiles"
+            )
+            benefitRow(
+                systemImage: "flag",
+                text: "International legislatures — UK, Canada, Ireland, and Australia members and bills"
+            )
+            benefitRow(
+                systemImage: "checkmark.seal",
+                text: "Live election coverage while voting is underway"
+            )
+        }
+    }
+
+    private func benefitRow(systemImage: String, text: LocalizedStringKey) -> some View {
+        Label {
+            Text(text)
+                .font(.subheadline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        } icon: {
+            Image(systemName: systemImage)
+                .font(.title3)
+                .foregroundStyle(.tint)
+                .frame(width: 28)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private var purchaseButtonTitle: String {
