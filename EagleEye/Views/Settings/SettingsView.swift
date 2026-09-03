@@ -127,10 +127,15 @@ struct SettingsView: View {
 
     /// One third-party data provider the app pulls from, with the exact
     /// attribution / disclaimer text that provider's published terms require.
+    /// `name` / `attribution` are `LocalizedStringResource` (not `String`) so the
+    /// static array's literals reach the String Catalog — `Text(String)` renders
+    /// verbatim and never localizes. The catalog comments flag which providers
+    /// mandate their wording verbatim (Census Bureau, Open Parliament Licence,
+    /// OGL, CC BY) so translators leave those strings in English.
     private struct DataSource: Identifiable {
         let id = UUID()
-        let name: String
-        let attribution: String
+        let name: LocalizedStringResource
+        let attribution: LocalizedStringResource
         let url: URL?
     }
 
@@ -140,63 +145,135 @@ struct SettingsView: View {
     /// provider's licence / terms of use.
     private static let dataSources: [DataSource] = [
         DataSource(
-            name: "Congress.gov / Library of Congress",
-            attribution: "U.S. federal bill, member, and roll-call vote data from the Congress.gov API, a service of the Library of Congress. Congress.gov data is a work of the U.S. Government and is in the public domain.",
+            name: LocalizedStringResource(
+                "Congress.gov / Library of Congress",
+                comment: "Data Sources & Attributions row: provider name."
+            ),
+            attribution: LocalizedStringResource(
+                "U.S. federal bill, member, and roll-call vote data from the Congress.gov API, a service of the Library of Congress. Congress.gov data is a work of the U.S. Government and is in the public domain.",
+                comment: "Data Sources & Attributions row: attribution text for Congress.gov / Library of Congress."
+            ),
             url: URL(string: "https://www.congress.gov/help/using-data-offsite")
         ),
         DataSource(
-            name: "LegiScan",
-            attribution: "State legislature roster and bill data provided by LegiScan (legiscan.com) under the LegiScan Public Data License. LegiScan is not affiliated with, and does not endorse, this application.",
+            name: LocalizedStringResource(
+                "LegiScan",
+                comment: "Data Sources & Attributions row: provider name (proper noun — leave as-is)."
+            ),
+            attribution: LocalizedStringResource(
+                "State legislature roster and bill data provided by LegiScan (legiscan.com) under the LegiScan Public Data License. LegiScan is not affiliated with, and does not endorse, this application.",
+                comment: "Data Sources & Attributions row: attribution text for LegiScan."
+            ),
             url: URL(string: "https://legiscan.com/fair-use")
         ),
         DataSource(
-            name: "Federal Election Commission (OpenFEC)",
-            attribution: "Campaign finance data from the OpenFEC API, provided by the U.S. Federal Election Commission. FEC data is in the public domain; the FEC does not endorse or certify this application.",
+            name: LocalizedStringResource(
+                "Federal Election Commission (OpenFEC)",
+                comment: "Data Sources & Attributions row: provider name."
+            ),
+            attribution: LocalizedStringResource(
+                "Campaign finance data from the OpenFEC API, provided by the U.S. Federal Election Commission. FEC data is in the public domain; the FEC does not endorse or certify this application.",
+                comment: "Data Sources & Attributions row: attribution text for the Federal Election Commission (OpenFEC)."
+            ),
             url: URL(string: "https://api.open.fec.gov/developers/")
         ),
         DataSource(
-            name: "U.S. Census Bureau",
-            attribution: "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.",
+            name: LocalizedStringResource(
+                "U.S. Census Bureau",
+                comment: "Data Sources & Attributions row: provider name."
+            ),
+            attribution: LocalizedStringResource(
+                "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.",
+                comment: "Data Sources & Attributions row: attribution text for the U.S. Census Bureau. MANDATED VERBATIM by the Census Bureau's API terms of service — do not translate or reword."
+            ),
             url: URL(string: "https://www.census.gov/data/developers/about/terms-of-service.html")
         ),
         DataSource(
-            name: "Yahoo Finance",
-            attribution: "Historical stock closing prices sourced from Yahoo Finance. \u{201C}Yahoo\u{201D} and \u{201C}Yahoo Finance\u{201D} are trademarks of Yahoo Inc.; this application is not affiliated with or endorsed by Yahoo.",
+            name: LocalizedStringResource(
+                "Yahoo Finance",
+                comment: "Data Sources & Attributions row: provider name (proper noun — leave as-is)."
+            ),
+            attribution: LocalizedStringResource(
+                "Historical stock closing prices sourced from Yahoo Finance. \u{201C}Yahoo\u{201D} and \u{201C}Yahoo Finance\u{201D} are trademarks of Yahoo Inc.; this application is not affiliated with or endorsed by Yahoo.",
+                comment: "Data Sources & Attributions row: attribution text for Yahoo Finance."
+            ),
             url: URL(string: "https://finance.yahoo.com")
         ),
         DataSource(
-            name: "Natural Earth",
-            attribution: "World country outlines and disputed-boundary lines from Natural Earth (naturalearthdata.com), a free, public-domain map dataset.",
+            name: LocalizedStringResource(
+                "Natural Earth",
+                comment: "Data Sources & Attributions row: provider name (proper noun — leave as-is)."
+            ),
+            attribution: LocalizedStringResource(
+                "World country outlines and disputed-boundary lines from Natural Earth (naturalearthdata.com), a free, public-domain map dataset.",
+                comment: "Data Sources & Attributions row: attribution text for Natural Earth."
+            ),
             url: URL(string: "https://www.naturalearthdata.com/about/terms-of-use/")
         ),
         DataSource(
-            name: "UK Parliament",
-            attribution: "Contains Parliamentary information licensed under the Open Parliament Licence v3.0.",
+            name: LocalizedStringResource(
+                "UK Parliament",
+                comment: "Data Sources & Attributions row: provider name."
+            ),
+            attribution: LocalizedStringResource(
+                "Contains Parliamentary information licensed under the Open Parliament Licence v3.0.",
+                comment: "Data Sources & Attributions row: attribution text for UK Parliament. MANDATED VERBATIM by the Open Parliament Licence v3.0 — do not translate or reword."
+            ),
             url: URL(string: "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/")
         ),
         DataSource(
-            name: "Office for National Statistics",
-            attribution: "Westminster parliamentary constituency boundaries contain National Statistics data \u{00A9} Crown copyright and database right 2024 and Ordnance Survey data \u{00A9} Crown copyright and database right 2024, licensed under the Open Government Licence v3.0.",
+            name: LocalizedStringResource(
+                "Office for National Statistics",
+                comment: "Data Sources & Attributions row: provider name."
+            ),
+            attribution: LocalizedStringResource(
+                "Westminster parliamentary constituency boundaries contain National Statistics data \u{00A9} Crown copyright and database right 2024 and Ordnance Survey data \u{00A9} Crown copyright and database right 2024, licensed under the Open Government Licence v3.0.",
+                comment: "Data Sources & Attributions row: attribution text for the Office for National Statistics. MANDATED VERBATIM by the Open Government Licence v3.0 — do not translate or reword."
+            ),
             url: URL(string: "https://www.ons.gov.uk/methodology/geography/licences")
         ),
         DataSource(
-            name: "Parliament of Canada",
-            attribution: "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence \u{2013} Canada.",
+            name: LocalizedStringResource(
+                "Parliament of Canada",
+                comment: "Data Sources & Attributions row: provider name."
+            ),
+            attribution: LocalizedStringResource(
+                "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence \u{2013} Canada.",
+                comment: "Data Sources & Attributions row: attribution text for the Parliament of Canada. The 'Open Government Licence – Canada' clause is mandated verbatim — do not reword it."
+            ),
             url: URL(string: "https://open.canada.ca/en/open-government-licence-canada")
         ),
         DataSource(
-            name: "Elections Canada",
-            attribution: "Federal electoral district (riding) boundaries \u{00A9} Elections Canada, used under the Elections Canada Open Data terms of use. Elections Canada does not endorse this application.",
+            name: LocalizedStringResource(
+                "Elections Canada",
+                comment: "Data Sources & Attributions row: provider name."
+            ),
+            attribution: LocalizedStringResource(
+                "Federal electoral district (riding) boundaries \u{00A9} Elections Canada, used under the Elections Canada Open Data terms of use. Elections Canada does not endorse this application.",
+                comment: "Data Sources & Attributions row: attribution text for Elections Canada."
+            ),
             url: URL(string: "https://www.elections.ca/content.aspx?section=abo&dir=terms&document=index&lang=e")
         ),
         DataSource(
-            name: "Houses of the Oireachtas",
-            attribution: "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            name: LocalizedStringResource(
+                "Houses of the Oireachtas",
+                comment: "Data Sources & Attributions row: provider name."
+            ),
+            attribution: LocalizedStringResource(
+                "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+                comment: "Data Sources & Attributions row: attribution text for the Houses of the Oireachtas. The 'Creative Commons Attribution 4.0 International (CC BY 4.0)' clause is mandated verbatim — do not reword it."
+            ),
             url: URL(string: "https://api.oireachtas.ie")
         ),
         DataSource(
-            name: "Tailte \u{00C9}ireann",
-            attribution: "D\u{00E1}il constituency boundaries \u{00A9} Tailte \u{00C9}ireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            name: LocalizedStringResource(
+                "Tailte \u{00C9}ireann",
+                comment: "Data Sources & Attributions row: provider name (proper noun — leave as-is)."
+            ),
+            attribution: LocalizedStringResource(
+                "D\u{00E1}il constituency boundaries \u{00A9} Tailte \u{00C9}ireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+                comment: "Data Sources & Attributions row: attribution text for Tailte \u{00C9}ireann. The 'Creative Commons Attribution 4.0 International (CC BY 4.0)' clause is mandated verbatim — do not reword it."
+            ),
             url: URL(string: "https://data.gov.ie")
         )
     ]
