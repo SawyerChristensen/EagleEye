@@ -2,7 +2,16 @@
 
 *Working doc for the "Collapse the three near-identical international members/bills
 store + view sets into shared generic components" task in `TO DO.md`.*
-*Written 2026-09-02. This slice is analysis + plan only — no code change yet.*
+*Written 2026-09-02 as analysis + plan. **Status (updated 2026-09-03): fully
+implemented.** All five slices below landed — `LegislatureListStore<Item>`
+(`Services/Common/`) replaced the six `*MembersStore`/`*BillsStore` copies,
+`LegislatureBillsFeedView` + `LegislatureBillsFeedConfig` + `LegislatureBillBadge`
+(`Views/Bills/`) and `LegislatureMembersView` + `LegislatureMembersConfig`
+(`Views/Representatives/`) replaced the feed/roster bodies, and each
+`UK/Canada/Ireland` `*MembersView`/`*BillsFeedView` is now a per-country config
+literal + wrapper. The `partyColor`/`initials` extensions stayed on the member
+views (still used by the `*MemberDetailView`s). `xcodebuild test -scheme EagleEye`
+is green.*
 
 The three international legislatures (UK, Canada, Ireland) each ship a parallel
 set of four files that were written by copying the previous country's version and
