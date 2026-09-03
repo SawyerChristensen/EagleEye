@@ -27,6 +27,11 @@
 import Foundation
 
 enum CountryPoliticalProfileDirectory {
+    /// When this directory's contents were last audited end-to-end.
+    /// Surfaced in `CountryDetailSheet` so users know the political-process
+    /// summaries are a periodically hand-refreshed snapshot, not a live feed.
+    static let curatedAsOf = Calendar.current.date(from: DateComponents(year: 2026, month: 8)) ?? .distantPast
+
     /// Political-process summary, keyed by `CountryBoundary.id` (ISO
     /// 3166-1 alpha-3).
     static let profilesByCountryID: [String: CountryPoliticalProfile] = [

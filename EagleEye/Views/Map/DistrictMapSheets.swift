@@ -494,6 +494,12 @@ struct CountryDetailSheet: View {
     let leader: CountryLeader?
     let profile: CountryPoliticalProfile?
 
+    /// The earlier of the two curated directories' last-audited dates, so the
+    /// footnote reflects whichever snapshot is staler.
+    private var curatedSnapshotAsOf: Date {
+        min(CountryLeaderDirectory.curatedAsOf, CountryPoliticalProfileDirectory.curatedAsOf)
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -530,6 +536,16 @@ struct CountryDetailSheet: View {
                     } else {
                         Text("No political-process summary is on record for this country yet.")
                             .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    if leader != nil || profile != nil {
+                        Text(String(
+                            localized: "countryDetail.curatedSnapshotFootnote",
+                            defaultValue: "Leadership and political-process details are a curated snapshot, current as of \(curatedSnapshotAsOf.formatted(.dateTime.month(.wide).year())).",
+                            comment: "Country detail sheet footnote noting the leader and political-process data is a periodically hand-refreshed snapshot rather than a live feed, with the month and year it was last audited, e.g. “… current as of August 2026.”."
+                        ))
+                            .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
                 }
