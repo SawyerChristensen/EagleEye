@@ -192,6 +192,20 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         private var irelandConstituencyOverlayList: [MKMultiPolygon] = []
         private var worldOverlaysVisible = false
 
+        /// Bumped whenever the desired world-overlay visibility flips, or an
+        /// overlay rebuild invalidates the held lists. An in-flight incremental
+        /// attach/detach (see `stepWorldOverlays`) compares this against its
+        /// captured value and stops as soon as a newer toggle supersedes it, so
+        /// panning quickly back and forth across `worldOutlineZoomThreshold`
+        /// can't strand half the overlays on the map.
+        private var worldOverlayGeneration = 0
+
+        /// How many overlays each runloop tick attaches/detaches. Crossing the
+        /// threshold touches ~1,200 overlays; adding or removing them in one
+        /// synchronous main-thread pass mid-gesture drops frames, so the work is
+        /// spread over several ticks instead.
+        private static let worldOverlayChunkSize = 120
+
         /// One pin per country with a curated leader on record, built by the
         /// last `rebuildAnnotations` and held here (rather than added to the
         /// map immediately) so they can be added/removed together with the
@@ -230,6 +244,9 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             canadaRidingOverlayList.removeAll()
             irelandConstituencyOverlayList.removeAll()
             worldOverlaysVisible = false
+            // Cancel any incremental world-overlay attach/detach still in
+            // flight — it captured the lists we just cleared.
+            worldOverlayGeneration &+= 1
 
             // The polygons themselves were already built off the main thread when
             // the boundaries loaded (see `MapBoundary.fillPolygons`). Here we only
@@ -305,20 +322,58 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             let shouldShow = mapView.region.span.latitudeDelta > DistrictMapView.worldOutlineZoomThreshold
             guard shouldShow != worldOverlaysVisible else { return }
             worldOverlaysVisible = shouldShow
-            if shouldShow {
-                mapView.addOverlays(countryOverlayList, level: .aboveLabels)
-                mapView.addOverlays(ukConstituencyOverlayList, level: .aboveLabels)
-                mapView.addOverlays(canadaRidingOverlayList, level: .aboveLabels)
-                mapView.addOverlays(irelandConstituencyOverlayList, level: .aboveLabels)
-                mapView.addOverlays(disputedBorderOverlayList, level: .aboveLabels)
-                mapView.addAnnotations(leaderAnnotationList)
+            worldOverlayGeneration &+= 1
+
+            // Ordered outermost-first so that, added in sequence, each layer
+            // draws over the previous one: country outlines, then the
+            // constituency/riding subdivisions, then the dashed disputed-border
+            // lines on top.
+            var pending: [MKOverlay] = []
+            pending.reserveCapacity(
+                countryOverlayList.count + ukConstituencyOverlayList.count
+                    + canadaRidingOverlayList.count + irelandConstituencyOverlayList.count
+                    + disputedBorderOverlayList.count
+            )
+            pending.append(contentsOf: countryOverlayList as [MKOverlay])
+            pending.append(contentsOf: ukConstituencyOverlayList as [MKOverlay])
+            pending.append(contentsOf: canadaRidingOverlayList as [MKOverlay])
+            pending.append(contentsOf: irelandConstituencyOverlayList as [MKOverlay])
+            pending.append(contentsOf: disputedBorderOverlayList as [MKOverlay])
+
+            stepWorldOverlays(pending, from: 0, adding: shouldShow,
+                              generation: worldOverlayGeneration, on: mapView)
+        }
+
+        /// Attaches (when `adding`) or detaches the world overlays
+        /// `worldOverlayChunkSize` at a time, one chunk per runloop tick, then
+        /// toggles the leader pins once the last chunk is done — so crossing
+        /// `worldOutlineZoomThreshold` mid-gesture no longer stalls on one
+        /// ~1,200-overlay `addOverlays`/`removeOverlays` call. Stops early if
+        /// `worldOverlayGeneration` has moved on (the camera re-crossed the
+        /// threshold, or the overlays were rebuilt); `removeOverlays` on an
+        /// overlay a superseded partial add never attached is a harmless no-op.
+        private func stepWorldOverlays(_ overlays: [MKOverlay], from index: Int,
+                                       adding: Bool, generation: Int, on mapView: MKMapView) {
+            guard generation == worldOverlayGeneration else { return }
+            guard index < overlays.count else {
+                if adding {
+                    mapView.addAnnotations(leaderAnnotationList)
+                } else {
+                    mapView.removeAnnotations(leaderAnnotationList)
+                }
+                return
+            }
+            let end = min(index + Self.worldOverlayChunkSize, overlays.count)
+            let chunk = Array(overlays[index..<end])
+            if adding {
+                mapView.addOverlays(chunk, level: .aboveLabels)
             } else {
-                mapView.removeOverlays(countryOverlayList)
-                mapView.removeOverlays(ukConstituencyOverlayList)
-                mapView.removeOverlays(canadaRidingOverlayList)
-                mapView.removeOverlays(irelandConstituencyOverlayList)
-                mapView.removeOverlays(disputedBorderOverlayList)
-                mapView.removeAnnotations(leaderAnnotationList)
+                mapView.removeOverlays(chunk)
+            }
+            DispatchQueue.main.async { [weak self, weak mapView] in
+                guard let self, let mapView else { return }
+                self.stepWorldOverlays(overlays, from: end, adding: adding,
+                                       generation: generation, on: mapView)
             }
         }
 
