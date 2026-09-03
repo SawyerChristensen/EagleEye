@@ -239,8 +239,10 @@ extension CongressService {
     }
 
     /// Maps the House clerk's recorded vote ("Yea"/"Aye", "Nay"/"No", "Present",
-    /// "Not Voting") onto the app's simpler position model.
-    private static func position(fromCast cast: String?) -> VotePosition {
+    /// "Not Voting") onto the app's simpler position model. Internal (not
+    /// `private`) so the `decodeRollCallVote` test seam in `+WireFormat` can
+    /// exercise the same mapping.
+    static func position(fromCast cast: String?) -> VotePosition {
         switch cast?.lowercased() {
         case "yea", "aye", "yes": .yea
         case "nay", "no": .nay
@@ -250,8 +252,10 @@ extension CongressService {
     }
 
     /// Maps the single-letter party code the vote roster uses ("D"/"R"/"I") onto
-    /// the app's party model.
-    private static func party(fromCode code: String?) -> Party {
+    /// the app's party model. Internal (not `private`) so the
+    /// `decodeRollCallVote` test seam in `+WireFormat` can exercise the same
+    /// mapping.
+    static func party(fromCode code: String?) -> Party {
         switch code?.uppercased() {
         case "D": .democrat
         case "R": .republican

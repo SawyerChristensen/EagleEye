@@ -429,6 +429,85 @@ private let billDateFormatter: DateFormatter = {
     return formatter
 }()
 
+// MARK: - Testable decoding
+//
+// Pure `Data` -> mapped-model seams over the file-private Congress.gov wire
+// DTOs, mirroring `UKParliamentService.decode*` / `HistoricalStockPriceService
+// .parseChartJSON`: the DTOs stay file-private, but the decode + mapping path
+// each endpoint runs is reachable from `CongressServiceWireFormatTests` without
+// a live network fixture. Malformed input yields an empty array / `nil` rather
+// than throwing, so one bad page can't crash a caller.
+
+extension CongressService {
+    /// Decodes a `/member` roster page into `Representative` rows, as
+    /// `currentMembers(forState:)` and the nationwide roster fetches do.
+    static func decodeMembers(_ data: Data) -> [Representative] {
+        guard let payload = try? JSONDecoder().decode(MemberListResponse.self, from: data) else { return [] }
+        return payload.members.compactMap(Representative.init(member:))
+    }
+
+    /// Decodes a `/bill` list page into feed `Bill` rows (latest-action text
+    /// only — the list endpoint carries no summary or policy area), as
+    /// `recentBills(limit:offset:)` does before enrichment.
+    static func decodeBills(_ data: Data) -> [Bill] {
+        guard let payload = try? JSONDecoder().decode(BillListResponse.self, from: data) else { return [] }
+        return payload.bills.compactMap { Bill(dto: $0) }
+    }
+
+    /// Decodes a single `/bill/{congress}/{type}/{number}` record into its base
+    /// `Bill`, as `billDetail(for:)` builds it before enrichment.
+    static func decodeBillDetail(_ data: Data) -> Bill? {
+        guard let payload = try? JSONDecoder().decode(SingleBillResponse.self, from: data) else { return nil }
+        return Bill(dto: payload.bill)
+    }
+
+    /// Decodes a `/house-vote/.../members` roll-call payload into a House
+    /// `BillVoteTally`, mirroring the roster mapping in `memberTally(...)`.
+    /// Returns `nil` on malformed input or an empty roster.
+    static func decodeRollCallVote(_ data: Data) -> BillVoteTally? {
+        guard let payload = try? JSONDecoder().decode(HouseVoteMembersResponse.self, from: data) else { return nil }
+        let votes = payload.houseRollCallVoteMemberVotes
+        let members = votes.results.map { dto -> MemberVote in
+            let name = [dto.firstName, dto.lastName].compactMap { $0 }.joined(separator: " ")
+            return MemberVote(
+                id: dto.bioguideID,
+                name: name.isEmpty ? dto.bioguideID : name,
+                party: CongressService.party(fromCode: dto.voteParty),
+                state: dto.voteState ?? "",
+                position: CongressService.position(fromCast: dto.voteCast)
+            )
+        }
+        guard !members.isEmpty else { return nil }
+        return BillVoteTally(
+            chamber: .house,
+            question: votes.voteQuestion,
+            date: CongressWireDate.parseVoteTimestamp(votes.startDate),
+            result: votes.result,
+            memberVotes: members
+        )
+    }
+}
+
+/// Test seam over the two shared Congress.gov date formatters. The formatters
+/// themselves stay file-scoped; this exposes just the parse paths `Bill(dto:)`
+/// (via `billDateFormatter`) and the roll-call tally mapping (via
+/// `voteDateFormatter`) run.
+enum CongressWireDate {
+    /// Parses a Congress.gov "yyyy-MM-dd" action date, interpreted in
+    /// America/New_York — the same formatter `Bill(dto:)` uses for
+    /// `latestActionDate`.
+    static func parseActionDate(_ raw: String?) -> Date? {
+        guard let raw, !raw.isEmpty else { return nil }
+        return billDateFormatter.date(from: raw)
+    }
+
+    /// Parses an ISO-8601 roll-call timestamp, e.g. "2026-02-24T14:18:00-05:00".
+    static func parseVoteTimestamp(_ raw: String?) -> Date? {
+        guard let raw, !raw.isEmpty else { return nil }
+        return voteDateFormatter.date(from: raw)
+    }
+}
+
 // MARK: - API key pool
 
 /// Shared support for spreading API load across a pool of keys. Several of the
