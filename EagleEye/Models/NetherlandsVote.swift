@@ -77,9 +77,9 @@ struct NetherlandsVote: Identifiable, Codable, Hashable {
     /// The decision category (`Besluit.BesluitSoort`), e.g. "Stemmen -
     /// aangenomen", "Stemmen - verworpen".
     let decision: String?
-    /// A best-available timestamp for the vote. The API's plenary date lives on
-    /// the linked `Agendapunt` → `Activiteit`; until that join is wired, this is
-    /// `Besluit.GewijzigdOp`.
+    /// A best-available timestamp for the vote: the plenary sitting date from the
+    /// linked `Agendapunt` → `Activiteit` (`Datum`, or `Aanvangstijd`), falling
+    /// back to `Besluit.GewijzigdOp` only when there is no agenda link.
     let date: Date?
     /// Seats voting in favour, summed across the party bloc rows.
     let forSeats: Int

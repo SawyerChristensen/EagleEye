@@ -216,6 +216,9 @@ final class TweedeKamerServiceTests: XCTestCase {
           "BesluitSoort": "Stemmen - verworpen",
           "BesluitTekst": "Verworpen.",
           "GewijzigdOp": "2026-07-13T12:25:12.29+02:00",
+          "Agendapunt": {
+            "Activiteit": { "Datum": "2015-12-03T18:15:00+01:00", "Aanvangstijd": "2015-12-03T18:15:00+01:00", "Soort": "Stemmingen" }
+          },
           "Stemming": [
             { "Soort": "Voor", "FractieGrootte": 12, "ActorNaam": "D66", "ActorFractie": "D66", "Vergissing": false, "Persoon_Id": null, "Fractie_Id": "f-d66" },
             { "Soort": "Tegen", "FractieGrootte": 40, "ActorNaam": "VVD", "ActorFractie": "VVD", "Vergissing": false, "Persoon_Id": null, "Fractie_Id": "f-vvd" },
@@ -228,7 +231,7 @@ final class TweedeKamerServiceTests: XCTestCase {
     }
     """.utf8)
 
-    func testDecodesBesluitenWithPartyBlocTally() {
+    func testDecodesBesluitenWithPartyBlocTally() throws {
         let votes = TweedeKamerService.decodeVotes(besluitenFixture)
         // The blank-id row is dropped.
         XCTAssertEqual(votes.count, 1)
@@ -243,8 +246,30 @@ final class TweedeKamerServiceTests: XCTestCase {
         XCTAssertEqual(vote.fractieVotes.count, 3)
         XCTAssertFalse(vote.passed)
         XCTAssertEqual(vote.tallyDescription, "Voor 12 · Tegen 40")
-        XCTAssertNotNil(vote.date)
         XCTAssertTrue(vote.memberVotes.isEmpty)
+
+        // The vote date comes from `Agendapunt` → `Activiteit.Datum`
+        // (2015-12-03), *not* the much later `Besluit.GewijzigdOp` row-touch
+        // stamp (2026-07-13, from a bulk migration).
+        let year = Calendar(identifier: .gregorian).component(.year, from: try XCTUnwrap(vote.date))
+        XCTAssertEqual(year, 2015)
+    }
+
+    func testDecodeVoteFallsBackToGewijzigdOpWhenNoAgendaLink() throws {
+        let json = Data("""
+        {
+          "Id": "no-agenda-1",
+          "StemmingsSoort": "Met handopsteken",
+          "BesluitTekst": "Aangenomen.",
+          "GewijzigdOp": "2026-07-13T12:25:12.29+02:00",
+          "Stemming": [
+            { "Soort": "Voor", "FractieGrootte": 80, "ActorNaam": "X", "ActorFractie": "X", "Persoon_Id": null, "Fractie_Id": "f-x" }
+          ]
+        }
+        """.utf8)
+        let vote = TweedeKamerService.decodeVoteDetail(json)
+        let year = Calendar(identifier: .gregorian).component(.year, from: try XCTUnwrap(vote?.date))
+        XCTAssertEqual(year, 2026)
     }
 
     func testDecodesVoteDetailWithRollCallMembers() {

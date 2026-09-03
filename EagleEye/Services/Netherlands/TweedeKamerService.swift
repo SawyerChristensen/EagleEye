@@ -17,13 +17,20 @@
 //                               sitting members. `FractieZetelPersoon` →
 //                               `FractieZetel` → `Fractie` gives the current
 //                               party (row with `TotEnMet eq null` is active).
-//    • Zaak                   — a parliamentary matter; `Soort eq 'Wetgeving'`
-//                               selects legislation. `Kamerstukdossier` gives the
-//                               dossier number, `ZaakActor` the submitters.
+//    • Zaak                   — a parliamentary matter; `Soort` in
+//                               ('Wetgeving', 'Initiatiefwetgeving') selects
+//                               legislation (government bills + private-member
+//                               bills). `Kamerstukdossier` gives the dossier
+//                               number, `ZaakActor` the submitters.
 //    • Besluit + Stemming     — a decision and its votes. Most `Stemming` rows
 //                               are per-party (`Fractie_Id` + `FractieGrootte`,
 //                               `Soort` "Voor"/"Tegen"); a roll-call yields
-//                               per-member rows (`Persoon_Id`).
+//                               per-member rows (`Persoon_Id`). The plenary vote
+//                               date is not on the `Besluit` itself — it lives on
+//                               the linked `Agendapunt` → `Activiteit` (`Datum` /
+//                               `Aanvangstijd`); `Besluit.GewijzigdOp` is only a
+//                               row-touch stamp and can trail the vote by years
+//                               after a bulk data migration.
 //
 //  ---------------------------------------------------------------------------
 //  Scope
@@ -37,12 +44,16 @@
 //  ---------------------------------------------------------------------------
 //  Endpoint shapes
 //  ---------------------------------------------------------------------------
-//  The DTOs / mapping / `decode*` seams below were modelled from the published
-//  OData `$metadata` and probed against real responses on 2026-09-03, but a
-//  dedicated live-verification pass (the expand chain, `@odata.nextLink`
-//  pagination, single-entity-by-GUID, the `Besluit`+`Stemming` join, a real
-//  plenary vote date) is tracked as its own subtask in `TO DO.md` — treat the
-//  field set as provisional until then.
+//  The DTOs / mapping / `decode*` seams below were live-verified against real
+//  responses on 2026-09-03: the `Persoon` → `FractieZetelPersoon` →
+//  `FractieZetel` → `Fractie` expand chain (150-row roster, one page, no
+//  `@odata.nextLink`); the `@odata.nextLink` field name; single-entity-by-GUID
+//  `Zaak(<guid>)` / `Besluit(<guid>)` returning the bare object (no `value`
+//  envelope); the `Besluit` + `Stemming` join and its real plenary vote date via
+//  `Agendapunt` → `Activiteit`; and the `Zaak` `Soort` values for legislation
+//  ("Wetgeving" + "Initiatiefwetgeving"). Fields the API returns but the app has
+//  no use for are simply left out of the DTOs (every property is optional, so
+//  that is safe).
 //
 //  Scaffolding for the "implement Politica for the Netherlands" expansion (see
 //  `docs/InternationalExpansion.md`); nothing wires these methods into the UI
@@ -112,14 +123,15 @@ struct TweedeKamerService {
     // MARK: - Bills (legislation)
 
     /// The most recently started pieces of legislation (`Zaak` of `Soort`
-    /// "Wetgeving"), most-recent first.
+    /// "Wetgeving" or "Initiatiefwetgeving" — government bills plus private-member
+    /// bills), most-recent first.
     ///
     /// - Parameter limit: how many matters to keep.
     func recentBills(limit: Int = 40) async throws -> [NetherlandsBill] {
         var components = URLComponents(string: "\(Self.base)/Zaak")!
         components.queryItems = [
             URLQueryItem(name: "$format", value: "json"),
-            URLQueryItem(name: "$filter", value: "Soort eq 'Wetgeving' and Verwijderd eq false"),
+            URLQueryItem(name: "$filter", value: "(Soort eq 'Wetgeving' or Soort eq 'Initiatiefwetgeving') and Verwijderd eq false"),
             URLQueryItem(name: "$orderby", value: "GestartOp desc"),
             URLQueryItem(name: "$top", value: String(max(limit, 1))),
             URLQueryItem(name: "$expand", value: "ZaakActor,Kamerstukdossier"),
@@ -150,17 +162,23 @@ struct TweedeKamerService {
 
     /// The most recent recorded votes (`Besluit` rows that carry a
     /// `StemmingsSoort` and at least one `Stemming`), most-recent first. The list
-    /// rows already carry the per-party `Stemming` breakdown via `$expand`.
+    /// rows already carry the per-party `Stemming` breakdown and the linked
+    /// `Agendapunt` → `Activiteit` (whose `Datum` is the real plenary vote date)
+    /// via `$expand`.
+    ///
+    /// Ordering is by that activity date, not `Besluit.GewijzigdOp`: the latter
+    /// is a row-touch stamp and a bulk migration can float a decades-old vote to
+    /// the top of a `GewijzigdOp` sort.
     ///
     /// - Parameter limit: how many votes to keep.
     func recentVotes(limit: Int = 40) async throws -> [NetherlandsVote] {
         var components = URLComponents(string: "\(Self.base)/Besluit")!
         components.queryItems = [
             URLQueryItem(name: "$format", value: "json"),
-            URLQueryItem(name: "$filter", value: "Verwijderd eq false and StemmingsSoort ne null and Stemming/any()"),
-            URLQueryItem(name: "$orderby", value: "GewijzigdOp desc"),
+            URLQueryItem(name: "$filter", value: "Verwijderd eq false and StemmingsSoort ne null and Stemming/any() and Agendapunt/Activiteit/Datum ne null"),
+            URLQueryItem(name: "$orderby", value: "Agendapunt/Activiteit/Datum desc"),
             URLQueryItem(name: "$top", value: String(max(limit, 1))),
-            URLQueryItem(name: "$expand", value: "Stemming"),
+            URLQueryItem(name: "$expand", value: "Stemming,Agendapunt($expand=Activiteit)"),
         ]
 
         let payload = try await fetch(TKListResponse<TKBesluitDTO>.self, url: components.url)
@@ -176,7 +194,7 @@ struct TweedeKamerService {
         var components = URLComponents(string: "\(Self.base)/Besluit(\(id))")!
         components.queryItems = [
             URLQueryItem(name: "$format", value: "json"),
-            URLQueryItem(name: "$expand", value: "Stemming"),
+            URLQueryItem(name: "$expand", value: "Stemming,Agendapunt($expand=Activiteit)"),
         ]
 
         let dto = try await fetch(TKBesluitDTO.self, url: components.url)
@@ -423,6 +441,10 @@ private struct TKBesluitDTO: Decodable {
     let besluitTekst: String?
     let gewijzigdOp: String?
     let stemming: [TKStemmingDTO]?
+    /// The agenda item this decision was taken under — a to-one nav property, so
+    /// a bare object (not an array). Carries the `Activiteit` whose date is the
+    /// real plenary vote date.
+    let agendapunt: TKAgendapuntDTO?
 
     enum CodingKeys: String, CodingKey {
         case id = "Id"
@@ -431,6 +453,29 @@ private struct TKBesluitDTO: Decodable {
         case besluitTekst = "BesluitTekst"
         case gewijzigdOp = "GewijzigdOp"
         case stemming = "Stemming"
+        case agendapunt = "Agendapunt"
+    }
+}
+
+private struct TKAgendapuntDTO: Decodable {
+    let activiteit: TKActiviteitDTO?
+
+    enum CodingKeys: String, CodingKey {
+        case activiteit = "Activiteit"
+    }
+}
+
+private struct TKActiviteitDTO: Decodable {
+    /// The plenary sitting date (e.g. "2026-07-02T21:00:00+02:00").
+    let datum: String?
+    /// The sitting start time; a fallback when `Datum` is absent.
+    let aanvangstijd: String?
+    let soort: String?
+
+    enum CodingKeys: String, CodingKey {
+        case datum = "Datum"
+        case aanvangstijd = "Aanvangstijd"
+        case soort = "Soort"
     }
 }
 
@@ -548,12 +593,20 @@ private extension NetherlandsVote {
         let againstSeats = fractieVotes.filter { $0.position == .against }.reduce(0) { $0 + $1.seats }
             + memberVotes.filter { $0.position == .against }.count
 
+        // The real plenary vote date is on the linked `Agendapunt` → `Activiteit`
+        // (`Datum`, or `Aanvangstijd` when that's missing); `Besluit.GewijzigdOp`
+        // is only a last-resort fallback for a decision with no agenda link.
+        let activiteit = dto.agendapunt?.activiteit
+        let date = TweedeKamerDate.parse(activiteit?.datum)
+            ?? TweedeKamerDate.parse(activiteit?.aanvangstijd)
+            ?? TweedeKamerDate.parse(dto.gewijzigdOp)
+
         self.init(
             besluitID: id,
             subject: dto.besluitTekst?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty ?? "Stemming",
             voteKind: dto.stemmingsSoort?.trimmingCharacters(in: .whitespaces).nonEmpty,
             decision: dto.besluitSoort?.trimmingCharacters(in: .whitespaces).nonEmpty,
-            date: TweedeKamerDate.parse(dto.gewijzigdOp),
+            date: date,
             forSeats: forSeats,
             againstSeats: againstSeats,
             fractieVotes: fractieVotes,
