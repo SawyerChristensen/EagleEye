@@ -48,6 +48,10 @@ struct LegislatureMembersView<Member: Identifiable & Hashable, House: Hashable, 
 
     @State private var store = LegislatureListStore<Member>()
     @State private var house: House?
+    /// Case-insensitive substring filter over the roster (name + subtitle).
+    /// A `safeAreaInset` `TextField` rather than `.searchable`, since the
+    /// segmented house picker already lives in that same top inset.
+    @State private var query = ""
 
     init(
         config: LegislatureMembersConfig<Member, House>,
@@ -69,17 +73,18 @@ struct LegislatureMembersView<Member: Identifiable & Hashable, House: Hashable, 
                 noMembersFound
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
+                let members = filteredMembers
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         SectionSubheader(verbatim: config.sectionTitle(house))
 
-                        ForEach(store.items.indices, id: \.self) { index in
-                            NavigationLink(value: store.items[index]) {
-                                row(for: store.items[index])
+                        ForEach(members.indices, id: \.self) { index in
+                            NavigationLink(value: members[index]) {
+                                row(for: members[index])
                             }
                             .buttonStyle(.plain)
 
-                            if index < store.items.count - 1 {
+                            if index < members.count - 1 {
                                 RowDivider()
                             }
                         }
@@ -87,17 +92,30 @@ struct LegislatureMembersView<Member: Identifiable & Hashable, House: Hashable, 
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                 }
+                .overlay {
+                    if members.isEmpty {
+                        ContentUnavailableView.search(text: query)
+                    }
+                }
             }
         }
         .safeAreaInset(edge: .top) {
-            if !config.houses.isEmpty {
-                Picker("House", selection: $house) {
-                    ForEach(config.houses.indices, id: \.self) { index in
-                        Text(config.houses[index].label)
-                            .tag(config.houses[index].value as House?)
+            if !config.houses.isEmpty || !store.items.isEmpty {
+                VStack(spacing: 8) {
+                    if !config.houses.isEmpty {
+                        Picker("House", selection: $house) {
+                            ForEach(config.houses.indices, id: \.self) { index in
+                                Text(config.houses[index].label)
+                                    .tag(config.houses[index].value as House?)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
+                    if !store.items.isEmpty {
+                        searchField
                     }
                 }
-                .pickerStyle(.segmented)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 8)
                 .background(.bar)
@@ -109,6 +127,44 @@ struct LegislatureMembersView<Member: Identifiable & Hashable, House: Hashable, 
         .task(id: house) {
             await store.load { try await load(house) }
         }
+    }
+
+    /// `store.items` narrowed to the current `query` — a case-insensitive
+    /// substring match against the row title and subtitle, so a name,
+    /// constituency, or party all filter. Empty query ⇒ the full roster.
+    private var filteredMembers: [Member] {
+        let trimmed = query.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return store.items }
+        return store.items.filter {
+            config.rowTitle($0).localizedCaseInsensitiveContains(trimmed)
+                || config.rowSubtitle($0).localizedCaseInsensitiveContains(trimmed)
+        }
+    }
+
+    /// The capsule search field pinned under the house picker, matching
+    /// `BillSearchView`'s inset field.
+    private var searchField: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            TextField("Search by name", text: $query)
+                .textFieldStyle(.plain)
+                .autocorrectionDisabled()
+            if !query.isEmpty {
+                Button {
+                    query = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .background(Color(.systemGray6), in: .capsule)
     }
 
     /// A single tappable member, styled like `StateLegislatorRow` with an
