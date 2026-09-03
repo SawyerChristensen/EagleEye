@@ -552,93 +552,47 @@ struct CountryDetailSheet: View {
     }
 }
 
-/// Shown when a Politica+ user taps a UK constituency on the world-zoom map.
-/// Mirrors `CountryDetailSheet`'s layout — a title header plus one short
-/// section — here the constituency name and its sitting MP, looked up live
-/// from the members API.
-struct UKConstituencyDetailSheet: View {
-    let constituency: UKConstituencyBoundary
+// MARK: - World-zoom subdivision detail sheet
 
-    private enum LoadState { case loading, loaded, failed }
-
-    @State private var mp: UKMember?
-    @State private var loadState: LoadState = .loading
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(constituency.name)
-                            .font(.title2.bold())
-                            .accessibilityAddTraits(.isHeader)
-                        Text("Westminster parliamentary constituency")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityElement(children: .combine)
-
-                    memberSection
-                }
-                .padding()
-                .padding(.top, 16)
-            }
-        }
-        .task {
-            loadState = .loading
-            do {
-                mp = try await UKParliamentService().member(forConstituency: constituency.name)
-                loadState = .loaded
-            } catch {
-                loadState = .failed
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var memberSection: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Member of Parliament")
-                .font(.subheadline.bold())
-                .accessibilityAddTraits(.isHeader)
-
-            switch loadState {
-            case .loading:
-                ProgressView()
-                    .accessibilityLabel("Loading member of Parliament")
-            case .loaded:
-                if let mp {
-                    Text(mp.name)
-                        .font(.subheadline)
-                    Text(mp.party)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("No sitting MP is on record for this constituency.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            case .failed:
-                Text("Couldn’t load this constituency’s MP.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
+/// The per-country specifics the five world-zoom subdivision sheets differ by —
+/// everything else (`NavigationStack` + `ScrollView` + header + member section +
+/// load-state handling + accessibility traits) is shared by
+/// `SubdivisionDetailSheet`.
+struct SubdivisionDetailConfig<Boundary: SubdivisionBoundary, Member> {
+    /// The sheet's bold title. Defaults to the boundary's `name`; Germany
+    /// prefixes the Wahlkreis number.
+    var title: (Boundary) -> Text = { Text($0.name) }
+    /// The grey line under the title, e.g. "Westminster parliamentary constituency".
+    var subtitle: LocalizedStringKey
+    /// Bold header of the member section, e.g. "Member of Parliament".
+    var memberRoleTitle: LocalizedStringKey
+    /// VoiceOver label for the in-flight spinner.
+    var loadingLabel: LocalizedStringKey
+    /// Resolves the sitting member from the boundary's `name`.
+    var lookup: @Sendable (String) async throws -> Member?
+    /// The member's display name.
+    var memberName: (Member) -> String
+    /// The secondary grey line under the member's name (party / Fraktion).
+    var memberDetail: (Member) -> String
+    /// Shown when the lookup succeeds but no member is on record.
+    var noMemberText: LocalizedStringKey
+    /// Shown when the lookup throws.
+    var loadFailedText: LocalizedStringKey
 }
 
-/// Shown when a Politica+ user taps a Canadian federal riding on the world-zoom
-/// map. Mirrors `UKConstituencyDetailSheet` — a title header plus one short
-/// section giving the riding name and its sitting MP, looked up live from the
-/// House of Commons roster.
-struct CanadaRidingDetailSheet: View {
-    let riding: CanadaRidingBoundary
+/// Shown when a Politica+ user taps an electoral subdivision on the world-zoom
+/// map — a UK constituency, Canadian riding, Dáil constituency, Australian
+/// electorate, or German Wahlkreis. Mirrors `CountryDetailSheet`'s layout: a
+/// title header plus one short section naming the sitting member, looked up live
+/// from that country's roster. The per-country wording and lookup come from
+/// `SubdivisionDetailConfig`.
+struct SubdivisionDetailSheet<Boundary: SubdivisionBoundary, Member>: View {
+    let boundary: Boundary
+    let config: SubdivisionDetailConfig<Boundary, Member>
 
     private enum LoadState { case loading, loaded, failed }
 
-    @State private var mp: CanadaMember?
+    @State private var member: Member?
     @State private var loadState: LoadState = .loading
 
     var body: some View {
@@ -646,10 +600,10 @@ struct CanadaRidingDetailSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(riding.name)
+                        config.title(boundary)
                             .font(.title2.bold())
                             .accessibilityAddTraits(.isHeader)
-                        Text("Federal electoral district")
+                        Text(config.subtitle)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -665,7 +619,7 @@ struct CanadaRidingDetailSheet: View {
         .task {
             loadState = .loading
             do {
-                mp = try await CanadaParliamentService().member(forRiding: riding.name)
+                member = try await config.lookup(boundary.name)
                 loadState = .loaded
             } catch {
                 loadState = .failed
@@ -676,184 +630,28 @@ struct CanadaRidingDetailSheet: View {
     @ViewBuilder
     private var memberSection: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Member of Parliament")
+            Text(config.memberRoleTitle)
                 .font(.subheadline.bold())
                 .accessibilityAddTraits(.isHeader)
 
             switch loadState {
             case .loading:
                 ProgressView()
-                    .accessibilityLabel("Loading member of Parliament")
-            case .loaded:
-                if let mp {
-                    Text(mp.name)
-                        .font(.subheadline)
-                    Text(mp.party)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("No sitting MP is on record for this riding.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            case .failed:
-                Text("Couldn’t load this riding’s MP.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// Shown when a Politica+ user taps a Dáil Éireann constituency on the
-/// world-zoom map. Mirrors `CanadaRidingDetailSheet` — a title header plus one
-/// short section giving the constituency name and one of its sitting TDs,
-/// looked up live from the Oireachtas roster. (A Dáil constituency returns
-/// three to five TDs; this surfaces the first match, enough to confirm the
-/// tap landed where the user expected.)
-struct IrelandConstituencyDetailSheet: View {
-    let constituency: IrelandConstituencyBoundary
-
-    private enum LoadState { case loading, loaded, failed }
-
-    @State private var td: IrelandMember?
-    @State private var loadState: LoadState = .loading
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(constituency.name)
-                            .font(.title2.bold())
-                            .accessibilityAddTraits(.isHeader)
-                        Text("Dáil Éireann constituency")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityElement(children: .combine)
-
-                    memberSection
-                }
-                .padding()
-                .padding(.top, 16)
-            }
-        }
-        .task {
-            loadState = .loading
-            do {
-                td = try await OireachtasService().member(forConstituency: constituency.name)
-                loadState = .loaded
-            } catch {
-                loadState = .failed
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var memberSection: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Teachta Dála (TD)")
-                .font(.subheadline.bold())
-                .accessibilityAddTraits(.isHeader)
-
-            switch loadState {
-            case .loading:
-                ProgressView()
-                    .accessibilityLabel("Loading Teachta Dála")
-            case .loaded:
-                if let td {
-                    Text(td.name)
-                        .font(.subheadline)
-                    Text(td.party)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("No sitting TD is on record for this constituency.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            case .failed:
-                Text("Couldn’t load this constituency’s TD.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// Shown when a Politica+ user taps a Commonwealth electoral division on the
-/// world-zoom map. Mirrors `IrelandConstituencyDetailSheet` — a title header
-/// plus one short section giving the electorate name and its sitting member of
-/// the House of Representatives, looked up live from the TheyVoteForYou roster.
-struct AustraliaElectorateDetailSheet: View {
-    let electorate: AustraliaElectorateBoundary
-
-    private enum LoadState { case loading, loaded, failed }
-
-    @State private var member: AustraliaMember?
-    @State private var loadState: LoadState = .loading
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(electorate.name)
-                            .font(.title2.bold())
-                            .accessibilityAddTraits(.isHeader)
-                        Text("Commonwealth electoral division")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityElement(children: .combine)
-
-                    memberSection
-                }
-                .padding()
-                .padding(.top, 16)
-            }
-        }
-        .task {
-            loadState = .loading
-            do {
-                member = try await AustraliaParliamentService().member(forElectorate: electorate.name)
-                loadState = .loaded
-            } catch {
-                loadState = .failed
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var memberSection: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Member of the House of Representatives")
-                .font(.subheadline.bold())
-                .accessibilityAddTraits(.isHeader)
-
-            switch loadState {
-            case .loading:
-                ProgressView()
-                    .accessibilityLabel("Loading member")
+                    .accessibilityLabel(config.loadingLabel)
             case .loaded:
                 if let member {
-                    Text(member.name)
+                    Text(config.memberName(member))
                         .font(.subheadline)
-                    Text(member.party)
+                    Text(config.memberDetail(member))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {
-                    Text("No sitting member is on record for this electorate.")
+                    Text(config.noMemberText)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
             case .failed:
-                Text("Couldn’t load this electorate’s member.")
+                Text(config.loadFailedText)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -862,83 +660,92 @@ struct AustraliaElectorateDetailSheet: View {
     }
 }
 
-/// Shown when a Politica+ user taps a Bundestagswahlkreis on the world-zoom map.
-/// Mirrors `AustraliaElectorateDetailSheet` — a title header giving the
-/// constituency number and name plus one short section naming the sitting
-/// Mitglied des Bundestages, looked up live from the DIP roster. DIP populates
-/// each member's Wahlkreis name only sparsely (see `GermanyMember.wahlkreis`),
-/// so most constituencies fall through to the "no member on record" state until
-/// a richer source backs the lookup.
-struct GermanyWahlkreisDetailSheet: View {
-    let wahlkreis: GermanyWahlkreisBoundary
+// MARK: Per-country configs
 
-    private enum LoadState { case loading, loaded, failed }
-
-    @State private var member: GermanyMember?
-    @State private var loadState: LoadState = .loading
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Wahlkreis \(wahlkreis.id) · \(wahlkreis.name)")
-                            .font(.title2.bold())
-                            .accessibilityAddTraits(.isHeader)
-                        Text("Bundestagswahlkreis")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityElement(children: .combine)
-
-                    memberSection
-                }
-                .padding()
-                .padding(.top, 16)
-            }
-        }
-        .task {
-            loadState = .loading
-            do {
-                member = try await BundestagParliamentService().member(forWahlkreis: wahlkreis.name)
-                loadState = .loaded
-            } catch {
-                loadState = .failed
-            }
-        }
+extension SubdivisionDetailConfig where Boundary == UKConstituencyBoundary, Member == UKMember {
+    /// Westminster constituency → its sitting MP, from the members API.
+    static var ukConstituency: Self {
+        .init(
+            subtitle: "Westminster parliamentary constituency",
+            memberRoleTitle: "Member of Parliament",
+            loadingLabel: "Loading member of Parliament",
+            lookup: { try await UKParliamentService().member(forConstituency: $0) },
+            memberName: \.name,
+            memberDetail: \.party,
+            noMemberText: "No sitting MP is on record for this constituency.",
+            loadFailedText: "Couldn’t load this constituency’s MP."
+        )
     }
+}
 
-    @ViewBuilder
-    private var memberSection: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Mitglied des Bundestages (MdB)")
-                .font(.subheadline.bold())
-                .accessibilityAddTraits(.isHeader)
+extension SubdivisionDetailConfig where Boundary == CanadaRidingBoundary, Member == CanadaMember {
+    /// Federal riding → its sitting MP, from the House of Commons roster.
+    static var canadaRiding: Self {
+        .init(
+            subtitle: "Federal electoral district",
+            memberRoleTitle: "Member of Parliament",
+            loadingLabel: "Loading member of Parliament",
+            lookup: { try await CanadaParliamentService().member(forRiding: $0) },
+            memberName: \.name,
+            memberDetail: \.party,
+            noMemberText: "No sitting MP is on record for this riding.",
+            loadFailedText: "Couldn’t load this riding’s MP."
+        )
+    }
+}
 
-            switch loadState {
-            case .loading:
-                ProgressView()
-                    .accessibilityLabel("Loading member")
-            case .loaded:
-                if let member {
-                    Text(member.name)
-                        .font(.subheadline)
-                    Text(member.fraktion)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("No sitting member is on record for this Wahlkreis.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            case .failed:
-                Text("Couldn’t load this Wahlkreis’s member.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .accessibilityElement(children: .combine)
+extension SubdivisionDetailConfig where Boundary == IrelandConstituencyBoundary, Member == IrelandMember {
+    /// Dáil constituency → one of its sitting TDs, from the Oireachtas roster.
+    /// (A constituency returns three to five TDs; this surfaces the first match,
+    /// enough to confirm the tap landed where the user expected.)
+    static var irelandConstituency: Self {
+        .init(
+            subtitle: "Dáil Éireann constituency",
+            memberRoleTitle: "Teachta Dála (TD)",
+            loadingLabel: "Loading Teachta Dála",
+            lookup: { try await OireachtasService().member(forConstituency: $0) },
+            memberName: \.name,
+            memberDetail: \.party,
+            noMemberText: "No sitting TD is on record for this constituency.",
+            loadFailedText: "Couldn’t load this constituency’s TD."
+        )
+    }
+}
+
+extension SubdivisionDetailConfig where Boundary == AustraliaElectorateBoundary, Member == AustraliaMember {
+    /// Commonwealth electoral division → its sitting member of the House of
+    /// Representatives, from the TheyVoteForYou roster.
+    static var australiaElectorate: Self {
+        .init(
+            subtitle: "Commonwealth electoral division",
+            memberRoleTitle: "Member of the House of Representatives",
+            loadingLabel: "Loading member",
+            lookup: { try await AustraliaParliamentService().member(forElectorate: $0) },
+            memberName: \.name,
+            memberDetail: \.party,
+            noMemberText: "No sitting member is on record for this electorate.",
+            loadFailedText: "Couldn’t load this electorate’s member."
+        )
+    }
+}
+
+extension SubdivisionDetailConfig where Boundary == GermanyWahlkreisBoundary, Member == GermanyMember {
+    /// Bundestagswahlkreis → its sitting Mitglied des Bundestages, from the DIP
+    /// roster. DIP populates each member's Wahlkreis name only sparsely (see
+    /// `GermanyMember.wahlkreis`), so most constituencies fall through to the
+    /// "no member on record" state until a richer source backs the lookup.
+    static var germanyWahlkreis: Self {
+        .init(
+            title: { Text("Wahlkreis \($0.id) · \($0.name)") },
+            subtitle: "Bundestagswahlkreis",
+            memberRoleTitle: "Mitglied des Bundestages (MdB)",
+            loadingLabel: "Loading member",
+            lookup: { try await BundestagParliamentService().member(forWahlkreis: $0) },
+            memberName: \.name,
+            memberDetail: \.fraktion,
+            noMemberText: "No sitting member is on record for this Wahlkreis.",
+            loadFailedText: "Couldn’t load this Wahlkreis’s member."
+        )
     }
 }
 

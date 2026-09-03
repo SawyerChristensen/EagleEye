@@ -382,9 +382,21 @@ structs already shared one shape, so the collapse mirrors §5:
 
 Landed in four slices (protocol + `MapDataStore`; `DistrictMapRepresentable`
 overlay/renderer path; `handleTap`; `DistrictMapView` binding/sheet plumbing),
-each `xcodebuild test -scheme EagleEye` green. **New country cost on the map:
-one `SubdivisionLayerKind` case + one `subdivisionLoaders` line + one
-`subdivisionLayers` entry.** Still separate and worth doing next: the five
-detail *sheet* structs in `DistrictMapSheets.swift` are themselves near-copies
-and collapse into one generic `SubdivisionDetailSheet` (its own `TO DO.md`
-task).
+each `xcodebuild test -scheme EagleEye` green.
+
+The five world-zoom detail *sheet* structs in `DistrictMapSheets.swift`
+(`UKConstituencyDetailSheet` / … / `GermanyWahlkreisDetailSheet`) — themselves
+near-copies differing only in wording and the member lookup — collapsed the same
+way into one generic **`SubdivisionDetailSheet<Boundary: SubdivisionBoundary,
+Member>`** driven by a **`SubdivisionDetailConfig<Boundary, Member>`** (a `title`
+`Text` builder defaulting to `Text(boundary.name)`, the subtitle /
+member-role-title / spinner-label / two fallback `LocalizedStringKey`s, a
+`@Sendable (String) async throws -> Member?` lookup keyed off the boundary
+`name`, and `memberName` / `memberDetail` `String` extractors). Each country is
+one `static var` config in a constrained extension
+(`where Boundary == …, Member == …`); the `subdivisionLayers` sheet builders in
+`DistrictMapView` are `AnyView(SubdivisionDetailSheet(boundary: $0, config: .ukConstituency))`.
+
+**New country cost on the map: one `SubdivisionLayerKind` case + one
+`subdivisionLoaders` line + one `subdivisionLayers` entry + one
+`SubdivisionDetailConfig` static var.**

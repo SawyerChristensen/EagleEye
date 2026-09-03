@@ -158,19 +158,19 @@ struct DistrictMapView: View {
 
         return [
             layer(.ukConstituency, as: UKConstituencyBoundary.self) {
-                AnyView(UKConstituencyDetailSheet(constituency: $0))
+                AnyView(SubdivisionDetailSheet(boundary: $0, config: .ukConstituency))
             },
             layer(.canadaRiding, as: CanadaRidingBoundary.self) {
-                AnyView(CanadaRidingDetailSheet(riding: $0))
+                AnyView(SubdivisionDetailSheet(boundary: $0, config: .canadaRiding))
             },
             layer(.irelandConstituency, as: IrelandConstituencyBoundary.self) {
-                AnyView(IrelandConstituencyDetailSheet(constituency: $0))
+                AnyView(SubdivisionDetailSheet(boundary: $0, config: .irelandConstituency))
             },
             layer(.australiaElectorate, as: AustraliaElectorateBoundary.self) {
-                AnyView(AustraliaElectorateDetailSheet(electorate: $0))
+                AnyView(SubdivisionDetailSheet(boundary: $0, config: .australiaElectorate))
             },
             layer(.germanyWahlkreis, as: GermanyWahlkreisBoundary.self) {
-                AnyView(GermanyWahlkreisDetailSheet(wahlkreis: $0))
+                AnyView(SubdivisionDetailSheet(boundary: $0, config: .germanyWahlkreis))
             },
         ]
     }
