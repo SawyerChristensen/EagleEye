@@ -504,7 +504,11 @@ struct CountryDetailSheet: View {
                                 .font(.title2.bold())
                                 .accessibilityAddTraits(.isHeader)
                             if let leader {
-                                Text("\(leader.title): \(leader.name)")
+                                Text(String(
+                                    localized: "countryDetail.leaderSubheading",
+                                    defaultValue: "\(leader.title): \(leader.name)",
+                                    comment: "Country detail sheet subheading: the leader's title followed by their name, e.g. “President: Jane Doe”."
+                                ))
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
                             }
