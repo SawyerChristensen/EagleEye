@@ -198,6 +198,46 @@ struct OireachtasService {
     }
 }
 
+// MARK: - Testable decoding
+//
+// Pure `Data` -> mapped-model seams over the file-private wire-format DTOs,
+// mirroring `UKParliamentService` / `CanadaParliamentService`: the DTOs stay
+// file-private, but the decode + mapping path each endpoint runs is reachable
+// from `OireachtasServiceTests` without a live network fixture. Malformed input
+// yields an empty array / `nil` rather than throwing, so one bad page can't
+// crash a caller.
+
+extension OireachtasService {
+    /// Decodes a `/members` page into roster rows for the given house/term,
+    /// matching what `currentMembers(house:)` maps each page through.
+    static func decodeMembers(_ data: Data, house: IrelandHouse, term: Int) -> [IrelandMember] {
+        guard let payload = try? JSONDecoder().decode(OIRListResponse<OIRMemberResultDTO>.self, from: data) else { return [] }
+        return payload.results.compactMap { IrelandMember(dto: $0.member, house: house, term: term) }
+    }
+
+    /// Decodes a `/legislation` list page into feed rows (without the recency
+    /// sort / limit `recentBills(limit:)` then applies).
+    static func decodeBills(_ data: Data) -> [IrelandBill] {
+        guard let payload = try? JSONDecoder().decode(OIRListResponse<OIRBillResultDTO>.self, from: data) else { return [] }
+        return payload.results.compactMap { IrelandBill(dto: $0.bill) }
+    }
+
+    /// Decodes a `bill_year` + `bill_no` filtered `/legislation` response into a
+    /// single bill, including its long-title summary.
+    static func decodeBillDetail(_ data: Data) -> IrelandBill? {
+        guard let payload = try? JSONDecoder().decode(OIRListResponse<OIRBillResultDTO>.self, from: data),
+              let dto = payload.results.first?.bill else { return nil }
+        return IrelandBill(dto: dto)
+    }
+
+    /// Decodes a `/divisions` page into fully-populated divisions — the list
+    /// response already carries each division's per-member Tá/Níl/Staon tally.
+    static func decodeDivisions(_ data: Data) -> [IrelandDivision] {
+        guard let payload = try? JSONDecoder().decode(OIRListResponse<OIRDivisionResultDTO>.self, from: data) else { return [] }
+        return payload.results.map { IrelandDivision(dto: $0.division) }
+    }
+}
+
 // MARK: - Date parsing
 
 /// The Oireachtas API returns either a bare "yyyy-MM-dd" or a full ISO-8601
