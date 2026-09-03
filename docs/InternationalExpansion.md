@@ -119,5 +119,16 @@ bilingual EN/FR support is expected there rather than optional.
    open-data API `dadosabertos.camara.leg.br`, roster + bill feed UI, 27-unit federal-unit
    boundary overlay, tap-to-detail, hub entry point; full `pt-BR` String Catalog i18n pass).
    The Senado Federal (separate API) is deferred to its own later subtask.
-8. Next pick from the shortlist after Brazil: a second English/low-i18n option such as
-   New Zealand (not yet scored above; Westminster, English, small market).
+8. New Zealand was the intended next pick (Westminster, English, small market) but is
+   **deferred**: its Parliament Open Data API (Azure APIM at `api.parliament.nz`, dev
+   portal `data.parliament.nz`) needs a subscription key that is not currently being
+   granted to new applicants, and the only visible API is Hansard — no keyless
+   member/bill/vote source.
+9. ~~Netherlands~~ — in progress (shortlist #7). `TweedeKamerService` scaffolded over the
+   keyless Tweede Kamer OData API (`gegevensmagazijn.tweedekamer.nl/OData/v4/2.0` —
+   `Persoon`/`Fractie` for members, `Zaak`/`Wetgeving` for bills, `Besluit`/`Stemming`
+   for votes) with `NetherlandsMember`/`NetherlandsBill`/`NetherlandsVote` models + tests.
+   Remaining: `nl` i18n pass, live-verify + roster/bill-feed UI, province context overlay,
+   `OtherLegislaturesView` hub block. Model-fit note: 150 seats elected nationwide by
+   open-list PR (no districts), so the map layer is the 12 provincies, not constituencies;
+   the Eerste Kamer is deferred.
