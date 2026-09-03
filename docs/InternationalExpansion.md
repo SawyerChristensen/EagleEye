@@ -6,7 +6,12 @@ have all shipped — full in-app member roster + bill feed UI, bundled constitue
 electorate boundary overlays with world-zoom tap-to-detail, all reachable through the
 `OtherLegislaturesView` hub behind `PoliticaPlusGate`. Australia's roster needs a free
 TheyVoteForYou API key (a human-only step) and has no keyless federal bills source, so
-both of its feeds surface their empty/error state until a key / source is supplied.*
+both of its feeds surface their empty/error state until a key / source is supplied.
+**Germany (pick #5) is in progress:** `BundestagParliamentService` + `GermanyMember` /
+`GermanyBill` / `GermanyVote` models are scaffolded against the DIP API
+(`search.dip.bundestag.de/api/v1`, needs the Bundestag's published public key). Still to
+do: a German-language i18n pass (first non-English country), the roster + bill feed UI,
+the Wahlkreis boundary overlay, and the hub entry point.*
 
 ## What "implementable" means here
 
@@ -103,4 +108,11 @@ bilingual EN/FR support is expected there rather than optional.
    members/divisions + AEC electorate boundary overlay, roster + bill feed UI,
    tap-to-detail, hub entry point). Needs a human to add a free TheyVoteForYou API key;
    no keyless federal bills source, so the bill feed shows its error state.
-6. Next pick from the shortlist: Germany (needs a German i18n pass first).
+6. Germany — in progress. `BundestagParliamentService` + models scaffolded against the DIP
+   API (`/person`, `/vorgang`); DIP records that roll-call votes happened but exposes no
+   per-member breakdown, so `recentVotes` throws (model kept for later). Remaining:
+   German i18n pass, roster + bill feed UI, Wahlkreis boundary overlay + tap-to-detail,
+   `OtherLegislaturesView` hub entry point.
+7. Next pick from the shortlist after Germany: Brazil (outstanding open API, huge market,
+   Portuguese i18n) — or, if a second English/low-i18n option is wanted first, New Zealand
+   (not yet scored above; Westminster, English, small market).
