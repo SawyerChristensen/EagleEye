@@ -22,6 +22,10 @@ struct HomeFeedView: View {
     @State private var path = NavigationPath()
     @State private var isSearchPresented = false
     @State private var isSavedBillsPresented = false
+    /// The last-picked topic filter, persisted across launches. Empty means
+    /// "All"; a value no longer present in the loaded feed is ignored (see
+    /// `selectedTopic`) rather than showing an empty feed.
+    @AppStorage("homeFeed.topicFilter") private var storedTopic = ""
 
     init(
         bills: [Bill],
@@ -41,6 +45,35 @@ struct HomeFeedView: View {
         self._deepLinkedBill = deepLinkedBill
     }
 
+    /// Topics actually present among the loaded `bills`, alphabetized, so the
+    /// filter never offers a chip with zero matches. Mirrors
+    /// `BillSearchView.availableTopics`.
+    private var availableTopics: [String] {
+        Set(bills.flatMap(\.topics)).sorted()
+    }
+
+    /// The active topic filter, or `nil` for "All". A persisted topic that
+    /// isn't present in the current feed is treated as "All" rather than
+    /// hiding every bill.
+    private var selectedTopic: String? {
+        guard !storedTopic.isEmpty, availableTopics.contains(storedTopic) else { return nil }
+        return storedTopic
+    }
+
+    private var topicBinding: Binding<String?> {
+        Binding(
+            get: { selectedTopic },
+            set: { storedTopic = $0 ?? "" }
+        )
+    }
+
+    /// The bills actually rendered: the full feed, narrowed to `selectedTopic`
+    /// when one is set. Pagination stays keyed to the unfiltered `bills`.
+    private var displayedBills: [Bill] {
+        guard let selectedTopic else { return bills }
+        return bills.filter { $0.topics.contains(selectedTopic) }
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             Group {
@@ -50,7 +83,7 @@ struct HomeFeedView: View {
                     errorCollectingBills
                 } else {
                     List {
-                        ForEach(bills) { bill in
+                        ForEach(displayedBills) { bill in
                             NavigationLink(value: bill) {
                                 BillRow(bill: bill)
                             }
@@ -62,6 +95,8 @@ struct HomeFeedView: View {
                             .onAppear {
                                 // Fire a bit before the true last row so the next
                                 // page is ready before the user hits the bottom.
+                                // Keyed to the full `bills` list, not the filtered
+                                // one, so pagination keeps advancing the feed.
                                 guard let index = bills.firstIndex(where: { $0.id == bill.id }) else { return }
                                 if index >= bills.count - 3 {
                                     Task { await onLoadMore?() }
@@ -79,17 +114,44 @@ struct HomeFeedView: View {
                         }
                     }
                     .listStyle(.plain)
+                    .overlay {
+                        // A persisted topic that matches nothing in the current
+                        // feed leaves the list empty — offer a way back to "All".
+                        if displayedBills.isEmpty, let selectedTopic {
+                            ContentUnavailableView {
+                                Label("No \(selectedTopic) Bills", systemImage: "line.3.horizontal.decrease.circle")
+                            } description: {
+                                Text("None of the loaded bills are tagged \(selectedTopic).")
+                            } actions: {
+                                Button("Show All Bills") { storedTopic = "" }
+                            }
+                        }
+                    }
                     .refreshable {
                         await onRefresh?()
                     }
                 }
             }
-            .safeAreaInset(edge: .top) {
-                // The empty-state below already surfaces `statusMessage` itself,
-                // so the banner is only needed when there are bills on screen
-                // for it to sit above.
-                if let statusMessage, !bills.isEmpty {
-                    FeedStatusBanner(text: statusMessage)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                VStack(spacing: 0) {
+                    // The empty-state below already surfaces `statusMessage`
+                    // itself, so the banner is only needed when there are bills
+                    // on screen for it to sit above.
+                    if let statusMessage, !bills.isEmpty {
+                        FeedStatusBanner(text: statusMessage)
+                    }
+                    // Hidden until the feed carries at least two distinct topics,
+                    // so a single-chip (or empty) bar never shows.
+                    if availableTopics.count >= 2 {
+                        FilterChipRow(
+                            items: availableTopics,
+                            label: { $0 },
+                            icon: { PolicyArea.symbolName(for: $0) },
+                            selection: topicBinding
+                        )
+                        .padding(.vertical, 8)
+                        .background(.bar)
+                    }
                 }
             }
             .navigationTitle("Recent Bills")
