@@ -548,6 +548,19 @@ struct CountryDetailSheet: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
+
+                    // The curated four-topic prose is English-only (full translation of
+                    // ~670 paragraphs is a separate content decision); tell non-English
+                    // locales so the untranslated block doesn't look like a bug.
+                    if profile != nil, !Locale.currentLanguageIsEnglish {
+                        Text(String(
+                            localized: "countryDetail.englishOnlyProfileFootnote",
+                            defaultValue: "Political-process summaries are available in English only.",
+                            comment: "Country detail sheet footnote shown only in non-English app locales, noting the curated political-process prose is not translated."
+                        ))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 .padding()
                 .padding(.top, 16)
@@ -855,10 +868,32 @@ struct ElectionDetailSheet: View {
                             .foregroundStyle(.secondary)
                     }
                     .accessibilityElement(children: .combine)
+
+                    // Curated election summaries are English-only; disclose that to
+                    // non-English locales, mirroring the country sheet's footnote.
+                    if !election.summary.isEmpty, !Locale.currentLanguageIsEnglish {
+                        Text(String(
+                            localized: "election.englishOnlySummaryFootnote",
+                            defaultValue: "Election summaries are available in English only.",
+                            comment: "Election detail sheet footnote shown only in non-English app locales, noting the curated election summary is not translated."
+                        ))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 .padding()
                 .padding(.top, 16)
             }
         }
+    }
+}
+
+// MARK: - Locale helper
+
+extension Locale {
+    /// Whether the app is currently resolving strings in English. Used to gate
+    /// "available in English only" footnotes on the curated-prose sheets above.
+    static var currentLanguageIsEnglish: Bool {
+        Locale.current.language.languageCode?.identifier == "en"
     }
 }

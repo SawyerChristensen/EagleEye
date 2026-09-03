@@ -794,6 +794,29 @@
         }
       }
     },
+    "countryDetail.englishOnlyProfileFootnote" : {
+      "comment" : "Country detail sheet footnote shown only in non-English app locales, noting the curated political-process prose is not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Political-process summaries are available in English only."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los resúmenes del proceso político están disponibles solo en inglés."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusammenfassungen zum politischen System sind nur auf Englisch verfügbar."
+          }
+        }
+      }
+    },
     "countryDetail.leaderSubheading" : {
       "comment" : "Country detail sheet subheading: the leader's title followed by their name, e.g. “President: Jane Doe”.",
       "localizations" : {
@@ -1031,6 +1054,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "election.englishOnlySummaryFootnote" : {
+      "comment" : "Election detail sheet footnote shown only in non-English app locales, noting the curated election summary is not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Election summaries are available in English only."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los resúmenes electorales están disponibles solo en inglés."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlzusammenfassungen sind nur auf Englisch verfügbar."
           }
         }
       }
