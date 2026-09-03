@@ -74,7 +74,7 @@ struct IrelandMemberDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func infoSection(title: String, systemImage: String, value: String) -> some View {
+    private func infoSection(title: LocalizedStringKey, systemImage: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Label(title, systemImage: systemImage)
                 .font(.headline)
