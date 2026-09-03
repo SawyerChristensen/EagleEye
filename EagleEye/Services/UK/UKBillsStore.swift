@@ -3,7 +3,7 @@
 //  EagleEye
 //
 //  Loads and holds the UK Parliament's recent bill list for `UKBillsFeedView`,
-//  mirroring `UKMembersStore` / `StateBillsStore`'s load/error handling:
+//  mirroring `StateBillsStore`'s load/error handling:
 //  fetched on demand, no on-disk cache — the feed is cheap to refetch and this
 //  is scaffolding for the UK expansion (see `docs/InternationalExpansion.md`),
 //  not yet a shipped surface.

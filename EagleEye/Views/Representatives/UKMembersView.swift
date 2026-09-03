@@ -18,15 +18,16 @@ import SwiftUI
 struct UKMembersDestination: Hashable {}
 
 struct UKMembersView: View {
-    @State private var store = UKMembersStore()
+    @State private var store = LegislatureListStore<UKMember>()
     @State private var house: UKHouse = .commons
+    private let service = UKParliamentService()
 
     var body: some View {
         Group {
-            if store.members.isEmpty && store.isLoading {
+            if store.items.isEmpty && store.isLoading {
                 ProgressView("Loading members…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if store.members.isEmpty {
+            } else if store.items.isEmpty {
                 noMembersFound
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -34,13 +35,13 @@ struct UKMembersView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         SectionSubheader(title: house.displayName)
 
-                        ForEach(store.members.indices, id: \.self) { index in
-                            NavigationLink(value: store.members[index]) {
-                                UKMemberRow(member: store.members[index])
+                        ForEach(store.items.indices, id: \.self) { index in
+                            NavigationLink(value: store.items[index]) {
+                                UKMemberRow(member: store.items[index])
                             }
                             .buttonStyle(.plain)
 
-                            if index < store.members.count - 1 {
+                            if index < store.items.count - 1 {
                                 RowDivider()
                             }
                         }
@@ -66,7 +67,10 @@ struct UKMembersView: View {
             UKMemberDetailView(member: member)
         }
         .task(id: house) {
-            await store.load(house: house)
+            await store.load {
+                try await service.currentMembers(house: house)
+                    .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+            }
         }
     }
 

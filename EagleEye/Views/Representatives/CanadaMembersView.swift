@@ -20,14 +20,15 @@ import SwiftUI
 struct CanadaMembersDestination: Hashable {}
 
 struct CanadaMembersView: View {
-    @State private var store = CanadaMembersStore()
+    @State private var store = LegislatureListStore<CanadaMember>()
+    private let service = CanadaParliamentService()
 
     var body: some View {
         Group {
-            if store.members.isEmpty && store.isLoading {
+            if store.items.isEmpty && store.isLoading {
                 ProgressView("Loading members…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if store.members.isEmpty {
+            } else if store.items.isEmpty {
                 noMembersFound
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -35,13 +36,13 @@ struct CanadaMembersView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         SectionSubheader(title: CanadaChamber.commons.displayName)
 
-                        ForEach(store.members.indices, id: \.self) { index in
-                            NavigationLink(value: store.members[index]) {
-                                CanadaMemberRow(member: store.members[index])
+                        ForEach(store.items.indices, id: \.self) { index in
+                            NavigationLink(value: store.items[index]) {
+                                CanadaMemberRow(member: store.items[index])
                             }
                             .buttonStyle(.plain)
 
-                            if index < store.members.count - 1 {
+                            if index < store.items.count - 1 {
                                 RowDivider()
                             }
                         }
@@ -57,7 +58,7 @@ struct CanadaMembersView: View {
             CanadaMemberDetailView(member: member)
         }
         .task {
-            await store.load()
+            await store.load { try await service.currentMembers() }
         }
     }
 
