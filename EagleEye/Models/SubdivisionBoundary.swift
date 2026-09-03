@@ -56,4 +56,9 @@ enum SubdivisionLayerKind: CaseIterable {
     case irelandConstituency
     case australiaElectorate
     case germanyWahlkreis
+    /// Brazil has no single-member districts — deputados are elected statewide
+    /// by open-list PR — so this layer's boundaries are the 27 federal units
+    /// (`BrazilStateBoundary`), and a tap surfaces the whole deputado
+    /// delegation rather than one sitting member.
+    case brazilState
 }

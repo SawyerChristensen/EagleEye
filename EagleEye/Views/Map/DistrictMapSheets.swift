@@ -778,6 +778,94 @@ extension SubdivisionDetailConfig where Boundary == GermanyWahlkreisBoundary, Me
     }
 }
 
+// MARK: - Brazil federal-unit detail sheet
+
+/// Shown when a Politica+ user taps a Brazilian federal unit on the world-zoom
+/// map. Brazil elects its 513 deputados by open-list proportional representation
+/// *within each state*, so there is no single sitting member to name the way the
+/// UK / Canada / Ireland / Australia / Germany subdivision sheets do — instead
+/// this lists the unit's whole Câmara delegation, fetched live from
+/// `BrazilCongressService.members(forUF:)`. Layout mirrors
+/// `SubdivisionDetailSheet`: a title header plus one section, with loading /
+/// empty / failed states.
+struct BrazilStateDetailSheet: View {
+    let boundary: BrazilStateBoundary
+
+    private enum LoadState { case loading, loaded, failed }
+
+    @State private var members: [BrazilMember] = []
+    @State private var loadState: LoadState = .loading
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(boundary.name)
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Brazilian federal unit")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+
+                    delegationSection
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+        .task {
+            loadState = .loading
+            do {
+                members = try await BrazilCongressService().members(forUF: boundary.id)
+                loadState = .loaded
+            } catch {
+                loadState = .failed
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var delegationSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Câmara dos Deputados delegation")
+                .font(.subheadline.bold())
+                .accessibilityAddTraits(.isHeader)
+
+            switch loadState {
+            case .loading:
+                ProgressView()
+                    .accessibilityLabel("Loading delegation")
+            case .loaded:
+                if members.isEmpty {
+                    Text("No deputados are on record for this federal unit.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(members) { member in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(member.name)
+                                .font(.subheadline)
+                            Text(member.party)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            case .failed:
+                Text("Couldn’t load this federal unit’s delegation.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
 /// A floating banner surfaced over the map when `ElectionDirectory` reports
 /// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
 /// Reveals the election's office/date only once Politica+ is unlocked — a

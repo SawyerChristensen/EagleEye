@@ -172,6 +172,12 @@ struct DistrictMapView: View {
             layer(.germanyWahlkreis, as: GermanyWahlkreisBoundary.self) {
                 AnyView(SubdivisionDetailSheet(boundary: $0, config: .germanyWahlkreis))
             },
+            // Brazil elects deputados statewide, not by district, so a tapped
+            // federal unit surfaces its whole delegation — its own sheet rather
+            // than the single-member `SubdivisionDetailSheet`.
+            layer(.brazilState, as: BrazilStateBoundary.self) {
+                AnyView(BrazilStateDetailSheet(boundary: $0))
+            },
         ]
     }
 

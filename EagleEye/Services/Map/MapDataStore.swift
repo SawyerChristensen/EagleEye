@@ -45,6 +45,7 @@ final class MapDataStore {
         (.irelandConstituency, { IrelandConstituencyBoundaryLoader.loadConstituenciesCached() }),
         (.australiaElectorate, { AustraliaElectorateBoundaryLoader.loadElectoratesCached() }),
         (.germanyWahlkreis, { GermanyWahlkreisBoundaryLoader.loadWahlkreiseCached() }),
+        (.brazilState, { BrazilStateBoundaryLoader.loadStatesCached() }),
     ]
 
     /// Every current House member nationwide (party colors for each district).
