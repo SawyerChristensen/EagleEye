@@ -70,6 +70,15 @@ struct IrelandBillDetailView: View {
         }
         .navigationTitle("Oireachtas Bill")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                BillShareLink(
+                    title: shown.title,
+                    status: shown.statusDescription,
+                    url: shown.publicURL
+                )
+            }
+        }
         .task {
             if let refreshed = await store.detail({
                 try await service.billDetail(year: bill.billYear, number: bill.billNo)

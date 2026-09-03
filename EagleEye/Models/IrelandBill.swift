@@ -77,6 +77,12 @@ struct IrelandBill: Identifiable, Codable, Hashable {
     /// e.g. "82 of 2026".
     var number: String { "\(billNo) of \(billYear)" }
 
+    /// The bill's public page on `oireachtas.ie`, shared from the detail screen.
+    /// A bill is identified by its number + year pair.
+    var publicURL: URL? {
+        URL(string: "https://www.oireachtas.ie/en/bills/bill/\(billYear)/\(billNo)/")
+    }
+
     /// A short status line for a feed row, e.g. "Enacted" or
     /// "Dáil · Committee Stage".
     var statusDescription: String {

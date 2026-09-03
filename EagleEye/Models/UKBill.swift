@@ -63,4 +63,10 @@ struct UKBill: Identifiable, Codable, Hashable {
         let stage = currentStage ?? "In progress"
         return "\(originatingHouse == .commons ? "Commons" : "Lords") · \(stage)"
     }
+
+    /// The bill's public page on `bills.parliament.uk`, shared from the detail
+    /// screen. Built from Parliament's stable numeric ID.
+    var publicURL: URL? {
+        URL(string: "https://bills.parliament.uk/bills/\(parliamentID)")
+    }
 }

@@ -44,6 +44,15 @@ struct StateBillDetailView: View {
         }
         .navigationTitle("\(MapBoundary.stateName(for: bill.state)) Bill")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                BillShareLink(
+                    title: bill.title,
+                    status: bill.status.displayLabel,
+                    url: bill.sourceURL
+                )
+            }
+        }
     }
 
     private var summarySection: some View {

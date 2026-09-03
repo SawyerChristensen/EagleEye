@@ -405,6 +405,34 @@ extension Bill {
     }
 }
 
+// MARK: - Deep linking & sharing
+
+extension Bill {
+    /// The `eagleeye://bill?congress=…&type=…&number=…` URL that opens the app
+    /// straight to this bill's detail screen (parsed by
+    /// `ContentView.handleWidgetURL`). Used by the top-bill widget's tap target
+    /// and by the detail screen's share sheet. `nil` when the bill lacks the
+    /// identifiers needed to look it back up (e.g. sample data or the widget's
+    /// placeholder bill).
+    var deepLinkURL: URL? {
+        guard let congress, let billType, let billNumber else { return nil }
+        var components = URLComponents()
+        components.scheme = "eagleeye"
+        components.host = "bill"
+        components.queryItems = [
+            URLQueryItem(name: "congress", value: String(congress)),
+            URLQueryItem(name: "type", value: billType),
+            URLQueryItem(name: "number", value: billNumber),
+        ]
+        return components.url
+    }
+
+    /// The bill's current standing as one line, e.g. "Passed House" or
+    /// "Introduced to the House" — the same label the detail screen shows under
+    /// the title, reused as the share sheet's message.
+    var shareStatusLine: String { status.displayLabel(chamber: chamber) }
+}
+
 // MARK: - Ranking
 
 extension Bill {

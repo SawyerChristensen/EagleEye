@@ -140,6 +140,13 @@ struct BillDetailView: View {
             ToolbarItem(placement: .principal) {
                 BillTitleLabel(code: bill.displayCode)
             }
+            ToolbarItem(placement: .topBarTrailing) {
+                BillShareLink(
+                    title: bill.displayName,
+                    status: bill.shareStatusLine,
+                    url: bill.deepLinkURL
+                )
+            }
             if bill.stableKey != nil {
                 ToolbarItem(placement: .topBarTrailing) {
                     let isBookmarked = bookmarksStore.isBookmarked(bill)

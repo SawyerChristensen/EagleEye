@@ -76,4 +76,11 @@ struct CanadaBill: Identifiable, Codable, Hashable {
         if receivedRoyalAssent { return "\(number) · Royal assent received" }
         return "\(number) · \(status ?? "In progress")"
     }
+
+    /// The bill's public page on `parl.ca/legisinfo`, shared from the detail
+    /// screen. A number code is only unique within a parliament + session, so
+    /// both scope the path.
+    var publicURL: URL? {
+        URL(string: "https://www.parl.ca/legisinfo/en/bill/\(parliamentNumber)-\(sessionNumber)/\(number.lowercased())")
+    }
 }

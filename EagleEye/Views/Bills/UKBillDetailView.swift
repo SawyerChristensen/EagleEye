@@ -54,6 +54,15 @@ struct UKBillDetailView: View {
         }
         .navigationTitle("UK Parliament Bill")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                BillShareLink(
+                    title: shown.title,
+                    status: shown.statusDescription,
+                    url: shown.publicURL
+                )
+            }
+        }
         .task {
             detailed = await store.detail { try await service.billDetail(id: bill.parliamentID) }
         }

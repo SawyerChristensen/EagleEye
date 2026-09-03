@@ -379,6 +379,29 @@ func positionOrder(_ position: VotePosition) -> Int {
     }
 }
 
+// MARK: - Share
+
+/// The share-sheet toolbar button shown on every bill detail screen (U.S.,
+/// state, and the UK/Canada/Ireland feeds). Shares the bill's title and a
+/// one-line status, plus a link when one is available — the `eagleeye://` deep
+/// link for U.S. bills (opens the app straight to the bill), or the provider's
+/// public bill page for the state / international feeds. Falls back to a
+/// text-only share when there is no link (e.g. a state bill LegiScan gives no
+/// page URL for).
+struct BillShareLink: View {
+    let title: String
+    let status: String
+    let url: URL?
+
+    var body: some View {
+        if let url {
+            ShareLink(item: url, subject: Text(title), message: Text(status))
+        } else {
+            ShareLink(item: "\(title)\n\(status)")
+        }
+    }
+}
+
 // MARK: - Environment
 
 private struct UserRepBioguideIDsKey: EnvironmentKey {
