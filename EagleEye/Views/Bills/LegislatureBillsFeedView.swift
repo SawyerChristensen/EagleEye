@@ -93,14 +93,17 @@ struct LegislatureBillBadge: View {
 /// Per-country configuration for `LegislatureBillsFeedView` — everything that
 /// varied between the three `*BillsFeedView` files beyond identifiers.
 struct LegislatureBillsFeedConfig<Bill> {
-    let navigationTitle: String
-    /// The bill's headline text (`bill.title` for all three today).
+    let navigationTitle: LocalizedStringKey
+    /// The bill's headline text (`bill.title` for all three today) — genuinely
+    /// dynamic, so it stays a plain `String`.
     let title: (Bill) -> String
     /// The date shown on the trailing edge of a feed row, if any
     /// (UK / Ireland `lastUpdated`, Canada `lastEvent`).
     let updatedDate: (Bill) -> Date?
-    /// The one-line "Introduced in …" caption under the title.
-    let originCaption: (Bill) -> String
+    /// The one-line "Introduced in …" caption under the title. Fixed chrome with
+    /// the chamber `displayName` interpolated, so it resolves to a single
+    /// translatable unit ("Introduced in %@").
+    let originCaption: (Bill) -> LocalizedStringKey
     /// Drives the status capsule.
     let status: (Bill) -> LegislatureBillStatus
 }

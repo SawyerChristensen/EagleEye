@@ -19,10 +19,11 @@ import SwiftUI
 /// `partyColor` / `initials` closures forward to the per-country `<C>Member`
 /// extensions (also used by the detail screens), which stay where they are.
 struct LegislatureMembersConfig<Member: Identifiable & Hashable, House: Hashable> {
-    let navigationTitle: String
+    let navigationTitle: LocalizedStringKey
     /// Segmented picker options, in order. Empty ⇒ no picker (Canada, whose
-    /// service exposes only the elected Commons).
-    let houses: [(label: String, value: House)]
+    /// service exposes only the elected Commons). The labels are fixed chrome
+    /// ("Commons" / "Lords" / "Dáil" / "Seanad"), so they localize.
+    let houses: [(label: LocalizedStringKey, value: House)]
     /// Section header text for the current picker selection (`nil` before the
     /// picker seeds, or always for a picker-less legislature).
     let sectionTitle: (House?) -> String

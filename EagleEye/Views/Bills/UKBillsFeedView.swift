@@ -35,9 +35,7 @@ struct UKBillsFeedView: View {
                 navigationTitle: "UK Parliament Bills",
                 title: { $0.title },
                 updatedDate: { $0.lastUpdated },
-                originCaption: {
-                    "Started in the \($0.originatingHouse == .commons ? "House of Commons" : "House of Lords")"
-                },
+                originCaption: { "Started in the \($0.originatingHouse.displayName)" },
                 status: ukBillStatus
             ),
             load: { try await service.recentBills() },
