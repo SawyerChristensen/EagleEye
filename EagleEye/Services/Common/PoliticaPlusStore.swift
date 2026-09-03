@@ -10,17 +10,17 @@
 //  ---------------------------------------------------------------------------
 //  Testing purchases locally
 //  ---------------------------------------------------------------------------
-//  StoreKit 2 needs a product to sell. Until "Politica+" is a real App Store
-//  Connect in-app purchase, test the purchase flow with Xcode's local
-//  StoreKit testing:
-//    1. File > New > File > StoreKit Configuration File, named e.g.
-//       "Politica.storekit", with one non-consumable product whose product ID
-//       matches `PoliticaPlusStore.productID` below.
-//    2. Edit the active scheme > Run > Options > StoreKit Configuration, and
-//       select that file.
-//  Until a configuration is selected (or a real App Store Connect product
-//  exists), `Product.products(for:)` returns no products and `isUnlocked`
-//  simply stays `false`.
+//  StoreKit 2 needs a product to sell. A synthetic local StoreKit testing
+//  configuration, `Politica.storekit` (repo root), is checked in and wired
+//  into the shared `EagleEye` scheme's Run and Test actions, so the purchase
+//  / restore / entitlement flow and every `PoliticaPlusGate` are exercisable
+//  in the simulator today. It defines one non-consumable whose product ID
+//  matches `PoliticaPlusStore.productID` below.
+//
+//  The only remaining manual step is a human one: creating the real
+//  "Politica+" non-consumable (and its pricing) in App Store Connect before
+//  shipping. Until that exists, TestFlight / production builds get no product
+//  from `Product.products(for:)` and `isUnlocked` simply stays `false`.
 //
 
 import Foundation
