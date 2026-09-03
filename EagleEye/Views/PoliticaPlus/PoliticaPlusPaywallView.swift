@@ -60,8 +60,11 @@ struct PoliticaPlusPaywallView: View {
                                 await store.purchase()
                                 isPurchasing = false
                                 if store.isUnlocked {
+                                    Haptics.success()
                                     onUnlocked()
                                     dismiss()
+                                } else if store.lastErrorDescription != nil {
+                                    Haptics.warning()
                                 }
                             }
                         } label: {

@@ -300,6 +300,7 @@ struct ContentView: View {
     }
     
     private func executeOnboardingTransition() { //add timing curve
+        Haptics.impact(.soft)
         withAnimation(.easeOut(duration: 0.6)) {
             hideOnboardingText = true
         }

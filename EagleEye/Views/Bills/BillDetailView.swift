@@ -152,6 +152,7 @@ struct BillDetailView: View {
                     let isBookmarked = bookmarksStore.isBookmarked(bill)
                     Button {
                         bookmarksStore.toggleBookmark(for: bill)
+                        if isBookmarked { Haptics.selection() } else { Haptics.success() }
                     } label: {
                         Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
                     }

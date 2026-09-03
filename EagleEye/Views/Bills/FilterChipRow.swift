@@ -21,6 +21,7 @@ struct FilterChipRow<Item: Hashable>: View {
             HStack(spacing: 8) {
                 chip(title: "All", systemImage: nil, isSelected: selection == nil) {
                     selection = nil
+                    Haptics.selection()
                 }
                 ForEach(items, id: \.self) { item in
                     chip(
@@ -29,6 +30,7 @@ struct FilterChipRow<Item: Hashable>: View {
                         isSelected: selection == item
                     ) {
                         selection = (selection == item) ? nil : item
+                        Haptics.selection()
                     }
                 }
             }
