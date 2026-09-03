@@ -2,11 +2,10 @@
 //  UKMembersView.swift
 //  EagleEye
 //
-//  A minimal roster of the UK Parliament, one house at a time, following
-//  `StateLegislatorsView`'s list conventions (`SectionSubheader`, `RowDivider`,
-//  the "nothing loaded" empty state). Scaffolding for the UK expansion (see
-//  `docs/InternationalExpansion.md`) — not yet reachable from the main tab bar,
-//  since there is no country switcher yet.
+//  The UK Parliament roster. The picker / loading / error / list body and the
+//  member row now live in the shared `LegislatureMembersView`; this file
+//  supplies only the UK config, the `currentMembers(house:)` call, and the
+//  detail builder. See `docs/InternationalLegislatureSharedComponents.md`.
 //
 
 import SwiftUI
@@ -18,116 +17,26 @@ import SwiftUI
 struct UKMembersDestination: Hashable {}
 
 struct UKMembersView: View {
-    @State private var store = LegislatureListStore<UKMember>()
-    @State private var house: UKHouse = .commons
     private let service = UKParliamentService()
 
     var body: some View {
-        Group {
-            if store.items.isEmpty && store.isLoading {
-                ProgressView("Loading members…")
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if store.items.isEmpty {
-                noMembersFound
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) {
-                        SectionSubheader(title: house.displayName)
-
-                        ForEach(store.items.indices, id: \.self) { index in
-                            NavigationLink(value: store.items[index]) {
-                                UKMemberRow(member: store.items[index])
-                            }
-                            .buttonStyle(.plain)
-
-                            if index < store.items.count - 1 {
-                                RowDivider()
-                            }
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 12)
-                }
-            }
-        }
-        .safeAreaInset(edge: .top) {
-            Picker("House", selection: $house) {
-                Text("Commons").tag(UKHouse.commons)
-                Text("Lords").tag(UKHouse.lords)
-            }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 8)
-            .background(.bar)
-        }
-        .navigationTitle("UK Parliament")
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(for: UKMember.self) { member in
-            UKMemberDetailView(member: member)
-        }
-        .task(id: house) {
-            await store.load {
-                try await service.currentMembers(house: house)
+        LegislatureMembersView(
+            config: LegislatureMembersConfig<UKMember, UKHouse>(
+                navigationTitle: "UK Parliament",
+                houses: [("Commons", .commons), ("Lords", .lords)],
+                sectionTitle: { ($0 ?? .commons).displayName },
+                partyColor: { $0.partyColor },
+                initials: { $0.initials },
+                rowTitle: { $0.name },
+                rowSubtitle: { $0.constituency ?? $0.party },
+                rowAccessibilityLabel: { "\($0.name), \($0.roleDescription)" }
+            ),
+            load: { house in
+                try await service.currentMembers(house: house ?? .commons)
                     .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-            }
-        }
-    }
-
-    /// Shown when the roster failed to load (the Parliament API was
-    /// unreachable or returned an error status).
-    private var noMembersFound: some View {
-        VStack(spacing: 6) {
-            Text("No members found")
-                .font(.title3.weight(.semibold))
-                .accessibilityAddTraits(.isHeader)
-
-            if let statusMessage = store.statusMessage {
-                Text(statusMessage)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-            }
-        }
-        .padding(.horizontal, 32)
-    }
-}
-
-/// A single tappable UK member, styled like `StateLegislatorRow` with an
-/// initials-only avatar since portraits aren't wired into this scaffolding yet.
-private struct UKMemberRow: View {
-    let member: UKMember
-
-    var body: some View {
-        HStack(spacing: 16) {
-            ZStack {
-                Circle().fill(member.partyColor.gradient)
-                Text(member.initials)
-                    .font(.system(size: 28, weight: .semibold))
-                    .foregroundStyle(.white)
-            }
-            .frame(width: 64, height: 64)
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text(member.name)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(.primary)
-                Text(member.constituency ?? member.party)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-
-            Spacer()
-
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
-        }
-        .padding(.vertical, 12)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(member.name), \(member.roleDescription)")
-        .accessibilityAddTraits(.isButton)
+            },
+            detail: { UKMemberDetailView(member: $0) }
+        )
     }
 }
 
