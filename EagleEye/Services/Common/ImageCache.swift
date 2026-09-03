@@ -87,6 +87,16 @@ actor ImageCache {
     /// map's overlay memory from triggering a warning that purges this cache.
     private static let maxPixelDimension: CGFloat = 600
 
+    /// Ceiling for the on-disk portrait cache (`CachedImages/`). One file is
+    /// written per portrait URL and nothing ever deleted them, so across both
+    /// houses of Congress, governors, state legislators, six countries' rosters,
+    /// and curated world leaders the directory grew without bound — reclaimed
+    /// only when iOS purged the whole caches directory under storage pressure.
+    /// `pruneDiskCache(in:)` trims it back to this size once per launch,
+    /// evicting least-recently-modified files first. The memory cache is
+    /// bounded separately by `memory.totalCostLimit` and left untouched here.
+    private static let diskByteLimit = 64 * 1024 * 1024 // ~64 MB
+
     init() {
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         directory = caches.appendingPathComponent("CachedImages", isDirectory: true)
@@ -97,6 +107,49 @@ actor ImageCache {
         // early under system memory pressure — but because every image is also
         // on disk, a purge just means a fast disk reload, not a lost photo.
         memory.totalCostLimit = 48 * 1024 * 1024 // ~48 MB of decoded pixels
+
+        // Bound the disk cache too: enumerate + trim on `processingQueue` so it
+        // never touches the main thread, and only once per launch (this
+        // singleton is created once).
+        let directory = self.directory
+        Self.processingQueue.async { Self.pruneDiskCache(in: directory) }
+    }
+
+    /// Deletes the least-recently-modified files in `directory` until its total
+    /// size is within `diskByteLimit`. A no-op when the cache already fits.
+    /// Runs on `processingQueue` (never the main thread) and doesn't touch the
+    /// actor state or the memory cache, so it's a `nonisolated static` helper.
+    private nonisolated static func pruneDiskCache(in directory: URL) {
+        let keys: Set<URLResourceKey> = [
+            .contentModificationDateKey, .totalFileAllocatedSizeKey,
+            .fileSizeKey, .isRegularFileKey
+        ]
+        guard let urls = try? FileManager.default.contentsOfDirectory(
+            at: directory,
+            includingPropertiesForKeys: Array(keys),
+            options: [.skipsHiddenFiles]
+        ) else { return }
+
+        var entries: [(url: URL, size: Int, modified: Date)] = []
+        var total = 0
+        for url in urls {
+            guard let values = try? url.resourceValues(forKeys: keys),
+                  values.isRegularFile == true else { continue }
+            let size = values.totalFileAllocatedSize ?? values.fileSize ?? 0
+            entries.append((url, size, values.contentModificationDate ?? .distantPast))
+            total += size
+        }
+
+        guard total > diskByteLimit else { return }
+
+        // Oldest first, so the portraits least likely to be needed again go.
+        entries.sort { $0.modified < $1.modified }
+        for entry in entries {
+            guard total > diskByteLimit else { break }
+            if (try? FileManager.default.removeItem(at: entry.url)) != nil {
+                total -= entry.size
+            }
+        }
     }
 
     /// Returns the image for `url`, reading from the memory cache, then disk,
