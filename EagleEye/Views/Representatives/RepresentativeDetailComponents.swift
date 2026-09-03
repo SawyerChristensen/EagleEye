@@ -250,6 +250,23 @@ struct MarketMeter: View {
         String(format: "%+.1f", performance.marginPercent)
     }
 
+    /// A short line under the headline number saying whether this figure is the
+    /// curated year-end snapshot or an in-app estimate, and how fresh it is.
+    private var sourceCaption: String {
+        switch performance.source {
+        case .curatedSnapshot:
+            return String(
+                localized: "From Unusual Whales' \(String(performance.year)) report (as of \(MarketPerformanceService.curatedSnapshotAsOf))",
+                comment: "Caption under the Beats the Market figure when it comes from the curated year-end trading report. First placeholder is the report year, second is a 'Month Year' snapshot date."
+            )
+        case .computedEstimate:
+            return String(
+                localized: "Estimated from disclosed trades",
+                comment: "Caption under the Beats the Market figure when it's computed in-app from the member's own STOCK Act disclosure filings."
+            )
+        }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -268,6 +285,10 @@ struct MarketMeter: View {
                 .padding(.vertical, 4)
                 .background(tint.opacity(0.15), in: .capsule)
             }
+
+            Text(sourceCaption)
+                .font(.caption)
+                .foregroundStyle(.secondary)
 
             Text("\(marginText) pts vs. the S&P 500, which returned \(benchmarkText) in \(String(performance.year)).")
                 .font(.subheadline)

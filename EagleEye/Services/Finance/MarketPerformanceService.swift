@@ -45,6 +45,9 @@ struct MarketPerformanceService {
 
     /// The report year these figures cover.
     private static let year = 2025
+    /// When the curated `records` snapshot below was last audited against the
+    /// published report — shown in the UI so readers know how fresh it is.
+    static let curatedSnapshotAsOf = "August 2026"
     /// The S&P 500's total return for that year, the bar for "beating the market".
     private static let benchmarkPercent = 16.6
     /// The published report the figures come from.
@@ -73,7 +76,8 @@ struct MarketPerformanceService {
             year: Self.year,
             returnPercent: record.returnPercent,
             benchmarkPercent: Self.benchmarkPercent,
-            sourceURL: Self.sourceURL
+            sourceURL: Self.sourceURL,
+            source: .curatedSnapshot
         )
     }
 
@@ -101,7 +105,8 @@ struct MarketPerformanceService {
                 year: Self.year,
                 returnPercent: cached,
                 benchmarkPercent: Self.benchmarkPercent,
-                sourceURL: Self.computedSourceURL
+                sourceURL: Self.computedSourceURL,
+                source: .computedEstimate
             )
         }
 
@@ -124,7 +129,8 @@ struct MarketPerformanceService {
             year: Self.year,
             returnPercent: returnPercent,
             benchmarkPercent: Self.benchmarkPercent,
-            sourceURL: Self.computedSourceURL
+            sourceURL: Self.computedSourceURL,
+            source: .computedEstimate
         )
     }
 

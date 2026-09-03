@@ -230,6 +230,14 @@ struct TradingActivity: Codable, Hashable {
 /// Unusual Whales' published year-end congressional-trading report, so only
 /// members whose figures that report lists carry one.
 struct MarketPerformance: Codable, Hashable {
+    /// Where a figure came from: the hand-curated Unusual Whales year-end
+    /// snapshot, or an in-app estimate computed from the member's own PTR
+    /// filings. Surfaced in the UI so the reader knows which they're seeing.
+    enum Source: String, Codable, Hashable {
+        case curatedSnapshot
+        case computedEstimate
+    }
+
     /// The calendar year the figures cover, e.g. 2025.
     let year: Int
     /// The member's estimated total portfolio return for the year, in percent.
@@ -238,12 +246,33 @@ struct MarketPerformance: Codable, Hashable {
     let benchmarkPercent: Double
     /// Where the figure was published, for a "read the report" link.
     let sourceURL: URL?
+    /// Whether this is the curated snapshot figure or an in-app estimate.
+    let source: Source
 
     /// Whether the member's portfolio outperformed the S&P 500 that year.
     var beatsMarket: Bool { returnPercent > benchmarkPercent }
 
     /// Percentage points above (positive) or below (negative) the benchmark.
     var marginPercent: Double { returnPercent - benchmarkPercent }
+
+    init(year: Int, returnPercent: Double, benchmarkPercent: Double, sourceURL: URL?, source: Source) {
+        self.year = year
+        self.returnPercent = returnPercent
+        self.benchmarkPercent = benchmarkPercent
+        self.sourceURL = sourceURL
+        self.source = source
+    }
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        year = try container.decode(Int.self, forKey: .year)
+        returnPercent = try container.decode(Double.self, forKey: .returnPercent)
+        benchmarkPercent = try container.decode(Double.self, forKey: .benchmarkPercent)
+        sourceURL = try container.decodeIfPresent(URL.self, forKey: .sourceURL)
+        // Delegation caches written before `source` existed only ever held
+        // curated snapshot figures, so that's the safe fallback.
+        source = try container.decodeIfPresent(Source.self, forKey: .source) ?? .curatedSnapshot
+    }
 }
 
 /// A source of campaign funding, used on the member's profile.
