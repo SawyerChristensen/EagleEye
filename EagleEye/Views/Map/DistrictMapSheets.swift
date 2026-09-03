@@ -785,6 +785,83 @@ struct IrelandConstituencyDetailSheet: View {
     }
 }
 
+/// Shown when a Politica+ user taps a Commonwealth electoral division on the
+/// world-zoom map. Mirrors `IrelandConstituencyDetailSheet` — a title header
+/// plus one short section giving the electorate name and its sitting member of
+/// the House of Representatives, looked up live from the TheyVoteForYou roster.
+struct AustraliaElectorateDetailSheet: View {
+    let electorate: AustraliaElectorateBoundary
+
+    private enum LoadState { case loading, loaded, failed }
+
+    @State private var member: AustraliaMember?
+    @State private var loadState: LoadState = .loading
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(electorate.name)
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Commonwealth electoral division")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+
+                    memberSection
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+        .task {
+            loadState = .loading
+            do {
+                member = try await AustraliaParliamentService().member(forElectorate: electorate.name)
+                loadState = .loaded
+            } catch {
+                loadState = .failed
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var memberSection: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Member of the House of Representatives")
+                .font(.subheadline.bold())
+                .accessibilityAddTraits(.isHeader)
+
+            switch loadState {
+            case .loading:
+                ProgressView()
+                    .accessibilityLabel("Loading member")
+            case .loaded:
+                if let member {
+                    Text(member.name)
+                        .font(.subheadline)
+                    Text(member.party)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("No sitting member is on record for this electorate.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            case .failed:
+                Text("Couldn’t load this electorate’s member.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// A floating banner surfaced over the map when `ElectionDirectory` reports
 /// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
 /// Reveals the election's office/date only once Politica+ is unlocked — a

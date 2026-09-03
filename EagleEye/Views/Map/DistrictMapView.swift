@@ -32,6 +32,7 @@ struct DistrictMapView: View {
     private var ukConstituencyBoundaries: [UKConstituencyBoundary] { mapData.ukConstituencyBoundaries }
     private var canadaRidingBoundaries: [CanadaRidingBoundary] { mapData.canadaRidingBoundaries }
     private var irelandConstituencyBoundaries: [IrelandConstituencyBoundary] { mapData.irelandConstituencyBoundaries }
+    private var australiaElectorateBoundaries: [AustraliaElectorateBoundary] { mapData.australiaElectorateBoundaries }
     private var nationalHouseDirectory: NationalHouseDirectory { mapData.nationalHouseDirectory }
     private var nationalSenateDirectory: NationalSenateDirectory { mapData.nationalSenateDirectory }
 
@@ -53,6 +54,7 @@ struct DistrictMapView: View {
     @State private var selectedUKConstituency: UKConstituencyBoundary?
     @State private var selectedCanadaRiding: CanadaRidingBoundary?
     @State private var selectedIrelandConstituency: IrelandConstituencyBoundary?
+    @State private var selectedAustraliaElectorate: AustraliaElectorateBoundary?
     @State private var selectedElection: Election?
     @State private var isPresentingElectionPaywall = false
     @State private var hasSetInitialRegion = false
@@ -138,6 +140,7 @@ struct DistrictMapView: View {
                 ukConstituencyBoundaries: ukConstituencyBoundaries,
                 canadaRidingBoundaries: canadaRidingBoundaries,
                 irelandConstituencyBoundaries: irelandConstituencyBoundaries,
+                australiaElectorateBoundaries: australiaElectorateBoundaries,
                 partyByDistrict: partyByDistrictCache,
                 allRepresentatives: nationalHouseDirectory.members,
                 colorSchemeIsDark: colorScheme == .dark,
@@ -152,6 +155,7 @@ struct DistrictMapView: View {
                 selectedUKConstituency: $selectedUKConstituency,
                 selectedCanadaRiding: $selectedCanadaRiding,
                 selectedIrelandConstituency: $selectedIrelandConstituency,
+                selectedAustraliaElectorate: $selectedAustraliaElectorate,
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
@@ -268,6 +272,11 @@ struct DistrictMapView: View {
             }
             .sheet(item: $selectedIrelandConstituency) { constituency in
                 IrelandConstituencyDetailSheet(constituency: constituency)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $selectedAustraliaElectorate) { electorate in
+                AustraliaElectorateDetailSheet(electorate: electorate)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }
