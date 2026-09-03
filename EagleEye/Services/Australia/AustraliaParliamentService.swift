@@ -46,11 +46,16 @@
 //       scheme, or add a `TheyVoteForYouAPIKey` entry to Info.plist. See
 //       `configuredAPIKey` below for the resolution order.
 //
-//  NOTE: the TheyVoteForYou DTOs below are modelled from that project's
-//  published API documentation and open-source jbuilder view templates, not
-//  verified against a live response — the API sits behind a Cloudflare
-//  bot-challenge from CI and needs a key, so a real-response pass still needs a
-//  human with a key.
+//  NOTE: the TheyVoteForYou DTOs below were reconciled (2026-09) against that
+//  project's open-source jbuilder view templates and API docs on GitHub
+//  (`openaustralia/theyvoteforyou`, `app/views/api/v1/**`,
+//  `app/controllers/api/v1/**`) — the `/people`, `/divisions`, and
+//  `/divisions/{id}` response shapes here match those templates exactly,
+//  including the snake_case keys (`latest_member`, `aye_votes`, `first_name`,
+//  …) that `fetch` now maps via `.convertFromSnakeCase`. They still have NOT
+//  been checked against a real HTTP response: the live API sits behind a
+//  Cloudflare bot-challenge from CI and needs a key, so a real-response pass
+//  still needs a human with a key.
 //
 //  Scaffolding for the "implement Politica for Australia" expansion; nothing
 //  wires these methods into the UI yet.
@@ -196,6 +201,14 @@ struct AustraliaParliamentService {
             .joined(separator: " ")
     }
 
+    /// A decoder configured for TheyVoteForYou's snake_case JSON keys
+    /// (`latest_member`, `aye_votes`, `first_name`, …).
+    static func makeDecoder() -> JSONDecoder {
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        return decoder
+    }
+
     /// Performs a GET and decodes the JSON body, mirroring
     /// `OireachtasService.fetch(_:url:)`.
     private func fetch<T: Decodable>(_ type: T.Type, url: URL?) async throws -> T {
@@ -211,7 +224,7 @@ struct AustraliaParliamentService {
         }
 
         do {
-            return try JSONDecoder().decode(T.self, from: data)
+            return try Self.makeDecoder().decode(T.self, from: data)
         } catch {
             throw ServiceError.decodeFailed
         }
@@ -249,20 +262,20 @@ extension AustraliaParliamentService {
     /// Decodes a TheyVoteForYou `/people` payload into roster rows for the
     /// given chamber, matching what `currentMembers(chamber:)` maps through.
     static func decodeMembers(_ data: Data, chamber: AustraliaChamber) -> [AustraliaMember] {
-        guard let people = try? JSONDecoder().decode([AUSPersonDTO].self, from: data) else { return [] }
+        guard let people = try? makeDecoder().decode([AUSPersonDTO].self, from: data) else { return [] }
         return people.compactMap { AustraliaMember(dto: $0, chamber: chamber) }
     }
 
     /// Decodes a TheyVoteForYou `/divisions` list page into tally-only rows.
     static func decodeDivisions(_ data: Data, chamber: AustraliaChamber) -> [AustraliaDivision] {
-        guard let rows = try? JSONDecoder().decode([AUSDivisionSummaryDTO].self, from: data) else { return [] }
+        guard let rows = try? makeDecoder().decode([AUSDivisionSummaryDTO].self, from: data) else { return [] }
         return rows.map { AustraliaDivision(summary: $0, chamber: chamber) }
     }
 
     /// Decodes a TheyVoteForYou `/divisions/{id}` response into a division with
     /// its per-member Aye/No breakdown.
     static func decodeDivisionDetail(_ data: Data) -> AustraliaDivision? {
-        guard let dto = try? JSONDecoder().decode(AUSDivisionDetailDTO.self, from: data) else { return nil }
+        guard let dto = try? makeDecoder().decode(AUSDivisionDetailDTO.self, from: data) else { return nil }
         return AustraliaDivision(detail: dto)
     }
 }
@@ -302,10 +315,14 @@ enum AustraliaParliamentDate {
 // so a schema addition on a provider's end can't break decoding.
 
 // MARK: TheyVoteForYou — people
+//
+// `GET /api/v1/people.json` → an array of the `people/_person.json.jbuilder`
+// partial: `{ id, latest_member: { id, name: { first, last }, electorate,
+// house, party } }`. There is no `latest_member_name` and no `state` field —
+// the roster carries only the five keys above.
 
 private struct AUSPersonDTO: Decodable {
     let id: Int?
-    let latestMemberName: String?
     let latestMember: AUSMembershipDTO?
 }
 
@@ -315,7 +332,6 @@ private struct AUSMembershipDTO: Decodable {
     let electorate: String?
     let house: String?
     let party: String?
-    let state: String?
 }
 
 private struct AUSNameDTO: Decodable {
@@ -324,12 +340,21 @@ private struct AUSNameDTO: Decodable {
 }
 
 // MARK: TheyVoteForYou — divisions
+//
+// `GET /api/v1/divisions.json` → an array of the
+// `divisions/_division.json.jbuilder` partial. `GET /api/v1/divisions/{id}.json`
+// → that same partial plus `summary` (Hansard/markdown motion text — not an
+// outcome verdict, so it isn't mapped onto `AustraliaDivision.outcome`) and a
+// `votes` array of `votes/_vote.json.jbuilder`:
+// `{ vote, member: { id, person: { id }, first_name, last_name, electorate,
+// party } }`.
 
 private struct AUSDivisionSummaryDTO: Decodable {
     let id: Int?
     let name: String?
     let date: String?
     let house: String?
+    let number: Int?
     let ayeVotes: Int?
     let noVotes: Int?
     let possibleTurnout: Int?
@@ -340,9 +365,9 @@ private struct AUSDivisionDetailDTO: Decodable {
     let name: String?
     let date: String?
     let house: String?
+    let number: Int?
     let ayeVotes: Int?
     let noVotes: Int?
-    let summary: String?
     let votes: [AUSMemberVoteDTO]?
 }
 
@@ -352,10 +377,18 @@ private struct AUSMemberVoteDTO: Decodable {
 }
 
 private struct AUSVoteMemberDTO: Decodable {
+    /// The per-term membership id. `person.id` is the stable person id, which is
+    /// what `AustraliaMember.personID` is keyed on, so prefer it.
     let id: Int?
-    let name: String?
+    let person: AUSPersonRefDTO?
+    let firstName: String?
+    let lastName: String?
     let electorate: String?
     let party: String?
+}
+
+private struct AUSPersonRefDTO: Decodable {
+    let id: Int?
 }
 
 // MARK: - Mapping
@@ -367,8 +400,9 @@ private extension AustraliaMember {
         guard let personID = dto.id, let membership = dto.latestMember else { return nil }
         guard AustraliaChamber(code: membership.house) == chamber else { return nil }
 
-        let name = dto.latestMemberName
-            ?? [membership.name?.first, membership.name?.last].compactMap { $0 }.joined(separator: " ")
+        let name = [membership.name?.first, membership.name?.last]
+            .compactMap { $0?.isEmpty == false ? $0 : nil }
+            .joined(separator: " ")
         guard !name.isEmpty else { return nil }
 
         self.init(
@@ -376,7 +410,9 @@ private extension AustraliaMember {
             party: membership.party.flatMap { $0.isEmpty ? nil : $0 } ?? "Independent",
             chamber: chamber,
             electorate: (chamber == .house) ? membership.electorate.flatMap { $0.isEmpty ? nil : $0 } : nil,
-            state: membership.state.flatMap { $0.isEmpty ? nil : $0 },
+            // The `/people` roster carries no state/territory field; a member's
+            // state stays `nil` from this source.
+            state: nil,
             personID: personID
         )
     }
@@ -398,11 +434,19 @@ private extension AustraliaDivision {
 
     init(detail dto: AUSDivisionDetailDTO) {
         let votes: [AustraliaMemberVote] = (dto.votes ?? []).compactMap { row in
-            guard let member = row.member, let id = member.id else { return nil }
-            let position: AustraliaVotePosition = (row.vote?.lowercased() == "aye") ? .aye : .no
+            guard let member = row.member else { return nil }
+            guard let id = member.person?.id ?? member.id else { return nil }
+            // TheyVoteForYou vote strings: "aye" / "no" plus teller variants
+            // ("tellaye" / "tellno"). Map the tellers with their side; anything
+            // else (e.g. "both", an abstention) counts as "no".
+            let raw = row.vote?.lowercased() ?? ""
+            let position: AustraliaVotePosition = (raw == "aye" || raw == "tellaye") ? .aye : .no
+            let name = [member.firstName, member.lastName]
+                .compactMap { $0?.isEmpty == false ? $0 : nil }
+                .joined(separator: " ")
             return AustraliaMemberVote(
                 id: id,
-                name: member.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "Member",
+                name: name.isEmpty ? "Member" : name,
                 position: position
             )
         }
@@ -411,7 +455,9 @@ private extension AustraliaDivision {
             divisionID: dto.id ?? 0,
             chamber: AustraliaChamber(code: dto.house),
             name: dto.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "Division",
-            outcome: dto.summary.flatMap { $0.isEmpty ? nil : $0 },
+            // TheyVoteForYou publishes no outcome-verdict field, so `passed`
+            // derives from the tally instead.
+            outcome: nil,
             date: AustraliaParliamentDate.parse(dto.date),
             ayeCount: dto.ayeVotes ?? votes.filter { $0.position == .aye }.count,
             noCount: dto.noVotes ?? votes.filter { $0.position == .no }.count,
