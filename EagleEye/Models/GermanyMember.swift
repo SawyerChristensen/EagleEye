@@ -5,10 +5,17 @@
 //  A member of the Bundestag (the German federal parliament), tracked separately
 //  from `Representative` — and from `UKMember` / `CanadaMember` / `IrelandMember`
 //  — since the Bundestag publishes its roster through the official DIP API
-//  (`search.dip.bundestag.de/api/v1`), keyed by a stable string "id", carrying a
-//  Fraktion (parliamentary group) name, a Bundesland, and — for the ~half of
-//  members who hold a direct mandate — a numbered Wahlkreis rather than any of
-//  the Congress.gov fields `Representative` is built around.
+//  (`search.dip.bundestag.de/api/v1`), keyed by a stable string "id" and carrying
+//  a Fraktion (parliamentary group) name rather than any of the Congress.gov
+//  fields `Representative` is built around.
+//
+//  NOTE (verified live against DIP `/person`, 2026-09-03): the `/person`
+//  endpoint does NOT publish a Wahlkreis number or an MdB's Bundesland. It only
+//  carries a sparse `wahlkreiszusatz` place-name (DIP fills it in for a handful
+//  of members to disambiguate identical names), surfaced here as `wahlkreis`.
+//  `bundesland` is therefore always `nil` for now; both are kept on the model so
+//  a later map/boundary subtask can enrich them from the Bundeswahlleiterin
+//  Wahlkreis dataset.
 //
 //  Scaffolding for the "implement Politica for Germany" expansion (see
 //  `docs/InternationalExpansion.md`). No UI consumes this model yet — that is a
@@ -35,12 +42,15 @@ struct GermanyMember: Identifiable, Codable, Hashable {
     /// `UKMember` / `CanadaMember` / `IrelandMember` keep their party lists.
     let fraktion: String
     /// The federal state (Bundesland) the member was elected in, e.g. "Bayern",
-    /// "Nordrhein-Westfalen". `nil` when DIP doesn't report one for the row.
+    /// "Nordrhein-Westfalen". Always `nil` at present — DIP's `/person` endpoint
+    /// only reports a Bundesland for Bundesrat delegates, not for MdBs.
     let bundesland: String?
-    /// The number of the member's Wahlkreis (single-member constituency), for
-    /// members who hold a direct mandate. `nil` for members who entered via a
-    /// party's Landesliste. DIP publishes the number, not a name.
-    let wahlkreisNummer: Int?
+    /// The member's Wahlkreis (single-member constituency) as free text, e.g.
+    /// "Duisburg", "Altötting". DIP's `/person` endpoint publishes this
+    /// (`wahlkreiszusatz`) only sparsely — for members it needs to disambiguate
+    /// from a namesake — so it is `nil` for most rows, not just Landesliste
+    /// members. DIP exposes no Wahlkreis number.
+    let wahlkreis: String?
     /// The electoral term this roster row is for, e.g. 21 for the Bundestag
     /// elected in February 2025.
     let wahlperiode: Int
@@ -53,7 +63,7 @@ struct GermanyMember: Identifiable, Codable, Hashable {
         name: String,
         fraktion: String,
         bundesland: String? = nil,
-        wahlkreisNummer: Int? = nil,
+        wahlkreis: String? = nil,
         wahlperiode: Int,
         dipID: String
     ) {
@@ -61,19 +71,20 @@ struct GermanyMember: Identifiable, Codable, Hashable {
         self.name = name
         self.fraktion = fraktion
         self.bundesland = bundesland
-        self.wahlkreisNummer = wahlkreisNummer
+        self.wahlkreis = wahlkreis
         self.wahlperiode = wahlperiode
         self.dipID = dipID
     }
 
-    /// Whether the member holds a directly-elected constituency seat (as opposed
-    /// to a Landesliste seat).
-    var hasDirectMandate: Bool { wahlkreisNummer != nil }
+    /// Whether DIP records a Wahlkreis for this member. Note this is *not* a
+    /// reliable "holds a direct mandate" signal — DIP populates `wahlkreis`
+    /// sparsely (see the property doc) — only that a constituency name is known.
+    var hasKnownWahlkreis: Bool { wahlkreis != nil }
 
-    /// e.g. "MdB · Wahlkreis 213 · Bayern (CDU/CSU)" or "MdB · Berlin (SPD)".
+    /// e.g. "MdB · Wahlkreis Altötting · Bayern (CDU/CSU)" or "MdB (SPD)".
     var roleDescription: String {
         var parts = ["MdB"]
-        if let wahlkreisNummer { parts.append("Wahlkreis \(wahlkreisNummer)") }
+        if let wahlkreis, !wahlkreis.isEmpty { parts.append("Wahlkreis \(wahlkreis)") }
         if let bundesland, !bundesland.isEmpty { parts.append(bundesland) }
         return "\(parts.joined(separator: " · ")) (\(fraktion))"
     }

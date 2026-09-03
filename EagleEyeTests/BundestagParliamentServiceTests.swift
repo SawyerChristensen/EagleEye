@@ -10,12 +10,13 @@
 //      exposes no per-member Bundestag vote breakdown);
 //    • the lenient `BundestagDate` parser;
 //    • the DIP `/person` and `/vorgang` decode seams (`decodeMembers` /
-//      `decodeBills` / `decodeBillDetail`), with inline fixtures shaped like the
-//      DIP API's documented `{ numFound, documents: [...], cursor }` envelope
-//      (snake_case `person_roles` / `wahlkreis_nummer`, a `verkuendung` array
-//      that marks a process enacted). The DIP shapes were modelled from the
-//      published API docs and still need a real-response pass by a human with a
-//      key.
+//      `decodeBills` / `decodeBillDetail`), with inline fixtures shaped like
+//      real DIP responses (verified live 2026-09-03, Wahlperiode 21): `/person`
+//      keeps `funktion` / `fraktion` as top-level string arrays with the
+//      current-term data — `person_roles` carries only stale historical roles
+//      and is ignored — and publishes no Wahlkreis number or MdB Bundesland,
+//      only a sparse `wahlkreiszusatz` place-name; `/vorgang` marks a process
+//      enacted with a `verkuendung` array.
 //
 
 import XCTest
@@ -51,41 +52,48 @@ final class BundestagParliamentServiceTests: XCTestCase {
 
     // MARK: - Members (`GET /api/v1/person`)
 
-    /// Shaped like the DIP `/person` envelope: a `documents` array of persons,
-    /// each with a `person_roles` list. The second document is a minister with
-    /// no MdB role and must be dropped; the third assembles its name from the
-    /// "Nachname, Vorname" `titel` fallback.
+    /// Shaped like the live DIP `/person` envelope: `funktion` / `fraktion` are
+    /// top-level string arrays holding the current-term data; `person_roles`
+    /// carries only stale historical roles and must be ignored. The second
+    /// document is a federal minister with no "MdB" `funktion` and must be
+    /// dropped; the third is a Landesliste MdB with no `wahlkreiszusatz` whose
+    /// name comes from the `titel` fallback.
     private let personFixture = Data("""
     {
       "numFound": 3,
       "documents": [
         {
           "id": "7213",
-          "vorname": "Friedrich",
-          "nachname": "Merz",
-          "titel": "Merz, Friedrich",
-          "wahlperiode": [12, 20, 21],
-          "aktualisiert": "2025-06-01T09:00:00+02:00",
+          "funktion": ["MdB"],
+          "fraktion": ["SPD"],
+          "vorname": "Hubertus",
+          "nachname": "Heil",
+          "wahlkreiszusatz": "Peine",
+          "titel": "Hubertus Heil, MdB, SPD",
+          "wahlperiode": [16, 20, 21],
+          "aktualisiert": "2026-06-01T09:00:00+02:00",
           "person_roles": [
-            { "funktion": "MdB", "fraktion": "CDU/CSU", "bundesland": "Nordrhein-Westfalen",
-              "wahlkreis_nummer": [146], "wahlperiode_nummer": [21] }
+            { "fraktion": "fraktionslos", "nachname": "Heil", "vorname": "Hubertus",
+              "wahlperiode_nummer": [16] }
           ]
         },
         {
           "id": "9001",
+          "funktion": ["Bundesmin."],
+          "bundesland": ["Bayern"],
           "vorname": "Anna",
           "nachname": "Beispiel",
-          "titel": "Beispiel, Anna",
+          "titel": "Anna Beispiel, Bundesmin.",
           "person_roles": [
-            { "funktion": "Bundesministerin", "ressort_titel": "Auswärtiges Amt" }
+            { "funktionszusatz": "Bundesministerin des Auswärtigen", "bundesland": "Bayern" }
           ]
         },
         {
           "id": "4500",
-          "titel": "Musterfrau, Petra",
-          "person_roles": [
-            { "funktion": "MdB", "wahlperiode_nummer": [21] }
-          ]
+          "funktion": ["MdB"],
+          "fraktion": ["BÜNDNIS 90/DIE GRÜNEN"],
+          "titel": "Petra Musterfrau, MdB, BÜNDNIS 90/DIE GRÜNEN",
+          "wahlperiode": [21]
         }
       ],
       "cursor": "AoIIP4AAACg="
@@ -96,36 +104,71 @@ final class BundestagParliamentServiceTests: XCTestCase {
         let members = BundestagParliamentService.decodeMembers(personFixture, wahlperiode: 21)
         XCTAssertEqual(members.count, 2)
 
-        guard let merz = members.first(where: { $0.dipID == "7213" }) else {
-            return XCTFail("expected Merz in the roster")
+        guard let heil = members.first(where: { $0.dipID == "7213" }) else {
+            return XCTFail("expected Heil in the roster")
         }
-        XCTAssertEqual(merz.name, "Friedrich Merz")
-        XCTAssertEqual(merz.fraktion, "CDU/CSU")
-        XCTAssertEqual(merz.bundesland, "Nordrhein-Westfalen")
-        XCTAssertEqual(merz.wahlkreisNummer, 146)
-        XCTAssertTrue(merz.hasDirectMandate)
-        XCTAssertEqual(merz.wahlperiode, 21)
+        XCTAssertEqual(heil.name, "Hubertus Heil")
+        // Fraktion comes from the top-level array, not the stale person_roles row.
+        XCTAssertEqual(heil.fraktion, "SPD")
+        // DIP's `/person` publishes no Bundesland for MdBs.
+        XCTAssertNil(heil.bundesland)
+        // The sparse `wahlkreiszusatz` place-name surfaces as `wahlkreis`.
+        XCTAssertEqual(heil.wahlkreis, "Peine")
+        XCTAssertTrue(heil.hasKnownWahlkreis)
+        XCTAssertEqual(heil.wahlperiode, 21)
     }
 
-    func testDecodeMembersDropsNonMdBAndFallsBackFraktionAndName() {
+    func testDecodeMembersDropsNonMdBAndFallsBackNameAndWahlkreis() {
         let members = BundestagParliamentService.decodeMembers(personFixture, wahlperiode: 21)
-        // The minister row is gone.
+        // The minister row (funktion: ["Bundesmin."], no "MdB") is gone.
         XCTAssertNil(members.first(where: { $0.dipID == "9001" }))
 
         guard let listMember = members.first(where: { $0.dipID == "4500" }) else {
             return XCTFail("expected the Landesliste member")
         }
-        // Name assembled from the "Nachname, Vorname" titel fallback.
+        // Name assembled from the leading "Vorname Nachname" of the `titel`.
         XCTAssertEqual(listMember.name, "Petra Musterfrau")
-        // No fraktion on the role → "Fraktionslos" rather than a dropped row.
-        XCTAssertEqual(listMember.fraktion, "Fraktionslos")
-        // No Wahlkreis → not a direct mandate.
-        XCTAssertNil(listMember.wahlkreisNummer)
-        XCTAssertFalse(listMember.hasDirectMandate)
+        XCTAssertEqual(listMember.fraktion, "BÜNDNIS 90/DIE GRÜNEN")
+        // No `wahlkreiszusatz` → no Wahlkreis on record.
+        XCTAssertNil(listMember.wahlkreis)
+        XCTAssertFalse(listMember.hasKnownWahlkreis)
+    }
+
+    func testDecodeMembersAssemblesNameWithNamenszusatzAndFallsBackFraktion() {
+        let fixture = Data("""
+        {
+          "documents": [
+            {
+              "id": "6100",
+              "funktion": ["MdB"],
+              "vorname": "Joana",
+              "namenszusatz": "de",
+              "nachname": "Silva",
+              "titel": "Joana de Silva, MdB"
+            }
+          ]
+        }
+        """.utf8)
+        let members = BundestagParliamentService.decodeMembers(fixture, wahlperiode: 21)
+        XCTAssertEqual(members.count, 1)
+        XCTAssertEqual(members.first?.name, "Joana de Silva")
+        // No top-level `fraktion` array → "Fraktionslos" rather than a dropped row.
+        XCTAssertEqual(members.first?.fraktion, "Fraktionslos")
     }
 
     func testDecodeMembersReturnsEmptyOnGarbage() {
         XCTAssertTrue(BundestagParliamentService.decodeMembers(Data("not json".utf8), wahlperiode: 21).isEmpty)
+    }
+
+    func testNormalizeWahlkreisFoldsCaseDiacriticsDashesAndSpacing() {
+        XCTAssertEqual(
+            BundestagParliamentService.normalizeWahlkreis("Altötting"),
+            BundestagParliamentService.normalizeWahlkreis("  altotting ")
+        )
+        XCTAssertEqual(
+            BundestagParliamentService.normalizeWahlkreis("Berlin-Mitte"),
+            BundestagParliamentService.normalizeWahlkreis("berlin mitte")
+        )
     }
 
     // MARK: - Bills (`GET /api/v1/vorgang`)

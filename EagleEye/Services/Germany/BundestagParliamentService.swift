@@ -37,10 +37,24 @@
 //  vote on bundestag.de with no machine-readable index. So `recentVotes(...)`
 //  throws `.votesSourceUnavailable` (see `GermanyVote.swift`).
 //
-//  NOTE: the DIP response shapes below were modelled from the published API
-//  documentation / OpenAPI schema and have NOT been verified against a live
-//  response in this environment (DIP needs a key). A live-verification pass is
-//  the first job of the UI-wiring subtask.
+//  NOTE: the DIP `/person` and `/vorgang` response shapes below were verified
+//  against live responses on 2026-09-03 (public DIP key, Wahlperiode 21) and
+//  corrected. Key findings, reflected in the DTOs / mapping:
+//
+//    • `/person` puts `funktion` and `fraktion` at the TOP level as string
+//      arrays — not nested inside `person_roles`, which only carries stale
+//      historical/secondary roles. The roster filter keys off the top-level
+//      `funktion` array containing "MdB".
+//    • `/person` publishes NO Wahlkreis number and NO Bundesland for MdBs. It
+//      carries a sparse `wahlkreiszusatz` place-name (a namesake-disambiguation
+//      field, present for only a handful of members) → `GermanyMember.wahlkreis`.
+//    • Members tagged with a government office instead of "MdB" (the Chancellor,
+//      federal ministers, the Bundestag presidium) are omitted from the roster —
+//      their DIP rows carry no Wahlperiode-21 Fraktion, so including them would
+//      show "Fraktionslos". ~588 of the 630 seats resolve; a later enrichment
+//      pass could re-add the front bench.
+//    • `/vorgang` matched the modelled shape (top-level `wahlperiode` Int, bare
+//      `datum`, offset `aktualisiert`, a `verkuendung` array once promulgated).
 //
 //  Scaffolding for the "implement Politica for Germany" expansion; nothing wires
 //  these methods into the UI yet.
@@ -90,8 +104,8 @@ struct BundestagParliamentService {
     /// by surname.
     ///
     /// DIP's `/person` endpoint pages through a `cursor`; this follows the
-    /// cursor until it stops advancing, then keeps the persons who hold an
-    /// "MdB" role in `wahlperiode`.
+    /// cursor until it stops advancing, then keeps the persons whose top-level
+    /// `funktion` array contains "MdB".
     func currentMembers(wahlperiode: Int = BundestagParliamentService.currentWahlperiode) async throws -> [GermanyMember] {
         try requireKey()
 
@@ -133,12 +147,30 @@ struct BundestagParliamentService {
         }
     }
 
-    /// The sitting member for a Wahlkreis number, or `nil` if none holds that
-    /// direct mandate in the given term. DIP's `/person` endpoint has no
-    /// per-Wahlkreis filter, so this scans the roster.
-    func member(forWahlkreis nummer: Int,
+    /// The sitting member whose Wahlkreis matches `name` (case/diacritic/dash
+    /// insensitive), or `nil` if none is on record. DIP's `/person` endpoint has
+    /// no per-Wahlkreis filter — and populates the Wahlkreis name only sparsely
+    /// (see `GermanyMember.wahlkreis`) — so this scans the roster and will miss
+    /// most constituencies until a richer source backs the lookup. A later
+    /// map/boundary subtask is expected to pass the Bundeswahlleiterin Wahlkreis
+    /// name here.
+    func member(forWahlkreis name: String,
                 wahlperiode: Int = BundestagParliamentService.currentWahlperiode) async throws -> GermanyMember? {
-        try await currentMembers(wahlperiode: wahlperiode).first { $0.wahlkreisNummer == nummer }
+        let key = Self.normalizeWahlkreis(name)
+        guard !key.isEmpty else { return nil }
+        return try await currentMembers(wahlperiode: wahlperiode).first {
+            ($0.wahlkreis.map(Self.normalizeWahlkreis) ?? "") == key
+        }
+    }
+
+    /// Folds case, diacritics and dashes so "Altötting" / "Altoetting" /
+    /// "Alt-Oetting" compare equal, mirroring `OireachtasService`'s constituency
+    /// normalization.
+    static func normalizeWahlkreis(_ raw: String) -> String {
+        raw.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+            .replacingOccurrences(of: "-", with: " ")
+            .split(separator: " ", omittingEmptySubsequences: true)
+            .joined(separator: " ")
     }
 
     // MARK: - Bills (legislative processes)
@@ -320,6 +352,12 @@ private struct DIPListResponse<Document: Decodable>: Decodable {
 }
 
 // MARK: Persons
+//
+// DIP `/person` documents carry the current-term role data at the TOP level:
+// `funktion` and `fraktion` are string arrays (a person can hold more than one),
+// `wahlkreiszusatz` is a sparse constituency place-name. The `person_roles`
+// array holds only stale historical/secondary roles and is intentionally not
+// decoded.
 
 private struct DIPPersonDTO: Decodable {
     let id: String?
@@ -327,28 +365,11 @@ private struct DIPPersonDTO: Decodable {
     let vorname: String?
     let namenszusatz: String?
     let titel: String?
+    let funktion: [String]?
+    let fraktion: [String]?
+    let wahlkreiszusatz: String?
     let wahlperiode: [Int]?
     let aktualisiert: String?
-    let personRoles: [DIPPersonRoleDTO]?
-
-    enum CodingKeys: String, CodingKey {
-        case id, nachname, vorname, namenszusatz, titel, wahlperiode, aktualisiert
-        case personRoles = "person_roles"
-    }
-}
-
-private struct DIPPersonRoleDTO: Decodable {
-    let funktion: String?
-    let fraktion: String?
-    let bundesland: String?
-    let wahlkreisNummer: [Int]?
-    let wahlperiodeNummer: [Int]?
-
-    enum CodingKeys: String, CodingKey {
-        case funktion, fraktion, bundesland
-        case wahlkreisNummer = "wahlkreis_nummer"
-        case wahlperiodeNummer = "wahlperiode_nummer"
-    }
 }
 
 // MARK: Vorgänge (legislative processes)
@@ -375,21 +396,20 @@ private struct DIPVerkuendungDTO: Decodable {
 // MARK: - Mapping
 
 private extension GermanyMember {
-    /// - Parameter wahlperiode: the term the roster was fetched for, used to
-    ///   pick the right role row when a person has served more than once.
-    /// - Returns: `nil` when the entry has no MdB role for `wahlperiode` or is
-    ///   missing the fields a roster row needs.
+    /// - Parameter wahlperiode: the term the roster was fetched for (already the
+    ///   `f.wahlperiode` filter of the request); recorded on the row.
+    /// - Returns: `nil` when the person's top-level `funktion` array doesn't
+    ///   contain "MdB", or the row is missing the fields a roster entry needs.
     init?(dto: DIPPersonDTO, wahlperiode: Int) {
         guard let id = dto.id, !id.isEmpty else { return nil }
 
-        // Keep only persons who actually hold an "MdB" (member of the Bundestag)
-        // role; the `/person` feed also carries ministers, state officials, etc.
-        let mdbRoles = (dto.personRoles ?? [])
-            .filter { ($0.funktion ?? "").caseInsensitiveCompare("MdB") == .orderedSame }
-        guard !mdbRoles.isEmpty else { return nil }
-
-        // Prefer the MdB role scoped to the requested term; fall back to any.
-        let role = mdbRoles.first { ($0.wahlperiodeNummer ?? []).contains(wahlperiode) } ?? mdbRoles[0]
+        // Keep only persons whose top-level `funktion` marks them a sitting MdB;
+        // the `/person` feed for `f.zuordnung=BT` also carries Bundesrat
+        // delegates, the Chancellor, ministers and other officials.
+        let functions = dto.funktion ?? []
+        guard functions.contains(where: { $0.caseInsensitiveCompare("MdB") == .orderedSame }) else {
+            return nil
+        }
 
         let name = Self.assembleName(vorname: dto.vorname,
                                      namenszusatz: dto.namenszusatz,
@@ -399,16 +419,16 @@ private extension GermanyMember {
 
         self.init(
             name: name,
-            fraktion: role.fraktion.flatMap { $0.isEmpty ? nil : $0 } ?? "Fraktionslos",
-            bundesland: role.bundesland.flatMap { $0.isEmpty ? nil : $0 },
-            wahlkreisNummer: role.wahlkreisNummer?.first,
+            fraktion: (dto.fraktion ?? []).first { !$0.isEmpty } ?? "Fraktionslos",
+            bundesland: nil,
+            wahlkreis: dto.wahlkreiszusatz.flatMap { $0.isEmpty ? nil : $0 },
             wahlperiode: wahlperiode,
             dipID: id
         )
     }
 
-    /// Builds "Vorname [Namenszusatz] Nachname"; falls back to DIP's `titel`
-    /// ("Nachname, Vorname") re-ordered, then to whatever single part exists.
+    /// Builds "Vorname [Namenszusatz] Nachname"; falls back to the name part of
+    /// DIP's `titel` ("Vorname Nachname, MdB, Fraktion" → "Vorname Nachname").
     static func assembleName(vorname: String?, namenszusatz: String?, nachname: String?, fallback: String?) -> String? {
         let parts = [vorname, namenszusatz, nachname]
             .compactMap { $0?.trimmingCharacters(in: .whitespaces) }
@@ -416,10 +436,13 @@ private extension GermanyMember {
         if !parts.isEmpty { return parts.joined(separator: " ") }
 
         guard let fallback = fallback?.trimmingCharacters(in: .whitespaces), !fallback.isEmpty else { return nil }
-        // "Nachname, Vorname" → "Vorname Nachname".
-        let split = fallback.split(separator: ",", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
-        if split.count == 2 { return "\(split[1]) \(split[0])" }
-        return fallback
+        // DIP's `titel` leads with the person's name, then comma-separated
+        // office / Fraktion — keep the leading name.
+        return fallback.split(separator: ",", maxSplits: 1)
+            .first
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .flatMap { $0.isEmpty ? nil : $0 }
+            ?? fallback
     }
 }
 

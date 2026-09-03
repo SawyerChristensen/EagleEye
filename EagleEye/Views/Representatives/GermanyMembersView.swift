@@ -10,10 +10,10 @@
 //  Bundestag (the Bundesrat is a council of state delegates, out of scope). See
 //  `docs/InternationalLegislatureSharedComponents.md`.
 //
-//  NOTE: `BundestagParliamentService`'s DIP endpoint shapes are not yet
-//  live-verified and `currentMembers(...)` throws `.missingAPIKey` without a
-//  configured DIP key, so this roster shows its "No members found" empty state
-//  until that follow-up subtask lands. Wired here so the screen exists.
+//  NOTE: `BundestagParliamentService`'s DIP endpoint shapes are live-verified,
+//  but `currentMembers(...)` throws `.missingAPIKey` without a configured DIP
+//  key, so this roster shows its "No members found" empty state until a key is
+//  supplied. Wired here so the screen exists.
 //
 
 import SwiftUI
@@ -56,7 +56,8 @@ extension GermanyMember {
     }
 
     /// The one-line subtitle under the member's name in a roster row: their
-    /// Bundesland if DIP reports one, otherwise their Fraktion.
+    /// Bundesland if one is ever populated (DIP's `/person` doesn't provide it
+    /// for MdBs today), otherwise their Fraktion.
     var rowSubtitle: String {
         bundesland ?? fraktion
     }

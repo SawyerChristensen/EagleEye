@@ -40,11 +40,11 @@ struct GermanyMemberDetailView: View {
                 }
                 .frame(maxWidth: .infinity)
 
-                if let nummer = member.wahlkreisNummer {
+                if let wahlkreis = member.wahlkreis, !wahlkreis.isEmpty {
                     infoSection(
                         title: "Wahlkreis",
                         systemImage: "map",
-                        value: "Wahlkreis \(nummer)"
+                        value: wahlkreis
                     )
                 }
 
@@ -98,8 +98,7 @@ struct GermanyMemberDetailView: View {
             member: GermanyMember(
                 name: "Erika Mustermann",
                 fraktion: "SPD",
-                bundesland: "Berlin",
-                wahlkreisNummer: 75,
+                wahlkreis: "Berlin-Mitte",
                 wahlperiode: 21,
                 dipID: "12345"
             )
