@@ -21,5 +21,23 @@ struct CountryLeader: Identifiable, Codable, Hashable {
     let countryID: String
     let name: String
     /// e.g. "President", "Prime Minister", "King", "Chancellor", "Emir".
+    ///
+    /// Curated English `String`, not a `LocalizedStringKey`. It reaches the user
+    /// localized only through `localizedTitle` — the render sites are
+    /// `CountryDetailSheet`'s `countryDetail.leaderSubheading` and the leader
+    /// pin's callout/VoiceOver label in `Views/Map/MapAnnotationViews.swift`.
+    /// Any new title value added to `CountryLeaderDirectory` must also be added
+    /// as a key to `Localizable.xcstrings` with `es` + `de` translations, or it
+    /// will render verbatim English in those locales.
     let title: String
+
+    /// `title` resolved through the String Catalog so `es`/`de` builds show a
+    /// translated office name; falls back to the raw English string for any
+    /// value not yet keyed in `Localizable.xcstrings`.
+    var localizedTitle: String {
+        String(
+            localized: String.LocalizationValue(title),
+            comment: "A country leader's office/title (e.g. “President”, “Prime Minister”), shown on the world-map country detail sheet and leader pin."
+        )
+    }
 }

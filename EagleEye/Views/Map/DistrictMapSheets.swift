@@ -512,7 +512,7 @@ struct CountryDetailSheet: View {
                             if let leader {
                                 Text(String(
                                     localized: "countryDetail.leaderSubheading",
-                                    defaultValue: "\(leader.title): \(leader.name)",
+                                    defaultValue: "\(leader.localizedTitle): \(leader.name)",
                                     comment: "Country detail sheet subheading: the leader's title followed by their name, e.g. “President: Jane Doe”."
                                 ))
                                     .font(.subheadline)
@@ -785,7 +785,7 @@ struct ElectionBanner: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     if isUnlocked {
-                        Text(election.office)
+                        Text(election.localizedOffice)
                             .font(.subheadline.bold())
                             .lineLimit(1)
                         Text(election.date, style: .date)
@@ -822,7 +822,7 @@ struct ElectionBanner: View {
         // actionable.
         .accessibilityLabel(
             isUnlocked
-                ? "\(election.office), \(election.date.formatted(date: .abbreviated, time: .omitted)). View election details."
+                ? "\(election.localizedOffice), \(election.date.formatted(date: .abbreviated, time: .omitted)). View election details."
                 : "An election is underway. Unlock election details with Politica+."
         )
     }
@@ -838,7 +838,7 @@ struct ElectionDetailSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(election.office)
+                        Text(election.localizedOffice)
                             .font(.title2.bold())
                             .accessibilityAddTraits(.isHeader)
                         Text(election.date, style: .date)

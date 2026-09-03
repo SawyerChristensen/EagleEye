@@ -3943,6 +3943,346 @@
           }
         }
       }
+    },
+    "Chair of the Council of Ministers" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente del Consejo de Ministros"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorsitzender des Ministerrats"
+          }
+        }
+      }
+    },
+    "Chairman of the Presidential Leadership Council" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente del Consejo de Liderazgo Presidencial"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorsitzender des Präsidialen Führungsrates"
+          }
+        }
+      }
+    },
+    "Chairman of the Sovereignty Council" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente del Consejo Soberano"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorsitzender des Souveränitätsrates"
+          }
+        }
+      }
+    },
+    "Chancellor" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canciller"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanzler"
+          }
+        }
+      }
+    },
+    "Chief Adviser" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asesor principal"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chefberater"
+          }
+        }
+      }
+    },
+    "Crown Prince and Prime Minister" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Príncipe heredero y primer ministro"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kronprinz und Premierminister"
+          }
+        }
+      }
+    },
+    "Emir" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emir"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emir"
+          }
+        }
+      }
+    },
+    "General Secretary" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secretario General"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generalsekretär"
+          }
+        }
+      }
+    },
+    "King" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rey"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "König"
+          }
+        }
+      }
+    },
+    "President" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Präsident"
+          }
+        }
+      }
+    },
+    "President (Transitional)" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente (de transición)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Präsident (Übergangsregierung)"
+          }
+        }
+      }
+    },
+    "President of the Confederation" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente de la Confederación"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundespräsident"
+          }
+        }
+      }
+    },
+    "President of the Council of Ministers" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente del Consejo de Ministros"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Präsident des Ministerrates"
+          }
+        }
+      }
+    },
+    "President of the Transitional Presidential Council" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente del Consejo Presidencial de Transición"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Präsident des Übergangspräsidialrates"
+          }
+        }
+      }
+    },
+    "Prime Minister" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer ministro"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premierminister"
+          }
+        }
+      }
+    },
+    "Sultan" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sultán"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sultan"
+          }
+        }
+      }
+    },
+    "Supreme Leader" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Líder Supremo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oberster Führer"
+          }
+        }
+      }
+    },
+    "Taoiseach" : {
+      "comment" : "Curated country-leader title (CountryLeaderDirectory) — the head of government of Ireland; the Irish-language title is used in English and other languages too.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taoiseach"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taoiseach"
+          }
+        }
+      }
+    },
+    "U.S. Midterm General Election" : {
+      "comment" : "Curated election name (ElectionDirectory), shown in the map election banner and detail sheet.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elecciones generales de mitad de mandato de EE. UU."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "US-Kongresswahlen zur Mitte der Amtszeit"
+          }
+        }
+      }
+    },
+    "U.S. Presidential General Election" : {
+      "comment" : "Curated election name (ElectionDirectory), shown in the map election banner and detail sheet.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elecciones presidenciales generales de EE. UU."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "US-Präsidentschaftswahl"
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

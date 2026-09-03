@@ -176,7 +176,7 @@ final class CountryLeaderAnnotation: NSObject, MKAnnotation {
     let leader: CountryLeader
     let coordinate: CLLocationCoordinate2D
     var title: String? { leader.name }
-    var subtitle: String? { leader.title }
+    var subtitle: String? { leader.localizedTitle }
 
     init(leader: CountryLeader, coordinate: CLLocationCoordinate2D) {
         self.leader = leader
@@ -231,7 +231,7 @@ final class LeaderAnnotationView: MKAnnotationView {
     /// callout text itself comes straight from `CountryLeaderAnnotation.title`/
     /// `.subtitle`, which MapKit reads automatically when `canShowCallout`.
     func configure(with leader: CountryLeader) {
-        accessibilityLabel = "\(leader.name), \(leader.title)"
+        accessibilityLabel = "\(leader.name), \(leader.localizedTitle)"
     }
 }
 /*
