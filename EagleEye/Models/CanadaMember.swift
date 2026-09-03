@@ -96,4 +96,16 @@ struct CanadaMember: Identifiable, Codable, Hashable {
         }
         return "\(chamber.memberTitle) · \(seat) (\(party))"
     }
+
+    /// A public link to the member's record on ourcommons.ca. The site's clean
+    /// per-member profile URLs are keyed by a name slug, not the bare
+    /// `parliamentID`, so this falls back to the site's name search (per the
+    /// member-detail-parity to-do note).
+    var publicProfileURL: URL? {
+        guard var components = URLComponents(string: "https://www.ourcommons.ca/members/en/search") else {
+            return nil
+        }
+        components.queryItems = [URLQueryItem(name: "searchText", value: name)]
+        return components.url
+    }
 }

@@ -65,4 +65,9 @@ struct StateLegislator: Identifiable, Codable, Hashable {
     var roleDescription: String {
         "\(chamber.displayName) · \(MapBoundary.stateName(for: state)) (\(party.abbreviation))"
     }
+
+    /// No stable public per-legislator web page is keyed by LegiScan's
+    /// `legiscanPeopleID` — LegiScan's own legislator pages use a name slug and
+    /// its data API is key-gated — so this is `nil` for now.
+    var publicProfileURL: URL? { nil }
 }

@@ -104,4 +104,10 @@ struct AustraliaMember: Identifiable, Codable, Hashable {
         }
         return "\(chamber.memberTitle) · \(place) (\(party))"
     }
+
+    /// The member's profile on TheyVoteForYou — the source backing this model —
+    /// keyed by the same numeric `personID`.
+    var publicProfileURL: URL? {
+        URL(string: "https://theyvoteforyou.org.au/people/\(personID)")
+    }
 }

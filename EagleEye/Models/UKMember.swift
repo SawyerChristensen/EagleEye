@@ -87,4 +87,10 @@ struct UKMember: Identifiable, Codable, Hashable {
         }
         return "\(house.memberTitle) (\(party))"
     }
+
+    /// The member's public profile on the UK Parliament website — the same
+    /// numeric `parliamentID` keys `members.parliament.uk`.
+    var publicProfileURL: URL? {
+        URL(string: "https://members.parliament.uk/member/\(parliamentID)/contact")
+    }
 }

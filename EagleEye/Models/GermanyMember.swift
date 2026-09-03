@@ -88,4 +88,10 @@ struct GermanyMember: Identifiable, Codable, Hashable {
         if let bundesland, !bundesland.isEmpty { parts.append(bundesland) }
         return "\(parts.joined(separator: " · ")) (\(fraktion))"
     }
+
+    /// No stable public per-member URL is derivable from `dipID`: the DIP web
+    /// portal (`dip.bundestag.de`) only deep-links to documents and votes, and
+    /// bundestag.de's biography pages are keyed by a name slug DIP does not
+    /// publish. Left `nil` until a per-ID source turns up.
+    var publicProfileURL: URL? { nil }
 }

@@ -93,4 +93,13 @@ struct IrelandMember: Identifiable, Codable, Hashable {
         }
         return "\(house.memberTitle) (\(party))"
     }
+
+    /// The member's public profile on `oireachtas.ie`, keyed by the same
+    /// `memberCode` this model already carries.
+    var publicProfileURL: URL? {
+        guard let code = memberCode.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) else {
+            return nil
+        }
+        return URL(string: "https://www.oireachtas.ie/en/members/member/\(code)/")
+    }
 }

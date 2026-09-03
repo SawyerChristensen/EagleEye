@@ -67,11 +67,35 @@ struct GermanyMemberDetailView: View {
                     systemImage: "building.columns",
                     value: "\(member.wahlperiode). Wahlperiode"
                 )
+
+                if let profileURL = member.publicProfileURL {
+                    officialProfileSection(url: profileURL)
+                }
             }
             .padding()
         }
         .navigationTitle(member.name)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func officialProfileSection(url: URL) -> some View {
+        Link(destination: url) {
+            VStack(alignment: .leading, spacing: 12) {
+                Label("View official profile", systemImage: "arrow.up.right.square")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+
+                Text("Opens in your browser")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isLink)
     }
 
     private func infoSection(title: LocalizedStringKey, systemImage: String, value: String) -> some View {
