@@ -87,7 +87,7 @@ actor ImageCache {
     /// map's overlay memory from triggering a warning that purges this cache.
     private static let maxPixelDimension: CGFloat = 600
 
-    /// Ceiling for the on-disk portrait cache (`CachedImages/`). One file is
+    /// Ceiling for the on-disk portrait cache (`CachedImages2/`). One file is
     /// written per portrait URL and nothing ever deleted them, so across both
     /// houses of Congress, governors, state legislators, six countries' rosters,
     /// and curated world leaders the directory grew without bound — reclaimed
@@ -99,7 +99,16 @@ actor ImageCache {
 
     init() {
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-        directory = caches.appendingPathComponent("CachedImages", isDirectory: true)
+        // `CachedImages2/`: the on-disk format changed — a portrait is now
+        // persisted as the already-downsampled, already-auto-enhanced bitmap
+        // (JPEG), not the original downloaded bytes, so a disk hit is a plain
+        // decode instead of a repeat ImageIO downsample + Core Image enhance on
+        // every memory-cache miss. A fresh directory name means pre-format files
+        // from an older build are never served un-enhanced; the old directory is
+        // deleted once on first launch of this version (below, off the main
+        // thread).
+        let oldDirectory = caches.appendingPathComponent("CachedImages", isDirectory: true)
+        directory = caches.appendingPathComponent("CachedImages2", isDirectory: true)
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
 
         // Bound the in-memory cache by total decoded bytes so it can't itself
@@ -110,9 +119,13 @@ actor ImageCache {
 
         // Bound the disk cache too: enumerate + trim on `processingQueue` so it
         // never touches the main thread, and only once per launch (this
-        // singleton is created once).
+        // singleton is created once). The one-time delete of the pre-format
+        // directory rides the same hop off the main thread.
         let directory = self.directory
-        Self.processingQueue.async { Self.pruneDiskCache(in: directory) }
+        Self.processingQueue.async {
+            try? FileManager.default.removeItem(at: oldDirectory)
+            Self.pruneDiskCache(in: directory)
+        }
     }
 
     /// Deletes the least-recently-modified files in `directory` until its total
@@ -208,7 +221,12 @@ actor ImageCache {
                 guard let data = try? Data(contentsOf: fileURL),
                       let image = Self.downsampledImage(from: data, maxDimension: Self.maxPixelDimension)
                 else { return nil }
-                return Self.autoEnhanced(image)
+                // No `autoEnhanced` here: the file was written post-enhance (see
+                // the network branch below), so a disk hit is just a decode. The
+                // full `autoAdjustmentFilters()` + `CIContext.createCGImage` pass
+                // used to run on every memory-cache miss that fell through to
+                // disk — routine as map pins recycle through the viewport.
+                return image
             }) {
                 return diskImage
             }
@@ -237,8 +255,16 @@ actor ImageCache {
                 guard let image = Self.downsampledImage(from: data, maxDimension: Self.maxPixelDimension) else {
                     return nil
                 }
-                try? data.write(to: fileURL)
-                return Self.autoEnhanced(image)
+                let enhanced = Self.autoEnhanced(image)
+                // Persist the downsampled + enhanced bitmap, not the original
+                // bytes, so later disk hits skip the ImageIO downsample and the
+                // Core Image auto-enhance entirely (see the disk branch above).
+                // JPEG at 0.9 keeps the file small; portraits are opaque so the
+                // lack of an alpha channel doesn't matter.
+                if let encoded = Self.encodedForDisk(enhanced) {
+                    try? encoded.write(to: fileURL)
+                }
+                return enhanced
             })
         }
         inFlight[url] = task
@@ -286,6 +312,19 @@ actor ImageCache {
         return UIImage(cgImage: cgImage)
         #elseif canImport(AppKit)
         return NSImage(cgImage: cgImage, size: .zero)
+        #endif
+    }
+
+    /// Encodes a fully-processed portrait for disk storage as JPEG (quality
+    /// 0.9). Returns `nil` if the platform image can't be encoded, in which case
+    /// the caller simply skips the write and re-fetches next time.
+    private static func encodedForDisk(_ image: PlatformImage) -> Data? {
+        #if canImport(UIKit)
+        return image.jpegData(compressionQuality: 0.9)
+        #elseif canImport(AppKit)
+        guard let tiff = image.tiffRepresentation,
+              let rep = NSBitmapImageRep(data: tiff) else { return nil }
+        return rep.representation(using: .jpeg, properties: [.compressionFactor: 0.9])
         #endif
     }
 
