@@ -92,6 +92,9 @@ struct LegislatureMembersView<Member: Identifiable & Hashable, House: Hashable, 
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                 }
+                .refreshable {
+                    await store.load { try await load(house) }
+                }
                 .overlay {
                     if members.isEmpty {
                         ContentUnavailableView.search(text: query)

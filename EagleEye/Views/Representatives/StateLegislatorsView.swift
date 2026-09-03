@@ -64,6 +64,9 @@ struct StateLegislatorsView: View {
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                 }
+                .refreshable {
+                    await store.load(forState: state)
+                }
                 .overlay {
                     if upper.isEmpty && lower.isEmpty {
                         ContentUnavailableView.search(text: query)

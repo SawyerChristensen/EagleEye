@@ -135,6 +135,7 @@ struct ContentView: View {
                     isLoading: store.loadState == .loading,
                     statusMessage: store.statusMessage,
                     onSubmitZIP: store.loadDelegation(forZIP:),
+                    onRefresh: store.refreshUsingCachedLocation,
                     politicaPlusStore: politicaPlusStore,
                     deepLinkedRepresentativeID: $deepLinkedRepresentativeID
                 )

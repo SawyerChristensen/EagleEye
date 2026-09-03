@@ -20,6 +20,9 @@ struct RepresentativesView: View {
     /// Looks up the delegation for a manually entered ZIP code, offered as a
     /// recovery path when the delegation failed to load.
     var onSubmitZIP: ((String) async -> Void)? = nil
+    /// Pull-to-refresh handler for the populated delegation list — a silent
+    /// re-resolve of the cached location. Omitted in previews.
+    var onRefresh: (() async -> Void)? = nil
     /// Gates the State Legislature section, shown once a governor (and so a
     /// state) is known.
     var politicaPlusStore: PoliticaPlusStore
@@ -131,6 +134,9 @@ struct RepresentativesView: View {
                             }
                             .padding(.horizontal, 20)
                             .padding(.vertical, 12)
+                        }
+                        .refreshable {
+                            await onRefresh?()
                         }
                     }
                 }
