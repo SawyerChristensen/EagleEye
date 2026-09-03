@@ -9,8 +9,8 @@
 //
 //  Australia has no single official parliament API, so — as flagged in
 //  `docs/InternationalExpansion.md` (candidate #4, "data is more bulk/scrape
-//  than clean API") — this pulls from the two best documented machine-readable
-//  interfaces:
+//  than clean API") — this pulls members + divisions from the one documented
+//  machine-readable interface that fits:
 //
 //    • Members + divisions (votes) — the TheyVoteForYou API
 //      (`theyvoteforyou.org.au/api/v1`), the mySociety-lineage project that is
@@ -20,9 +20,20 @@
 //      and division calls throw `.missingAPIKey` and the eventual UI shows an
 //      empty state rather than crashing.
 //
-//    • Bills — the Federal Register of Legislation API
-//      (`api.prod.legislation.gov.au/v1`), a keyless REST/JSON service that
-//      carries Bills alongside Acts and legislative instruments.
+//  ---------------------------------------------------------------------------
+//  Bills: no keyless source available
+//  ---------------------------------------------------------------------------
+//  The Federal Register of Legislation API (`api.prod.legislation.gov.au/v1`)
+//  was the original target, but a live probe of its OData `$metadata`
+//  (2026-09) confirmed its `Collection` enum has NO `Bill` member — it carries
+//  only enacted law (`Act`) and instruments (`LegislativeInstrument`,
+//  `NotifiableInstrument`, …), never bills-in-progress. No other keyless
+//  federal bills feed exists: the APH "Bills before Parliament" pages sit
+//  behind a WAF with no API, `data.gov.au` has no federal bills dataset, and
+//  the OpenAustralia API is Hansard-only and keyed. So `recentBills` /
+//  `billDetail` throw `.billsSourceUnavailable`, and `AustraliaBillsFeedView`
+//  shows its "Error collecting bill information" state honestly until a viable
+//  source turns up (see the standing-task subtask).
 //
 //  ---------------------------------------------------------------------------
 //  Setting up your own TheyVoteForYou API key
@@ -35,12 +46,11 @@
 //       scheme, or add a `TheyVoteForYouAPIKey` entry to Info.plist. See
 //       `configuredAPIKey` below for the resolution order.
 //
-//  NOTE: unlike the UK / Canada / Ireland scaffolds, the endpoint shapes below
-//  are modelled from each provider's published API documentation and were NOT
-//  verified against a live response in the environment this file was written
-//  in. The "wire the service into a minimal UI" subtask on the standing task
-//  must do a live-verification pass (field names, envelope shape, pagination)
-//  before relying on these mappings.
+//  NOTE: the TheyVoteForYou DTOs below are modelled from that project's
+//  published API documentation and open-source jbuilder view templates, not
+//  verified against a live response — the API sits behind a Cloudflare
+//  bot-challenge from CI and needs a key, so a real-response pass still needs a
+//  human with a key.
 //
 //  Scaffolding for the "implement Politica for Australia" expansion; nothing
 //  wires these methods into the UI yet.
@@ -57,10 +67,10 @@ struct AustraliaParliamentService {
     var session: URLSession = NetworkingSession.shared
 
     private static let tvfyBase = "https://theyvoteforyou.org.au/api/v1"
-    private static let registerBase = "https://api.prod.legislation.gov.au/v1"
 
     enum ServiceError: LocalizedError {
         case missingAPIKey
+        case billsSourceUnavailable
         case badURL
         case badResponse(Int)
         case decodeFailed
@@ -69,6 +79,8 @@ struct AustraliaParliamentService {
             switch self {
             case .missingAPIKey:
                 "No TheyVoteForYou API key configured."
+            case .billsSourceUnavailable:
+                "No machine-readable source for Australian federal bills is available."
             case .badURL:
                 "Could not build an Australian parliament API request."
             case .badResponse(let code):
@@ -114,35 +126,21 @@ struct AustraliaParliamentService {
 
     // MARK: - Bills
 
-    /// The most recently updated bills before the Parliament, most-recent first.
+    /// Always throws `.billsSourceUnavailable`: Australia publishes no
+    /// keyless machine-readable feed of federal bills-in-progress (see the file
+    /// header). Kept so `AustraliaBillsFeedView` has a call to make and shows
+    /// its error state; swap the body when a viable source turns up.
     ///
-    /// - Parameter limit: how many bills to keep after sorting.
+    /// - Parameter limit: unused; retained so the eventual real implementation
+    ///   keeps the same signature.
     func recentBills(limit: Int = 40) async throws -> [AustraliaBill] {
-        var components = URLComponents(string: "\(Self.registerBase)/titles")!
-        components.queryItems = [
-            URLQueryItem(name: "collection", value: "Bill"),
-            URLQueryItem(name: "sort", value: "-lastModified"),
-            URLQueryItem(name: "page[size]", value: String(max(limit, 50))),
-        ]
-
-        let payload = try await fetch(AUSTitleListDTO.self, url: components.url)
-        let bills = (payload.data ?? []).compactMap { AustraliaBill(dto: $0) }
-        let sorted = bills.sorted { ($0.lastUpdated ?? .distantPast) > ($1.lastUpdated ?? .distantPast) }
-        return Array(sorted.prefix(limit))
+        throw ServiceError.billsSourceUnavailable
     }
 
-    /// Full detail for one bill, identified by its Federal Register ID.
+    /// Always throws `.billsSourceUnavailable`, for the same reason as
+    /// `recentBills(limit:)`.
     func billDetail(registerID: String) async throws -> AustraliaBill {
-        guard let encoded = registerID.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) else {
-            throw ServiceError.badURL
-        }
-        let url = URL(string: "\(Self.registerBase)/titles/\(encoded)")
-
-        let payload = try await fetch(AUSTitleDetailDTO.self, url: url)
-        guard let dto = payload.data, let bill = AustraliaBill(dto: dto) else {
-            throw ServiceError.decodeFailed
-        }
-        return bill
+        throw ServiceError.billsSourceUnavailable
     }
 
     // MARK: - Divisions (roll-call votes)
@@ -244,7 +242,8 @@ struct AustraliaParliamentService {
 // mirroring `OireachtasService` / `UKParliamentService`: the DTOs stay
 // file-private, but the decode + mapping path each source runs is reachable
 // from a test without a live network fixture. Malformed input yields an empty
-// array / `nil` rather than throwing.
+// array / `nil` rather than throwing. (No bills seams — there is no bills
+// source; see the file header.)
 
 extension AustraliaParliamentService {
     /// Decodes a TheyVoteForYou `/people` payload into roster rows for the
@@ -252,20 +251,6 @@ extension AustraliaParliamentService {
     static func decodeMembers(_ data: Data, chamber: AustraliaChamber) -> [AustraliaMember] {
         guard let people = try? JSONDecoder().decode([AUSPersonDTO].self, from: data) else { return [] }
         return people.compactMap { AustraliaMember(dto: $0, chamber: chamber) }
-    }
-
-    /// Decodes a Federal Register `/titles` list page into feed rows (without
-    /// the recency sort / limit `recentBills(limit:)` then applies).
-    static func decodeBills(_ data: Data) -> [AustraliaBill] {
-        guard let payload = try? JSONDecoder().decode(AUSTitleListDTO.self, from: data) else { return [] }
-        return (payload.data ?? []).compactMap { AustraliaBill(dto: $0) }
-    }
-
-    /// Decodes a Federal Register `/titles/{id}` response into a single bill.
-    static func decodeBillDetail(_ data: Data) -> AustraliaBill? {
-        guard let payload = try? JSONDecoder().decode(AUSTitleDetailDTO.self, from: data),
-              let dto = payload.data else { return nil }
-        return AustraliaBill(dto: dto)
     }
 
     /// Decodes a TheyVoteForYou `/divisions` list page into tally-only rows.
@@ -284,9 +269,9 @@ extension AustraliaParliamentService {
 
 // MARK: - Date parsing
 
-/// Federal Register timestamps are ISO-8601 (`2024-11-27T00:00:00Z`);
-/// TheyVoteForYou dates are bare `yyyy-MM-dd`. This tries both and returns
-/// `nil` rather than throwing so one odd row can't fail a page.
+/// TheyVoteForYou division dates are bare `yyyy-MM-dd`; some rows carry a full
+/// ISO-8601 timestamp instead. This tries both and returns `nil` rather than
+/// throwing so one odd row can't fail a page.
 enum AustraliaParliamentDate {
     private static let dayFormatter: DateFormatter = {
         let f = DateFormatter()
@@ -373,29 +358,6 @@ private struct AUSVoteMemberDTO: Decodable {
     let party: String?
 }
 
-// MARK: Federal Register of Legislation — titles
-
-private struct AUSTitleListDTO: Decodable {
-    let data: [AUSTitleDTO]?
-}
-
-private struct AUSTitleDetailDTO: Decodable {
-    let data: AUSTitleDTO?
-}
-
-private struct AUSTitleDTO: Decodable {
-    let id: String?
-    let name: String?
-    let longTitle: String?
-    let collection: String?
-    let originatingHouse: String?
-    let portfolio: String?
-    let status: String?
-    let assentDate: String?
-    let introducedDate: String?
-    let lastModified: String?
-}
-
 // MARK: - Mapping
 
 private extension AustraliaMember {
@@ -416,29 +378,6 @@ private extension AustraliaMember {
             electorate: (chamber == .house) ? membership.electorate.flatMap { $0.isEmpty ? nil : $0 } : nil,
             state: membership.state.flatMap { $0.isEmpty ? nil : $0 },
             personID: personID
-        )
-    }
-}
-
-private extension AustraliaBill {
-    init?(dto: AUSTitleDTO) {
-        guard let registerID = dto.id, !registerID.isEmpty,
-              let title = dto.name, !title.isEmpty else { return nil }
-
-        let status = dto.status?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let assented = dto.assentDate?.isEmpty == false
-            || status?.lowercased().contains("assent") == true
-
-        self.init(
-            registerID: registerID,
-            title: title,
-            summary: dto.longTitle.flatMap { $0.isEmpty ? nil : $0 },
-            originatingChamber: AustraliaChamber(code: dto.originatingHouse),
-            portfolio: dto.portfolio.flatMap { $0.isEmpty ? nil : $0 },
-            currentStage: status.flatMap { $0.isEmpty ? nil : $0 },
-            isAssented: assented,
-            introducedDate: AustraliaParliamentDate.parse(dto.introducedDate),
-            lastUpdated: AustraliaParliamentDate.parse(dto.lastModified)
         )
     }
 }

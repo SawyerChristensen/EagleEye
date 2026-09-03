@@ -7,10 +7,13 @@
 //  this file supplies only the Australia config, the `recentBills()` call, and
 //  the detail builder. See `docs/InternationalLegislatureSharedComponents.md`.
 //
-//  NOTE: `AustraliaParliamentService`'s bills source is not yet live-verified —
-//  the Federal Register OData API it targets carries no "Bill" collection — so
-//  this feed will show its "Error collecting bill information" empty state until
-//  that follow-up subtask repoints the source. Wired here so the screen exists.
+//  NOTE: no keyless machine-readable feed of Australian federal
+//  bills-in-progress exists (the Federal Register OData API carries only
+//  enacted law + instruments, and there is no other free source — see
+//  `AustraliaParliamentService`), so `recentBills()` throws
+//  `.billsSourceUnavailable` and this feed shows its "Error collecting bill
+//  information" state. Wired here so the screen exists for when a source turns
+//  up.
 //
 
 import SwiftUI

@@ -2,19 +2,23 @@
 //  AustraliaBill.swift
 //  EagleEye
 //
-//  A bill before the Parliament of Australia, as published by the Federal
-//  Register of Legislation API (`api.prod.legislation.gov.au`), which carries
-//  Bills alongside Acts and legislative instruments as a keyless REST/JSON
-//  service. Kept as its own model rather than folded into `Bill` / `UKBill` /
-//  `CanadaBill` / `IrelandBill`: the Register identifies a bill by a string
-//  "registerId", uses its own stage vocabulary ("Before First Chamber",
-//  "Passed", "Assented", "Not Proceeding"), tags each bill with the portfolio
-//  that introduced it, and carries none of the Congress.gov identifiers `Bill`
-//  is built around — the same reasoning that kept `StateBill`, `UKBill`,
-//  `CanadaBill`, and `IrelandBill` separate.
+//  A bill before the Parliament of Australia. Kept as its own model rather than
+//  folded into `Bill` / `UKBill` / `CanadaBill` / `IrelandBill`: a bill is
+//  identified by a string "registerId", uses Australia's own stage vocabulary
+//  ("Before First Chamber", "Passed", "Assented", "Not Proceeding"), is tagged
+//  with the portfolio that introduced it, and carries none of the Congress.gov
+//  identifiers `Bill` is built around — the same reasoning that kept
+//  `StateBill`, `UKBill`, `CanadaBill`, and `IrelandBill` separate.
+//
+//  NOTE: no keyless machine-readable feed of Australian federal
+//  bills-in-progress exists (the Federal Register of Legislation API carries
+//  only enacted law + instruments; see `AustraliaParliamentService`), so this
+//  model is currently never populated at runtime — `AustraliaBillsFeedView`
+//  shows its error state. Retained so the screen and share-link plumbing exist
+//  for when a source is found.
 //
 //  Scaffolding for the "implement Politica for Australia" expansion (see
-//  `docs/InternationalExpansion.md`). No UI consumes this model yet.
+//  `docs/InternationalExpansion.md`).
 //
 
 import Foundation
