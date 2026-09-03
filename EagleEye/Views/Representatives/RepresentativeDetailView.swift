@@ -98,6 +98,19 @@ struct RepresentativeDetailView: View {
         }
         .navigationTitle(member.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                if let url = member.deepLinkURL {
+                    ShareLink(
+                        item: url,
+                        subject: Text(member.name),
+                        message: Text(member.subtitle)
+                    )
+                } else {
+                    ShareLink(item: "\(member.name)\n\(member.subtitle)")
+                }
+            }
+        }
         .task { await enrichIfNeeded() }
     }
 

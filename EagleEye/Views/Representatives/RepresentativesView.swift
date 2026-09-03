@@ -23,7 +23,12 @@ struct RepresentativesView: View {
     /// Gates the State Legislature section, shown once a governor (and so a
     /// state) is known.
     var politicaPlusStore: PoliticaPlusStore
+    /// A Bioguide ID from an `eagleeye://representative` share link, pushed onto
+    /// this tab's navigation stack. Consumed (set back to `nil`) once pushed, so
+    /// re-opening the same link navigates again.
+    var deepLinkedRepresentativeID: Binding<String?> = .constant(nil)
 
+    @State private var path = NavigationPath()
     @State private var isSettingsPresented = false
 
     private var senators: [Representative] {
@@ -41,7 +46,7 @@ struct RepresentativesView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             VStack(spacing: 0) {
                 RowDivider()
                     .padding(.horizontal)
@@ -171,6 +176,14 @@ struct RepresentativesView: View {
             .navigationDestination(for: OtherLegislaturesDestination.self) { _ in
                 OtherLegislaturesView(politicaPlusStore: politicaPlusStore)
             }
+            .navigationDestination(for: RepresentativeRef.self) { ref in
+                MemberProfileDeepLinkView(bioguideID: ref.bioguideID)
+            }
+        }
+        .onChange(of: deepLinkedRepresentativeID.wrappedValue, initial: true) { _, newValue in
+            guard let newValue else { return }
+            path.append(RepresentativeRef(bioguideID: newValue))
+            deepLinkedRepresentativeID.wrappedValue = nil
         }
     }
 

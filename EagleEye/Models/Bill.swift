@@ -409,11 +409,10 @@ extension Bill {
 
 extension Bill {
     /// The `eagleeye://bill?congress=…&type=…&number=…` URL that opens the app
-    /// straight to this bill's detail screen (parsed by
-    /// `ContentView.handleWidgetURL`). Used by the top-bill widget's tap target
-    /// and by the detail screen's share sheet. `nil` when the bill lacks the
-    /// identifiers needed to look it back up (e.g. sample data or the widget's
-    /// placeholder bill).
+    /// straight to this bill's detail screen (parsed by `AppDeepLink`). Used by
+    /// the top-bill widget's tap target and by the detail screen's share sheet.
+    /// `nil` when the bill lacks the identifiers needed to look it back up (e.g.
+    /// sample data or the widget's placeholder bill).
     var deepLinkURL: URL? {
         guard let congress, let billType, let billNumber else { return nil }
         var components = URLComponents()

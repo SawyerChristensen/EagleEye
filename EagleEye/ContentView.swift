@@ -25,6 +25,9 @@ struct ContentView: View {
     /// A bill referenced by the home screen widget's tap URL, forwarded to the
     /// home feed's navigation stack once the main tabs are showing.
     @State private var widgetDeepLinkedBill: LegislationRef?
+    /// The Bioguide ID from an `eagleeye://representative` share link, forwarded
+    /// to the "Your Reps" tab's navigation stack.
+    @State private var deepLinkedRepresentativeID: String?
     
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var hideOnboardingText = false
@@ -56,7 +59,7 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             content
-                .onOpenURL(perform: handleWidgetURL)
+                .onOpenURL(perform: handleDeepLink)
 
             if !hasCompletedOnboarding {
                 onboardingView
@@ -132,7 +135,8 @@ struct ContentView: View {
                     isLoading: store.loadState == .loading,
                     statusMessage: store.statusMessage,
                     onSubmitZIP: store.loadDelegation(forZIP:),
-                    politicaPlusStore: politicaPlusStore
+                    politicaPlusStore: politicaPlusStore,
+                    deepLinkedRepresentativeID: $deepLinkedRepresentativeID
                 )
             }
 
@@ -380,19 +384,21 @@ struct ContentView: View {
         await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
     }
 
-    /// Handles the `eagleeye://bill?congress=…&type=…&number=…` URL the top
-    /// bill widget attaches to itself, switching to the home feed and pushing
-    /// straight to that bill's detail screen.
-    private func handleWidgetURL(_ url: URL) {
-        guard url.scheme == "eagleeye", url.host == "bill",
-              let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return }
-        let query = Dictionary(uniqueKeysWithValues: (components.queryItems ?? []).compactMap { item in
-            item.value.map { (item.name, $0) }
-        })
-        guard let congressString = query["congress"], let congress = Int(congressString),
-              let type = query["type"], let number = query["number"] else { return }
-        selection = .home
-        widgetDeepLinkedBill = LegislationRef(congress: congress, type: type, number: number, title: "")
+    /// Handles an incoming `eagleeye://` URL — the top-bill widget's tap target
+    /// and the share links on bill and representative detail screens — switching
+    /// to the relevant tab and pushing straight to that content's detail screen.
+    /// The URL shapes are parsed by `AppDeepLink`.
+    private func handleDeepLink(_ url: URL) {
+        switch AppDeepLink(url: url) {
+        case .bill(let reference):
+            selection = .home
+            widgetDeepLinkedBill = reference
+        case .representative(let bioguideID):
+            selection = .representatives
+            deepLinkedRepresentativeID = bioguideID
+        case nil:
+            break
+        }
     }
 
     /// Asks for the user's location, then loads their delegation. Stays on the

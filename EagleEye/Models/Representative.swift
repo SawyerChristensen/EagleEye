@@ -594,3 +594,20 @@ struct Representative: Identifiable, Codable, Hashable {
         self.marketPerformance = marketPerformance
     }
 }
+
+// MARK: - Deep linking & sharing
+
+extension Representative {
+    /// The `eagleeye://representative?bioguide=…` URL that reopens the app
+    /// straight to this member's profile (parsed by `AppDeepLink`). Used by the
+    /// detail screen's share sheet. `nil` for members with no Bioguide ID to
+    /// look back up (e.g. sample data or a Senate roll-call roster row).
+    var deepLinkURL: URL? {
+        guard let bioguideID, !bioguideID.isEmpty else { return nil }
+        var components = URLComponents()
+        components.scheme = "eagleeye"
+        components.host = "representative"
+        components.queryItems = [URLQueryItem(name: "bioguide", value: bioguideID)]
+        return components.url
+    }
+}
