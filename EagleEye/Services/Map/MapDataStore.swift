@@ -47,40 +47,6 @@ final class MapDataStore {
         (.germanyWahlkreis, { GermanyWahlkreisBoundaryLoader.loadWahlkreiseCached() }),
     ]
 
-    // MARK: Typed subdivision accessors
-    //
-    // Thin typed views over `subdivisionBoundaries`, kept while
-    // `DistrictMapView` / `DistrictMapRepresentable` still take per-country
-    // arrays. Removed once those are driven off `SubdivisionBoundary` too (see
-    // the "Collapse the five per-country world-map subdivision overlay layers"
-    // task).
-
-    /// Westminster constituency border geometry for the UK expansion — see
-    /// `UKConstituencyBoundaryLoader`.
-    var ukConstituencyBoundaries: [UKConstituencyBoundary] {
-        subdivisionBoundaries[.ukConstituency] as? [UKConstituencyBoundary] ?? []
-    }
-    /// Federal electoral district ("riding") border geometry for the Canada
-    /// expansion — see `CanadaRidingBoundaryLoader`.
-    var canadaRidingBoundaries: [CanadaRidingBoundary] {
-        subdivisionBoundaries[.canadaRiding] as? [CanadaRidingBoundary] ?? []
-    }
-    /// Dáil Éireann constituency border geometry for the Ireland expansion —
-    /// see `IrelandConstituencyBoundaryLoader`.
-    var irelandConstituencyBoundaries: [IrelandConstituencyBoundary] {
-        subdivisionBoundaries[.irelandConstituency] as? [IrelandConstituencyBoundary] ?? []
-    }
-    /// Commonwealth electoral division ("electorate") border geometry for the
-    /// Australia expansion — see `AustraliaElectorateBoundaryLoader`.
-    var australiaElectorateBoundaries: [AustraliaElectorateBoundary] {
-        subdivisionBoundaries[.australiaElectorate] as? [AustraliaElectorateBoundary] ?? []
-    }
-    /// Bundestagswahlkreis (federal single-member constituency) border geometry
-    /// for the Germany expansion — see `GermanyWahlkreisBoundaryLoader`.
-    var germanyWahlkreisBoundaries: [GermanyWahlkreisBoundary] {
-        subdivisionBoundaries[.germanyWahlkreis] as? [GermanyWahlkreisBoundary] ?? []
-    }
-
     /// Every current House member nationwide (party colors for each district).
     let nationalHouseDirectory = NationalHouseDirectory()
     /// Every current senator nationwide (for the state-level detail sheet).

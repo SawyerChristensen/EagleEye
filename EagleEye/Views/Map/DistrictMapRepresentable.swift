@@ -26,26 +26,16 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     /// Disputed border lines, drawn dashed on top of `countryBoundaries` at
     /// the same zoom threshold — see `DisputedBorderLoader`.
     let disputedBorders: [DisputedBorder]
-    /// Westminster constituency outlines, drawn on top of the country outlines
-    /// at the same zoom threshold and behind the same Politica+ gate — see
-    /// `UKConstituencyBoundaryLoader`.
-    let ukConstituencyBoundaries: [UKConstituencyBoundary]
-    /// Canadian federal electoral district ("riding") outlines, drawn on top of
-    /// the country outlines at the same zoom threshold and behind the same
-    /// Politica+ gate — see `CanadaRidingBoundaryLoader`.
-    let canadaRidingBoundaries: [CanadaRidingBoundary]
-    /// Dáil Éireann constituency outlines, drawn on top of the country outlines
-    /// at the same zoom threshold and behind the same Politica+ gate — see
-    /// `IrelandConstituencyBoundaryLoader`.
-    let irelandConstituencyBoundaries: [IrelandConstituencyBoundary]
-    /// Commonwealth electoral division ("electorate") outlines, drawn on top of
-    /// the country outlines at the same zoom threshold and behind the same
-    /// Politica+ gate — see `AustraliaElectorateBoundaryLoader`.
-    let australiaElectorateBoundaries: [AustraliaElectorateBoundary]
-    /// Bundestagswahlkreis outlines, drawn on top of the country outlines at the
-    /// same zoom threshold and behind the same Politica+ gate — see
-    /// `GermanyWahlkreisBoundaryLoader`.
-    let germanyWahlkreisBoundaries: [GermanyWahlkreisBoundary]
+    /// Every bundled world-zoom electoral-subdivision layer (UK constituencies,
+    /// Canadian ridings, Dáil constituencies, Australian electorates, German
+    /// Wahlkreise), each pairing its `SubdivisionBoundary` geometry with a
+    /// callback that records a tap hit into `DistrictMapView`'s selection
+    /// state. Built by `DistrictMapView` so a new country's map overlay is one
+    /// array entry there and nothing here — the overlay build, renderer,
+    /// hit-test, and change-signature all drive off this one array. Drawn on
+    /// top of the country outlines at the same zoom threshold and behind the
+    /// same Politica+ gate.
+    let subdivisionLayers: [SubdivisionLayer]
     let partyByDistrict: [String: Party]
     let allRepresentatives: [Representative]
     let colorSchemeIsDark: Bool
@@ -60,40 +50,18 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     @Binding var selectedDistrict: MapBoundary?
     @Binding var selectedState: MapBoundary?
     @Binding var selectedCountry: CountryBoundary?
-    @Binding var selectedUKConstituency: UKConstituencyBoundary?
-    @Binding var selectedCanadaRiding: CanadaRidingBoundary?
-    @Binding var selectedIrelandConstituency: IrelandConstituencyBoundary?
-    @Binding var selectedAustraliaElectorate: AustraliaElectorateBoundary?
-    @Binding var selectedGermanyWahlkreis: GermanyWahlkreisBoundary?
     @Binding var isCentered: Bool
 
     /// One world-zoom electoral-subdivision layer: its bundled boundaries
     /// paired with the callback that records a tap hit into `DistrictMapView`'s
     /// selection state. `handleTap` loops over `subdivisionLayers` instead of
-    /// running five byte-identical per-country hit-test blocks; the typed
-    /// selection bindings each callback writes collapse away in slice 4.
+    /// running five byte-identical per-country hit-test blocks.
     struct SubdivisionLayer {
         let boundaries: [any SubdivisionBoundary]
         let select: (any SubdivisionBoundary) -> Void
     }
 
-    /// Every bundled world-map electoral subdivision layer, one entry per
-    /// country. The overlay build, renderer, hit-test, and the overlay
-    /// change-signature all drive off this instead of the five typed arrays
-    /// above, so a new country's outline layer adds one entry here and nothing
-    /// else. The typed arrays stay for now because `DistrictMapView`'s
-    /// `.sheet(item:)` plumbing still needs the concrete types (slice 4).
-    var subdivisionLayers: [SubdivisionLayer] {
-        [
-            SubdivisionLayer(boundaries: ukConstituencyBoundaries) { selectedUKConstituency = $0 as? UKConstituencyBoundary },
-            SubdivisionLayer(boundaries: canadaRidingBoundaries) { selectedCanadaRiding = $0 as? CanadaRidingBoundary },
-            SubdivisionLayer(boundaries: irelandConstituencyBoundaries) { selectedIrelandConstituency = $0 as? IrelandConstituencyBoundary },
-            SubdivisionLayer(boundaries: australiaElectorateBoundaries) { selectedAustraliaElectorate = $0 as? AustraliaElectorateBoundary },
-            SubdivisionLayer(boundaries: germanyWahlkreisBoundaries) { selectedGermanyWahlkreis = $0 as? GermanyWahlkreisBoundary },
-        ]
-    }
-
-    /// Every bundled world-map electoral subdivision, flattened across all five
+    /// Every bundled world-map electoral subdivision, flattened across all
     /// per-country layers into one `SubdivisionBoundary` sequence, for the
     /// overlay build / renderer / change-signature.
     var subdivisionBoundaries: [any SubdivisionBoundary] {

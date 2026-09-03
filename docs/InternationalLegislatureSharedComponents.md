@@ -338,3 +338,53 @@ commit boundary:
 Stop after any slice that stops being a clear net win — e.g. if the members
 config's closure soup reads worse than the 40 saved lines are worth, ship
 slices 1–3 and leave slice 4 as documented-and-declined.
+
+---
+
+## 7. Follow-on: the world-map subdivision overlay layers
+
+*Written 2026-09-03. **Status: fully implemented.***
+
+The same copy-per-country pressure hit the **map** side. Each new country's
+electoral-subdivision outline layer (UK constituency, Canadian riding, Dáil
+constituency, Australian electorate, German Wahlkreis) added ~10 near-identical
+edit sites: a `private(set) var` + an `async let …Cached()` in `MapDataStore`;
+a computed passthrough + a `@State private var selected…` + a
+`DistrictMapRepresentable` stored `let` + a `@Binding` + a call-site arg + a
+`.sheet(item:)` in `DistrictMapView`; and a `…OverlayList` var + a `Role` case +
+a `rebuildOverlays` loop + a `rendererFor` arm + a `handleTap` hit-test block +
+an `overlaySignature` fragment in `DistrictMapRepresentable`. All five boundary
+structs already shared one shape, so the collapse mirrors §5:
+
+- **`SubdivisionBoundary` protocol** (`EagleEye/Models/SubdivisionBoundary.swift`)
+  — `id`/`name`/`rings`/`coarseRings`/`fillPolygons`/`boundingBox`/`centroid`/
+  `contains(_:)`, refining `Identifiable` with `ID == String`. All five boundary
+  structs conform (one line each — every member already matched). Plus a
+  `SubdivisionLayerKind` enum, one case per country.
+- **`MapDataStore`** holds one
+  `subdivisionBoundaries: [SubdivisionLayerKind: [any SubdivisionBoundary]]`,
+  filled by iterating a static `subdivisionLoaders`
+  `[(kind, () -> [any SubdivisionBoundary])]` descriptor array in one detached
+  task. No per-country stored vars or `async let`s.
+- **`DistrictMapView`** builds one
+  `[DistrictMapRepresentable.SubdivisionLayer]` (each entry: the
+  `[any SubdivisionBoundary]` for a kind + a `select` callback that boxes the
+  hit into a single `@State private var selectedSubdivision: SubdivisionSelection?`
+  carrying a kind-prefixed `id` and a `makeSheet: () -> AnyView` closure). One
+  shared `.sheet(item: $selectedSubdivision)` replaces the five per-country
+  `.sheet(item:)` modifiers. A generic `layer(_:as:sheet:)` local func keeps the
+  concrete-type cast + concrete detail sheet in one place per country.
+- **`DistrictMapRepresentable`** takes that `[SubdivisionLayer]` array as a
+  stored `let` and drives the overlay build, one `.subdivisionOutline` `Role`,
+  one `rendererFor` arm (thin unfilled `secondaryLabel` 0.75pt stroke), the
+  `handleTap` world-zoom hit-test loop, and the `overlaySignature` off
+  `subdivisionLayers.flatMap(\.boundaries)`.
+
+Landed in four slices (protocol + `MapDataStore`; `DistrictMapRepresentable`
+overlay/renderer path; `handleTap`; `DistrictMapView` binding/sheet plumbing),
+each `xcodebuild test -scheme EagleEye` green. **New country cost on the map:
+one `SubdivisionLayerKind` case + one `subdivisionLoaders` line + one
+`subdivisionLayers` entry.** Still separate and worth doing next: the five
+detail *sheet* structs in `DistrictMapSheets.swift` are themselves near-copies
+and collapse into one generic `SubdivisionDetailSheet` (its own `TO DO.md`
+task).

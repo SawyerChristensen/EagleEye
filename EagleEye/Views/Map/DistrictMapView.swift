@@ -29,11 +29,6 @@ struct DistrictMapView: View {
     private var districtBoundaries: [MapBoundary] { mapData.districtBoundaries }
     private var countryBoundaries: [CountryBoundary] { mapData.countryBoundaries }
     private var disputedBorders: [DisputedBorder] { mapData.disputedBorders }
-    private var ukConstituencyBoundaries: [UKConstituencyBoundary] { mapData.ukConstituencyBoundaries }
-    private var canadaRidingBoundaries: [CanadaRidingBoundary] { mapData.canadaRidingBoundaries }
-    private var irelandConstituencyBoundaries: [IrelandConstituencyBoundary] { mapData.irelandConstituencyBoundaries }
-    private var australiaElectorateBoundaries: [AustraliaElectorateBoundary] { mapData.australiaElectorateBoundaries }
-    private var germanyWahlkreisBoundaries: [GermanyWahlkreisBoundary] { mapData.germanyWahlkreisBoundaries }
     private var nationalHouseDirectory: NationalHouseDirectory { mapData.nationalHouseDirectory }
     private var nationalSenateDirectory: NationalSenateDirectory { mapData.nationalSenateDirectory }
 
@@ -52,11 +47,10 @@ struct DistrictMapView: View {
     @State private var selectedDistrict: MapBoundary?
     @State private var selectedState: MapBoundary?
     @State private var selectedCountry: CountryBoundary?
-    @State private var selectedUKConstituency: UKConstituencyBoundary?
-    @State private var selectedCanadaRiding: CanadaRidingBoundary?
-    @State private var selectedIrelandConstituency: IrelandConstituencyBoundary?
-    @State private var selectedAustraliaElectorate: AustraliaElectorateBoundary?
-    @State private var selectedGermanyWahlkreis: GermanyWahlkreisBoundary?
+    /// The tapped world-zoom electoral subdivision, if any. All five per-country
+    /// layers share this one selection + one `.sheet(item:)` (see
+    /// `subdivisionLayers`) instead of a `@State` and a modifier each.
+    @State private var selectedSubdivision: SubdivisionSelection?
     @State private var selectedElection: Election?
     @State private var isPresentingElectionPaywall = false
     @State private var hasSetInitialRegion = false
@@ -132,6 +126,55 @@ struct DistrictMapView: View {
         return "\(code)-\(district ?? 0)"
     }
 
+    /// A tapped world-zoom subdivision, boxed as its own identifiable value so
+    /// the five per-country layers share one `.sheet(item:)` rather than a
+    /// binding and a modifier each. `id` is prefixed with the layer kind since
+    /// two countries' national boundary datasets can reuse the same code.
+    private struct SubdivisionSelection: Identifiable {
+        let id: String
+        let makeSheet: () -> AnyView
+    }
+
+    /// Every world-zoom electoral-subdivision layer, one entry per country: the
+    /// bundled `SubdivisionBoundary` geometry from `MapDataStore` paired with a
+    /// tap callback that records the hit — and how to build its detail sheet —
+    /// into `selectedSubdivision`. Adding a country is one entry here; the
+    /// overlay build, renderer, hit-test, and sheet plumbing all drive off it.
+    private var subdivisionLayers: [DistrictMapRepresentable.SubdivisionLayer] {
+        func layer<Boundary: SubdivisionBoundary>(
+            _ kind: SubdivisionLayerKind,
+            as _: Boundary.Type,
+            sheet: @escaping (Boundary) -> AnyView
+        ) -> DistrictMapRepresentable.SubdivisionLayer {
+            DistrictMapRepresentable.SubdivisionLayer(
+                boundaries: mapData.subdivisionBoundaries[kind] ?? []
+            ) { hit in
+                guard let typed = hit as? Boundary else { return }
+                selectedSubdivision = SubdivisionSelection(id: "\(kind)-\(typed.id)") {
+                    sheet(typed)
+                }
+            }
+        }
+
+        return [
+            layer(.ukConstituency, as: UKConstituencyBoundary.self) {
+                AnyView(UKConstituencyDetailSheet(constituency: $0))
+            },
+            layer(.canadaRiding, as: CanadaRidingBoundary.self) {
+                AnyView(CanadaRidingDetailSheet(riding: $0))
+            },
+            layer(.irelandConstituency, as: IrelandConstituencyBoundary.self) {
+                AnyView(IrelandConstituencyDetailSheet(constituency: $0))
+            },
+            layer(.australiaElectorate, as: AustraliaElectorateBoundary.self) {
+                AnyView(AustraliaElectorateDetailSheet(electorate: $0))
+            },
+            layer(.germanyWahlkreis, as: GermanyWahlkreisBoundary.self) {
+                AnyView(GermanyWahlkreisDetailSheet(wahlkreis: $0))
+            },
+        ]
+    }
+
     var body: some View {
         NavigationStack {
             DistrictMapRepresentable(
@@ -139,11 +182,7 @@ struct DistrictMapView: View {
                 stateBoundaries: stateBoundaries,
                 countryBoundaries: countryBoundaries,
                 disputedBorders: disputedBorders,
-                ukConstituencyBoundaries: ukConstituencyBoundaries,
-                canadaRidingBoundaries: canadaRidingBoundaries,
-                irelandConstituencyBoundaries: irelandConstituencyBoundaries,
-                australiaElectorateBoundaries: australiaElectorateBoundaries,
-                germanyWahlkreisBoundaries: germanyWahlkreisBoundaries,
+                subdivisionLayers: subdivisionLayers,
                 partyByDistrict: partyByDistrictCache,
                 allRepresentatives: nationalHouseDirectory.members,
                 colorSchemeIsDark: colorScheme == .dark,
@@ -155,11 +194,6 @@ struct DistrictMapView: View {
                 selectedDistrict: $selectedDistrict,
                 selectedState: $selectedState,
                 selectedCountry: $selectedCountry,
-                selectedUKConstituency: $selectedUKConstituency,
-                selectedCanadaRiding: $selectedCanadaRiding,
-                selectedIrelandConstituency: $selectedIrelandConstituency,
-                selectedAustraliaElectorate: $selectedAustraliaElectorate,
-                selectedGermanyWahlkreis: $selectedGermanyWahlkreis,
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
@@ -264,28 +298,8 @@ struct DistrictMapView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
             }
-            .sheet(item: $selectedUKConstituency) { constituency in
-                UKConstituencyDetailSheet(constituency: constituency)
-                    .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
-            }
-            .sheet(item: $selectedCanadaRiding) { riding in
-                CanadaRidingDetailSheet(riding: riding)
-                    .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
-            }
-            .sheet(item: $selectedIrelandConstituency) { constituency in
-                IrelandConstituencyDetailSheet(constituency: constituency)
-                    .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
-            }
-            .sheet(item: $selectedAustraliaElectorate) { electorate in
-                AustraliaElectorateDetailSheet(electorate: electorate)
-                    .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
-            }
-            .sheet(item: $selectedGermanyWahlkreis) { wahlkreis in
-                GermanyWahlkreisDetailSheet(wahlkreis: wahlkreis)
+            .sheet(item: $selectedSubdivision) { selection in
+                selection.makeSheet()
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }
