@@ -17,6 +17,7 @@ struct PoliticaPlusPaywallView: View {
     var onUnlocked: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isPurchasing = false
 
     /// Apple's standard licence agreement for auto-renewable / non-consumable
@@ -32,10 +33,14 @@ struct PoliticaPlusPaywallView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 24) {
-                Image(systemName: "star.circle.fill")
+                // Custom symbol (`Assets.xcassets/politica.plus.symbolset`), so
+                // `Image(_:)` rather than `Image(systemName:)`. Its plus badge is
+                // tagged "always pulses", so `.pulse` animates just the badge.
+                Image("politica.plus")
                     .font(.system(size: 72))
                     .foregroundStyle(.tint)
                     .symbolRenderingMode(.hierarchical)
+                    .symbolEffect(.pulse, options: .repeat(.continuous), isActive: !reduceMotion)
                     .accessibilityHidden(true)
 
                 VStack(spacing: 8) {

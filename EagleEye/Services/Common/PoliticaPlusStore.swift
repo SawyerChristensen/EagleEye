@@ -33,7 +33,7 @@ final class PoliticaPlusStore {
     /// Non-consumable product ID for the single "Politica+" unlock. Must
     /// match the product configured in App Store Connect (or a local
     /// `.storekit` testing configuration — see the file header).
-    static let productID = "Sawyer.EagleEye.politicaplus"
+    static let productID = "Sawyer.EagleEye.PoliticaPlus"
 
     private(set) var isUnlocked = false
     private(set) var product: Product?

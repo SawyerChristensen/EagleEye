@@ -74,6 +74,7 @@
 		AF01C102EE01BEEF10240001 /* EagleEye/Services/Representatives/CongressService+Bills.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EagleEye/Services/Representatives/CongressService+Bills.swift"; sourceTree = SOURCE_ROOT; };
 		AF01C200EE01BEEF10240001 /* EagleEye/Services/Common/NetworkingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Services/Common/NetworkingSession.swift; sourceTree = SOURCE_ROOT; };
 		AF01C300EE01BEEF10240001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		BE4CABCE304A07CA00AAD046 /* Politica.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Politica.storekit; sourceTree = "<group>"; };
 		BE7E57000000000000000007 /* EagleEyeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EagleEyeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BE7E57010000000000000007 /* EagleEyeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EagleEyeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BEF59A582FEB30D7009C2382 /* Politica.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Politica.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -176,6 +177,7 @@
 			isa = PBXGroup;
 			children = (
 				BEF922472FEC3B3800C3EE25 /* TO DO.md */,
+				BE4CABCE304A07CA00AAD046 /* Politica.storekit */,
 				BEF59A5A2FEB30D7009C2382 /* EagleEye */,
 				BEF59A682FEB30D9009C2382 /* EagleEyeTests */,
 				BEF59A722FEB30D9009C2382 /* EagleEyeUITests */,
