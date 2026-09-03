@@ -33,6 +33,7 @@ struct DistrictMapView: View {
     private var canadaRidingBoundaries: [CanadaRidingBoundary] { mapData.canadaRidingBoundaries }
     private var irelandConstituencyBoundaries: [IrelandConstituencyBoundary] { mapData.irelandConstituencyBoundaries }
     private var australiaElectorateBoundaries: [AustraliaElectorateBoundary] { mapData.australiaElectorateBoundaries }
+    private var germanyWahlkreisBoundaries: [GermanyWahlkreisBoundary] { mapData.germanyWahlkreisBoundaries }
     private var nationalHouseDirectory: NationalHouseDirectory { mapData.nationalHouseDirectory }
     private var nationalSenateDirectory: NationalSenateDirectory { mapData.nationalSenateDirectory }
 
@@ -55,6 +56,7 @@ struct DistrictMapView: View {
     @State private var selectedCanadaRiding: CanadaRidingBoundary?
     @State private var selectedIrelandConstituency: IrelandConstituencyBoundary?
     @State private var selectedAustraliaElectorate: AustraliaElectorateBoundary?
+    @State private var selectedGermanyWahlkreis: GermanyWahlkreisBoundary?
     @State private var selectedElection: Election?
     @State private var isPresentingElectionPaywall = false
     @State private var hasSetInitialRegion = false
@@ -141,6 +143,7 @@ struct DistrictMapView: View {
                 canadaRidingBoundaries: canadaRidingBoundaries,
                 irelandConstituencyBoundaries: irelandConstituencyBoundaries,
                 australiaElectorateBoundaries: australiaElectorateBoundaries,
+                germanyWahlkreisBoundaries: germanyWahlkreisBoundaries,
                 partyByDistrict: partyByDistrictCache,
                 allRepresentatives: nationalHouseDirectory.members,
                 colorSchemeIsDark: colorScheme == .dark,
@@ -156,6 +159,7 @@ struct DistrictMapView: View {
                 selectedCanadaRiding: $selectedCanadaRiding,
                 selectedIrelandConstituency: $selectedIrelandConstituency,
                 selectedAustraliaElectorate: $selectedAustraliaElectorate,
+                selectedGermanyWahlkreis: $selectedGermanyWahlkreis,
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
@@ -277,6 +281,11 @@ struct DistrictMapView: View {
             }
             .sheet(item: $selectedAustraliaElectorate) { electorate in
                 AustraliaElectorateDetailSheet(electorate: electorate)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $selectedGermanyWahlkreis) { wahlkreis in
+                GermanyWahlkreisDetailSheet(wahlkreis: wahlkreis)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }

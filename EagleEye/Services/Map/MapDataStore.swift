@@ -41,6 +41,10 @@ final class MapDataStore {
     /// Australia expansion, drawn on the world map alongside the country
     /// outlines — see `AustraliaElectorateBoundaryLoader`.
     private(set) var australiaElectorateBoundaries: [AustraliaElectorateBoundary] = []
+    /// Bundestagswahlkreis (federal single-member constituency) border geometry
+    /// for the Germany expansion, drawn on the world map alongside the country
+    /// outlines — see `GermanyWahlkreisBoundaryLoader`.
+    private(set) var germanyWahlkreisBoundaries: [GermanyWahlkreisBoundary] = []
 
     /// Every current House member nationwide (party colors for each district).
     let nationalHouseDirectory = NationalHouseDirectory()
@@ -89,6 +93,9 @@ final class MapDataStore {
         async let australiaElectorates = Task.detached(priority: .utility) {
             AustraliaElectorateBoundaryLoader.loadElectoratesCached()
         }.value
+        async let germanyWahlkreise = Task.detached(priority: .utility) {
+            GermanyWahlkreisBoundaryLoader.loadWahlkreiseCached()
+        }.value
         districtBoundaries = await districts
         stateBoundaries = await states
         countryBoundaries = await countries
@@ -97,5 +104,6 @@ final class MapDataStore {
         canadaRidingBoundaries = await canadaRidings
         irelandConstituencyBoundaries = await irelandConstituencies
         australiaElectorateBoundaries = await australiaElectorates
+        germanyWahlkreisBoundaries = await germanyWahlkreise
     }
 }

@@ -42,6 +42,10 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     /// the country outlines at the same zoom threshold and behind the same
     /// Politica+ gate — see `AustraliaElectorateBoundaryLoader`.
     let australiaElectorateBoundaries: [AustraliaElectorateBoundary]
+    /// Bundestagswahlkreis outlines, drawn on top of the country outlines at the
+    /// same zoom threshold and behind the same Politica+ gate — see
+    /// `GermanyWahlkreisBoundaryLoader`.
+    let germanyWahlkreisBoundaries: [GermanyWahlkreisBoundary]
     let partyByDistrict: [String: Party]
     let allRepresentatives: [Representative]
     let colorSchemeIsDark: Bool
@@ -60,6 +64,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     @Binding var selectedCanadaRiding: CanadaRidingBoundary?
     @Binding var selectedIrelandConstituency: IrelandConstituencyBoundary?
     @Binding var selectedAustraliaElectorate: AustraliaElectorateBoundary?
+    @Binding var selectedGermanyWahlkreis: GermanyWahlkreisBoundary?
     @Binding var isCentered: Bool
 
     func makeCoordinator() -> Coordinator {
@@ -113,7 +118,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
 
         // Rebuild the polygon overlays only when the geometry, party roster, or
         // color scheme changes — never on a camera move.
-        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(disputedBorders.count)-\(ukConstituencyBoundaries.count)-\(canadaRidingBoundaries.count)-\(irelandConstituencyBoundaries.count)-\(australiaElectorateBoundaries.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)-\(showWorldMap)"
+        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(disputedBorders.count)-\(ukConstituencyBoundaries.count)-\(canadaRidingBoundaries.count)-\(irelandConstituencyBoundaries.count)-\(australiaElectorateBoundaries.count)-\(germanyWahlkreisBoundaries.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)-\(showWorldMap)"
         if overlaySignature != coordinator.overlaySignature {
             coordinator.overlaySignature = overlaySignature
             coordinator.rebuildOverlays(on: mapView)
@@ -172,6 +177,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             case canadaRidingOutline
             case irelandConstituencyOutline
             case australiaElectorateOutline
+            case germanyWahlkreisOutline
         }
         private var overlayRoles: [ObjectIdentifier: Role] = [:]
         private var renderers: [ObjectIdentifier: MKOverlayRenderer] = [:]
@@ -200,6 +206,10 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         /// outlines at `worldOutlineZoomThreshold`. Added after the country
         /// outlines so they draw on top of them.
         private var australiaElectorateOverlayList: [MKMultiPolygon] = []
+        /// Bundestagswahlkreis outlines, toggled with the country outlines at
+        /// `worldOutlineZoomThreshold`. Added after the country outlines so they
+        /// draw on top of them.
+        private var germanyWahlkreisOverlayList: [MKMultiPolygon] = []
         private var worldOverlaysVisible = false
 
         /// Bumped whenever the desired world-overlay visibility flips, or an
@@ -254,6 +264,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             canadaRidingOverlayList.removeAll()
             irelandConstituencyOverlayList.removeAll()
             australiaElectorateOverlayList.removeAll()
+            germanyWahlkreisOverlayList.removeAll()
             worldOverlaysVisible = false
             // Cancel any incremental world-overlay attach/detach still in
             // flight — it captured the lists we just cleared.
@@ -327,6 +338,12 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 overlayRoles[ObjectIdentifier(overlay)] = .australiaElectorateOutline
                 australiaElectorateOverlayList.append(overlay)
             }
+            for boundary in parent.germanyWahlkreisBoundaries {
+                guard !boundary.fillPolygons.isEmpty else { continue }
+                let overlay = MKMultiPolygon(boundary.fillPolygons)
+                overlayRoles[ObjectIdentifier(overlay)] = .germanyWahlkreisOutline
+                germanyWahlkreisOverlayList.append(overlay)
+            }
         }
 
         /// Adds or removes the country-outline overlays, disputed-border
@@ -349,13 +366,15 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             pending.reserveCapacity(
                 countryOverlayList.count + ukConstituencyOverlayList.count
                     + canadaRidingOverlayList.count + irelandConstituencyOverlayList.count
-                    + australiaElectorateOverlayList.count + disputedBorderOverlayList.count
+                    + australiaElectorateOverlayList.count + germanyWahlkreisOverlayList.count
+                    + disputedBorderOverlayList.count
             )
             pending.append(contentsOf: countryOverlayList as [MKOverlay])
             pending.append(contentsOf: ukConstituencyOverlayList as [MKOverlay])
             pending.append(contentsOf: canadaRidingOverlayList as [MKOverlay])
             pending.append(contentsOf: irelandConstituencyOverlayList as [MKOverlay])
             pending.append(contentsOf: australiaElectorateOverlayList as [MKOverlay])
+            pending.append(contentsOf: germanyWahlkreisOverlayList as [MKOverlay])
             pending.append(contentsOf: disputedBorderOverlayList as [MKOverlay])
 
             stepWorldOverlays(pending, from: 0, adding: shouldShow,
@@ -479,6 +498,16 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 // The same thin unfilled stroke as the UK/Canada/Ireland
                 // subdivisions, splitting Australia into its 150 Commonwealth
                 // electoral divisions.
+                let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
+                r.fillColor = nil
+                r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.45)
+                r.lineWidth = 0.75
+                r.alpha = 1.0
+                renderer = r
+            case .germanyWahlkreisOutline:
+                // The same thin unfilled stroke as the UK/Canada/Ireland/
+                // Australia subdivisions, splitting Germany into its 299
+                // Bundestagswahlkreise.
                 let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
                 r.fillColor = nil
                 r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.45)
@@ -670,6 +699,14 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                     boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
                 }) {
                     parent.selectedAustraliaElectorate = electorate
+                    return
+                }
+                // Same reasoning for a Bundestagswahlkreis: far smaller than the
+                // country outline, so a hit there is the more specific answer.
+                if let wahlkreis = parent.germanyWahlkreisBoundaries.first(where: { boundary in
+                    boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
+                }) {
+                    parent.selectedGermanyWahlkreis = wahlkreis
                     return
                 }
                 parent.selectedCountry = parent.countryBoundaries.first { boundary in

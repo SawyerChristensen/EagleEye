@@ -862,6 +862,86 @@ struct AustraliaElectorateDetailSheet: View {
     }
 }
 
+/// Shown when a Politica+ user taps a Bundestagswahlkreis on the world-zoom map.
+/// Mirrors `AustraliaElectorateDetailSheet` — a title header giving the
+/// constituency number and name plus one short section naming the sitting
+/// Mitglied des Bundestages, looked up live from the DIP roster. DIP populates
+/// each member's Wahlkreis name only sparsely (see `GermanyMember.wahlkreis`),
+/// so most constituencies fall through to the "no member on record" state until
+/// a richer source backs the lookup.
+struct GermanyWahlkreisDetailSheet: View {
+    let wahlkreis: GermanyWahlkreisBoundary
+
+    private enum LoadState { case loading, loaded, failed }
+
+    @State private var member: GermanyMember?
+    @State private var loadState: LoadState = .loading
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Wahlkreis \(wahlkreis.id) · \(wahlkreis.name)")
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Bundestagswahlkreis")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+
+                    memberSection
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+        .task {
+            loadState = .loading
+            do {
+                member = try await BundestagParliamentService().member(forWahlkreis: wahlkreis.name)
+                loadState = .loaded
+            } catch {
+                loadState = .failed
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var memberSection: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Mitglied des Bundestages (MdB)")
+                .font(.subheadline.bold())
+                .accessibilityAddTraits(.isHeader)
+
+            switch loadState {
+            case .loading:
+                ProgressView()
+                    .accessibilityLabel("Loading member")
+            case .loaded:
+                if let member {
+                    Text(member.name)
+                        .font(.subheadline)
+                    Text(member.fraktion)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("No sitting member is on record for this Wahlkreis.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            case .failed:
+                Text("Couldn’t load this Wahlkreis’s member.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// A floating banner surfaced over the map when `ElectionDirectory` reports
 /// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
 /// Reveals the election's office/date only once Politica+ is unlocked — a
