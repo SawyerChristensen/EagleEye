@@ -14,10 +14,23 @@ import UIKit
 /// governor in the "Your Representatives" list, e.g. "In Congress" or
 /// "In Sacramento".
 struct SectionSubheader: View {
-    let title: String
+    private let label: Text
+
+    /// Localized header text (the common case — a fixed literal like
+    /// "In Congress" that belongs in the String Catalog).
+    init(title: LocalizedStringKey) {
+        label = Text(title)
+    }
+
+    /// Header text that is already a resolved runtime string (e.g. a
+    /// chamber's `displayName`), passed through verbatim.
+    init(verbatim title: String) {
+        label = Text(verbatim: title)
+    }
 
     var body: some View {
-        Text(title.uppercased())
+        label
+            .textCase(.uppercase)
             .font(.footnote.weight(.semibold))
             .foregroundStyle(.secondary)
             .padding(.bottom, 6)

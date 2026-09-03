@@ -535,7 +535,7 @@ struct CountryDetailSheet: View {
         }
     }
 
-    private func profileSection(title: String, text: String) -> some View {
+    private func profileSection(title: LocalizedStringKey, text: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.subheadline.bold())

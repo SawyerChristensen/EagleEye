@@ -59,7 +59,7 @@ struct StateLegislatorsView: View {
     }
 
     @ViewBuilder
-    private func chamberSection(title: String, members: [StateLegislator]) -> some View {
+    private func chamberSection(title: LocalizedStringKey, members: [StateLegislator]) -> some View {
         if !members.isEmpty {
             SectionSubheader(title: title)
 

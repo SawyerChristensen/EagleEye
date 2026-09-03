@@ -70,7 +70,7 @@ struct LegislatureMembersView<Member: Identifiable & Hashable, House: Hashable, 
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        SectionSubheader(title: config.sectionTitle(house))
+                        SectionSubheader(verbatim: config.sectionTitle(house))
 
                         ForEach(store.items.indices, id: \.self) { index in
                             NavigationLink(value: store.items[index]) {

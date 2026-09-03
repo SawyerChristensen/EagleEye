@@ -117,9 +117,9 @@ struct OtherLegislaturesView: View {
     /// when they lived directly in `RepresentativesView`.
     @ViewBuilder
     private func countrySection<Members: View, Bills: View>(
-        title: String,
-        membersTitle: String,
-        billsTitle: String,
+        title: LocalizedStringKey,
+        membersTitle: LocalizedStringKey,
+        billsTitle: LocalizedStringKey,
         @ViewBuilder members: @escaping () -> Members,
         @ViewBuilder bills: @escaping () -> Bills
     ) -> some View {

@@ -139,7 +139,7 @@ struct PoliticaPlusPaywallView: View {
 /// its own lock screen.
 struct PoliticaPlusGate<Content: View>: View {
     let store: PoliticaPlusStore
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     @ViewBuilder let content: () -> Content
 
