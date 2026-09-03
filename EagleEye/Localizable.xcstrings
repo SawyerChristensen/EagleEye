@@ -16,6 +16,12 @@
             "state" : "translated",
             "value" : "\t%@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\t%@"
+          }
         }
       }
     },
@@ -34,6 +40,12 @@
             "state" : "translated",
             "value" : " "
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " "
+          }
         }
       }
     },
@@ -47,6 +59,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "·"
@@ -75,6 +93,12 @@
             "state" : "translated",
             "value" : "(%1$@-%2$@)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(%1$@-%2$@)"
+          }
         }
       }
     },
@@ -99,6 +123,12 @@
             "state" : "translated",
             "value" : "%1$@ (%2$lld)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$lld)"
+          }
         }
       }
     },
@@ -116,6 +146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyecto de ley de %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projeto de lei de %@"
           }
         }
       }
@@ -135,6 +171,12 @@
             "state" : "translated",
             "value" : "Proyectos de ley de %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei de %@"
+          }
         }
       }
     },
@@ -149,6 +191,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura de %@"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Legislatura de %@"
@@ -171,6 +219,12 @@
             "state" : "translated",
             "value" : "Proyectos de ley de la legislatura de %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei da legislatura de %@"
+          }
         }
       }
     },
@@ -189,6 +243,12 @@
             "state" : "translated",
             "value" : "Proyectos de ley de la legislatura de %@, Proyectos de ley en trámite en la legislatura"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei da legislatura de %@, Projetos de lei em tramitação na legislatura"
+          }
         }
       }
     },
@@ -206,6 +266,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Legislatura de %@, Senadores y representantes estatales"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura de %@, Senadores e deputados estaduais"
           }
         }
       }
@@ -231,6 +297,12 @@
             "state" : "translated",
             "value" : "%1$@ pts frente al S&P 500, que rindió %2$@ en %3$@."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pts em relação ao S&P 500, que rendeu %2$@ em %3$@."
+          }
         }
       }
     },
@@ -248,6 +320,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voto de %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votação da %@"
           }
         }
       }
@@ -269,6 +347,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@"
@@ -297,6 +381,12 @@
             "state" : "translated",
             "value" : "%1$@, %2$@, Distrito %3$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, Distrito %3$@"
+          }
         }
       }
     },
@@ -321,6 +411,12 @@
             "state" : "translated",
             "value" : "%1$@, %2$@. Ver detalles de la elección."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@. Ver detalhes da eleição."
+          }
         }
       }
     },
@@ -335,6 +431,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld"
@@ -363,6 +465,12 @@
             "state" : "translated",
             "value" : "%1$lld %2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld %2$@"
+          }
         }
       }
     },
@@ -377,6 +485,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• %@"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "• %@"
@@ -406,6 +520,12 @@
             "state" : "translated",
             "value" : "Acerca de"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre"
+          }
         }
       }
     },
@@ -427,6 +547,12 @@
             "state" : "translated",
             "value" : "¿Ya compraste Politica+? Restáuralo aquí después de reinstalar o en un dispositivo nuevo."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já comprou o Politica+? Restaure aqui após reinstalar ou em um novo dispositivo."
+          }
         }
       }
     },
@@ -447,6 +573,12 @@
             "state" : "translated",
             "value" : "Hay una elección en curso"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma eleição está em andamento"
+          }
         }
       }
     },
@@ -462,6 +594,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hay una elección en curso. Desbloquea los detalles de la elección con Politica+."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma eleição está em andamento. Desbloqueie os detalhes da eleição com o Politica+."
           }
         }
       }
@@ -489,6 +627,12 @@
             "state" : "translated",
             "value" : "Superó al mercado"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superou o mercado"
+          }
         }
       }
     },
@@ -511,6 +655,12 @@
             "state" : "translated",
             "value" : "Proyecto de ley"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projeto de lei"
+          }
         }
       }
     },
@@ -529,6 +679,12 @@
             "state" : "translated",
             "value" : "Proyecto de ley no disponible"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projeto de lei indisponível"
+          }
         }
       }
     },
@@ -545,6 +701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley en trámite en el Parlamento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei em tramitação no Parlamento"
           }
         }
       }
@@ -565,6 +727,12 @@
             "state" : "translated",
             "value" : "Proyectos de ley en trámite en la legislatura"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei em tramitação na legislatura"
+          }
         }
       }
     },
@@ -581,6 +749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley en trámite en el Oireachtas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei em tramitação no Oireachtas"
           }
         }
       }
@@ -602,6 +776,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Añadir marcador"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar marcador"
           }
         }
       }
@@ -636,6 +816,12 @@
             "state" : "translated",
             "value" : "Datos de financiación de campañas de la API de OpenFEC, proporcionados por la Comisión Federal Electoral de EE. UU. Los datos de la FEC son de dominio público; la FEC no respalda ni certifica esta aplicación."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados de financiamento de campanha da API OpenFEC, fornecidos pela Comissão Eleitoral Federal dos EUA. Os dados da FEC são de domínio público; a FEC não endossa nem certifica este aplicativo."
+          }
         }
       }
     },
@@ -653,6 +839,12 @@
             "state" : "translated",
             "value" : "Canadá"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canadá"
+          }
         }
       }
     },
@@ -666,6 +858,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence – Canada."
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence – Canada."
@@ -688,6 +886,12 @@
             "state" : "translated",
             "value" : "Centrar en mi distrito"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centralizar no meu distrito"
+          }
         }
       }
     },
@@ -705,6 +909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente del Consejo de Ministros"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente do Conselho de Ministros"
           }
         }
       }
@@ -724,6 +934,12 @@
             "state" : "translated",
             "value" : "Presidente del Consejo de Liderazgo Presidencial"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente do Conselho de Liderança Presidencial"
+          }
         }
       }
     },
@@ -741,6 +957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente del Consejo Soberano"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente do Conselho Soberano"
           }
         }
       }
@@ -764,6 +986,12 @@
             "state" : "translated",
             "value" : "Canciller"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chanceler"
+          }
         }
       }
     },
@@ -781,6 +1009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Asesor principal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assessor-chefe"
           }
         }
       }
@@ -804,6 +1038,12 @@
             "state" : "translated",
             "value" : "Borrar búsqueda"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar busca"
+          }
         }
       }
     },
@@ -820,6 +1060,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comunes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comuns"
           }
         }
       }
@@ -838,6 +1084,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov / Library of Congress"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Congress.gov / Library of Congress"
@@ -863,6 +1115,12 @@
             "state" : "translated",
             "value" : "Circunscripción"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circunscrição"
+          }
         }
       }
     },
@@ -880,6 +1138,12 @@
             "state" : "translated",
             "value" : "Contactar con soporte"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contatar o suporte"
+          }
         }
       }
     },
@@ -893,6 +1157,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains Parliamentary information licensed under the Open Parliament Licence v3.0."
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contains Parliamentary information licensed under the Open Parliament Licence v3.0."
@@ -914,6 +1184,12 @@
             "state" : "translated",
             "value" : "No se pudo cargar el diputado de esta circunscripción."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o parlamentar desta circunscrição."
+          }
         }
       }
     },
@@ -930,6 +1206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo cargar el TD de esta circunscripción."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o TD desta circunscrição."
           }
         }
       }
@@ -951,6 +1233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo cargar el diputado de este distrito electoral."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o parlamentar deste distrito eleitoral."
           }
         }
       }
@@ -991,6 +1279,12 @@
             "state" : "translated",
             "value" : "Los resúmenes del proceso político están disponibles solo en inglés."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os resumos do processo político estão disponíveis apenas em inglês."
+          }
         }
       }
     },
@@ -1014,6 +1308,12 @@
             "state" : "translated",
             "value" : "%1$@: %2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
         }
       }
     },
@@ -1032,6 +1332,12 @@
             "state" : "translated",
             "value" : "Príncipe heredero y primer ministro"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Príncipe herdeiro e primeiro-ministro"
+          }
         }
       }
     },
@@ -1045,6 +1351,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáil"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dáil"
@@ -1066,6 +1378,12 @@
             "state" : "translated",
             "value" : "Dáil constituency boundaries © Tailte Éireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáil constituency boundaries © Tailte Éireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+          }
         }
       }
     },
@@ -1083,6 +1401,12 @@
             "state" : "translated",
             "value" : "Circunscripción del Dáil Éireann"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circunscrição do Dáil Éireann"
+          }
         }
       }
     },
@@ -1099,6 +1423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fuentes de datos y atribuciones"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fontes de dados e atribuições"
           }
         }
       }
@@ -1121,6 +1451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demografía"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demografia"
           }
         }
       }
@@ -1155,6 +1491,12 @@
             "state" : "translated",
             "value" : "Contribuciones directas del comité de acción política (PAC) de cada organización."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contribuições diretas do comitê de ação política (PAC) de cada organização."
+          }
         }
       }
     },
@@ -1173,6 +1515,12 @@
             "state" : "translated",
             "value" : "Contribuciones directas del comité de acción política (PAC) de cada organización. La ley federal prohíbe que las empresas y los sindicatos donen directamente a los candidatos."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contribuições diretas do comitê de ação política (PAC) de cada organização. A lei federal proíbe que empresas e sindicatos doem diretamente a candidatos."
+          }
         }
       }
     },
@@ -1187,6 +1535,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distrito"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Distrito"
@@ -1215,6 +1569,12 @@
             "state" : "translated",
             "value" : "Distrito %1$@ · %2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distrito %1$@ · %2$@"
+          }
         }
       }
     },
@@ -1232,6 +1592,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapa del distrito"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa do distrito"
           }
         }
       }
@@ -1251,6 +1617,12 @@
             "state" : "translated",
             "value" : "No opera con acciones individuales"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não negocia ações individuais"
+          }
         }
       }
     },
@@ -1268,6 +1640,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluído"
           }
         }
       }
@@ -1292,6 +1670,12 @@
             "state" : "translated",
             "value" : "Los resúmenes electorales están disponibles solo en inglés."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os resumos eleitorais estão disponíveis apenas em inglês."
+          }
         }
       }
     },
@@ -1305,6 +1689,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elections Canada"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elections Canada"
@@ -1331,6 +1721,12 @@
             "state" : "translated",
             "value" : "Emir"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emir"
+          }
         }
       }
     },
@@ -1346,6 +1742,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Error al recopilar información de proyectos de ley"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erro ao obter informações de projetos de lei"
           }
         }
       }
@@ -1365,6 +1767,12 @@
             "state" : "translated",
             "value" : "Error al recopilar información reciente de proyectos de ley"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erro ao obter informações recentes de projetos de lei"
+          }
         }
       }
     },
@@ -1383,6 +1791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimado a partir de las operaciones bursátiles declaradas por el legislador, cuyos montos se reportan en rangos, por lo que esta cifra es aproximada."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimado com base nas operações com ações declaradas pelo parlamentar, cujos valores são informados em faixas — portanto, este número é aproximado."
           }
         }
       }
@@ -1405,6 +1819,12 @@
             "state" : "translated",
             "value" : "Poder ejecutivo"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poder Executivo"
+          }
         }
       }
     },
@@ -1422,6 +1842,12 @@
             "state" : "translated",
             "value" : "Rechazado en %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejeitado na %@"
+          }
         }
       }
     },
@@ -1435,6 +1861,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Federal Election Commission (OpenFEC)"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Federal Election Commission (OpenFEC)"
@@ -1456,6 +1888,12 @@
             "state" : "translated",
             "value" : "Distrito electoral federal"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distrito eleitoral federal"
+          }
         }
       }
     },
@@ -1473,6 +1911,12 @@
             "state" : "translated",
             "value" : "Límites de los distritos electorales federales (ridings) © Elections Canada, utilizados conforme a las condiciones de uso de datos abiertos de Elections Canada. Elections Canada no respalda esta aplicación."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limites dos distritos eleitorais federais (ridings) © Elections Canada, utilizados de acordo com os termos de uso de dados abertos da Elections Canada. A Elections Canada não endossa este aplicativo."
+          }
         }
       }
     },
@@ -1487,6 +1931,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar"
@@ -1509,6 +1959,12 @@
             "state" : "translated",
             "value" : "Encuentra a tus representantes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontre seus representantes"
+          }
         }
       }
     },
@@ -1524,6 +1980,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscando a tus representantes…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando seus representantes…"
           }
         }
       }
@@ -1558,6 +2020,12 @@
             "state" : "translated",
             "value" : "Datos de financiación no disponibles."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados de financiamento indisponíveis."
+          }
         }
       }
     },
@@ -1575,6 +2043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Secretario General"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secretário-Geral"
           }
         }
       }
@@ -1598,6 +2072,12 @@
             "state" : "translated",
             "value" : "Comenzar"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Começar"
+          }
         }
       }
     },
@@ -1614,6 +2094,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo de gobierno"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de governo"
           }
         }
       }
@@ -1633,6 +2119,12 @@
             "state" : "translated",
             "value" : "Ocultar votación completa"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar votação nominal completa"
+          }
         }
       }
     },
@@ -1647,6 +2139,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar marcadores de representantes"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ocultar marcadores de representantes"
@@ -1668,6 +2166,12 @@
             "state" : "translated",
             "value" : "Precios históricos de cierre de acciones obtenidos de Yahoo Finance. «Yahoo» y «Yahoo Finance» son marcas comerciales de Yahoo Inc.; esta aplicación no está afiliada a Yahoo ni cuenta con su respaldo."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preços históricos de fechamento de ações obtidos do Yahoo Finance. “Yahoo” e “Yahoo Finance” são marcas registradas da Yahoo Inc.; este aplicativo não é afiliado à Yahoo nem conta com seu endosso."
+          }
         }
       }
     },
@@ -1684,6 +2188,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cámara"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara"
           }
         }
       }
@@ -1703,6 +2213,12 @@
             "state" : "translated",
             "value" : "Delegación en la Cámara"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegação na Câmara"
+          }
         }
       }
     },
@@ -1716,6 +2232,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houses of the Oireachtas"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Houses of the Oireachtas"
@@ -1741,6 +2263,12 @@
             "state" : "translated",
             "value" : "En %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em %@"
+          }
         }
       }
     },
@@ -1757,6 +2285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En %@ desde"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em %@ desde"
           }
         }
       }
@@ -1775,6 +2309,12 @@
             "state" : "translated",
             "value" : "En el Congreso"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Congresso"
+          }
         }
       }
     },
@@ -1792,6 +2332,12 @@
             "state" : "translated",
             "value" : "En %@ desde"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em %@ desde"
+          }
         }
       }
     },
@@ -1807,6 +2353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datos de contribuyentes individuales no disponibles."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados de contribuintes individuais indisponíveis."
           }
         }
       }
@@ -1826,6 +2378,12 @@
             "state" : "translated",
             "value" : "Donaciones individuales sumadas según el empleador u ocupación que declaró cada contribuyente."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doações individuais totalizadas pelo empregador ou ocupação informados por cada contribuinte."
+          }
         }
       }
     },
@@ -1843,6 +2401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Donaciones individuales totalizadas según el empleador o la ocupación que declaró cada contribuyente. \"Empleados\" significa que el personal de esa organización donó a título personal; la organización en sí no puede hacerlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doações individuais totalizadas pelo empregador ou ocupação informados por cada contribuinte. \"Funcionários\" significa que o pessoal dessa organização doou a título pessoal — a organização em si não pode."
           }
         }
       }
@@ -1877,6 +2441,12 @@
             "state" : "translated",
             "value" : "Presentado en %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apresentado em %@"
+          }
         }
       }
     },
@@ -1894,6 +2464,12 @@
             "state" : "translated",
             "value" : "Presentado en %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apresentado na %@"
+          }
         }
       }
     },
@@ -1907,6 +2483,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irlanda"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Irlanda"
@@ -1928,6 +2510,12 @@
             "state" : "translated",
             "value" : "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+          }
         }
       }
     },
@@ -1944,6 +2532,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poder judicial"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poder Judiciário"
           }
         }
       }
@@ -1963,6 +2557,12 @@
             "state" : "translated",
             "value" : "Rey"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rei"
+          }
         }
       }
     },
@@ -1981,6 +2581,12 @@
             "state" : "translated",
             "value" : "Última acción el %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última ação em %@"
+          }
         }
       }
     },
@@ -1997,6 +2603,12 @@
             "state" : "translated",
             "value" : "Leyes aprobadas"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leis aprovadas"
+          }
         }
       }
     },
@@ -2010,6 +2622,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LegiScan"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "LegiScan"
@@ -2030,6 +2648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poder legislativo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poder Legislativo"
           }
         }
       }
@@ -2053,6 +2677,12 @@
             "state" : "translated",
             "value" : "Cargando proyecto de ley…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando projeto de lei…"
+          }
         }
       }
     },
@@ -2071,6 +2701,12 @@
             "state" : "translated",
             "value" : "Cargando proyectos de ley…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando projetos de lei…"
+          }
         }
       }
     },
@@ -2086,6 +2722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando ciudades…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando cidades…"
           }
         }
       }
@@ -2103,6 +2745,12 @@
             "state" : "translated",
             "value" : "Cargando datos demográficos…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando dados demográficos…"
+          }
         }
       }
     },
@@ -2119,6 +2767,12 @@
             "state" : "translated",
             "value" : "Cargando industrias…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando setores…"
+          }
         }
       }
     },
@@ -2134,6 +2788,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando legislatura…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando legislatura…"
           }
         }
       }
@@ -2156,6 +2816,12 @@
             "state" : "translated",
             "value" : "Cargando miembro del Parlamento"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando parlamentar"
+          }
         }
       }
     },
@@ -2177,6 +2843,12 @@
             "state" : "translated",
             "value" : "Cargando miembros…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando membros…"
+          }
         }
       }
     },
@@ -2195,6 +2867,12 @@
             "state" : "translated",
             "value" : "Cargando más proyectos de ley"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando mais projetos de lei"
+          }
         }
       }
     },
@@ -2212,6 +2890,12 @@
             "state" : "translated",
             "value" : "Cargando Teachta Dála"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando Teachta Dála"
+          }
         }
       }
     },
@@ -2227,6 +2911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando universidades…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando universidades…"
           }
         }
       }
@@ -2246,6 +2936,12 @@
             "state" : "translated",
             "value" : "Cargando votación…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando votação…"
+          }
         }
       }
     },
@@ -2264,6 +2960,12 @@
             "state" : "translated",
             "value" : "Cargando…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando…"
+          }
         }
       }
     },
@@ -2278,6 +2980,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localizando…"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localizando…"
@@ -2303,6 +3011,12 @@
             "state" : "translated",
             "value" : "Lores"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lordes"
+          }
         }
       }
     },
@@ -2317,6 +3031,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapa"
@@ -2339,6 +3059,12 @@
             "state" : "translated",
             "value" : "Conoce a tus representantes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conheça seus representantes"
+          }
         }
       }
     },
@@ -2359,6 +3085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Miembro del Parlamento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamentar"
           }
         }
       }
@@ -2389,6 +3121,12 @@
             "state" : "translated",
             "value" : "Miembros de los Comunes y los Lores"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membros dos Comuns e dos Lordes"
+          }
         }
       }
     },
@@ -2405,6 +3143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Miembros del Dáil y el Seanad"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membros do Dáil e do Seanad"
           }
         }
       }
@@ -2426,6 +3170,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Miembros de la Cámara de los Comunes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membros da Câmara dos Comuns"
           }
         }
       }
@@ -2449,6 +3199,12 @@
             "state" : "translated",
             "value" : "Más reciente: %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais recente: %@"
+          }
         }
       }
     },
@@ -2462,6 +3218,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N/V"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "N/V"
@@ -2483,6 +3245,12 @@
             "state" : "translated",
             "value" : "Nombre"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
         }
       }
     },
@@ -2500,6 +3268,12 @@
             "state" : "translated",
             "value" : "Parlamentos nacionales de todo el mundo"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamentos nacionais de todo o mundo"
+          }
         }
       }
     },
@@ -2513,6 +3287,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural Earth"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Natural Earth"
@@ -2534,6 +3314,12 @@
             "state" : "translated",
             "value" : "No"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não"
+          }
         }
       }
     },
@@ -2550,6 +3336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nueva ley"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nova lei"
           }
         }
       }
@@ -2577,6 +3369,12 @@
             "state" : "translated",
             "value" : "No se encontró información de la legislatura"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma informação da legislatura encontrada"
+          }
         }
       }
     },
@@ -2594,6 +3392,12 @@
             "state" : "translated",
             "value" : "No se encontraron miembros"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum membro encontrado"
+          }
         }
       }
     },
@@ -2609,6 +3413,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no hay un resumen del proceso político registrado para este país."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há um resumo do processo político registrado para este país."
           }
         }
       }
@@ -2626,6 +3436,12 @@
             "state" : "translated",
             "value" : "Actualmente no hay ningún representante registrado para este distrito."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum representante registrado no momento para este distrito."
+          }
         }
       }
     },
@@ -2641,6 +3457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se encontraron representantes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum representante encontrado"
           }
         }
       }
@@ -2661,6 +3483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay leyes promulgadas registradas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma lei sancionada registrada."
           }
         }
       }
@@ -2686,6 +3514,12 @@
             "state" : "translated",
             "value" : "No hay ningún diputado en funciones registrado para esta circunscripción."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum parlamentar em exercício está registrado para esta circunscrição."
+          }
         }
       }
     },
@@ -2702,6 +3536,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay ningún diputado en funciones registrado para este distrito electoral."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum parlamentar em exercício está registrado para este distrito eleitoral."
           }
         }
       }
@@ -2720,6 +3560,12 @@
             "state" : "translated",
             "value" : "No hay ningún TD en funciones registrado para esta circunscripción."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum TD em exercício está registrado para esta circunscrição."
+          }
         }
       }
     },
@@ -2736,6 +3582,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no hay un resumen registrado para este proyecto de ley."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há um resumo registrado para este projeto de lei."
           }
         }
       }
@@ -2758,6 +3610,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ahora no"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora não"
           }
         }
       }
@@ -2784,6 +3642,12 @@
             "state" : "translated",
             "value" : "Office for National Statistics"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Office for National Statistics"
+          }
         }
       }
     },
@@ -2797,6 +3661,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oireachtas"
@@ -2818,6 +3688,12 @@
             "state" : "translated",
             "value" : "Proyecto de ley del Oireachtas"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projeto de lei do Oireachtas"
+          }
         }
       }
     },
@@ -2835,6 +3711,12 @@
             "state" : "translated",
             "value" : "Proyectos de ley del Oireachtas"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Oireachtas"
+          }
         }
       }
     },
@@ -2848,6 +3730,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas Éireann"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oireachtas Éireann"
@@ -2869,6 +3757,12 @@
             "state" : "translated",
             "value" : "Proyectos de ley del Oireachtas Éireann"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Oireachtas Éireann"
+          }
         }
       }
     },
@@ -2885,6 +3779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley del Oireachtas Éireann, Proyectos de ley en trámite en el Oireachtas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Oireachtas Éireann, Projetos de lei em tramitação no Oireachtas"
           }
         }
       }
@@ -2903,6 +3803,12 @@
             "state" : "translated",
             "value" : "Oireachtas Éireann, Miembros del Dáil y el Seanad"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas Éireann, Membros do Dáil e do Seanad"
+          }
         }
       }
     },
@@ -2918,6 +3824,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿De vacaciones? Escribe el código postal de tu domicilio para encontrar a tus representantes:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De férias? Digite o código postal da sua residência para encontrar seus representantes:"
           }
         }
       }
@@ -2941,6 +3853,12 @@
             "state" : "translated",
             "value" : "Abrir Configuración"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
+          }
         }
       }
     },
@@ -2960,6 +3878,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "o introduce tu código postal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ou insira seu código postal"
           }
         }
       }
@@ -2982,6 +3906,12 @@
             "state" : "translated",
             "value" : "Otros parlamentos"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outros parlamentos"
+          }
         }
       }
     },
@@ -2998,6 +3928,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otros parlamentos, Parlamentos nacionales de todo el mundo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outros parlamentos, Parlamentos nacionais de todo o mundo"
           }
         }
       }
@@ -3036,6 +3972,12 @@
             "state" : "translated",
             "value" : "Parlamento de Canadá"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamento do Canadá"
+          }
         }
       }
     },
@@ -3052,6 +3994,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyecto de ley del Parlamento de Canadá"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projeto de lei do Parlamento do Canadá"
           }
         }
       }
@@ -3070,6 +4018,12 @@
             "state" : "translated",
             "value" : "Proyectos de ley del Parlamento de Canadá"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Parlamento do Canadá"
+          }
         }
       }
     },
@@ -3086,6 +4040,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley del Parlamento de Canadá, Proyectos de ley en trámite en el Parlamento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Parlamento do Canadá, Projetos de lei em tramitação no Parlamento"
           }
         }
       }
@@ -3104,6 +4064,12 @@
             "state" : "translated",
             "value" : "Parlamento de Canadá, Miembros de la Cámara de los Comunes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamento do Canadá, Membros da Câmara dos Comuns"
+          }
         }
       }
     },
@@ -3117,6 +4083,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partido"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partido"
@@ -3139,6 +4111,12 @@
             "state" : "translated",
             "value" : "Informes periódicos de transacciones divulgados conforme a la Ley STOCK."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatórios periódicos de transações divulgados nos termos da STOCK Act."
+          }
         }
       }
     },
@@ -3153,6 +4131,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica"
@@ -3182,6 +4166,12 @@
             "state" : "translated",
             "value" : "Politica no está afiliada, respaldada ni certificada por ninguno de estos proveedores."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Politica não é afiliado, endossado nem certificado por nenhum desses provedores."
+          }
         }
       }
     },
@@ -3200,6 +4190,12 @@
             "state" : "translated",
             "value" : "Política usa tu ubicación para encontrar a tus dos senadores y al representante de tu distrito en la Cámara."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Politica usa sua localização para encontrar seus dois senadores e o deputado do seu distrito na Câmara."
+          }
         }
       }
     },
@@ -3214,6 +4210,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica+"
@@ -3240,6 +4242,12 @@
             "state" : "translated",
             "value" : "Población: %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "População: %@"
+          }
         }
       }
     },
@@ -3257,6 +4265,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presente"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presente"
@@ -3279,6 +4293,12 @@
             "state" : "translated",
             "value" : "Presidente"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente"
+          }
         }
       }
     },
@@ -3296,6 +4316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente (de transición)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente (de transição)"
           }
         }
       }
@@ -3315,6 +4341,12 @@
             "state" : "translated",
             "value" : "Presidente de la Confederación"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente da Confederação"
+          }
         }
       }
     },
@@ -3332,6 +4364,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente del Consejo de Ministros"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente do Conselho de Ministros"
           }
         }
       }
@@ -3351,6 +4389,12 @@
             "state" : "translated",
             "value" : "Presidente del Consejo Presidencial de Transición"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidente do Conselho Presidencial de Transição"
+          }
         }
       }
     },
@@ -3365,6 +4409,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteriormente: %@"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anteriormente: %@"
@@ -3387,6 +4437,12 @@
             "state" : "translated",
             "value" : "Primer ministro"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeiro-ministro"
+          }
         }
       }
     },
@@ -3408,6 +4464,12 @@
             "state" : "translated",
             "value" : "Política de privacidad"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de Privacidade"
+          }
         }
       }
     },
@@ -3424,6 +4486,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Provincia o territorio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Província ou território"
           }
         }
       }
@@ -3450,6 +4518,12 @@
             "state" : "translated",
             "value" : "Compras"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compras"
+          }
         }
       }
     },
@@ -3467,6 +4541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leer más"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leia mais"
           }
         }
       }
@@ -3486,6 +4566,12 @@
             "state" : "translated",
             "value" : "Recientes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recentes"
+          }
         }
       }
     },
@@ -3504,6 +4590,12 @@
             "state" : "translated",
             "value" : "Proyectos de ley recientes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei recentes"
+          }
         }
       }
     },
@@ -3521,6 +4613,12 @@
             "state" : "translated",
             "value" : "Quitar marcador"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover marcador"
+          }
         }
       }
     },
@@ -3535,6 +4633,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar compras"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restaurar compras"
@@ -3555,6 +4659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Circunscripción"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distrito eleitoral"
           }
         }
       }
@@ -3581,6 +4691,12 @@
             "state" : "translated",
             "value" : "Seanad"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seanad"
+          }
         }
       }
     },
@@ -3598,6 +4714,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar proyectos de ley"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar projetos de lei"
           }
         }
       }
@@ -3621,6 +4743,12 @@
             "state" : "translated",
             "value" : "Buscar por título o descripción"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar por título ou descrição"
+          }
         }
       }
     },
@@ -3636,6 +4764,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sección"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seção"
           }
         }
       }
@@ -3655,6 +4789,12 @@
             "state" : "translated",
             "value" : "Descubre cómo votan"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja como eles votam"
+          }
         }
       }
     },
@@ -3672,6 +4812,12 @@
             "state" : "translated",
             "value" : "Senado"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senado"
+          }
         }
       }
     },
@@ -3685,6 +4831,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes"
@@ -3707,6 +4859,12 @@
             "state" : "translated",
             "value" : "Compartir mi ubicación"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar minha localização"
+          }
         }
       }
     },
@@ -3725,6 +4883,12 @@
             "state" : "translated",
             "value" : "Mostrar todos los %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar todos os %@"
+          }
         }
       }
     },
@@ -3742,6 +4906,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar los %lld votos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar todos os %lld votos"
           }
         }
       }
@@ -3764,6 +4934,12 @@
             "state" : "translated",
             "value" : "Mostrar menos %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar menos %@"
+          }
         }
       }
     },
@@ -3778,6 +4954,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar marcadores de representantes"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar marcadores de representantes"
@@ -3799,6 +4981,12 @@
             "state" : "translated",
             "value" : "Se inició en %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciado na %@"
+          }
         }
       }
     },
@@ -3815,6 +5003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Legislatura estatal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura estadual"
           }
         }
       }
@@ -3836,6 +5030,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datos de miembros y proyectos de ley de las legislaturas estatales proporcionados por LegiScan (legiscan.com) bajo la LegiScan Public Data License. LegiScan no está afiliada a esta aplicación ni la respalda."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados de membros e projetos de lei das legislaturas estaduais fornecidos pela LegiScan (legiscan.com) sob a LegiScan Public Data License. A LegiScan não é afiliada a este aplicativo nem o endossa."
           }
         }
       }
@@ -3859,6 +5059,12 @@
             "state" : "translated",
             "value" : "Senadores y representantes estatales"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senadores e deputados estaduais"
+          }
         }
       }
     },
@@ -3876,6 +5082,12 @@
             "state" : "translated",
             "value" : "declaración de operación bursátil en el último año"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "declaração de operação com ações no último ano"
+          }
         }
       }
     },
@@ -3892,6 +5104,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "declaraciones de operación bursátil en el último año"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "declarações de operações com ações no último ano"
           }
         }
       }
@@ -3911,6 +5129,12 @@
             "state" : "translated",
             "value" : "Sultán"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sultão"
+          }
         }
       }
     },
@@ -3929,6 +5153,12 @@
             "state" : "translated",
             "value" : "Resumen"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo"
+          }
         }
       }
     },
@@ -3946,6 +5176,12 @@
             "state" : "translated",
             "value" : "Soporte"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suporte"
+          }
         }
       }
     },
@@ -3960,6 +5196,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Líder Supremo"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Líder Supremo"
@@ -3981,6 +5223,12 @@
             "state" : "translated",
             "value" : "Tailte Éireann"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tailte Éireann"
+          }
         }
       }
     },
@@ -3995,6 +5243,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taoiseach"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taoiseach"
@@ -4020,6 +5274,12 @@
             "state" : "translated",
             "value" : "Teachta Dála (TD)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teachta Dála (TD)"
+          }
         }
       }
     },
@@ -4036,6 +5296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Términos de uso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termos de Uso"
           }
         }
       }
@@ -4058,6 +5324,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron cargar los detalles de este proyecto de ley."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar os detalhes deste projeto de lei."
           }
         }
       }
@@ -4084,6 +5356,12 @@
             "state" : "translated",
             "value" : "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
+          }
         }
       }
     },
@@ -4102,6 +5380,12 @@
             "state" : "translated",
             "value" : "Principales ciudades"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principais cidades"
+          }
         }
       }
     },
@@ -4117,6 +5401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principales donantes individuales"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principais doadores individuais"
           }
         }
       }
@@ -4136,6 +5426,12 @@
             "state" : "translated",
             "value" : "Principales industrias"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principais setores"
+          }
         }
       }
     },
@@ -4151,6 +5447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principales donantes PAC"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principais doadores PAC"
           }
         }
       }
@@ -4170,6 +5472,12 @@
             "state" : "translated",
             "value" : "Principales universidades"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principais universidades"
+          }
         }
       }
     },
@@ -4184,6 +5492,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema:"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tema:"
@@ -4206,6 +5520,12 @@
             "state" : "translated",
             "value" : "Sigue proyectos de ley individuales"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhe projetos de lei individuais"
+          }
         }
       }
     },
@@ -4221,6 +5541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quedó por debajo del mercado"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ficou abaixo do mercado"
           }
         }
       }
@@ -4240,6 +5566,12 @@
             "state" : "translated",
             "value" : "Intentar de nuevo"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar de novo"
+          }
         }
       }
     },
@@ -4253,6 +5585,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "U.S. Census Bureau"
@@ -4278,6 +5616,12 @@
             "state" : "translated",
             "value" : "Datos de proyectos de ley, miembros y votaciones nominales federales de EE. UU. de la API de Congress.gov, un servicio de la Biblioteca del Congreso. Los datos de Congress.gov son obra del Gobierno de EE. UU. y son de dominio público."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados federais dos EUA sobre projetos de lei, membros e votações nominais da API do Congress.gov, um serviço da Library of Congress. Os dados do Congress.gov são obra do Governo dos EUA e são de domínio público."
+          }
         }
       }
     },
@@ -4295,6 +5639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elecciones generales de mitad de mandato de EE. UU."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eleições gerais de meio de mandato dos EUA"
           }
         }
       }
@@ -4314,6 +5664,12 @@
             "state" : "translated",
             "value" : "Elecciones presidenciales generales de EE. UU."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eleições presidenciais gerais dos EUA"
+          }
         }
       }
     },
@@ -4330,6 +5686,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlamento del Reino Unido"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamento do Reino Unido"
           }
         }
       }
@@ -4348,6 +5710,12 @@
             "state" : "translated",
             "value" : "Proyecto de ley del Parlamento del Reino Unido"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projeto de lei do Parlamento do Reino Unido"
+          }
         }
       }
     },
@@ -4364,6 +5732,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley del Parlamento del Reino Unido"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Parlamento do Reino Unido"
           }
         }
       }
@@ -4382,6 +5756,12 @@
             "state" : "translated",
             "value" : "Proyectos de ley del Parlamento del Reino Unido, Proyectos de ley en trámite en el Parlamento"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Parlamento do Reino Unido, Projetos de lei em tramitação no Parlamento"
+          }
         }
       }
     },
@@ -4398,6 +5778,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlamento del Reino Unido, Miembros de los Comunes y los Lores"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamento do Reino Unido, Membros dos Comuns e dos Lordes"
           }
         }
       }
@@ -4416,6 +5802,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reino Unido"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reino Unido"
@@ -4439,6 +5831,12 @@
             "state" : "translated",
             "value" : "Desbloquea los representantes y proyectos de ley de las legislaturas estatales, los líderes y parlamentos del mundo, y la cobertura electoral en directo."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloqueie os representantes e projetos de lei das legislaturas estaduais, os líderes e parlamentos do mundo e a cobertura eleitoral ao vivo."
+          }
         }
       }
     },
@@ -4457,6 +5855,12 @@
             "state" : "translated",
             "value" : "Desbloquear con Politica+"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear com o Politica+"
+          }
         }
       }
     },
@@ -4473,6 +5877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versión"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão"
           }
         }
       }
@@ -4491,6 +5901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ver texto del proyecto de ley"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver texto do projeto de lei"
           }
         }
       }
@@ -4533,6 +5949,12 @@
             "state" : "translated",
             "value" : "Sitio web"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site"
+          }
         }
       }
     },
@@ -4551,6 +5973,12 @@
             "state" : "translated",
             "value" : "Te damos la bienvenida a Política"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boas-vindas ao Politica"
+          }
         }
       }
     },
@@ -4568,6 +5996,12 @@
             "state" : "translated",
             "value" : "Circunscripción parlamentaria de Westminster"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circunscrição parlamentar de Westminster"
+          }
         }
       }
     },
@@ -4581,6 +6015,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Westminster parliamentary constituency boundaries contain National Statistics data © Crown copyright and database right 2024 and Ordnance Survey data © Crown copyright and database right 2024, licensed under the Open Government Licence v3.0."
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Westminster parliamentary constituency boundaries contain National Statistics data © Crown copyright and database right 2024 and Ordnance Survey data © Crown copyright and database right 2024, licensed under the Open Government Licence v3.0."
@@ -4611,6 +6051,12 @@
             "state" : "translated",
             "value" : "Qué se vota"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que está em votação"
+          }
         }
       }
     },
@@ -4631,6 +6077,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contornos de países del mundo y líneas de fronteras en disputa de Natural Earth (naturalearthdata.com), un conjunto de datos cartográficos gratuito y de dominio público."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contornos de países e linhas de fronteiras contestadas do Natural Earth (naturalearthdata.com), um conjunto de dados cartográficos gratuito e de domínio público."
           }
         }
       }
@@ -4657,6 +6109,12 @@
             "state" : "translated",
             "value" : "Yahoo Finance"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yahoo Finance"
+          }
         }
       }
     },
@@ -4673,6 +6131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sí"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sim"
           }
         }
       }
@@ -4694,6 +6158,12 @@
             "state" : "translated",
             "value" : "Tus representantes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus representantes"
+          }
         }
       }
     },
@@ -4712,6 +6182,12 @@
             "state" : "translated",
             "value" : "Representantes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representantes"
+          }
         }
       }
     },
@@ -4726,6 +6202,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código postal"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Código postal"
