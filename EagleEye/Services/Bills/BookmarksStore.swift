@@ -15,6 +15,12 @@ import Observation
 final class BookmarksStore {
     private(set) var bookmarkedKeys: Set<String> = []
 
+    /// The fully resolved bookmarked bills, newest action first, so a screen
+    /// can list them without re-fetching. Populated by `refresh(feedBills:)`
+    /// (run on every foreground/scenePhase pass) and kept in sync as the user
+    /// toggles bookmarks. Empty until the first refresh resolves the keys.
+    private(set) var bookmarkedBills: [Bill] = []
+
     /// The status snapshot recorded the last time each bookmarked bill was seen,
     /// keyed by `Bill.stableKey`, so a later refresh can tell whether it changed.
     private var lastKnownSnapshots: [String: String] = [:]
@@ -40,11 +46,14 @@ final class BookmarksStore {
         if bookmarkedKeys.contains(key) {
             bookmarkedKeys.remove(key)
             lastKnownSnapshots.removeValue(forKey: key)
+            bookmarkedBills.removeAll { $0.stableKey == key }
         } else {
             bookmarkedKeys.insert(key)
             // Record the bill's current standing so the next refresh only
             // notifies about changes that happen *after* bookmarking it.
             lastKnownSnapshots[key] = Self.snapshot(for: bill)
+            bookmarkedBills.removeAll { $0.stableKey == key }
+            bookmarkedBills = Self.sortedByLatestAction(bookmarkedBills + [bill])
             Task { await LocalNotifications.ensureAuthorized() }
         }
         Self.saveBookmarks(bookmarkedKeys)
@@ -58,7 +67,10 @@ final class BookmarksStore {
     /// bill scrolled off the top of Congress's recent-activity list. Safe to run
     /// from a background refresh — the store is entirely UserDefaults-backed.
     func refresh(feedBills: [Bill]) async {
-        guard !bookmarkedKeys.isEmpty else { return }
+        guard !bookmarkedKeys.isEmpty else {
+            bookmarkedBills = []
+            return
+        }
 
         let feedByKey = Dictionary(
             feedBills.compactMap { bill in bill.stableKey.map { ($0, bill) } },
@@ -75,6 +87,17 @@ final class BookmarksStore {
             }
         }
         await checkForUpdates(in: bills)
+        // `checkForUpdates` may drop bookmarks that have reached a dead end, so
+        // filter against the surviving keys before publishing the list.
+        bookmarkedBills = Self.sortedByLatestAction(
+            bills.filter { $0.stableKey.map(bookmarkedKeys.contains) ?? false }
+        )
+    }
+
+    /// Bookmarked bills ordered newest legislative action first, so the saved
+    /// list leads with whatever moved most recently.
+    private static func sortedByLatestAction(_ bills: [Bill]) -> [Bill] {
+        bills.sorted { $0.latestActionDate > $1.latestActionDate }
     }
 
     /// Compares freshly fetched bills against the last known status of each

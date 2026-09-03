@@ -21,6 +21,7 @@ struct HomeFeedView: View {
 
     @State private var path = NavigationPath()
     @State private var isSearchPresented = false
+    @State private var isSavedBillsPresented = false
 
     init(
         bills: [Bill],
@@ -96,6 +97,14 @@ struct HomeFeedView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
+                        isSavedBillsPresented = true
+                    } label: {
+                        Image(systemName: "bookmark")
+                    }
+                    .accessibilityLabel("Saved Bills")
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
                         isSearchPresented = true
                     } label: {
                         Image(systemName: "magnifyingglass")
@@ -117,6 +126,9 @@ struct HomeFeedView: View {
         }
         .sheet(isPresented: $isSearchPresented) {
             BillSearchView(bills: bills)
+        }
+        .sheet(isPresented: $isSavedBillsPresented) {
+            SavedBillsView()
         }
     }
 
@@ -331,5 +343,6 @@ struct StatusBadge: View {
 #if DEBUG
 #Preview {
     HomeFeedView(bills: SampleData.bills)
+        .environment(BookmarksStore())
 }
 #endif
