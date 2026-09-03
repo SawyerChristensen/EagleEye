@@ -49,6 +49,15 @@ struct StateLegislatorDetailView: View {
         }
         .navigationTitle(legislator.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                MemberShareLink(
+                    name: legislator.name,
+                    summary: legislator.roleDescription,
+                    url: legislator.publicProfileURL
+                )
+            }
+        }
     }
 
     private func officialProfileSection(url: URL) -> some View {

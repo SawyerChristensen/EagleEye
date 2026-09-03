@@ -77,6 +77,15 @@ struct CanadaMemberDetailView: View {
         }
         .navigationTitle(member.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                MemberShareLink(
+                    name: member.name,
+                    summary: member.roleDescription,
+                    url: member.publicProfileURL
+                )
+            }
+        }
     }
 
     private func officialProfileSection(url: URL) -> some View {
