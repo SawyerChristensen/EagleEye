@@ -29,6 +29,13 @@
 			remoteGlobalIDString = 38AB67BAF692767BB2FC4954;
 			remoteInfo = EagleEyeWidgetExtension;
 		};
+		BE7E57000000000000000009 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BEF59A502FEB30D7009C2382 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BEF59A572FEB30D7009C2382;
+			remoteInfo = Politica;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -57,6 +64,7 @@
 		7B9A2E5BBC7EFE52F4AB0CD4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		96636A2B7D60CEDA95AEBC7E /* PoliticaWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PoliticaWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		BEF59A582FEB30D7009C2382 /* Politica.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Politica.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BE7E57000000000000000007 /* EagleEyeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EagleEyeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BEF922472FEC3B3800C3EE25 /* TO DO.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "TO DO.md"; sourceTree = "<group>"; };
 		F7D0B29BC7BC65D443ECBD02 /* EagleEye/Models/Representative.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Models/Representative.swift; sourceTree = SOURCE_ROOT; };
 		FCE025ADD4CD955F782E96B4 /* EagleEye/Models/Bill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Models/Bill.swift; sourceTree = SOURCE_ROOT; };
@@ -69,6 +77,19 @@
 				Info.plist,
 			);
 			target = BEF59A572FEB30D7009C2382 /* Politica */;
+		};
+		BE7E5700000000000000000A /* Exceptions for "EagleEyeTests" folder in "EagleEyeTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				CanadaRidingBoundaryLoaderTests.swift,
+				CountryBoundaryLoaderTests.swift,
+				EstimatedPortfolioReturnCalculatorTests.swift,
+				HistoricalStockPriceServiceTests.swift,
+				IrelandConstituencyBoundaryLoaderTests.swift,
+				PTRDocumentParserTests.swift,
+				UKConstituencyBoundaryLoaderTests.swift,
+			);
+			target = BEF59A642FEB30D9009C2382 /* EagleEyeTests */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -83,6 +104,9 @@
 		};
 		BEF59A682FEB30D9009C2382 /* EagleEyeTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BE7E5700000000000000000A /* Exceptions for "EagleEyeTests" folder in "EagleEyeTests" target */,
+			);
 			path = EagleEyeTests;
 			sourceTree = "<group>";
 		};
@@ -102,6 +126,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		BEF59A552FEB30D7009C2382 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE7E57000000000000000005 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -154,6 +185,7 @@
 			children = (
 				BEF59A582FEB30D7009C2382 /* Politica.app */,
 				96636A2B7D60CEDA95AEBC7E /* PoliticaWidgetExtension.appex */,
+				BE7E57000000000000000007 /* EagleEyeTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -204,6 +236,29 @@
 			productReference = BEF59A582FEB30D7009C2382 /* Politica.app */;
 			productType = "com.apple.product-type.application";
 		};
+		BEF59A642FEB30D9009C2382 /* EagleEyeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BE7E57000000000000000001 /* Build configuration list for PBXNativeTarget "EagleEyeTests" */;
+			buildPhases = (
+				BE7E57000000000000000004 /* Sources */,
+				BE7E57000000000000000005 /* Frameworks */,
+				BE7E57000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BE7E57000000000000000008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				BEF59A682FEB30D9009C2382 /* EagleEyeTests */,
+			);
+			name = EagleEyeTests;
+			packageProductDependencies = (
+			);
+			productName = EagleEyeTests;
+			productReference = BE7E57000000000000000007 /* EagleEyeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -219,6 +274,10 @@
 					};
 					BEF59A572FEB30D7009C2382 = {
 						CreatedOnToolsVersion = 26.5;
+					};
+					BEF59A642FEB30D9009C2382 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = BEF59A572FEB30D7009C2382;
 					};
 				};
 			};
@@ -239,6 +298,7 @@
 			targets = (
 				BEF59A572FEB30D7009C2382 /* Politica */,
 				38AB67BAF692767BB2FC4954 /* PoliticaWidgetExtension */,
+				BEF59A642FEB30D9009C2382 /* EagleEyeTests */,
 			);
 		};
 /* End PBXProject section */
@@ -256,6 +316,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				BEF922482FEC3B3800C3EE25 /* TO DO.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE7E57000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -286,6 +353,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BE7E57000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -293,6 +367,11 @@
 			isa = PBXTargetDependency;
 			target = 38AB67BAF692767BB2FC4954 /* PoliticaWidgetExtension */;
 			targetProxy = 3202932F44CA21B437FA6C52 /* PBXContainerItemProxy */;
+		};
+		BE7E57000000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BEF59A572FEB30D7009C2382 /* Politica */;
+			targetProxy = BE7E57000000000000000009 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -534,6 +613,56 @@
 			};
 			name = Release;
 		};
+		BE7E57000000000000000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = 4X76DT8A23;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Sawyer.EagleEye.EagleEyeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Politica.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Politica";
+			};
+			name = Debug;
+		};
+		BE7E57000000000000000003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = 4X76DT8A23;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Sawyer.EagleEye.EagleEyeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Politica.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Politica";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -560,6 +689,15 @@
 			buildConfigurations = (
 				BEF59A7A2FEB30D9009C2382 /* Debug */,
 				BEF59A7B2FEB30D9009C2382 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BE7E57000000000000000001 /* Build configuration list for PBXNativeTarget "EagleEyeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BE7E57000000000000000002 /* Debug */,
+				BE7E57000000000000000003 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

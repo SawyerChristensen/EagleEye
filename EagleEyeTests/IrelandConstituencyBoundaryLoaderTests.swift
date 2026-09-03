@@ -5,7 +5,7 @@
 
 import Testing
 import Foundation
-@testable import EagleEye
+@testable import Politica
 
 struct IrelandConstituencyBoundaryLoaderTests {
 

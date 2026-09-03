@@ -6,7 +6,7 @@
 //
 
 import Testing
-@testable import EagleEye
+@testable import Politica
 
 struct EagleEyeTests {
 
