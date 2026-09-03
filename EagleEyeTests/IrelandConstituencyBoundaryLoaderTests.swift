@@ -18,7 +18,10 @@ struct IrelandConstituencyBoundaryLoaderTests {
         let constituencies = IrelandConstituencyBoundaryLoader.loadConstituencies()
         for constituency in constituencies {
             #expect(!constituency.rings.isEmpty, "\(constituency.name) has no rings")
-            #expect(constituency.fillPolygons.count == constituency.rings.count)
+            #expect(!constituency.fillPolygons.isEmpty, "\(constituency.name) has no drawable polygons")
+            // A ring that simplifies below 3 points is dropped from `fillPolygons`,
+            // so there is one polygon per ring at most, not exactly.
+            #expect(constituency.fillPolygons.count <= constituency.rings.count)
         }
     }
 

@@ -81,13 +81,9 @@
 		BE7E5700000000000000000A /* Exceptions for "EagleEyeTests" folder in "EagleEyeTests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				CanadaRidingBoundaryLoaderTests.swift,
-				CountryBoundaryLoaderTests.swift,
 				EstimatedPortfolioReturnCalculatorTests.swift,
 				HistoricalStockPriceServiceTests.swift,
-				IrelandConstituencyBoundaryLoaderTests.swift,
 				PTRDocumentParserTests.swift,
-				UKConstituencyBoundaryLoaderTests.swift,
 			);
 			target = BEF59A642FEB30D9009C2382 /* EagleEyeTests */;
 		};

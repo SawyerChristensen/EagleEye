@@ -18,7 +18,10 @@ struct CanadaRidingBoundaryLoaderTests {
         let ridings = CanadaRidingBoundaryLoader.loadRidings()
         for riding in ridings {
             #expect(!riding.rings.isEmpty, "\(riding.name) has no rings")
-            #expect(riding.fillPolygons.count == riding.rings.count)
+            #expect(!riding.fillPolygons.isEmpty, "\(riding.name) has no drawable polygons")
+            // A ring that simplifies below 3 points is dropped from `fillPolygons`,
+            // so there is one polygon per ring at most, not exactly.
+            #expect(riding.fillPolygons.count <= riding.rings.count)
         }
     }
 
