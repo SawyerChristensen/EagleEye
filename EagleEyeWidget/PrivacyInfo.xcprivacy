@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Privacy manifest for the PoliticaWidgetExtension target.
+
+	  The extension links Bill / Representative, NetworkingSession, and
+	  CongressService (+ its WireFormat / Members / Voting / Bills extensions) and
+	  SenateService to fetch the "top bill" it displays. It has no tracking, no
+	  ad / attribution SDKs, and collects nothing off-device.
+
+	  Required-reason API: CongressService+WireFormat's APIKeyPool.assignedKey
+	  reads and writes UserDefaults.standard to remember which pooled API key this
+	  install was assigned. That data is accessible only to the app itself -
+	  reason code CA92.1.
+	-->
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

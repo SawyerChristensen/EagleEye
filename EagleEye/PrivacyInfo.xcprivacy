@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Privacy manifest for the Politica app target.
+
+	  NSPrivacyTracking / NSPrivacyTrackingDomains: the app does no tracking as
+	  Apple defines it. There are no accounts, no analytics, and no ad /
+	  attribution SDKs linked (the project has zero Swift Package dependencies -
+	  no Firebase / Crashlytics / Adjust / AppsFlyer / Facebook), so there are no
+	  tracking domains to declare.
+
+	  NSPrivacyCollectedDataTypes: empty. The app keeps every cache, bookmark and
+	  the Politica+ entitlement on-device only. The one thing that leaves the
+	  device is a home ZIP code / coarse coordinate, sent to government lookup
+	  APIs (US Census geocoder, Congress.gov, LegiScan, and the equivalent
+	  foreign parliament APIs) solely to resolve which representatives serve that
+	  location. Per Apple's published definition, data is "collected" only when it
+	  is transmitted off-device AND retained; this is a not-retained lookup that
+	  exists only to service the user's immediate request, it is not linked to a
+	  user identity (there is none) and is never used for tracking, so it is
+	  exempt and nothing is declared here.
+
+	  NSPrivacyAccessedAPITypes: the app reads and writes UserDefaults across its
+	  *Cache types, PoliticaPlusStore, BookmarksStore and its @AppStorage screens,
+	  all for data that is accessible only to the app itself - reason code CA92.1.
+	-->
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
