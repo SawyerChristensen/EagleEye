@@ -90,6 +90,78 @@ struct TopBillWidgetEntryView: View {
     var entry: TopBillProvider.Entry
 
     var body: some View {
+        switch family {
+        case .accessoryInline:
+            accessoryInlineView
+        case .accessoryRectangular:
+            accessoryRectangularView
+        default:
+            systemView
+        }
+    }
+
+    // MARK: - Lock-screen / StandBy accessory families
+
+    /// A single line for the inline slot above the clock, e.g.
+    /// "H.R. 1234 · Passed House". The system renders accessory widgets
+    /// monochrome, so no tint/material is applied here.
+    @ViewBuilder
+    private var accessoryInlineView: some View {
+        if let bill = entry.bill {
+            Label {
+                Text(inlineSummary(for: bill))
+            } icon: {
+                Image(systemName: bill.status.symbolName(chamber: bill.chamber))
+            }
+            .widgetURL(bill.deepLinkURL)
+        } else {
+            Text("No bill available")
+        }
+    }
+
+    private func inlineSummary(for bill: Bill) -> String {
+        let status = bill.status.displayLabel(chamber: bill.chamber)
+        if let code = bill.displayCode {
+            return "\(code) · \(status)"
+        }
+        return status
+    }
+
+    /// The rectangular slot: status line on top, truncated bill name below.
+    /// `.widgetAccentable()` lets the system tint the status row in the
+    /// accented render mode; no explicit colors or materials are used.
+    @ViewBuilder
+    private var accessoryRectangularView: some View {
+        if let bill = entry.bill {
+            VStack(alignment: .leading, spacing: 2) {
+                Label {
+                    Text(bill.status.displayLabel(chamber: bill.chamber).uppercased())
+                } icon: {
+                    Image(systemName: bill.status.symbolName(chamber: bill.chamber))
+                }
+                .font(.caption2.weight(.semibold))
+                .lineLimit(1)
+                .widgetAccentable()
+
+                Text(bill.displayCode.map { "\($0) — \(bill.displayName)" } ?? bill.displayName)
+                    .font(.caption.weight(.semibold))
+                    .lineLimit(2)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .containerBackground(.clear, for: .widget)
+            .widgetURL(bill.deepLinkURL)
+        } else {
+            Text("No bill available")
+                .font(.caption)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .containerBackground(.clear, for: .widget)
+        }
+    }
+
+    // MARK: - Home Screen system families
+
+    @ViewBuilder
+    private var systemView: some View {
         if let bill = entry.bill {
             VStack(alignment: .leading, spacing: 6) {
 
@@ -176,11 +248,23 @@ struct TopBillWidget: Widget {
         }
         .configurationDisplayName("Top Bill")
         .description("Shows the most important active bill from your feed.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryInline])
     }
 }
 
 #Preview(as: .systemSmall) {
+    TopBillWidget()
+} timeline: {
+    TopBillEntry(date: .now, bill: TopBillProvider.placeholderBill)
+}
+
+#Preview(as: .accessoryRectangular) {
+    TopBillWidget()
+} timeline: {
+    TopBillEntry(date: .now, bill: TopBillProvider.placeholderBill)
+}
+
+#Preview(as: .accessoryInline) {
     TopBillWidget()
 } timeline: {
     TopBillEntry(date: .now, bill: TopBillProvider.placeholderBill)
