@@ -122,96 +122,20 @@ struct RepresentativesView: View {
                                         .padding(.bottom, 12)
                                 }
 
-                                SectionSubheader(title: "United Kingdom")
-
-                                PoliticaPlusGate(
-                                    store: politicaPlusStore,
-                                    title: "UK Parliament",
-                                    systemImage: "building.columns.fill"
-                                ) {
-                                    NavigationLink(value: UKMembersDestination()) {
-                                        UKMembersRow()
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-
-                                RowDivider()
-
-                                PoliticaPlusGate(
-                                    store: politicaPlusStore,
-                                    title: "UK Parliament Bills",
-                                    systemImage: "doc.text.fill"
-                                ) {
-                                    NavigationLink(value: UKBillsDestination()) {
-                                        UKBillsRow()
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-
-                                RowDivider()
-                                    .padding(.top, 4)
-                                    .padding(.bottom, 12)
-
-                                SectionSubheader(title: "Canada")
-
-                                PoliticaPlusGate(
-                                    store: politicaPlusStore,
-                                    title: "Parliament of Canada",
-                                    systemImage: "building.columns.fill"
-                                ) {
-                                    NavigationLink(value: CanadaMembersDestination()) {
-                                        CanadaMembersRow()
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-
-                                RowDivider()
-
-                                PoliticaPlusGate(
-                                    store: politicaPlusStore,
-                                    title: "Parliament of Canada Bills",
-                                    systemImage: "doc.text.fill"
-                                ) {
-                                    NavigationLink(value: CanadaBillsDestination()) {
-                                        CanadaBillsRow()
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-
-                                RowDivider()
-                                    .padding(.top, 4)
-                                    .padding(.bottom, 12)
-
-                                SectionSubheader(title: "Ireland")
-
-                                PoliticaPlusGate(
-                                    store: politicaPlusStore,
-                                    title: "Oireachtas Éireann",
-                                    systemImage: "building.columns.fill"
-                                ) {
-                                    NavigationLink(value: IrelandMembersDestination()) {
-                                        IrelandMembersRow()
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-
-                                RowDivider()
-
-                                PoliticaPlusGate(
-                                    store: politicaPlusStore,
-                                    title: "Oireachtas Éireann Bills",
-                                    systemImage: "doc.text.fill"
-                                ) {
-                                    NavigationLink(value: IrelandBillsDestination()) {
-                                        IrelandBillsRow()
-                                    }
-                                    .buttonStyle(.plain)
-                                }
+                                otherLegislaturesRow
                             }
                             .padding(.horizontal, 20)
                             .padding(.vertical, 12)
                         }
                     }
+                }
+
+                if representatives.isEmpty {
+                    RowDivider()
+                        .padding(.horizontal)
+
+                    otherLegislaturesRow
+                        .padding(.horizontal, 20)
                 }
             }
             .navigationTitle("Your Representatives")
@@ -244,25 +168,21 @@ struct RepresentativesView: View {
             .navigationDestination(for: StateBillsDestination.self) { destination in
                 StateBillsFeedView(state: destination.state)
             }
-            .navigationDestination(for: UKMembersDestination.self) { _ in
-                UKMembersView()
-            }
-            .navigationDestination(for: UKBillsDestination.self) { _ in
-                UKBillsFeedView()
-            }
-            .navigationDestination(for: CanadaMembersDestination.self) { _ in
-                CanadaMembersView()
-            }
-            .navigationDestination(for: CanadaBillsDestination.self) { _ in
-                CanadaBillsFeedView()
-            }
-            .navigationDestination(for: IrelandMembersDestination.self) { _ in
-                IrelandMembersView()
-            }
-            .navigationDestination(for: IrelandBillsDestination.self) { _ in
-                IrelandBillsFeedView()
+            .navigationDestination(for: OtherLegislaturesDestination.self) { _ in
+                OtherLegislaturesView(politicaPlusStore: politicaPlusStore)
             }
         }
+    }
+
+    /// The single always-visible entry point into the "Other Legislatures" hub
+    /// (`OtherLegislaturesView`). Shown independently of the U.S. delegation so
+    /// a user outside the U.S. — or one whose delegation failed to load — can
+    /// still reach the UK / Canada / Ireland content.
+    private var otherLegislaturesRow: some View {
+        NavigationLink(value: OtherLegislaturesDestination()) {
+            OtherLegislaturesRow()
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Previous two-per-row grid layout

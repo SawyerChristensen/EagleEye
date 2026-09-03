@@ -393,6 +393,43 @@ struct IrelandBillsRow: View {
     }
 }
 
+/// The single always-visible row that opens the "Other Legislatures" hub
+/// (`OtherLegislaturesView`), styled to match the country rows it replaced at
+/// the bottom of the delegation list.
+struct OtherLegislaturesRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "globe")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Other Legislatures")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("National legislatures around the world")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Other Legislatures, National legislatures around the world")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The secondary "Senator, Democrat" / "Governor of California, Democrat"
 /// line under a name in `RepresentativeRow` and `GovernorRow`. Stays on one
 /// line; if it doesn't fit, the last ~14pt fades into transparency toward

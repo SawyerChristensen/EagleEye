@@ -1,0 +1,152 @@
+//
+//  OtherLegislaturesView.swift
+//  EagleEye
+//
+//  The "Other Legislatures" hub reached from a single always-visible row on the
+//  "Your Representatives" tab. Collects the national-legislature entry points
+//  (United Kingdom, Canada, Ireland) that used to be hard-coded onto the bottom
+//  of the delegation list — where a user with no U.S. delegation could never
+//  reach them. Each country is a `SectionSubheader` plus its Members / Bills
+//  rows, still wrapped in `PoliticaPlusGate` and still pushing the same
+//  `*Destination` navigation values.
+//
+
+import SwiftUI
+
+/// The navigation value pushed from `RepresentativesView`'s single "Other
+/// Legislatures" row. Carries no payload — the hub lists every available
+/// country itself.
+struct OtherLegislaturesDestination: Hashable {}
+
+struct OtherLegislaturesView: View {
+    /// Gates every country's rows behind the Politica+ entitlement.
+    var politicaPlusStore: PoliticaPlusStore
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                countrySection(
+                    title: "United Kingdom",
+                    membersTitle: "UK Parliament",
+                    billsTitle: "UK Parliament Bills",
+                    members: {
+                        NavigationLink(value: UKMembersDestination()) {
+                            UKMembersRow()
+                        }
+                        .buttonStyle(.plain)
+                    },
+                    bills: {
+                        NavigationLink(value: UKBillsDestination()) {
+                            UKBillsRow()
+                        }
+                        .buttonStyle(.plain)
+                    }
+                )
+
+                RowDivider()
+                    .padding(.top, 4)
+                    .padding(.bottom, 12)
+
+                countrySection(
+                    title: "Canada",
+                    membersTitle: "Parliament of Canada",
+                    billsTitle: "Parliament of Canada Bills",
+                    members: {
+                        NavigationLink(value: CanadaMembersDestination()) {
+                            CanadaMembersRow()
+                        }
+                        .buttonStyle(.plain)
+                    },
+                    bills: {
+                        NavigationLink(value: CanadaBillsDestination()) {
+                            CanadaBillsRow()
+                        }
+                        .buttonStyle(.plain)
+                    }
+                )
+
+                RowDivider()
+                    .padding(.top, 4)
+                    .padding(.bottom, 12)
+
+                countrySection(
+                    title: "Ireland",
+                    membersTitle: "Oireachtas Éireann",
+                    billsTitle: "Oireachtas Éireann Bills",
+                    members: {
+                        NavigationLink(value: IrelandMembersDestination()) {
+                            IrelandMembersRow()
+                        }
+                        .buttonStyle(.plain)
+                    },
+                    bills: {
+                        NavigationLink(value: IrelandBillsDestination()) {
+                            IrelandBillsRow()
+                        }
+                        .buttonStyle(.plain)
+                    }
+                )
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+        }
+        .navigationTitle("Other Legislatures")
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(for: UKMembersDestination.self) { _ in
+            UKMembersView()
+        }
+        .navigationDestination(for: UKBillsDestination.self) { _ in
+            UKBillsFeedView()
+        }
+        .navigationDestination(for: CanadaMembersDestination.self) { _ in
+            CanadaMembersView()
+        }
+        .navigationDestination(for: CanadaBillsDestination.self) { _ in
+            CanadaBillsFeedView()
+        }
+        .navigationDestination(for: IrelandMembersDestination.self) { _ in
+            IrelandMembersView()
+        }
+        .navigationDestination(for: IrelandBillsDestination.self) { _ in
+            IrelandBillsFeedView()
+        }
+    }
+
+    /// One country's block: a header plus its gated Members and Bills rows,
+    /// separated by a hairline, matching the layout the country sections had
+    /// when they lived directly in `RepresentativesView`.
+    @ViewBuilder
+    private func countrySection<Members: View, Bills: View>(
+        title: String,
+        membersTitle: String,
+        billsTitle: String,
+        @ViewBuilder members: @escaping () -> Members,
+        @ViewBuilder bills: @escaping () -> Bills
+    ) -> some View {
+        SectionSubheader(title: title)
+
+        PoliticaPlusGate(
+            store: politicaPlusStore,
+            title: membersTitle,
+            systemImage: "building.columns.fill",
+            content: members
+        )
+
+        RowDivider()
+
+        PoliticaPlusGate(
+            store: politicaPlusStore,
+            title: billsTitle,
+            systemImage: "doc.text.fill",
+            content: bills
+        )
+    }
+}
+
+#if DEBUG
+#Preview {
+    NavigationStack {
+        OtherLegislaturesView(politicaPlusStore: PoliticaPlusStore())
+    }
+}
+#endif
