@@ -61,4 +61,11 @@ enum SubdivisionLayerKind: CaseIterable {
     /// (`BrazilStateBoundary`), and a tap surfaces the whole deputado
     /// delegation rather than one sitting member.
     case brazilState
+    /// The Netherlands has no geographic districts either — all 150 Tweede
+    /// Kamer seats are elected in a single nationwide constituency by open-list
+    /// PR — so this layer's boundaries are the 12 provincies
+    /// (`NetherlandsProvinceBoundary`), drawn purely as a context overlay, and
+    /// a tap surfaces a note that members are elected nationwide rather than
+    /// any sitting member.
+    case netherlandsProvince
 }

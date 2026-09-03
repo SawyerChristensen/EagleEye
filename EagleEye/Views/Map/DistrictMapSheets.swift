@@ -866,6 +866,52 @@ struct BrazilStateDetailSheet: View {
     }
 }
 
+// MARK: - Netherlands province detail sheet
+
+/// Shown when a Politica+ user taps a Dutch province on the world-zoom map.
+/// Unlike the UK / Canada / Ireland / Australia / Germany subdivision sheets —
+/// and even the Brazil federal-unit sheet, which still lists a statewide
+/// delegation — there is nothing per-province to show here: all 150 Tweede
+/// Kamer seats are elected in one nationwide constituency by open-list
+/// proportional representation, so the province is drawn purely as a context
+/// layer. The sheet just names the province and says so. Layout mirrors
+/// `BrazilStateDetailSheet`'s title header plus one section.
+struct NetherlandsProvinceDetailSheet: View {
+    let boundary: NetherlandsProvinceBoundary
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(boundary.name)
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Dutch province")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Representation")
+                            .font(.subheadline.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("The Netherlands elects all 150 members of the Tweede Kamer in a single nationwide constituency by open-list proportional representation. Provinces have no seats of their own — this outline is shown for context only.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+    }
+}
+
 /// A floating banner surfaced over the map when `ElectionDirectory` reports
 /// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
 /// Reveals the election's office/date only once Politica+ is unlocked — a

@@ -178,6 +178,12 @@ struct DistrictMapView: View {
             layer(.brazilState, as: BrazilStateBoundary.self) {
                 AnyView(BrazilStateDetailSheet(boundary: $0))
             },
+            // The Netherlands elects all 150 Tweede Kamer seats nationwide, so
+            // a tapped provincie is context only — its sheet just names the
+            // province and notes there is no per-province representation.
+            layer(.netherlandsProvince, as: NetherlandsProvinceBoundary.self) {
+                AnyView(NetherlandsProvinceDetailSheet(boundary: $0))
+            },
         ]
     }
 
