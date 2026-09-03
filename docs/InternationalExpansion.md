@@ -1,16 +1,19 @@
 # International Expansion — Candidate Country Research
 
 *Working doc for the standing "implement Politica for another country" task in `TO DO.md`.*
-*Written 2026-09-02. **Status (2026-09-03):** the UK, Canada, Ireland, Australia, and Germany
-builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
-riding/electorate/Wahlkreis boundary overlays with world-zoom tap-to-detail, all reachable
-through the `OtherLegislaturesView` hub behind `PoliticaPlusGate`. Australia's roster needs a
+*Written 2026-09-02. **Status (2026-09-03):** the UK, Canada, Ireland, Australia, Germany, and
+Brazil builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
+riding/electorate/Wahlkreis/federal-unit boundary overlays with world-zoom tap-to-detail, all
+reachable through the `OtherLegislaturesView` hub behind `PoliticaPlusGate`. Australia's roster needs a
 free TheyVoteForYou API key (a human-only step) and has no keyless federal bills source, so
 both of its feeds surface their empty/error state until a key / source is supplied. Germany's
 DIP-backed feeds (`BundestagParliamentService` over `search.dip.bundestag.de/api/v1`) need
 the Bundestag's published public DIP key configured, and DIP publishes no per-member
 namentliche-Abstimmung breakdown, so the votes call surfaces its unavailable state. The
-German-language i18n pass shipped a full `de` String Catalog translation.*
+German-language i18n pass shipped a full `de` String Catalog translation. Brazil's
+`BrazilCongressService` runs against the keyless Câmara dos Deputados open-data API
+(`dadosabertos.camara.leg.br`) — no human step — with a bundled 27-unit (26 states + DF)
+boundary overlay and a `pt-BR` String Catalog translation; the Senado Federal is deferred.*
 
 ## What "implementable" means here
 
@@ -112,6 +115,9 @@ bilingual EN/FR support is expected there rather than optional.
    point; full `de` String Catalog i18n pass). Needs a human to configure the Bundestag's
    published public DIP key; DIP exposes no per-member roll-call breakdown, so `recentVotes`
    throws and no vote UI is surfaced.
-7. Next pick from the shortlist after Germany: Brazil (outstanding open API, huge market,
-   Portuguese i18n) — or, if a second English/low-i18n option is wanted first, New Zealand
-   (not yet scored above; Westminster, English, small market).
+7. ~~Brazil~~ — shipped (`BrazilCongressService` over the keyless Câmara dos Deputados
+   open-data API `dadosabertos.camara.leg.br`, roster + bill feed UI, 27-unit federal-unit
+   boundary overlay, tap-to-detail, hub entry point; full `pt-BR` String Catalog i18n pass).
+   The Senado Federal (separate API) is deferred to its own later subtask.
+8. Next pick from the shortlist after Brazil: a second English/low-i18n option such as
+   New Zealand (not yet scored above; Westminster, English, small market).

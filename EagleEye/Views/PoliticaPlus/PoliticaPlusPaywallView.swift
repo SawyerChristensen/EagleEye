@@ -6,6 +6,14 @@
 //  behind `PoliticaPlusStore`. `PoliticaPlusGate` is the reusable wrapper
 //  that presents this automatically for a locked section.
 //
+//  Politica+ is an auto-renewable subscription, so App Review guideline 3.1.2
+//  requires this screen to state — in the binary, not just in App Store
+//  Connect — the plan's title, duration, and price per period, that payment
+//  is charged to the Apple Account, that it renews automatically unless
+//  cancelled, and to link both a functional privacy policy and the EULA.
+//  `renewalDisclosure` and `legalLinks` below exist for that; don't trim them
+//  without re-reading the guideline.
+//
 
 import StoreKit
 import SwiftUI
@@ -18,11 +26,15 @@ struct PoliticaPlusPaywallView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var selectedPlan: PoliticaPlusStore.Plan = .annual
     @State private var isPurchasing = false
+    /// Set when a purchase returns `.pending` (Ask to Buy), which resolves
+    /// later and off-screen — without this the sheet would look inert.
+    @State private var isShowingPendingNotice = false
 
-    /// Apple's standard licence agreement for auto-renewable / non-consumable
-    /// IAP. Used until the project publishes its own EULA, at which point this
-    /// is the only line that needs to change.
+    /// Apple's standard licence agreement for auto-renewable IAP. Used until
+    /// the project publishes its own EULA, at which point this is the only
+    /// line that needs to change.
     private let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
     /// PLACEHOLDER — the canonical policy text now ships in-app as
     /// `PrivacyPolicyView` (Settings › Privacy). The remaining human step is to
@@ -30,92 +42,55 @@ struct PoliticaPlusPaywallView: View {
     /// submission. The layout below is final; only this URL is provisional.
     private let privacyPolicyURL = URL(string: "https://example.com/politica/privacy-policy")
 
+    private var selectedProduct: Product? { store.product(for: selectedPlan) }
+
     var body: some View {
         NavigationStack {
-            VStack(spacing: 24) {
-                // Custom symbol (`Assets.xcassets/politica.plus.symbolset`), so
-                // `Image(_:)` rather than `Image(systemName:)`. Its plus badge is
-                // tagged "always pulses", so `.pulse` animates just the badge.
-                Image("politica.plus")
-                    .font(.system(size: 72))
-                    .foregroundStyle(.tint)
-                    .symbolRenderingMode(.hierarchical)
-                    .symbolEffect(.pulse, options: .repeat(.continuous), isActive: !reduceMotion)
-                    .accessibilityHidden(true)
-
-                VStack(spacing: 8) {
-                    Text("Politica+")
-                        .font(.title.weight(.semibold))
-                        .accessibilityAddTraits(.isHeader)
-
-                    Text("One purchase unlocks:")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+            ScrollView {
+                VStack(spacing: 24) {
+                    header
+                    benefitList
+                        .padding(.horizontal, 32)
+                    planPicker
+                        .padding(.horizontal, 24)
                 }
-                .padding(.horizontal)
-
-                benefitList
-                    .padding(.horizontal, 32)
-
-                Spacer()
-
-                VStack(spacing: 12) {
-                    if isPurchasing {
-                        ProgressView()
-                    } else {
-                        Button {
-                            Task {
-                                isPurchasing = true
-                                await store.purchase()
-                                isPurchasing = false
-                                if store.isUnlocked {
-                                    Haptics.success()
-                                    onUnlocked()
-                                    dismiss()
-                                } else if store.lastErrorDescription != nil {
-                                    Haptics.warning()
-                                }
-                            }
-                        } label: {
-                            Text(purchaseButtonTitle)
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .disabled(store.product == nil)
-
-                        Button("Restore Purchases") {
-                            Task {
-                                await store.restorePurchases()
-                                if store.isUnlocked {
-                                    onUnlocked()
-                                    dismiss()
-                                }
-                            }
-                        }
-                        .buttonStyle(.bordered)
-                    }
-
-                    if let lastErrorDescription = store.lastErrorDescription {
-                        Text(lastErrorDescription)
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                    }
-
-                    legalLinks
-                }
-                .padding(.horizontal, 32)
-                .padding(.bottom)
+                .padding(.top, 24)
+                .padding(.bottom, 8)
             }
-            .padding(.top, 40)
+            .safeAreaInset(edge: .bottom) { purchaseFooter }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Not Now") { dismiss() }
                 }
             }
         }
-        .task { await store.loadProduct() }
+        .task { await store.loadProducts() }
+    }
+
+    private var header: some View {
+        VStack(spacing: 16) {
+            // Custom symbol (`Assets.xcassets/politica.plus.symbolset`), so
+            // `Image(_:)` rather than `Image(systemName:)`. Its plus badge is
+            // tagged "always pulses", so `.pulse` animates just the badge.
+            Image("politica.plus")
+                .font(.system(size: 72))
+                .foregroundStyle(.tint)
+                .symbolRenderingMode(.hierarchical)
+                .symbolEffect(.pulse, options: .repeat(.continuous), isActive: !reduceMotion)
+                .accessibilityHidden(true)
+
+            VStack(spacing: 8) {
+                Text("Politica+")
+                    .font(.title.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+
+                Text("One subscription unlocks:")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(.horizontal)
+        }
     }
 
     /// The gated surfaces, one scannable row each, in place of a single
@@ -155,11 +130,237 @@ struct PoliticaPlusPaywallView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var purchaseButtonTitle: String {
-        if let price = store.product?.displayPrice {
-            return "Unlock Politica+ — \(price)"
+    // MARK: - Plan selection
+
+    @ViewBuilder
+    private var planPicker: some View {
+        if store.products.isEmpty {
+            // No products means the App Store Connect subscription group isn't
+            // reachable (not yet created, agreements incomplete, or offline).
+            // Say so instead of showing an inert, unexplained disabled button.
+            VStack(spacing: 12) {
+                if store.isLoadingProducts {
+                    ProgressView()
+                } else {
+                    Text("Subscription options couldn’t be loaded.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    Button("Try Again") {
+                        Task { await store.loadProducts() }
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 24)
+        } else {
+            VStack(spacing: 12) {
+                ForEach(PoliticaPlusStore.Plan.allCases) { plan in
+                    if let product = store.product(for: plan) {
+                        planRow(plan: plan, product: product)
+                    }
+                }
+            }
         }
-        return "Unlock Politica+"
+    }
+
+    private func planRow(plan: PoliticaPlusStore.Plan, product: Product) -> some View {
+        let isSelected = selectedPlan == plan
+        return Button {
+            selectedPlan = plan
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(planTitle(plan))
+                        .font(.headline)
+                    if let detail = planDetail(plan: plan, product: product) {
+                        Text(detail)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Spacer()
+
+                if let badge = savingsBadge(for: plan) {
+                    Text(badge)
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(.tint, in: Capsule())
+                        .foregroundStyle(.white)
+                }
+            }
+            .padding()
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary), lineWidth: isSelected ? 2 : 1)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private func planTitle(_ plan: PoliticaPlusStore.Plan) -> LocalizedStringKey {
+        switch plan {
+        case .monthly: "Monthly"
+        case .annual: "Annual"
+        }
+    }
+
+    /// Price line for a plan: the charge per period, plus the per-month
+    /// equivalent for the annual plan so the two are comparable at a glance.
+    private func planDetail(plan: PoliticaPlusStore.Plan, product: Product) -> String? {
+        switch plan {
+        case .monthly:
+            return "\(product.displayPrice) per month"
+        case .annual:
+            let perMonth = (product.price / 12).formatted(product.priceFormatStyle)
+            return "\(product.displayPrice) per year — \(perMonth)/month"
+        }
+    }
+
+    /// "Save N%" on the annual plan, computed from the two live prices rather
+    /// than hardcoded, so it stays honest if either price changes in ASC.
+    private func savingsBadge(for plan: PoliticaPlusStore.Plan) -> String? {
+        guard plan == .annual,
+              let monthly = store.product(for: .monthly)?.price,
+              let annual = store.product(for: .annual)?.price,
+              monthly > 0
+        else { return nil }
+        let yearlyAtMonthlyRate = monthly * 12
+        guard yearlyAtMonthlyRate > annual else { return nil }
+        let saved = (yearlyAtMonthlyRate - annual) / yearlyAtMonthlyRate
+        let percent = Int((saved as NSDecimalNumber).doubleValue * 100)
+        guard percent > 0 else { return nil }
+        return "Save \(percent)%"
+    }
+
+    // MARK: - Purchase
+
+    private var purchaseFooter: some View {
+        VStack(spacing: 12) {
+            if isPurchasing {
+                ProgressView()
+                    .frame(height: 44)
+            } else {
+                Button {
+                    Task { await buy() }
+                } label: {
+                    Text(purchaseButtonTitle)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(selectedProduct == nil)
+
+                Button("Restore Purchases") {
+                    Task {
+                        await store.restorePurchases()
+                        if store.isUnlocked {
+                            onUnlocked()
+                            dismiss()
+                        }
+                    }
+                }
+                .buttonStyle(.bordered)
+            }
+
+            if isShowingPendingNotice {
+                Text("Your request needs approval before Politica+ unlocks. You can close this — it’ll unlock automatically once approved.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+
+            if let lastErrorDescription = store.lastErrorDescription {
+                Text(lastErrorDescription)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+
+            renewalDisclosure
+            legalLinks
+        }
+        .padding(.horizontal, 32)
+        .padding(.top, 12)
+        .padding(.bottom, 8)
+        .background(.bar)
+    }
+
+    private func buy() async {
+        guard let product = selectedProduct else { return }
+        isPurchasing = true
+        isShowingPendingNotice = false
+        let outcome = await store.purchase(product)
+        isPurchasing = false
+
+        switch outcome {
+        case .unlocked:
+            Haptics.success()
+            onUnlocked()
+            dismiss()
+        case .pending:
+            isShowingPendingNotice = true
+        case .failed:
+            Haptics.warning()
+        case .cancelled:
+            break
+        }
+    }
+
+    private var purchaseButtonTitle: String {
+        guard let product = selectedProduct else { return "Subscribe" }
+        if let trial = trialDescription(for: product) {
+            return "Start \(trial) Free Trial"
+        }
+        return "Subscribe — \(product.displayPrice)"
+    }
+
+    /// The introductory offer's length ("7-Day", "1-Month"), or nil when the
+    /// user has already used their trial for this subscription group.
+    private func trialDescription(for product: Product) -> String? {
+        guard store.isEligibleForIntroOffer,
+              let offer = product.subscription?.introductoryOffer,
+              offer.paymentMode == .freeTrial
+        else { return nil }
+        return "\(offer.period.value)-\(unitName(offer.period.unit))"
+    }
+
+    private func unitName(_ unit: Product.SubscriptionPeriod.Unit) -> String {
+        switch unit {
+        case .day: "Day"
+        case .week: "Week"
+        case .month: "Month"
+        case .year: "Year"
+        @unknown default: "Period"
+        }
+    }
+
+    /// Guideline 3.1.2's required renewal terms, phrased against whichever
+    /// plan is currently selected.
+    @ViewBuilder
+    private var renewalDisclosure: some View {
+        if let product = selectedProduct {
+            let period = selectedPlan == .monthly ? "month" : "year"
+            Group {
+                if let trial = trialDescription(for: product) {
+                    Text("\(trial) free, then \(product.displayPrice) per \(period). Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings.")
+                } else {
+                    Text("\(product.displayPrice) per \(period). Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings.")
+                }
+            }
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+        }
     }
 
     /// Terms of Use (EULA) + Privacy Policy — App Store review requires a

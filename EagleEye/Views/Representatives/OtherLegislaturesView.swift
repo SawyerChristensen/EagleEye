@@ -4,7 +4,7 @@
 //
 //  The "Other Legislatures" hub reached from a single always-visible row on the
 //  "Your Representatives" tab. Collects the national-legislature entry points
-//  (United Kingdom, Canada, Ireland, Australia, Germany) that used to be hard-coded onto the bottom
+//  (United Kingdom, Canada, Ireland, Australia, Germany, Brazil) that used to be hard-coded onto the bottom
 //  of the delegation list — where a user with no U.S. delegation could never
 //  reach them. Each country is a `SectionSubheader` plus its Members / Bills
 //  rows, still wrapped in `PoliticaPlusGate` and still pushing the same
@@ -130,6 +130,28 @@ struct OtherLegislaturesView: View {
                         .buttonStyle(.plain)
                     }
                 )
+
+                RowDivider()
+                    .padding(.top, 4)
+                    .padding(.bottom, 12)
+
+                countrySection(
+                    title: "Brazil",
+                    membersTitle: "Câmara dos Deputados",
+                    billsTitle: "Câmara dos Deputados Bills",
+                    members: {
+                        NavigationLink(value: BrazilMembersDestination()) {
+                            BrazilMembersRow()
+                        }
+                        .buttonStyle(.plain)
+                    },
+                    bills: {
+                        NavigationLink(value: BrazilBillsDestination()) {
+                            BrazilBillsRow()
+                        }
+                        .buttonStyle(.plain)
+                    }
+                )
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
@@ -165,6 +187,12 @@ struct OtherLegislaturesView: View {
         }
         .navigationDestination(for: GermanyBillsDestination.self) { _ in
             GermanyBillsFeedView()
+        }
+        .navigationDestination(for: BrazilMembersDestination.self) { _ in
+            BrazilMembersView()
+        }
+        .navigationDestination(for: BrazilBillsDestination.self) { _ in
+            BrazilBillsFeedView()
         }
     }
 

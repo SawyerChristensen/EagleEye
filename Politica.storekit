@@ -1,23 +1,7 @@
 {
   "identifier" : "9823A0A7-032B-4BD5-8AC4-DCB2FA76B84B",
   "nonRenewingSubscriptions" : [],
-  "products" : [
-    {
-      "displayPrice" : "4.99",
-      "familyShareable" : false,
-      "internalID" : "A7EABA19-F461-4722-97DA-AC850745B34E",
-      "localizations" : [
-        {
-          "description" : "One-time unlock for Politica+: state legislature representatives and bills, world leaders and legislatures, and live election coverage.",
-          "displayName" : "Politica+",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "Sawyer.EagleEye.PoliticaPlus",
-      "referenceName" : "Politica+",
-      "type" : "NonConsumable"
-    }
-  ],
+  "products" : [],
   "settings" : {
     "_applicationInternalID" : "",
     "_developerTeamID" : "",
@@ -73,7 +57,67 @@
       }
     ]
   },
-  "subscriptionGroups" : [],
+  "subscriptionGroups" : [
+    {
+      "id" : "21500001",
+      "localizations" : [ ],
+      "name" : "Politica+",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [ ],
+          "codeOffers" : [ ],
+          "displayPrice" : "14.99",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "6740290001",
+          "introductoryOffer" : {
+            "internalID" : "6740291001",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P2W"
+          },
+          "localizations" : [
+            {
+              "description" : "Politica+ billed yearly.",
+              "displayName" : "Politica+ Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "Sawyer.EagleEye.PoliticaPlus.Annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Politica+ Annual",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [ ]
+        },
+        {
+          "adHocOffers" : [ ],
+          "codeOffers" : [ ],
+          "displayPrice" : "1.99",
+          "familyShareable" : true,
+          "groupNumber" : 2,
+          "internalID" : "6740290002",
+          "introductoryOffer" : {
+            "internalID" : "6740291002",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P2W"
+          },
+          "localizations" : [
+            {
+              "description" : "Politica+ billed monthly.",
+              "displayName" : "Politica+ Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "Sawyer.EagleEye.PoliticaPlus.Monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Politica+ Monthly",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [ ]
+        }
+      ]
+    }
+  ],
   "version" : {
     "major" : 3,
     "minor" : 0

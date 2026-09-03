@@ -3,12 +3,14 @@
 //  EagleEye
 //
 //  The in-app Settings / About screen, presented as a sheet from a toolbar
-//  button on the "Your Reps" tab. Holds the app version, an IAP restore path
+//  button on the "Your Reps" tab. Holds the app version, the Politica+
+//  subscription status plus a restore path
 //  that works outside the paywall (App Store Guideline 3.1.1), a support
 //  contact link, and a "Data Sources & Attributions" section carrying every
 //  third-party data provider's required attribution / disclaimer text.
 //
 
+import StoreKit
 import SwiftUI
 
 struct SettingsView: View {
@@ -16,10 +18,29 @@ struct SettingsView: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var isRestoring = false
+    @State private var isShowingManageSubscriptions = false
 
     /// Where "Contact Support" opens a pre-addressed email. Swap for the
     /// project's real support inbox if one is set up.
     private let supportEmail = "schr5498@gmail.com"
+
+    /// Which plan is paying, for the status row.
+    private var subscriptionPlanName: LocalizedStringKey {
+        switch politicaPlusStore.activePlan {
+        case .monthly: "Monthly"
+        case .annual: "Annual"
+        case nil: "Active"
+        }
+    }
+
+    /// Renewal or expiry line. `willAutoRenew` is the difference between a
+    /// subscription that continues and one already cancelled but still inside
+    /// its paid period.
+    private var renewalDetail: LocalizedStringKey? {
+        guard let expirationDate = politicaPlusStore.expirationDate else { return nil }
+        let date = expirationDate.formatted(date: .abbreviated, time: .omitted)
+        return politicaPlusStore.willAutoRenew ? "Renews \(date)" : "Ends \(date)"
+    }
 
     var body: some View {
         NavigationStack {
@@ -53,15 +74,28 @@ struct SettingsView: View {
                                     .foregroundStyle(.green)
                             }
                             Spacer()
-                            Text("Active")
+                            Text(subscriptionPlanName)
                                 .foregroundStyle(.secondary)
                         }
                         .accessibilityElement(children: .combine)
+
+                        if let renewalDetail {
+                            Text(renewalDetail)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+
+                        // Apple's own sheet — the app can't cancel or switch
+                        // plans itself, and Guideline 3.1.2 expects a path to
+                        // subscription management from inside the app.
+                        Button("Manage Subscription") {
+                            isShowingManageSubscriptions = true
+                        }
                     } else {
                         HStack {
                             Label("Politica+", systemImage: "seal")
                             Spacer()
-                            Text("Not purchased")
+                            Text("Not subscribed")
                                 .foregroundStyle(.secondary)
                         }
                         .accessibilityElement(children: .combine)
@@ -84,9 +118,9 @@ struct SettingsView: View {
                     }
                     .disabled(isRestoring)
                 } header: {
-                    Text("Purchases")
+                    Text("Subscription")
                 } footer: {
-                    Text("Already bought Politica+? Restore it here after reinstalling or on a new device.")
+                    Text("Already subscribed to Politica+? Restore it here after reinstalling or on a new device.")
                 }
 
                 Section {
@@ -125,6 +159,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .manageSubscriptionsSheet(isPresented: $isShowingManageSubscriptions)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
