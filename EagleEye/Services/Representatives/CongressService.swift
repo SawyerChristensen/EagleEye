@@ -44,7 +44,7 @@ struct CongressService {
     static let apiKeyPlaceholder = "YOUR_CONGRESS_GOV_API_KEY"
 
     var apiKey: String = CongressService.configuredAPIKey
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// Loads senators' voting history from Senate.gov, which publishes the
     /// Senate roll calls that Congress.gov's House-only endpoints omit.

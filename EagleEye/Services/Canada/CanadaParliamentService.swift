@@ -21,7 +21,7 @@ import Foundation
 
 /// Loads members, bills, and Commons divisions from the Parliament of Canada.
 struct CanadaParliamentService {
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     private static let legisInfoBase = "https://www.parl.ca/legisinfo"
     private static let commonsBase = "https://www.ourcommons.ca"

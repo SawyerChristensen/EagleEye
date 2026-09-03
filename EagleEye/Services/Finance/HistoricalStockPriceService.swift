@@ -29,7 +29,7 @@ import Foundation
 /// Looks up a US-listed ticker's closing price on (or just before) a given
 /// date from Yahoo Finance's free daily chart feed.
 struct HistoricalStockPriceService {
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     enum ServiceError: LocalizedError {
         case invalidTicker

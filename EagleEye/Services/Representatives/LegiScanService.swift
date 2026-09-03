@@ -45,7 +45,7 @@ struct LegiScanService {
     static let apiKeyPlaceholder = "YOUR_LEGISCAN_API_KEY"
 
     var apiKey: String = LegiScanService.configuredAPIKey
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     enum ServiceError: LocalizedError {
         case missingAPIKey

@@ -36,7 +36,7 @@ struct DistrictCityService {
         }
     }
 
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// Every incorporated place and census-designated place in a state, with
     /// its latest population estimate and centroid coordinate — or `nil` if

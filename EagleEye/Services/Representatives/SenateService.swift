@@ -15,7 +15,7 @@ import Foundation
 
 /// Loads a senator's recent significant floor votes from Senate.gov.
 struct SenateService {
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// Resolves a measure's short, popular Congress.gov title (e.g. "Laken Riley
     /// Act") from its congress/type/number, so Senate rows read like the House

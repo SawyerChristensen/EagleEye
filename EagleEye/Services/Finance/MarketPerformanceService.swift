@@ -40,7 +40,7 @@ import Foundation
 /// snapshot, falling back to an in-app computed estimate, and builds their
 /// `MarketPerformance`.
 struct MarketPerformanceService {
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
     var priceService: HistoricalStockPriceService = HistoricalStockPriceService()
 
     /// The report year these figures cover.

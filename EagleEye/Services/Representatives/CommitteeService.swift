@@ -23,7 +23,7 @@ import Foundation
 /// by Bioguide ID. Returns an empty map on any failure, leaving profiles
 /// unchanged rather than surfacing an error.
 struct CommitteeService {
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// Roster of every committee/subcommittee, keyed by committee code, with the
     /// members on each.

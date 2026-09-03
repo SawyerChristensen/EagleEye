@@ -19,7 +19,7 @@ import Foundation
 
 /// Loads members, bills, and Commons divisions from the UK Parliament APIs.
 struct UKParliamentService {
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     private static let membersBase = "https://members-api.parliament.uk"
     private static let billsBase = "https://bills-api.parliament.uk"

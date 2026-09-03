@@ -25,7 +25,7 @@ struct CensusGeocoder {
         }
     }
 
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// Returns the district number for `coordinate`, or `nil` if the point isn't inside a known congressional district. At-large districts come back as `0`.
     func congressionalDistrict(at coordinate: CLLocationCoordinate2D) async throws -> Int? {

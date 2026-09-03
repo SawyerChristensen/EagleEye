@@ -22,7 +22,7 @@ struct StatePopulationService {
         }
     }
 
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// The ACS 5-year vintage to query.
     private let vintage = 2022

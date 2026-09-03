@@ -16,7 +16,7 @@ import Foundation
 /// congress-legislators social-media dataset (X, Facebook, YouTube, Instagram).
 struct MemberContactService {
     var apiKey: String = CongressService.configuredAPIKey
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// The congress-legislators social-media dataset, keyed by Bioguide ID. A
     /// single JSON file covers the whole Congress, so it's fetched once for the

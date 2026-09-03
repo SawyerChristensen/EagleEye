@@ -22,7 +22,7 @@ import Foundation
 
 /// Loads members, bills, and divisions from the Oireachtas Open Data API.
 struct OireachtasService {
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     private static let base = "https://api.oireachtas.ie/v1"
 

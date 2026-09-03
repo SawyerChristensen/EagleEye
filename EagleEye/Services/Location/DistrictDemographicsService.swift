@@ -39,7 +39,7 @@ struct DistrictDemographicsService {
         }
     }
 
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// The ACS 5-year vintage to query — 2022 matches the bundled 118th
     /// Congress district boundaries (`cb_2022_us_cd118_5m`), since district

@@ -18,7 +18,7 @@ import Foundation
 /// Loads a state legislature's current membership from the LegiScan API.
 struct StateLegislatorService {
     var apiKey: String = LegiScanService.configuredAPIKey
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     enum ServiceError: LocalizedError {
         case missingAPIKey

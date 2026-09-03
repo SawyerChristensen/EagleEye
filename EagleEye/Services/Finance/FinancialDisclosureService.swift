@@ -36,7 +36,7 @@ import Compression
 /// Summarizes a member's STOCK Act periodic transaction reports from the House
 /// Clerk's public disclosure index.
 struct FinancialDisclosureService {
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// The Senate's disclosure portal, used as the senators' link-out when the
     /// eFD search can't be reached (e.g. it changes its handshake).

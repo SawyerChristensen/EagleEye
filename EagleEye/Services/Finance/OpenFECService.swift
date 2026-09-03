@@ -34,7 +34,7 @@ struct OpenFECService {
     static let apiKeyPlaceholder = "YOUR_OPENFEC_API_KEY"
 
     var apiKey: String = OpenFECService.configuredAPIKey
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// The full `legislators-current` dataset, whose entries carry each member's
     /// Bioguide ID and FEC candidate IDs. Fetched once for the whole delegation.

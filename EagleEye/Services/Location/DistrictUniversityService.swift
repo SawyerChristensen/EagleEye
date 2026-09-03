@@ -33,7 +33,7 @@ struct DistrictUniversityService {
         }
     }
 
-    var session: URLSession = .shared
+    var session: URLSession = NetworkingSession.shared
 
     /// The most recent IPEDS vintage with fall enrollment published on the
     /// Education Data Portal as of this writing.
