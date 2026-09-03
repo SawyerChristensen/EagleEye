@@ -175,6 +175,36 @@ struct RepresentativesView: View {
                                     }
                                     .buttonStyle(.plain)
                                 }
+
+                                RowDivider()
+                                    .padding(.top, 4)
+                                    .padding(.bottom, 12)
+
+                                SectionSubheader(title: "Ireland")
+
+                                PoliticaPlusGate(
+                                    store: politicaPlusStore,
+                                    title: "Oireachtas Éireann",
+                                    systemImage: "building.columns.fill"
+                                ) {
+                                    NavigationLink(value: IrelandMembersDestination()) {
+                                        IrelandMembersRow()
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+
+                                RowDivider()
+
+                                PoliticaPlusGate(
+                                    store: politicaPlusStore,
+                                    title: "Oireachtas Éireann Bills",
+                                    systemImage: "doc.text.fill"
+                                ) {
+                                    NavigationLink(value: IrelandBillsDestination()) {
+                                        IrelandBillsRow()
+                                    }
+                                    .buttonStyle(.plain)
+                                }
                             }
                             .padding(.horizontal, 20)
                             .padding(.vertical, 12)
@@ -210,6 +240,12 @@ struct RepresentativesView: View {
             }
             .navigationDestination(for: CanadaBillsDestination.self) { _ in
                 CanadaBillsFeedView()
+            }
+            .navigationDestination(for: IrelandMembersDestination.self) { _ in
+                IrelandMembersView()
+            }
+            .navigationDestination(for: IrelandBillsDestination.self) { _ in
+                IrelandBillsFeedView()
             }
         }
     }

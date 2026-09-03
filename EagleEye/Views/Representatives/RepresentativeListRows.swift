@@ -321,6 +321,78 @@ struct CanadaBillsRow: View {
     }
 }
 
+/// The unlocked "Ireland" row, styled to match `CanadaMembersRow` even though it
+/// links to the bicameral Oireachtas roster (Dáil & Seanad).
+struct IrelandMembersRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "building.columns.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Oireachtas Éireann")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Members of the Dáil & Seanad")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Oireachtas Éireann, Members of the Dáil and Seanad")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "Ireland Bills" row, styled to match `CanadaBillsRow` even though
+/// it links to a national bill feed rather than Canada's.
+struct IrelandBillsRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Oireachtas Éireann Bills")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Bills moving through the Oireachtas")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Oireachtas Éireann Bills, Bills moving through the Oireachtas")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The secondary "Senator, Democrat" / "Governor of California, Democrat"
 /// line under a name in `RepresentativeRow` and `GovernorRow`. Stays on one
 /// line; if it doesn't fit, the last ~14pt fades into transparency toward
