@@ -478,6 +478,78 @@ struct AustraliaBillsRow: View {
     }
 }
 
+/// The unlocked "Germany" row, styled to match `AustraliaMembersRow` even though
+/// it links to the Bundestag-only roster (the Bundesrat is out of scope).
+struct GermanyMembersRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "building.columns.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Deutscher Bundestag")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Members of the Bundestag")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Deutscher Bundestag, Members of the Bundestag")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "Germany Bills" row, styled to match `AustraliaBillsRow` even
+/// though it links to a national bill feed rather than Australia's.
+struct GermanyBillsRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Deutscher Bundestag Bills")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Bills moving through the Bundestag")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Deutscher Bundestag Bills, Bills moving through the Bundestag")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The single always-visible row that opens the "Other Legislatures" hub
 /// (`OtherLegislaturesView`), styled to match the country rows it replaced at
 /// the bottom of the delegation list.
