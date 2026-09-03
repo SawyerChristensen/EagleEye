@@ -163,7 +163,13 @@ actor ImageCache {
             let data: Data
             let response: URLResponse
             do {
-                (data, response) = try await URLSession.shared.data(from: url)
+                // Use the app-wide session (15s request / 30s resource /
+                // `waitsForConnectivity`) like every other networking service, not
+                // `URLSession.shared`'s 60s system default. A load holds one of the
+                // six `maxConcurrentLoads` slots for the whole fetch, so portraits
+                // stuck on a dead connection would otherwise block all portrait
+                // loading for a full minute.
+                (data, response) = try await NetworkingSession.shared.data(from: url)
             } catch {
                 return nil
             }
