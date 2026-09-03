@@ -29,6 +29,10 @@ final class MapDataStore {
     /// the world map alongside the country outlines — see
     /// `UKConstituencyBoundaryLoader`.
     private(set) var ukConstituencyBoundaries: [UKConstituencyBoundary] = []
+    /// Federal electoral district ("riding") border geometry for the Canada
+    /// expansion, drawn on the world map alongside the country outlines — see
+    /// `CanadaRidingBoundaryLoader`.
+    private(set) var canadaRidingBoundaries: [CanadaRidingBoundary] = []
 
     /// Every current House member nationwide (party colors for each district).
     let nationalHouseDirectory = NationalHouseDirectory()
@@ -68,10 +72,14 @@ final class MapDataStore {
         async let ukConstituencies = Task.detached(priority: .utility) {
             UKConstituencyBoundaryLoader.loadConstituenciesCached()
         }.value
+        async let canadaRidings = Task.detached(priority: .utility) {
+            CanadaRidingBoundaryLoader.loadRidingsCached()
+        }.value
         districtBoundaries = await districts
         stateBoundaries = await states
         countryBoundaries = await countries
         disputedBorders = await disputed
         ukConstituencyBoundaries = await ukConstituencies
+        canadaRidingBoundaries = await canadaRidings
     }
 }

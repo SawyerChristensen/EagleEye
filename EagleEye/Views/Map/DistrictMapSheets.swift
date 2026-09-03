@@ -625,6 +625,83 @@ struct UKConstituencyDetailSheet: View {
     }
 }
 
+/// Shown when a Politica+ user taps a Canadian federal riding on the world-zoom
+/// map. Mirrors `UKConstituencyDetailSheet` — a title header plus one short
+/// section giving the riding name and its sitting MP, looked up live from the
+/// House of Commons roster.
+struct CanadaRidingDetailSheet: View {
+    let riding: CanadaRidingBoundary
+
+    private enum LoadState { case loading, loaded, failed }
+
+    @State private var mp: CanadaMember?
+    @State private var loadState: LoadState = .loading
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(riding.name)
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Federal electoral district")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+
+                    memberSection
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+        .task {
+            loadState = .loading
+            do {
+                mp = try await CanadaParliamentService().member(forRiding: riding.name)
+                loadState = .loaded
+            } catch {
+                loadState = .failed
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var memberSection: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Member of Parliament")
+                .font(.subheadline.bold())
+                .accessibilityAddTraits(.isHeader)
+
+            switch loadState {
+            case .loading:
+                ProgressView()
+                    .accessibilityLabel("Loading member of Parliament")
+            case .loaded:
+                if let mp {
+                    Text(mp.name)
+                        .font(.subheadline)
+                    Text(mp.party)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("No sitting MP is on record for this riding.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            case .failed:
+                Text("Couldn’t load this riding’s MP.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// A floating banner surfaced over the map when `ElectionDirectory` reports
 /// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
 /// Reveals the election's office/date only once Politica+ is unlocked — a

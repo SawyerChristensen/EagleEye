@@ -60,6 +60,31 @@ struct CanadaParliamentService {
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
+    /// The sitting MP for a named federal riding, or `nil` if the name doesn't
+    /// resolve to a current seat. The Commons roster has no per-riding endpoint,
+    /// so this filters the full roster; riding names are compared with dashes
+    /// and diacritics normalized away, since the Elections Canada boundary data
+    /// and the ourcommons.ca roster punctuate them slightly differently.
+    func member(forRiding name: String) async throws -> CanadaMember? {
+        let target = Self.normalizedRiding(name)
+        return try await currentMembers().first {
+            guard let riding = $0.constituency else { return false }
+            return Self.normalizedRiding(riding) == target
+        }
+    }
+
+    /// Lowercases, strips diacritics, and flattens every dash variant (hyphen,
+    /// en/em dash, the doubled "--" separator) to a single space so
+    /// "Ottawa—Vanier" and "Ottawa-Vanier" compare equal.
+    private static func normalizedRiding(_ name: String) -> String {
+        let folded = name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+        let spaced = folded.replacingOccurrences(
+            of: "[\\-\\u2010-\\u2015]+", with: " ", options: .regularExpression
+        )
+        return spaced.split(whereSeparator: { $0 == " " || $0 == "'" || $0 == "." })
+            .joined(separator: " ")
+    }
+
     // MARK: - Bills (LEGISinfo)
 
     /// The most recently active bills before Parliament, most-recent event first.

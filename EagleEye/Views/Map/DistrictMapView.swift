@@ -30,6 +30,7 @@ struct DistrictMapView: View {
     private var countryBoundaries: [CountryBoundary] { mapData.countryBoundaries }
     private var disputedBorders: [DisputedBorder] { mapData.disputedBorders }
     private var ukConstituencyBoundaries: [UKConstituencyBoundary] { mapData.ukConstituencyBoundaries }
+    private var canadaRidingBoundaries: [CanadaRidingBoundary] { mapData.canadaRidingBoundaries }
     private var nationalHouseDirectory: NationalHouseDirectory { mapData.nationalHouseDirectory }
     private var nationalSenateDirectory: NationalSenateDirectory { mapData.nationalSenateDirectory }
 
@@ -49,6 +50,7 @@ struct DistrictMapView: View {
     @State private var selectedState: MapBoundary?
     @State private var selectedCountry: CountryBoundary?
     @State private var selectedUKConstituency: UKConstituencyBoundary?
+    @State private var selectedCanadaRiding: CanadaRidingBoundary?
     @State private var selectedElection: Election?
     @State private var isPresentingElectionPaywall = false
     @State private var hasSetInitialRegion = false
@@ -132,6 +134,7 @@ struct DistrictMapView: View {
                 countryBoundaries: countryBoundaries,
                 disputedBorders: disputedBorders,
                 ukConstituencyBoundaries: ukConstituencyBoundaries,
+                canadaRidingBoundaries: canadaRidingBoundaries,
                 partyByDistrict: partyByDistrictCache,
                 allRepresentatives: nationalHouseDirectory.members,
                 colorSchemeIsDark: colorScheme == .dark,
@@ -144,6 +147,7 @@ struct DistrictMapView: View {
                 selectedState: $selectedState,
                 selectedCountry: $selectedCountry,
                 selectedUKConstituency: $selectedUKConstituency,
+                selectedCanadaRiding: $selectedCanadaRiding,
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
@@ -250,6 +254,11 @@ struct DistrictMapView: View {
             }
             .sheet(item: $selectedUKConstituency) { constituency in
                 UKConstituencyDetailSheet(constituency: constituency)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $selectedCanadaRiding) { riding in
+                CanadaRidingDetailSheet(riding: riding)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }
