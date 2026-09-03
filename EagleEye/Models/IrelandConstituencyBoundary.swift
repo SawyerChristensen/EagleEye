@@ -29,7 +29,7 @@ import MapKit
 
 /// A single Dáil Éireann constituency's border geometry, ready to draw on a
 /// map once the rendering side of the Ireland expansion is wired up.
-struct IrelandConstituencyBoundary: Identifiable {
+struct IrelandConstituencyBoundary: SubdivisionBoundary {
     /// Tailte Éireann boundary id (`BDY_ID`, e.g. "26000517" for Dublin
     /// Central); one per constituency, stable across its geometry parts.
     let id: String

@@ -1,0 +1,59 @@
+//
+//  SubdivisionBoundary.swift
+//  EagleEye
+//
+//  The shared shape of every bundled world-map electoral subdivision — a UK
+//  Westminster constituency, a Canadian federal riding, a Dáil constituency,
+//  an Australian Commonwealth electorate, a German Bundestagswahlkreis. All
+//  five are bundled from a national boundary dataset into the same compact
+//  `{id, name, rings}` JSON, decoded into structs with an identical set of
+//  members, drawn on the world-zoom map as the same thin unfilled stroke, and
+//  hit-tested the same way. This protocol lets `MapDataStore` /
+//  `DistrictMapRepresentable` / `DistrictMapView` drive them off one
+//  abstraction instead of five parallel copies of every overlay-build,
+//  renderer, hit-test, and detail-sheet block — mirroring the
+//  `LegislatureListStore` / `LegislatureMembersView` collapse already done for
+//  the list UI (see `docs/InternationalLegislatureSharedComponents.md`).
+//
+
+import Foundation
+import CoreLocation
+import MapKit
+
+/// A single electoral subdivision's border geometry, as bundled for the
+/// Politica+ world map. Every conforming struct
+/// (`UKConstituencyBoundary` / `CanadaRidingBoundary` /
+/// `IrelandConstituencyBoundary` / `AustraliaElectorateBoundary` /
+/// `GermanyWahlkreisBoundary`) already carries exactly these members.
+protocol SubdivisionBoundary: Identifiable where ID == String {
+    /// The national boundary dataset's own code for this subdivision
+    /// (ONS `PCON24CD`, Elections Canada `FEDNUM`, etc.).
+    var id: String { get }
+    /// The subdivision's display name.
+    var name: String { get }
+    /// Full-detail border geometry (simplified to ~110m at load).
+    var rings: [[CLLocationCoordinate2D]] { get }
+    /// A coarser copy (simplified to ~2km) for drawing once zoomed out.
+    var coarseRings: [[CLLocationCoordinate2D]] { get }
+    /// One full-detail `MKPolygon` per ring, ready to hand to MapKit.
+    var fillPolygons: [MKPolygon] { get }
+    /// This boundary's bounding box in Mercator map-point space, for the
+    /// fast reject in a tap hit-test.
+    var boundingBox: MKMapRect { get }
+    /// A point near the geometric middle, used to pin the member annotation.
+    var centroid: CLLocationCoordinate2D { get }
+    /// Whether `point` falls inside any of this boundary's rings (ray-casting).
+    func contains(_ point: CLLocationCoordinate2D) -> Bool
+}
+
+/// Identifies one bundled world-map subdivision layer. Adding a country means
+/// adding a case here and one entry in `MapDataStore.subdivisionLoaders` — the
+/// overlay build, renderer, hit-test, and detail-sheet plumbing are all driven
+/// off `SubdivisionBoundary` rather than per-country copies.
+enum SubdivisionLayerKind: CaseIterable {
+    case ukConstituency
+    case canadaRiding
+    case irelandConstituency
+    case australiaElectorate
+    case germanyWahlkreis
+}

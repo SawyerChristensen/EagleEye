@@ -34,7 +34,7 @@ import MapKit
 
 /// A single Bundestagswahlkreis's border geometry, ready to draw on a map once
 /// the rendering side of the Germany expansion is wired up.
-struct GermanyWahlkreisBoundary: Identifiable {
+struct GermanyWahlkreisBoundary: SubdivisionBoundary {
     /// The Bundeswahlleiterin constituency number (`WKR_NR`, "1"–"299"), which
     /// is unique and stable nationwide.
     let id: String

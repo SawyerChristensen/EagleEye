@@ -25,26 +25,61 @@ final class MapDataStore {
     /// Disputed border lines drawn on top of `countryBoundaries`, gated
     /// alongside them — see `DisputedBorderLoader`.
     private(set) var disputedBorders: [DisputedBorder] = []
-    /// Westminster constituency border geometry for the UK expansion, drawn on
-    /// the world map alongside the country outlines — see
+
+    /// Every bundled world-map electoral subdivision layer (UK constituencies,
+    /// Canadian ridings, Dáil constituencies, Australian electorates, German
+    /// Wahlkreise), keyed by `SubdivisionLayerKind`, all drawn on the
+    /// world-zoom map alongside the country outlines and behind the same
+    /// Politica+ gate. Loaded together in `loadBoundariesIfNeeded` from
+    /// `subdivisionLoaders`; every value conforms to `SubdivisionBoundary` so
+    /// `DistrictMapRepresentable` can drive the overlay build / renderer /
+    /// hit-test / detail sheet off one abstraction instead of five copies.
+    private(set) var subdivisionBoundaries: [SubdivisionLayerKind: [any SubdivisionBoundary]] = [:]
+
+    /// One loader per `SubdivisionLayerKind`, each returning that layer's
+    /// bundled, simplified, disk-cached geometry. Adding a country is a case in
+    /// `SubdivisionLayerKind` plus a line here.
+    private static let subdivisionLoaders: [(kind: SubdivisionLayerKind, load: @Sendable () -> [any SubdivisionBoundary])] = [
+        (.ukConstituency, { UKConstituencyBoundaryLoader.loadConstituenciesCached() }),
+        (.canadaRiding, { CanadaRidingBoundaryLoader.loadRidingsCached() }),
+        (.irelandConstituency, { IrelandConstituencyBoundaryLoader.loadConstituenciesCached() }),
+        (.australiaElectorate, { AustraliaElectorateBoundaryLoader.loadElectoratesCached() }),
+        (.germanyWahlkreis, { GermanyWahlkreisBoundaryLoader.loadWahlkreiseCached() }),
+    ]
+
+    // MARK: Typed subdivision accessors
+    //
+    // Thin typed views over `subdivisionBoundaries`, kept while
+    // `DistrictMapView` / `DistrictMapRepresentable` still take per-country
+    // arrays. Removed once those are driven off `SubdivisionBoundary` too (see
+    // the "Collapse the five per-country world-map subdivision overlay layers"
+    // task).
+
+    /// Westminster constituency border geometry for the UK expansion — see
     /// `UKConstituencyBoundaryLoader`.
-    private(set) var ukConstituencyBoundaries: [UKConstituencyBoundary] = []
+    var ukConstituencyBoundaries: [UKConstituencyBoundary] {
+        subdivisionBoundaries[.ukConstituency] as? [UKConstituencyBoundary] ?? []
+    }
     /// Federal electoral district ("riding") border geometry for the Canada
-    /// expansion, drawn on the world map alongside the country outlines — see
-    /// `CanadaRidingBoundaryLoader`.
-    private(set) var canadaRidingBoundaries: [CanadaRidingBoundary] = []
-    /// Dáil Éireann constituency border geometry for the Ireland expansion,
-    /// drawn on the world map alongside the country outlines — see
-    /// `IrelandConstituencyBoundaryLoader`.
-    private(set) var irelandConstituencyBoundaries: [IrelandConstituencyBoundary] = []
+    /// expansion — see `CanadaRidingBoundaryLoader`.
+    var canadaRidingBoundaries: [CanadaRidingBoundary] {
+        subdivisionBoundaries[.canadaRiding] as? [CanadaRidingBoundary] ?? []
+    }
+    /// Dáil Éireann constituency border geometry for the Ireland expansion —
+    /// see `IrelandConstituencyBoundaryLoader`.
+    var irelandConstituencyBoundaries: [IrelandConstituencyBoundary] {
+        subdivisionBoundaries[.irelandConstituency] as? [IrelandConstituencyBoundary] ?? []
+    }
     /// Commonwealth electoral division ("electorate") border geometry for the
-    /// Australia expansion, drawn on the world map alongside the country
-    /// outlines — see `AustraliaElectorateBoundaryLoader`.
-    private(set) var australiaElectorateBoundaries: [AustraliaElectorateBoundary] = []
+    /// Australia expansion — see `AustraliaElectorateBoundaryLoader`.
+    var australiaElectorateBoundaries: [AustraliaElectorateBoundary] {
+        subdivisionBoundaries[.australiaElectorate] as? [AustraliaElectorateBoundary] ?? []
+    }
     /// Bundestagswahlkreis (federal single-member constituency) border geometry
-    /// for the Germany expansion, drawn on the world map alongside the country
-    /// outlines — see `GermanyWahlkreisBoundaryLoader`.
-    private(set) var germanyWahlkreisBoundaries: [GermanyWahlkreisBoundary] = []
+    /// for the Germany expansion — see `GermanyWahlkreisBoundaryLoader`.
+    var germanyWahlkreisBoundaries: [GermanyWahlkreisBoundary] {
+        subdivisionBoundaries[.germanyWahlkreis] as? [GermanyWahlkreisBoundary] ?? []
+    }
 
     /// Every current House member nationwide (party colors for each district).
     let nationalHouseDirectory = NationalHouseDirectory()
@@ -81,29 +116,23 @@ final class MapDataStore {
         async let disputed = Task.detached(priority: .utility) {
             DisputedBorderLoader.loadDisputedBorders()
         }.value
-        async let ukConstituencies = Task.detached(priority: .utility) {
-            UKConstituencyBoundaryLoader.loadConstituenciesCached()
-        }.value
-        async let canadaRidings = Task.detached(priority: .utility) {
-            CanadaRidingBoundaryLoader.loadRidingsCached()
-        }.value
-        async let irelandConstituencies = Task.detached(priority: .utility) {
-            IrelandConstituencyBoundaryLoader.loadConstituenciesCached()
-        }.value
-        async let australiaElectorates = Task.detached(priority: .utility) {
-            AustraliaElectorateBoundaryLoader.loadElectoratesCached()
-        }.value
-        async let germanyWahlkreise = Task.detached(priority: .utility) {
-            GermanyWahlkreisBoundaryLoader.loadWahlkreiseCached()
+        // The five world-map subdivision layers load together in one detached
+        // task, iterating `subdivisionLoaders` — a country is a line in that
+        // array rather than another `async let` here. Each loader is
+        // disk-cache-backed after the first launch, so this loop is a fast
+        // JSON decode on every run but the first.
+        let loaders = MapDataStore.subdivisionLoaders
+        async let subdivisions = Task.detached(priority: .utility) { () -> [SubdivisionLayerKind: [any SubdivisionBoundary]] in
+            var result: [SubdivisionLayerKind: [any SubdivisionBoundary]] = [:]
+            for entry in loaders {
+                result[entry.kind] = entry.load()
+            }
+            return result
         }.value
         districtBoundaries = await districts
         stateBoundaries = await states
         countryBoundaries = await countries
         disputedBorders = await disputed
-        ukConstituencyBoundaries = await ukConstituencies
-        canadaRidingBoundaries = await canadaRidings
-        irelandConstituencyBoundaries = await irelandConstituencies
-        australiaElectorateBoundaries = await australiaElectorates
-        germanyWahlkreisBoundaries = await germanyWahlkreise
+        subdivisionBoundaries = await subdivisions
     }
 }

@@ -23,7 +23,7 @@ import MapKit
 
 /// A single Westminster constituency's border geometry, ready to draw on a
 /// map once the rendering side of the UK expansion is wired up.
-struct UKConstituencyBoundary: Identifiable {
+struct UKConstituencyBoundary: SubdivisionBoundary {
     /// ONS constituency code (`PCON24CD`, e.g. "E14001063").
     let id: String
     /// Constituency name (`PCON24NM`, e.g. "Aldershot").

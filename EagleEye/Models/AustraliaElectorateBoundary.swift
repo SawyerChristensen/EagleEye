@@ -33,7 +33,7 @@ import MapKit
 
 /// A single Commonwealth electoral division's border geometry, ready to draw
 /// on a map once the rendering side of the Australia expansion is wired up.
-struct AustraliaElectorateBoundary: Identifiable {
+struct AustraliaElectorateBoundary: SubdivisionBoundary {
     /// Slug of the division name (e.g. "kingsford-smith" for Kingsford Smith);
     /// division names are unique nationwide, so this is stable.
     let id: String

@@ -25,7 +25,7 @@ import MapKit
 
 /// A single federal electoral district's border geometry, ready to draw on a
 /// map once the rendering side of the Canada expansion is wired up.
-struct CanadaRidingBoundary: Identifiable {
+struct CanadaRidingBoundary: SubdivisionBoundary {
     /// Elections Canada federal electoral district number (`FED_NUM`, e.g.
     /// "35079" for Ottawa Centre).
     let id: String
