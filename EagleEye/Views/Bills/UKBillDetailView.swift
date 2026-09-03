@@ -5,7 +5,7 @@
 //  Detail screen shown when a bill is tapped in `UKBillsFeedView`. The feed
 //  rows carry no summary (`bills-api`'s list endpoint omits the long title),
 //  so this screen fetches the full record on appear via
-//  `UKBillsStore.detail(for:)` and falls back to the row data it was handed
+//  `LegislatureListStore.detail` and falls back to the row data it was handed
 //  if that fails — otherwise a minimal screen mirroring
 //  `StateBillDetailView`'s layout: title, stage, summary, originating house.
 //
@@ -15,8 +15,9 @@ import SwiftUI
 struct UKBillDetailView: View {
     let bill: UKBill
 
-    @State private var store = UKBillsStore()
+    @State private var store = LegislatureListStore<UKBill>()
     @State private var detailed: UKBill?
+    private let service = UKParliamentService()
 
     /// The richest version of the bill available: the full detail fetch once it
     /// lands, otherwise the feed row we were handed.
@@ -54,7 +55,7 @@ struct UKBillDetailView: View {
         .navigationTitle("UK Parliament Bill")
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            detailed = await store.detail(for: bill)
+            detailed = await store.detail { try await service.billDetail(id: bill.parliamentID) }
         }
     }
 

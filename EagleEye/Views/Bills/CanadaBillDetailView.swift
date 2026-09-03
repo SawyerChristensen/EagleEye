@@ -5,7 +5,7 @@
 //  Detail screen shown when a bill is tapped in `CanadaBillsFeedView`. The feed
 //  rows carry no summary (LEGISinfo's list endpoint omits the legislative
 //  summary), so this screen fetches the full record on appear via
-//  `CanadaBillsStore.detail(for:)` and falls back to the row data it was handed
+//  `LegislatureListStore.detail` and falls back to the row data it was handed
 //  if that fails — otherwise a minimal screen mirroring `UKBillDetailView`'s
 //  layout: title, status, summary, sponsor, originating chamber.
 //
@@ -15,8 +15,9 @@ import SwiftUI
 struct CanadaBillDetailView: View {
     let bill: CanadaBill
 
-    @State private var store = CanadaBillsStore()
+    @State private var store = LegislatureListStore<CanadaBill>()
     @State private var detailed: CanadaBill?
+    private let service = CanadaParliamentService()
 
     /// The richest version of the bill available: the full detail fetch once it
     /// lands, otherwise the feed row we were handed.
@@ -68,7 +69,13 @@ struct CanadaBillDetailView: View {
         .navigationTitle("Parliament of Canada Bill")
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            detailed = await store.detail(for: bill)
+            detailed = await store.detail {
+                try await service.billDetail(
+                    number: bill.number,
+                    parliament: bill.parliamentNumber,
+                    session: bill.sessionNumber
+                )
+            }
         }
     }
 

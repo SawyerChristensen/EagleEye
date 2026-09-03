@@ -19,18 +19,19 @@ import SwiftUI
 struct CanadaBillsDestination: Hashable {}
 
 struct CanadaBillsFeedView: View {
-    @State private var store = CanadaBillsStore()
+    @State private var store = LegislatureListStore<CanadaBill>()
+    private let service = CanadaParliamentService()
 
     var body: some View {
         Group {
-            if store.bills.isEmpty && store.isLoading {
+            if store.items.isEmpty && store.isLoading {
                 ProgressView("Loading bills…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if store.bills.isEmpty {
+            } else if store.items.isEmpty {
                 errorCollectingBills
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                List(store.bills) { bill in
+                List(store.items) { bill in
                     NavigationLink(value: bill) {
                         CanadaBillRow(bill: bill)
                     }
@@ -40,7 +41,7 @@ struct CanadaBillsFeedView: View {
                 }
                 .listStyle(.plain)
                 .refreshable {
-                    await store.load()
+                    await load()
                 }
             }
         }
@@ -50,8 +51,12 @@ struct CanadaBillsFeedView: View {
             CanadaBillDetailView(bill: bill)
         }
         .task {
-            await store.load()
+            await load()
         }
+    }
+
+    private func load() async {
+        await store.load { try await service.recentBills() }
     }
 
     /// Shown when the feed failed to load (LEGISinfo was unreachable or

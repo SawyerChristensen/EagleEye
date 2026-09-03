@@ -19,18 +19,19 @@ import SwiftUI
 struct IrelandBillsDestination: Hashable {}
 
 struct IrelandBillsFeedView: View {
-    @State private var store = IrelandBillsStore()
+    @State private var store = LegislatureListStore<IrelandBill>()
+    private let service = OireachtasService()
 
     var body: some View {
         Group {
-            if store.bills.isEmpty && store.isLoading {
+            if store.items.isEmpty && store.isLoading {
                 ProgressView("Loading bills…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if store.bills.isEmpty {
+            } else if store.items.isEmpty {
                 errorCollectingBills
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                List(store.bills) { bill in
+                List(store.items) { bill in
                     NavigationLink(value: bill) {
                         IrelandBillRow(bill: bill)
                     }
@@ -40,7 +41,7 @@ struct IrelandBillsFeedView: View {
                 }
                 .listStyle(.plain)
                 .refreshable {
-                    await store.load()
+                    await load()
                 }
             }
         }
@@ -50,8 +51,12 @@ struct IrelandBillsFeedView: View {
             IrelandBillDetailView(bill: bill)
         }
         .task {
-            await store.load()
+            await load()
         }
+    }
+
+    private func load() async {
+        await store.load { try await service.recentBills() }
     }
 
     /// Shown when the feed failed to load (the Oireachtas Open Data API was

@@ -19,18 +19,19 @@ import SwiftUI
 struct UKBillsDestination: Hashable {}
 
 struct UKBillsFeedView: View {
-    @State private var store = UKBillsStore()
+    @State private var store = LegislatureListStore<UKBill>()
+    private let service = UKParliamentService()
 
     var body: some View {
         Group {
-            if store.bills.isEmpty && store.isLoading {
+            if store.items.isEmpty && store.isLoading {
                 ProgressView("Loading bills…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if store.bills.isEmpty {
+            } else if store.items.isEmpty {
                 errorCollectingBills
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                List(store.bills) { bill in
+                List(store.items) { bill in
                     NavigationLink(value: bill) {
                         UKBillRow(bill: bill)
                     }
@@ -40,7 +41,7 @@ struct UKBillsFeedView: View {
                 }
                 .listStyle(.plain)
                 .refreshable {
-                    await store.load()
+                    await load()
                 }
             }
         }
@@ -50,8 +51,12 @@ struct UKBillsFeedView: View {
             UKBillDetailView(bill: bill)
         }
         .task {
-            await store.load()
+            await load()
         }
+    }
+
+    private func load() async {
+        await store.load { try await service.recentBills() }
     }
 
     /// Shown when the feed failed to load (the Parliament API was unreachable

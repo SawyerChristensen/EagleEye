@@ -4,7 +4,7 @@
 //
 //  Detail screen shown when a bill is tapped in `IrelandBillsFeedView`. The feed
 //  rows already carry the long-title summary in most cases, but the record can
-//  be re-fetched on appear via `IrelandBillsStore.detail(for:)` to fill any gap;
+//  be re-fetched on appear via `LegislatureListStore.detail` to fill any gap;
 //  it falls back to the row data it was handed if that fails — otherwise a
 //  minimal screen mirroring `CanadaBillDetailView`'s layout: title, status,
 //  summary, sponsor, source, originating house.
@@ -15,8 +15,9 @@ import SwiftUI
 struct IrelandBillDetailView: View {
     let bill: IrelandBill
 
-    @State private var store = IrelandBillsStore()
+    @State private var store = LegislatureListStore<IrelandBill>()
     @State private var detailed: IrelandBill?
+    private let service = OireachtasService()
 
     /// The richest version of the bill available: the full detail fetch once it
     /// lands, otherwise the feed row we were handed.
@@ -70,7 +71,9 @@ struct IrelandBillDetailView: View {
         .navigationTitle("Oireachtas Bill")
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            if let refreshed = await store.detail(for: bill) {
+            if let refreshed = await store.detail({
+                try await service.billDetail(year: bill.billYear, number: bill.billNo)
+            }) {
                 detailed = refreshed
             }
         }
