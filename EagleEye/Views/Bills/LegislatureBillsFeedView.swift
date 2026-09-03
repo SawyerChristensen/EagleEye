@@ -182,17 +182,28 @@ struct LegislatureBillsFeedView<Bill: Identifiable & Hashable, Detail: View>: Vi
     /// Shown when the feed failed to load (the upstream source was unreachable
     /// or returned an error status).
     private var errorCollectingBills: some View {
-        VStack(spacing: 6) {
-            Text("Error collecting bill information")
-                .font(.title3.weight(.semibold))
-                .accessibilityAddTraits(.isHeader)
+        VStack(spacing: 16) {
+            VStack(spacing: 6) {
+                Text("Error collecting bill information")
+                    .font(.title3.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
 
-            if let statusMessage = store.statusMessage {
-                Text(statusMessage)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+                if let statusMessage = store.statusMessage {
+                    Text(statusMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
             }
+
+            Button {
+                Task { await runLoad() }
+            } label: {
+                Text("Try Again")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .frame(maxWidth: 200)
         }
         .padding(.horizontal, 32)
     }

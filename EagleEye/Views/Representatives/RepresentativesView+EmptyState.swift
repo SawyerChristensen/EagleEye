@@ -38,6 +38,20 @@ extension RepresentativesView {
                     ZIPCodeField(onSubmit: onSubmitZIP)
                 }
             }
+
+            // A plain retry alongside the ZIP fallback: the non-scrolling empty
+            // state can't be pulled to refresh, so re-run the same cached-location
+            // resolve that `onRefresh` (pull-to-refresh) uses.
+            if let onRefresh {
+                Button {
+                    Task { await onRefresh() }
+                } label: {
+                    Text("Try Again")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .frame(maxWidth: 200)
+            }
         }
         .padding(.horizontal, 32)
     }

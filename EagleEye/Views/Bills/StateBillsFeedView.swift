@@ -58,17 +58,28 @@ struct StateBillsFeedView: View {
     /// Shown when the feed failed to load (no API key configured, or
     /// LegiScan has no session on file for this state).
     private var errorCollectingBills: some View {
-        VStack(spacing: 6) {
-            Text("Error collecting bill information")
-                .font(.title3.weight(.semibold))
-                .accessibilityAddTraits(.isHeader)
+        VStack(spacing: 16) {
+            VStack(spacing: 6) {
+                Text("Error collecting bill information")
+                    .font(.title3.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
 
-            if let statusMessage = store.statusMessage {
-                Text(statusMessage)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+                if let statusMessage = store.statusMessage {
+                    Text(statusMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
             }
+
+            Button {
+                Task { await store.load(forState: state) }
+            } label: {
+                Text("Try Again")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .frame(maxWidth: 200)
         }
         .padding(.horizontal, 32)
     }
