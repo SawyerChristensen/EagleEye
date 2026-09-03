@@ -17,6 +17,12 @@
             "value" : "\t%@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\t%@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41,6 +47,12 @@
             "value" : " "
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " "
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,6 +71,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "·"
@@ -94,6 +112,12 @@
             "value" : "(%1$@-%2$@)"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(%1$@-%2$@)"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -124,6 +148,12 @@
             "value" : "%1$@ (%2$lld)"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$lld)"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -148,6 +178,12 @@
             "value" : "Proyecto de ley de %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstel uit %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -170,6 +206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley de %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen uit %@"
           }
         },
         "pt-BR" : {
@@ -208,6 +250,12 @@
             "value" : "Legislatura de %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement van %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -230,6 +278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley de la legislatura de %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van het parlement van %@"
           }
         },
         "pt-BR" : {
@@ -256,6 +310,12 @@
             "value" : "Proyectos de ley de la legislatura de %@, Proyectos de ley en trámite en la legislatura"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van het parlement van %@, Wetsvoorstellen die door het parlement gaan"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -278,6 +338,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Legislatura de %@, Senadores y representantes estatales"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement van %@, Staatssenatoren en -afgevaardigden"
           }
         },
         "pt-BR" : {
@@ -322,6 +388,12 @@
             "value" : "%1$@ pts frente al S&P 500, que rindió %2$@ en %3$@."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ptn t.o.v. de S&P 500, die in %3$@ %2$@ rendeerde."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -344,6 +416,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voto de %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stemming in %@"
           }
         },
         "pt-BR" : {
@@ -371,6 +449,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@"
@@ -406,6 +490,12 @@
             "value" : "%1$@, %2$@, Distrito %3$@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, District %3$@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -436,6 +526,12 @@
             "value" : "%1$@, %2$@. Ver detalles de la elección."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@. Bekijk verkiezingsdetails."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -455,6 +551,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld"
@@ -490,6 +592,12 @@
             "value" : "%1$lld %2$@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld %2$@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -509,6 +617,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• %@"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "• %@"
@@ -545,6 +659,12 @@
             "value" : "Acerca de"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -571,6 +691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Ya compraste Politica+? Restáuralo aquí después de reinstalar o en un dispositivo nuevo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ al gekocht? Herstel je aankoop hier na een herinstallatie of op een nieuw apparaat."
           }
         },
         "pt-BR" : {
@@ -603,6 +729,12 @@
             "value" : "Hay una elección en curso"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is een verkiezing aan de gang"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -623,6 +755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hay una elección en curso. Desbloquea los detalles de la elección con Politica+."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is een verkiezing aan de gang. Ontgrendel verkiezingsdetails met Politica+."
           }
         },
         "pt-BR" : {
@@ -661,6 +799,12 @@
             "value" : "Superó al mercado"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versloeg de markt"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -689,6 +833,12 @@
             "value" : "Proyecto de ley"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstel"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -713,6 +863,12 @@
             "value" : "Proyecto de ley no disponible"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstel niet beschikbaar"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -734,6 +890,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley en trámite en el Parlamento"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen die door het parlement gaan"
           }
         },
         "pt-BR" : {
@@ -761,6 +923,12 @@
             "value" : "Proyectos de ley en trámite en la legislatura"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen die door het parlement gaan"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -782,6 +950,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley en trámite en el Oireachtas"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen die door de Oireachtas gaan"
           }
         },
         "pt-BR" : {
@@ -809,6 +983,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Añadir marcador"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaren"
           }
         },
         "pt-BR" : {
@@ -866,6 +1046,12 @@
             "value" : "Datos de financiación de campañas de la API de OpenFEC, proporcionados por la Comisión Federal Electoral de EE. UU. Los datos de la FEC son de dominio público; la FEC no respalda ni certifica esta aplicación."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campagnefinancieringsgegevens uit de OpenFEC-API, verstrekt door de U.S. Federal Election Commission. FEC-gegevens behoren tot het publieke domein; de FEC onderschrijft of certificeert deze app niet."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -889,6 +1075,12 @@
             "value" : "Canadá"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canada"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -907,6 +1099,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence – Canada."
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence – Canada."
@@ -936,6 +1134,12 @@
             "value" : "Centrar en mi distrito"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centreer op mijn district"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -958,6 +1162,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente del Consejo de Ministros"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorzitter van de Raad van Ministers"
           }
         },
         "pt-BR" : {
@@ -984,6 +1194,12 @@
             "value" : "Presidente del Consejo de Liderazgo Presidencial"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorzitter van de Presidentiële Leiderschapsraad"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1006,6 +1222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente del Consejo Soberano"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorzitter van de Soevereiniteitsraad"
           }
         },
         "pt-BR" : {
@@ -1036,6 +1258,12 @@
             "value" : "Canciller"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanselier"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1058,6 +1286,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Asesor principal"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoofdadviseur"
           }
         },
         "pt-BR" : {
@@ -1088,6 +1322,12 @@
             "value" : "Borrar búsqueda"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoekopdracht wissen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1109,6 +1349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comunes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagerhuis"
           }
         },
         "pt-BR" : {
@@ -1133,6 +1379,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov / Library of Congress"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Congress.gov / Library of Congress"
@@ -1165,6 +1417,12 @@
             "value" : "Circunscripción"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiesdistrict"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1188,6 +1446,12 @@
             "value" : "Contactar con soporte"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact opnemen met support"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1206,6 +1470,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains Parliamentary information licensed under the Open Parliament Licence v3.0."
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contains Parliamentary information licensed under the Open Parliament Licence v3.0."
@@ -1234,6 +1504,12 @@
             "value" : "No se pudo cargar el diputado de esta circunscripción."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan het parlementslid van dit kiesdistrict niet laden."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1255,6 +1531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo cargar el TD de esta circunscripción."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan de TD van dit kiesdistrict niet laden."
           }
         },
         "pt-BR" : {
@@ -1285,6 +1567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo cargar el diputado de este distrito electoral."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan het parlementslid van dit kiesdistrict niet laden."
           }
         },
         "pt-BR" : {
@@ -1332,6 +1620,12 @@
             "value" : "Los resúmenes del proceso político están disponibles solo en inglés."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samenvattingen van het politieke proces zijn alleen in het Engels beschikbaar."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1361,6 +1655,12 @@
             "value" : "%1$@: %2$@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1385,6 +1685,12 @@
             "value" : "Príncipe heredero y primer ministro"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kroonprins en premier"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1403,6 +1709,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáil"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dáil"
@@ -1431,6 +1743,12 @@
             "value" : "Dáil constituency boundaries © Tailte Éireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáil constituency boundaries © Tailte Éireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1454,6 +1772,12 @@
             "value" : "Circunscripción del Dáil Éireann"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiesdistrict voor de Dáil Éireann"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1475,6 +1799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fuentes de datos y atribuciones"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gegevensbronnen en vermeldingen"
           }
         },
         "pt-BR" : {
@@ -1503,6 +1833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demografía"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demografie"
           }
         },
         "pt-BR" : {
@@ -1548,6 +1884,12 @@
             "value" : "Contribuciones directas del comité de acción política (PAC) de cada organización."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directe bijdragen van het political action committee (PAC) van elke organisatie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1572,6 +1914,12 @@
             "value" : "Contribuciones directas del comité de acción política (PAC) de cada organización. La ley federal prohíbe que las empresas y los sindicatos donen directamente a los candidatos."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directe bijdragen van het political action committee (PAC) van elke organisatie. De federale wet verbiedt bedrijven en vakbonden om rechtstreeks aan kandidaten te doneren."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1594,6 +1942,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Distrito"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "District"
           }
         },
         "pt-BR" : {
@@ -1626,6 +1980,12 @@
             "value" : "Distrito %1$@ · %2$@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "District %1$@ · %2$@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1648,6 +2008,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapa del distrito"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Districtskaart"
           }
         },
         "pt-BR" : {
@@ -1674,6 +2040,12 @@
             "value" : "No opera con acciones individuales"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handelt niet in individuele aandelen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1696,6 +2068,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gereed"
           }
         },
         "pt-BR" : {
@@ -1731,6 +2109,12 @@
             "value" : "Los resúmenes electorales están disponibles solo en inglés."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkiezingssamenvattingen zijn alleen in het Engels beschikbaar."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1749,6 +2133,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elections Canada"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elections Canada"
@@ -1782,6 +2172,12 @@
             "value" : "Emir"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emir"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1808,6 +2204,12 @@
             "value" : "Error al recopilar información de proyectos de ley"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fout bij het ophalen van informatie over wetsvoorstellen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1830,6 +2232,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Error al recopilar información reciente de proyectos de ley"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fout bij het ophalen van recente informatie over wetsvoorstellen"
           }
         },
         "pt-BR" : {
@@ -1855,6 +2263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimado a partir de las operaciones bursátiles declaradas por el legislador, cuyos montos se reportan en rangos, por lo que esta cifra es aproximada."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschat op basis van de openbaar gemaakte aandelentransacties van het lid, waarvan de bedragen als marges worden opgegeven — dit cijfer is dus bij benadering."
           }
         },
         "pt-BR" : {
@@ -1884,6 +2298,12 @@
             "value" : "Poder ejecutivo"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitvoerende macht"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1907,6 +2327,12 @@
             "value" : "Rechazado en %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verworpen in %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1925,6 +2351,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Federal Election Commission (OpenFEC)"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Federal Election Commission (OpenFEC)"
@@ -1953,6 +2385,12 @@
             "value" : "Distrito electoral federal"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Federaal kiesdistrict"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1974,6 +2412,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Límites de los distritos electorales federales (ridings) © Elections Canada, utilizados conforme a las condiciones de uso de datos abiertos de Elections Canada. Elections Canada no respalda esta aplicación."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grenzen van federale kiesdistricten (ridings) © Elections Canada, gebruikt onder de Elections Canada Open Data-gebruiksvoorwaarden. Elections Canada onderschrijft deze app niet."
           }
         },
         "pt-BR" : {
@@ -2004,6 +2448,12 @@
             "value" : "Buscar"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoeken"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2028,6 +2478,12 @@
             "value" : "Encuentra a tus representantes"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vind je vertegenwoordigers"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2048,6 +2504,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscando a tus representantes…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je vertegenwoordigers worden gezocht…"
           }
         },
         "pt-BR" : {
@@ -2089,6 +2551,12 @@
             "value" : "Datos de financiación no disponibles."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Financieringsgegevens niet beschikbaar."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2111,6 +2579,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Secretario General"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secretaris-generaal"
           }
         },
         "pt-BR" : {
@@ -2141,6 +2615,12 @@
             "value" : "Comenzar"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aan de slag"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2162,6 +2642,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo de gobierno"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regeringsvorm"
           }
         },
         "pt-BR" : {
@@ -2188,6 +2674,12 @@
             "value" : "Ocultar votación completa"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volledige hoofdelijke stemming verbergen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2210,6 +2702,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ocultar marcadores de representantes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markeringen van vertegenwoordigers verbergen"
           }
         },
         "pt-BR" : {
@@ -2235,6 +2733,12 @@
             "value" : "Precios históricos de cierre de acciones obtenidos de Yahoo Finance. «Yahoo» y «Yahoo Finance» son marcas comerciales de Yahoo Inc.; esta aplicación no está afiliada a Yahoo ni cuenta con su respaldo."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historische slotkoersen van aandelen afkomstig van Yahoo Finance. “Yahoo” en “Yahoo Finance” zijn handelsmerken van Yahoo Inc.; deze app is niet verbonden met Yahoo en wordt niet door Yahoo onderschreven."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2256,6 +2760,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cámara"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huis"
           }
         },
         "pt-BR" : {
@@ -2282,6 +2792,12 @@
             "value" : "Delegación en la Cámara"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afvaardiging in het Huis"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2300,6 +2816,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houses of the Oireachtas"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Houses of the Oireachtas"
@@ -2332,6 +2854,12 @@
             "value" : "En %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2353,6 +2881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En %@ desde"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %@ sinds"
           }
         },
         "pt-BR" : {
@@ -2378,6 +2912,12 @@
             "value" : "En el Congreso"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In het Congres"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2401,6 +2941,12 @@
             "value" : "En %@ desde"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %@ sinds"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2421,6 +2967,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datos de contribuyentes individuales no disponibles."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gegevens over individuele donateurs niet beschikbaar."
           }
         },
         "pt-BR" : {
@@ -2447,6 +2999,12 @@
             "value" : "Donaciones individuales sumadas según el empleador u ocupación que declaró cada contribuyente."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Individuele donaties, opgeteld per werkgever of beroep dat elke donateur heeft opgegeven."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2469,6 +3027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Donaciones individuales totalizadas según el empleador o la ocupación que declaró cada contribuyente. \"Empleados\" significa que el personal de esa organización donó a título personal; la organización en sí no puede hacerlo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Individuele donaties, opgeteld per werkgever of beroep dat elke donateur heeft opgegeven. \"Werknemers\" betekent dat personeel van die organisatie persoonlijk heeft gedoneerd — de organisatie zelf mag dat niet."
           }
         },
         "pt-BR" : {
@@ -2510,6 +3074,12 @@
             "value" : "Presentado en %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingediend in %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2531,6 +3101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presentado en %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingediend in %@"
           }
         },
         "pt-BR" : {
@@ -2556,6 +3132,12 @@
             "value" : "Irlanda"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ierland"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2574,6 +3156,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
@@ -2602,6 +3190,12 @@
             "value" : "Poder judicial"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechterlijke macht"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2626,6 +3220,12 @@
             "value" : "Rey"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koning"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2648,6 +3248,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Última acción el %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste actie op %@"
           }
         },
         "pt-BR" : {
@@ -2676,6 +3282,12 @@
             "value" : "Leyes aprobadas"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aangenomen wetten"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2694,6 +3306,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LegiScan"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "LegiScan"
@@ -2725,6 +3343,12 @@
             "value" : "Poder legislativo"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetgevende macht"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2753,6 +3377,12 @@
             "value" : "Cargando proyecto de ley…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstel wordt geladen…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2777,6 +3407,12 @@
             "value" : "Cargando proyectos de ley…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen worden geladen…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2797,6 +3433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando ciudades…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steden worden geladen…"
           }
         },
         "pt-BR" : {
@@ -2825,6 +3467,12 @@
             "value" : "Cargando datos demográficos…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demografische gegevens worden geladen…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2847,6 +3495,12 @@
             "value" : "Cargando industrias…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sectoren worden geladen…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2867,6 +3521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando legislatura…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement wordt geladen…"
           }
         },
         "pt-BR" : {
@@ -2896,6 +3556,12 @@
             "value" : "Cargando miembro del Parlamento"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlementslid wordt geladen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2923,6 +3589,12 @@
             "value" : "Cargando miembros…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leden worden geladen…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2945,6 +3617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando más proyectos de ley"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer wetsvoorstellen worden geladen"
           }
         },
         "pt-BR" : {
@@ -2970,6 +3648,12 @@
             "value" : "Cargando Teachta Dála"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teachta Dála wordt geladen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2990,6 +3674,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando universidades…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Universiteiten worden geladen…"
           }
         },
         "pt-BR" : {
@@ -3016,6 +3706,12 @@
             "value" : "Cargando votación…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stemming wordt geladen…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3040,6 +3736,12 @@
             "value" : "Cargando…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3062,6 +3764,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localizando…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locatie bepalen…"
           }
         },
         "pt-BR" : {
@@ -3089,6 +3797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lores"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hogerhuis"
           }
         },
         "pt-BR" : {
@@ -3119,6 +3833,12 @@
             "value" : "Mapa"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaart"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3141,6 +3861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conoce a tus representantes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer je vertegenwoordigers kennen"
           }
         },
         "pt-BR" : {
@@ -3168,6 +3894,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Miembro del Parlamento"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlementslid"
           }
         },
         "pt-BR" : {
@@ -3205,6 +3937,12 @@
             "value" : "Miembros de los Comunes y los Lores"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leden van het Lagerhuis en het Hogerhuis"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3226,6 +3964,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Miembros del Dáil y el Seanad"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leden van de Dáil en de Seanad"
           }
         },
         "pt-BR" : {
@@ -3253,6 +3997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Miembros de la Cámara de los Comunes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leden van het Lagerhuis"
           }
         },
         "pt-BR" : {
@@ -3287,6 +4037,12 @@
             "value" : "Más reciente: %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meest recent: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3305,6 +4061,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N/V"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "N/V"
@@ -3333,6 +4095,12 @@
             "value" : "Nombre"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naam"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3356,6 +4124,12 @@
             "value" : "Parlamentos nacionales de todo el mundo"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nationale parlementen over de hele wereld"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3374,6 +4148,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural Earth"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Natural Earth"
@@ -3402,6 +4182,12 @@
             "value" : "No"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3423,6 +4209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nueva ley"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe wet"
           }
         },
         "pt-BR" : {
@@ -3464,6 +4256,12 @@
             "value" : "No se encontró información de la legislatura"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen parlementsinformatie gevonden"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3485,6 +4283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se encontraron miembros"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen leden gevonden"
           }
         },
         "pt-BR" : {
@@ -3509,6 +4313,12 @@
             "value" : "Aún no hay un resumen del proceso político registrado para este país."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is nog geen samenvatting van het politieke proces voor dit land vastgelegd."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3531,6 +4341,12 @@
             "value" : "Actualmente no hay ningún representante registrado para este distrito."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Momenteel geen vertegenwoordiger geregistreerd voor dit district."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3551,6 +4367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se encontraron representantes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen vertegenwoordigers gevonden"
           }
         },
         "pt-BR" : {
@@ -3577,6 +4399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay leyes promulgadas registradas."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen ondertekende wetten geregistreerd."
           }
         },
         "pt-BR" : {
@@ -3609,6 +4437,12 @@
             "value" : "No hay ningún diputado en funciones registrado para esta circunscripción."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is geen zittend parlementslid geregistreerd voor dit kiesdistrict."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3630,6 +4464,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay ningún diputado en funciones registrado para este distrito electoral."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is geen zittend parlementslid geregistreerd voor dit kiesdistrict."
           }
         },
         "pt-BR" : {
@@ -3655,6 +4495,12 @@
             "value" : "No hay ningún TD en funciones registrado para esta circunscripción."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is geen zittende TD geregistreerd voor dit kiesdistrict."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3676,6 +4522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no hay un resumen registrado para este proyecto de ley."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is nog geen samenvatting voor dit wetsvoorstel vastgelegd."
           }
         },
         "pt-BR" : {
@@ -3704,6 +4556,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ahora no"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet nu"
           }
         },
         "pt-BR" : {
@@ -3737,6 +4595,12 @@
             "value" : "Office for National Statistics"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Office for National Statistics"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3755,6 +4619,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oireachtas"
@@ -3783,6 +4653,12 @@
             "value" : "Proyecto de ley del Oireachtas"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas-wetsvoorstel"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3806,6 +4682,12 @@
             "value" : "Proyectos de ley del Oireachtas"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas-wetsvoorstellen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3824,6 +4706,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas Éireann"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oireachtas Éireann"
@@ -3852,6 +4740,12 @@
             "value" : "Proyectos de ley del Oireachtas Éireann"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van de Oireachtas Éireann"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3873,6 +4767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley del Oireachtas Éireann, Proyectos de ley en trámite en el Oireachtas"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van de Oireachtas Éireann, Wetsvoorstellen die door de Oireachtas gaan"
           }
         },
         "pt-BR" : {
@@ -3898,6 +4798,12 @@
             "value" : "Oireachtas Éireann, Miembros del Dáil y el Seanad"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas Éireann, Leden van de Dáil en de Seanad"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3918,6 +4824,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿De vacaciones? Escribe el código postal de tu domicilio para encontrar a tus representantes:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op vakantie? Voer de postcode van je woonplaats in om je vertegenwoordigers te vinden:"
           }
         },
         "pt-BR" : {
@@ -3948,6 +4860,12 @@
             "value" : "Abrir Configuración"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen openen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3972,6 +4890,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "o introduce tu código postal"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "of voer je postcode in"
           }
         },
         "pt-BR" : {
@@ -4001,6 +4925,12 @@
             "value" : "Otros parlamentos"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere parlementen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4022,6 +4952,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otros parlamentos, Parlamentos nacionales de todo el mundo"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere parlementen, Nationale parlementen over de hele wereld"
           }
         },
         "pt-BR" : {
@@ -4067,6 +5003,12 @@
             "value" : "Parlamento de Canadá"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement van Canada"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4088,6 +5030,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyecto de ley del Parlamento de Canadá"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstel van het parlement van Canada"
           }
         },
         "pt-BR" : {
@@ -4113,6 +5061,12 @@
             "value" : "Proyectos de ley del Parlamento de Canadá"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van het parlement van Canada"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4134,6 +5088,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley del Parlamento de Canadá, Proyectos de ley en trámite en el Parlamento"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van het parlement van Canada, Wetsvoorstellen die door het parlement gaan"
           }
         },
         "pt-BR" : {
@@ -4159,6 +5119,12 @@
             "value" : "Parlamento de Canadá, Miembros de la Cámara de los Comunes"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement van Canada, Leden van het Lagerhuis"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4180,6 +5146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partido"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partij"
           }
         },
         "pt-BR" : {
@@ -4206,6 +5178,12 @@
             "value" : "Informes periódicos de transacciones divulgados conforme a la Ley STOCK."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periodieke transactieverslagen openbaar gemaakt op grond van de STOCK Act."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4225,6 +5203,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica"
@@ -4261,6 +5245,12 @@
             "value" : "Politica no está afiliada, respaldada ni certificada por ninguno de estos proveedores."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica is niet verbonden met, onderschreven door of gecertificeerd door een van deze aanbieders."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4285,6 +5275,12 @@
             "value" : "Política usa tu ubicación para encontrar a tus dos senadores y al representante de tu distrito en la Cámara."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica gebruikt je locatie om je twee senatoren en de afgevaardigde van je district in het Huis van Afgevaardigden te vinden."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4304,6 +5300,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica+"
@@ -4337,6 +5339,12 @@
             "value" : "Población: %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevolking: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4362,6 +5370,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presente"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aanwezig"
           }
         },
         "pt-BR" : {
@@ -4392,6 +5406,12 @@
             "value" : "Presidente"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "President"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4414,6 +5434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente (de transición)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "President (overgangsregering)"
           }
         },
         "pt-BR" : {
@@ -4440,6 +5466,12 @@
             "value" : "Presidente de la Confederación"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bondspresident"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4462,6 +5494,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente del Consejo de Ministros"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorzitter van de Raad van Ministers"
           }
         },
         "pt-BR" : {
@@ -4488,6 +5526,12 @@
             "value" : "Presidente del Consejo Presidencial de Transición"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorzitter van de Overgangs-Presidentiële Raad"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4512,6 +5556,12 @@
             "value" : "Anteriormente: %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorheen: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4534,6 +5584,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primer ministro"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premier"
           }
         },
         "pt-BR" : {
@@ -4563,6 +5619,12 @@
             "value" : "Política de privacidad"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacybeleid"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4588,6 +5650,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Provincia o territorio"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provincie of territorium"
           }
         },
         "pt-BR" : {
@@ -4622,6 +5690,12 @@
             "value" : "Compras"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aankopen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4644,6 +5718,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leer más"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer lezen"
           }
         },
         "pt-BR" : {
@@ -4670,6 +5750,12 @@
             "value" : "Recientes"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4694,6 +5780,12 @@
             "value" : "Proyectos de ley recientes"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recente wetsvoorstellen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4715,6 +5807,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quitar marcador"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet meer bewaren"
           }
         },
         "pt-BR" : {
@@ -4745,6 +5843,12 @@
             "value" : "Restaurar compras"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aankopen herstellen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4766,6 +5870,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Circunscripción"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiesdistrict"
           }
         },
         "pt-BR" : {
@@ -4799,6 +5909,12 @@
             "value" : "Seanad"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seanad"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4821,6 +5937,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar proyectos de ley"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen zoeken"
           }
         },
         "pt-BR" : {
@@ -4851,6 +5973,12 @@
             "value" : "Buscar por título o descripción"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek op titel of beschrijving"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4871,6 +5999,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sección"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sectie"
           }
         },
         "pt-BR" : {
@@ -4897,6 +6031,12 @@
             "value" : "Descubre cómo votan"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zie hoe ze stemmen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4920,6 +6060,12 @@
             "value" : "Senado"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senaat"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4941,6 +6087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen"
           }
         },
         "pt-BR" : {
@@ -4967,6 +6119,12 @@
             "value" : "Compartir mi ubicación"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mijn locatie delen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4991,6 +6149,12 @@
             "value" : "Mostrar todos los %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %@ tonen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5013,6 +6177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar los %lld votos"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %lld stemmen tonen"
           }
         },
         "pt-BR" : {
@@ -5042,6 +6212,12 @@
             "value" : "Mostrar menos %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minder %@ tonen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5064,6 +6240,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar marcadores de representantes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markeringen van vertegenwoordigers tonen"
           }
         },
         "pt-BR" : {
@@ -5092,6 +6274,12 @@
             "value" : "Se inició en %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingediend in %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5113,6 +6301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Legislatura estatal"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staatsparlement"
           }
         },
         "pt-BR" : {
@@ -5140,6 +6334,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datos de miembros y proyectos de ley de las legislaturas estatales proporcionados por LegiScan (legiscan.com) bajo la LegiScan Public Data License. LegiScan no está afiliada a esta aplicación ni la respalda."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gegevens over leden en wetsvoorstellen van staatsparlementen geleverd door LegiScan (legiscan.com) onder de LegiScan Public Data License. LegiScan is niet verbonden met deze app en onderschrijft deze niet."
           }
         },
         "pt-BR" : {
@@ -5170,6 +6370,12 @@
             "value" : "Senadores y representantes estatales"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staatssenatoren en -afgevaardigden"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5193,6 +6399,12 @@
             "value" : "declaración de operación bursátil en el último año"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aandelentransactieverklaring in het afgelopen jaar"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5214,6 +6426,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "declaraciones de operación bursátil en el último año"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aandelentransactieverklaringen in het afgelopen jaar"
           }
         },
         "pt-BR" : {
@@ -5248,6 +6466,12 @@
             "value" : "Sultán"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sultan"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5272,6 +6496,12 @@
             "value" : "Resumen"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samenvatting"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5293,6 +6523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Soporte"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
           }
         },
         "pt-BR" : {
@@ -5319,6 +6555,12 @@
             "value" : "Líder Supremo"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opperste Leider"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5337,6 +6579,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tailte Éireann"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tailte Éireann"
@@ -5361,6 +6609,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taoiseach"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taoiseach"
@@ -5393,6 +6647,12 @@
             "value" : "Teachta Dála (TD)"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teachta Dála (TD)"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5414,6 +6674,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Términos de uso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruiksvoorwaarden"
           }
         },
         "pt-BR" : {
@@ -5442,6 +6708,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron cargar los detalles de este proyecto de ley."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De details van dit wetsvoorstel konden niet worden geladen."
           }
         },
         "pt-BR" : {
@@ -5475,6 +6747,12 @@
             "value" : "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5499,6 +6777,12 @@
             "value" : "Principales ciudades"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grootste steden"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5519,6 +6803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principales donantes individuales"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grootste individuele geldschieters"
           }
         },
         "pt-BR" : {
@@ -5545,6 +6835,12 @@
             "value" : "Principales industrias"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belangrijkste sectoren"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5565,6 +6861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principales donantes PAC"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grootste PAC-geldschieters"
           }
         },
         "pt-BR" : {
@@ -5591,6 +6893,12 @@
             "value" : "Principales universidades"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grootste universiteiten"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5613,6 +6921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tema:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderwerp:"
           }
         },
         "pt-BR" : {
@@ -5639,6 +6953,12 @@
             "value" : "Sigue proyectos de ley individuales"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg afzonderlijke wetsvoorstellen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5659,6 +6979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quedó por debajo del mercado"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleef achter bij de markt"
           }
         },
         "pt-BR" : {
@@ -5685,6 +7011,12 @@
             "value" : "Intentar de nuevo"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw proberen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5703,6 +7035,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "U.S. Census Bureau"
@@ -5735,6 +7073,12 @@
             "value" : "Datos de proyectos de ley, miembros y votaciones nominales federales de EE. UU. de la API de Congress.gov, un servicio de la Biblioteca del Congreso. Los datos de Congress.gov son obra del Gobierno de EE. UU. y son de dominio público."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amerikaanse federale gegevens over wetsvoorstellen, leden en hoofdelijke stemmingen uit de Congress.gov-API, een dienst van de Library of Congress. De gegevens van Congress.gov zijn een werk van de Amerikaanse overheid en behoren tot het publieke domein."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5757,6 +7101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elecciones generales de mitad de mandato de EE. UU."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amerikaanse tussentijdse algemene verkiezingen"
           }
         },
         "pt-BR" : {
@@ -5783,6 +7133,12 @@
             "value" : "Elecciones presidenciales generales de EE. UU."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amerikaanse presidentsverkiezingen"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5804,6 +7160,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlamento del Reino Unido"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brits parlement"
           }
         },
         "pt-BR" : {
@@ -5829,6 +7191,12 @@
             "value" : "Proyecto de ley del Parlamento del Reino Unido"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstel van het Britse parlement"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5850,6 +7218,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley del Parlamento del Reino Unido"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van het Britse parlement"
           }
         },
         "pt-BR" : {
@@ -5875,6 +7249,12 @@
             "value" : "Proyectos de ley del Parlamento del Reino Unido, Proyectos de ley en trámite en el Parlamento"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van het Britse parlement, Wetsvoorstellen die door het parlement gaan"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5896,6 +7276,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlamento del Reino Unido, Miembros de los Comunes y los Lores"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brits parlement, Leden van het Lagerhuis en het Hogerhuis"
           }
         },
         "pt-BR" : {
@@ -5925,6 +7311,12 @@
             "value" : "Reino Unido"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verenigd Koninkrijk"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5948,6 +7340,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desbloquea los representantes y proyectos de ley de las legislaturas estatales, los líderes y parlamentos del mundo, y la cobertura electoral en directo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontgrendel vertegenwoordigers en wetsvoorstellen van staatsparlementen, wereldleiders en parlementen, en liveverslaggeving van verkiezingen."
           }
         },
         "pt-BR" : {
@@ -5974,6 +7372,12 @@
             "value" : "Desbloquear con Politica+"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontgrendelen met Politica+"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5995,6 +7399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versión"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versie"
           }
         },
         "pt-BR" : {
@@ -6019,6 +7429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ver texto del proyecto de ley"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekst van wetsvoorstel bekijken"
           }
         },
         "pt-BR" : {
@@ -6068,6 +7484,12 @@
             "value" : "Sitio web"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6090,6 +7512,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Te damos la bienvenida a Política"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welkom bij Politica"
           }
         },
         "pt-BR" : {
@@ -6115,6 +7543,12 @@
             "value" : "Circunscripción parlamentaria de Westminster"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiesdistrict voor het parlement in Westminster"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6133,6 +7567,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Westminster parliamentary constituency boundaries contain National Statistics data © Crown copyright and database right 2024 and Ordnance Survey data © Crown copyright and database right 2024, licensed under the Open Government Licence v3.0."
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Westminster parliamentary constituency boundaries contain National Statistics data © Crown copyright and database right 2024 and Ordnance Survey data © Crown copyright and database right 2024, licensed under the Open Government Licence v3.0."
@@ -6170,6 +7610,12 @@
             "value" : "Qué se vota"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat er op het stembiljet staat"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6195,6 +7641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contornos de países del mundo y líneas de fronteras en disputa de Natural Earth (naturalearthdata.com), un conjunto de datos cartográficos gratuito y de dominio público."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Landgrenzen en betwiste grenslijnen van Natural Earth (naturalearthdata.com), een gratis kaartdataset in het publieke domein."
           }
         },
         "pt-BR" : {
@@ -6228,6 +7680,12 @@
             "value" : "Yahoo Finance"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yahoo Finance"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6249,6 +7707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sí"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor"
           }
         },
         "pt-BR" : {
@@ -6277,6 +7741,12 @@
             "value" : "Tus representantes"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouw vertegenwoordigers"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6299,6 +7769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Representantes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertegenwoordigers"
           }
         },
         "pt-BR" : {
@@ -6327,6 +7803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Código postal"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postcode"
           }
         },
         "pt-BR" : {

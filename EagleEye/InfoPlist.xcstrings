@@ -28,6 +28,12 @@
             "state" : "translated",
             "value" : "Politica"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
         }
       }
     },
@@ -53,6 +59,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica"
@@ -86,6 +98,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Politica usa sua localização para encontrar seus dois senadores e o deputado do seu distrito na Câmara."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica gebruikt je locatie om je twee senatoren en de afgevaardigde van je district in het Huis van Afgevaardigden te vinden."
           }
         }
       }
