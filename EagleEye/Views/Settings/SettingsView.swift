@@ -44,6 +44,29 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    if politicaPlusStore.isUnlocked {
+                        HStack {
+                            Label {
+                                Text("Politica+")
+                            } icon: {
+                                Image(systemName: "checkmark.seal.fill")
+                                    .foregroundStyle(.green)
+                            }
+                            Spacer()
+                            Text("Active")
+                                .foregroundStyle(.secondary)
+                        }
+                        .accessibilityElement(children: .combine)
+                    } else {
+                        HStack {
+                            Label("Politica+", systemImage: "seal")
+                            Spacer()
+                            Text("Not purchased")
+                                .foregroundStyle(.secondary)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+
                     Button {
                         Task {
                             isRestoring = true
