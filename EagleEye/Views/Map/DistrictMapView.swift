@@ -48,6 +48,7 @@ struct DistrictMapView: View {
     @State private var selectedDistrict: MapBoundary?
     @State private var selectedState: MapBoundary?
     @State private var selectedCountry: CountryBoundary?
+    @State private var selectedUKConstituency: UKConstituencyBoundary?
     @State private var selectedElection: Election?
     @State private var isPresentingElectionPaywall = false
     @State private var hasSetInitialRegion = false
@@ -142,6 +143,7 @@ struct DistrictMapView: View {
                 selectedDistrict: $selectedDistrict,
                 selectedState: $selectedState,
                 selectedCountry: $selectedCountry,
+                selectedUKConstituency: $selectedUKConstituency,
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
@@ -245,6 +247,11 @@ struct DistrictMapView: View {
                 )
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $selectedUKConstituency) { constituency in
+                UKConstituencyDetailSheet(constituency: constituency)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
             }
             .sheet(item: $selectedElection) { election in
                 ElectionDetailSheet(election: election)

@@ -44,6 +44,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     @Binding var selectedDistrict: MapBoundary?
     @Binding var selectedState: MapBoundary?
     @Binding var selectedCountry: CountryBoundary?
+    @Binding var selectedUKConstituency: UKConstituencyBoundary?
     @Binding var isCentered: Bool
 
     func makeCoordinator() -> Coordinator {
@@ -498,6 +499,15 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             // no longer on screen — a tap there selects a country instead,
             // mirroring the same bounding-box-then-raycast fast path.
             if parent.showWorldMap, mapView.region.span.latitudeDelta > DistrictMapView.worldOutlineZoomThreshold {
+                // A UK constituency is far smaller than the UK's country
+                // outline, so a hit there is the more specific answer — test
+                // those first and only fall through to the country outlines.
+                if let constituency = parent.ukConstituencyBoundaries.first(where: { boundary in
+                    boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
+                }) {
+                    parent.selectedUKConstituency = constituency
+                    return
+                }
                 parent.selectedCountry = parent.countryBoundaries.first { boundary in
                     guard boundary.boundingBox.contains(tapMapPoint) else { return false }
                     return boundary.contains(coordinate)

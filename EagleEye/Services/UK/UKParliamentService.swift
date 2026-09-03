@@ -70,6 +70,26 @@ struct UKParliamentService {
         return members
     }
 
+    /// The sitting MP for a named Commons constituency, or `nil` if the name
+    /// doesn't resolve to a current seat. Uses the members-api constituency
+    /// search (which is fuzzy) and keeps the row whose name matches exactly,
+    /// falling back to the first hit.
+    func member(forConstituency name: String) async throws -> UKMember? {
+        var components = URLComponents(string: "\(Self.membersBase)/api/Location/Constituency/Search")!
+        components.queryItems = [
+            URLQueryItem(name: "searchText", value: name),
+            URLQueryItem(name: "skip", value: "0"),
+            URLQueryItem(name: "take", value: "20"),
+        ]
+
+        let payload = try await fetch(UKConstituencySearchResponse.self, url: components.url)
+        let match = payload.items.first {
+            $0.value.name?.localizedCaseInsensitiveCompare(name) == .orderedSame
+        } ?? payload.items.first
+        guard let memberDTO = match?.value.currentRepresentation?.member?.value else { return nil }
+        return UKMember(dto: memberDTO)
+    }
+
     // MARK: - Bills
 
     /// The most recently updated bills before Parliament, most-recent first.
@@ -191,6 +211,24 @@ private struct UKHouseMembershipDTO: Decodable {
     let membershipFrom: String?
     let house: Int?
     let membershipStartDate: String?
+}
+
+private struct UKConstituencySearchResponse: Decodable {
+    let items: [UKConstituencyItemDTO]
+}
+
+private struct UKConstituencyItemDTO: Decodable {
+    let value: UKConstituencyValueDTO
+}
+
+private struct UKConstituencyValueDTO: Decodable {
+    let name: String?
+    let currentRepresentation: UKCurrentRepresentationDTO?
+}
+
+private struct UKCurrentRepresentationDTO: Decodable {
+    /// Nested the same way the members search wraps a member: `{ "value": { … } }`.
+    let member: UKMemberItemDTO?
 }
 
 private struct UKBillListResponse: Decodable {
