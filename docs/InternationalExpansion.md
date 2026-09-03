@@ -1,0 +1,94 @@
+# International Expansion — Candidate Country Research
+
+*Working doc for the standing "implement Politica for another country" task in `TO DO.md`.*
+*Written 2026-09-02. This is a research/planning artifact only — no code and no country branch yet.*
+
+## What "implementable" means here
+
+The current app is built entirely around four data primitives that `CongressService`
+and friends pull from Congress.gov / other U.S. sources:
+
+- **Members** — a person, their party, the geographic seat they hold.
+- **Districts / seats** — a drawable geographic boundary tied to one member (drives the map).
+- **Bills** — an identifier, title, sponsor, status/stage, plain-language summary.
+- **Votes** — roll-call results, per-member positions.
+
+A country is "easy" to the extent its national legislature publishes all four of these
+through a **stable, documented, machine-readable interface** (official REST/OData API or
+maintained bulk downloads) that a `FooLegislatureService` can consume the same way
+`CongressService` consumes Congress.gov. It is "hard" to the extent the data must be
+scraped, is paywalled, is scattered across chambers with no common schema, or needs
+heavy localization before any of it is user-facing.
+
+Scoring axes (1–5, higher = better):
+
+| Axis | Meaning |
+|---|---|
+| **API** | Maturity of an official, documented, machine-readable interface for members + bills + votes |
+| **Model fit** | How closely the country's system maps onto the existing member/district/bill/vote model |
+| **Localization** | How little translation / i18n work is needed before launch (5 = English-native) |
+| **Market** | Size + civic-tech engagement of the English-or-target-language audience |
+
+## Ranked shortlist
+
+| Rank | Country | API | Model fit | Localization | Market | Notes |
+|---:|---|:--:|:--:|:--:|:--:|---|
+| 1 | **United Kingdom** | 5 | 5 | 5 | 4 | Best overall by a wide margin |
+| 2 | **Canada** | 4 | 5 | 4 | 3 | Westminster twin of the UK; bilingual EN/FR |
+| 3 | **Ireland** | 5 | 4 | 5 | 2 | Superb modern API, small market |
+| 4 | **Australia** | 3 | 5 | 5 | 3 | English + Westminster, but data is more bulk/scrape than clean API |
+| 5 | **Germany** | 4 | 3 | 2 | 4 | Official Bundestag DIP API; needs German i18n |
+| 6 | **Brazil** | 5 | 3 | 2 | 5 | Outstanding open API, huge market, Portuguese i18n |
+| 7 | **Netherlands** | 5 | 3 | 2 | 2 | Very complete OData portal, small non-English market |
+| 8 | **Sweden / Norway** | 5 | 3 | 2 | 1 | Best-in-class open data, tiny markets |
+| 9 | **France** | 3 | 3 | 2 | 4 | Rich open data but bulk-file oriented, French i18n |
+| 10 | **European Parliament** | 4 | 2 | 3 | 4 | Multi-country audience, but supranational model is a poor fit for a "your representatives" app |
+
+### Data-source pointers (for whoever picks up subtask 2)
+
+- **UK** — `members-api.parliament.uk` (MPs, parties, constituencies), `bills-api.parliament.uk`
+  (bills + stages), `commonsvotes-api.parliament.uk` / `lordsvotes-api.parliament.uk`
+  (division results), Hansard API for debate text. All keyless JSON. Constituency boundary
+  GeoJSON is published by the ONS Open Geography Portal.
+- **Canada** — `ourcommons.ca` XML exports (members, votes) + LEGISinfo JSON/XML
+  (`parl.ca/legisinfo`); riding boundaries from Elections Canada / StatCan.
+- **Ireland** — `api.oireachtas.ie` — one clean, documented REST API covering members,
+  bills, divisions, debates.
+- **Australia** — `aph.gov.au` datasets + `legislation.gov.au` API; more assembly required.
+- **Germany** — `dip.bundestag.de/api` (registration key), covers Vorgänge / Drucksachen /
+  Plenarprotokolle / members; Abgeordnetenwatch has a supplementary open API.
+- **Brazil** — `dadosabertos.camara.leg.br` (Câmara) + `legis.senado.leg.br` (Senado),
+  both full REST APIs.
+
+## Recommendation: start with the United Kingdom
+
+**Why the UK is the top pick:**
+
+1. **Zero localization cost.** English-native, so the entire summary/label/onboarding
+   surface ships as-is. Every other large market on the list needs a translation pass
+   before it's usable.
+2. **First-class API surface that mirrors what the app already consumes.** The UK
+   Parliament's `members-api`, `bills-api`, and `commonsvotes-api` are modern, keyless,
+   well-documented JSON APIs — a near drop-in analogue to how `CongressService` talks to
+   Congress.gov. No scraping, no bulk-file ETL.
+3. **The data model barely changes.** Westminster maps cleanly onto the existing
+   primitives: constituency ≈ district, MP ≈ representative, bill stages ≈ bill status
+   pipeline, Commons divisions ≈ roll-call votes. The map layer already knows how to draw
+   district polygons from GeoJSON, and ONS publishes constituency boundaries in exactly
+   that form.
+4. **Proven demand.** mySociety's TheyWorkForYou has run on this exact dataset for ~20
+   years, demonstrating the data is complete and stable enough to build a consumer app on.
+5. **Large, civically engaged market** (~68M population, high political-news consumption,
+   established open-data culture).
+
+**Second choice: Canada** — the same Westminster model and mostly the same ease, one notch
+down only because the data comes more from XML exports than a single clean API, and
+bilingual EN/FR support is expected there rather than optional.
+
+## Next steps (tracked as subtasks under the standing task in `TO DO.md`)
+
+1. ~~Research & rank candidate countries~~ — this document.
+2. Create the `uk` country branch and scaffold a `UKParliamentService` (members + bills +
+   votes models hitting `members-api` / `bills-api` / `commonsvotes-api`), no UI wiring yet.
+3. Wire the UK service into a minimal representatives list + bill feed UI on that branch,
+   following existing view conventions; add constituency boundaries to the map.
