@@ -11,6 +11,12 @@
 
 import SwiftUI
 
+/// The navigation value pushed from `RepresentativesView`'s United Kingdom
+/// section to reach the Parliament roster. Carries no payload — the roster is
+/// a single national legislature — but gives the section a `Hashable`
+/// destination to match how the State Legislature rows are wired.
+struct UKMembersDestination: Hashable {}
+
 struct UKMembersView: View {
     @State private var store = UKMembersStore()
     @State private var house: UKHouse = .commons

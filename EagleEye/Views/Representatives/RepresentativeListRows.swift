@@ -177,6 +177,78 @@ struct StateBillsRow: View {
     }
 }
 
+/// The unlocked "UK Parliament" row, styled to match `StateLegislatureRow`
+/// even though it links to a national legislature roster rather than a state's.
+struct UKMembersRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "building.columns.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("UK Parliament")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Members of the Commons & Lords")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("UK Parliament, Members of the Commons and Lords")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "UK Parliament Bills" row, styled to match `StateBillsRow`
+/// even though it links to a national bill feed rather than a state's.
+struct UKBillsRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("UK Parliament Bills")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Bills moving through Parliament")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("UK Parliament Bills, Bills moving through Parliament")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The secondary "Senator, Democrat" / "Governor of California, Democrat"
 /// line under a name in `RepresentativeRow` and `GovernorRow`. Stays on one
 /// line; if it doesn't fit, the last ~14pt fades into transparency toward

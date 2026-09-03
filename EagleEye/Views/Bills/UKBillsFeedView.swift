@@ -12,6 +12,12 @@
 
 import SwiftUI
 
+/// The navigation value pushed from `RepresentativesView`'s United Kingdom
+/// section to reach the Parliament bill feed. Carries no payload — like
+/// `UKMembersDestination` — but keeps the section's wiring symmetrical with
+/// the State Legislature rows.
+struct UKBillsDestination: Hashable {}
+
 struct UKBillsFeedView: View {
     @State private var store = UKBillsStore()
 

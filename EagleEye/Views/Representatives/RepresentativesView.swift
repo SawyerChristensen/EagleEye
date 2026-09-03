@@ -113,6 +113,38 @@ struct RepresentativesView: View {
                                         .buttonStyle(.plain)
                                     }
                                 }
+
+                                if !orderedRepresentatives.isEmpty || governor != nil {
+                                    RowDivider()
+                                        .padding(.top, 4)
+                                        .padding(.bottom, 12)
+                                }
+
+                                SectionSubheader(title: "United Kingdom")
+
+                                PoliticaPlusGate(
+                                    store: politicaPlusStore,
+                                    title: "UK Parliament",
+                                    systemImage: "building.columns.fill"
+                                ) {
+                                    NavigationLink(value: UKMembersDestination()) {
+                                        UKMembersRow()
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+
+                                RowDivider()
+
+                                PoliticaPlusGate(
+                                    store: politicaPlusStore,
+                                    title: "UK Parliament Bills",
+                                    systemImage: "doc.text.fill"
+                                ) {
+                                    NavigationLink(value: UKBillsDestination()) {
+                                        UKBillsRow()
+                                    }
+                                    .buttonStyle(.plain)
+                                }
                             }
                             .padding(.horizontal, 20)
                             .padding(.vertical, 12)
@@ -136,6 +168,12 @@ struct RepresentativesView: View {
             }
             .navigationDestination(for: StateBillsDestination.self) { destination in
                 StateBillsFeedView(state: destination.state)
+            }
+            .navigationDestination(for: UKMembersDestination.self) { _ in
+                UKMembersView()
+            }
+            .navigationDestination(for: UKBillsDestination.self) { _ in
+                UKBillsFeedView()
             }
         }
     }
