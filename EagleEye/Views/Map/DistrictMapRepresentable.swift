@@ -67,18 +67,37 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     @Binding var selectedGermanyWahlkreis: GermanyWahlkreisBoundary?
     @Binding var isCentered: Bool
 
+    /// One world-zoom electoral-subdivision layer: its bundled boundaries
+    /// paired with the callback that records a tap hit into `DistrictMapView`'s
+    /// selection state. `handleTap` loops over `subdivisionLayers` instead of
+    /// running five byte-identical per-country hit-test blocks; the typed
+    /// selection bindings each callback writes collapse away in slice 4.
+    struct SubdivisionLayer {
+        let boundaries: [any SubdivisionBoundary]
+        let select: (any SubdivisionBoundary) -> Void
+    }
+
+    /// Every bundled world-map electoral subdivision layer, one entry per
+    /// country. The overlay build, renderer, hit-test, and the overlay
+    /// change-signature all drive off this instead of the five typed arrays
+    /// above, so a new country's outline layer adds one entry here and nothing
+    /// else. The typed arrays stay for now because `DistrictMapView`'s
+    /// `.sheet(item:)` plumbing still needs the concrete types (slice 4).
+    var subdivisionLayers: [SubdivisionLayer] {
+        [
+            SubdivisionLayer(boundaries: ukConstituencyBoundaries) { selectedUKConstituency = $0 as? UKConstituencyBoundary },
+            SubdivisionLayer(boundaries: canadaRidingBoundaries) { selectedCanadaRiding = $0 as? CanadaRidingBoundary },
+            SubdivisionLayer(boundaries: irelandConstituencyBoundaries) { selectedIrelandConstituency = $0 as? IrelandConstituencyBoundary },
+            SubdivisionLayer(boundaries: australiaElectorateBoundaries) { selectedAustraliaElectorate = $0 as? AustraliaElectorateBoundary },
+            SubdivisionLayer(boundaries: germanyWahlkreisBoundaries) { selectedGermanyWahlkreis = $0 as? GermanyWahlkreisBoundary },
+        ]
+    }
+
     /// Every bundled world-map electoral subdivision, flattened across all five
-    /// per-country layers into one `SubdivisionBoundary` sequence. The overlay
-    /// build, renderer, and the overlay change-signature all drive off this
-    /// instead of the five typed arrays above, so a new country's outline layer
-    /// adds nothing here. The typed arrays stay for now because `handleTap` and
-    /// `DistrictMapView`'s selection bindings still need the concrete types.
+    /// per-country layers into one `SubdivisionBoundary` sequence, for the
+    /// overlay build / renderer / change-signature.
     var subdivisionBoundaries: [any SubdivisionBoundary] {
-        (ukConstituencyBoundaries as [any SubdivisionBoundary])
-            + (canadaRidingBoundaries as [any SubdivisionBoundary])
-            + (irelandConstituencyBoundaries as [any SubdivisionBoundary])
-            + (australiaElectorateBoundaries as [any SubdivisionBoundary])
-            + (germanyWahlkreisBoundaries as [any SubdivisionBoundary])
+        subdivisionLayers.flatMap(\.boundaries)
     }
 
     func makeCoordinator() -> Coordinator {
@@ -598,47 +617,18 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             // no longer on screen — a tap there selects a country instead,
             // mirroring the same bounding-box-then-raycast fast path.
             if parent.showWorldMap, mapView.region.span.latitudeDelta > DistrictMapView.worldOutlineZoomThreshold {
-                // A UK constituency is far smaller than the UK's country
-                // outline, so a hit there is the more specific answer — test
-                // those first and only fall through to the country outlines.
-                if let constituency = parent.ukConstituencyBoundaries.first(where: { boundary in
-                    boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
-                }) {
-                    parent.selectedUKConstituency = constituency
-                    return
-                }
-                // Same reasoning for a Canadian riding: far smaller than the
-                // country outline, so a hit there is the more specific answer.
-                if let riding = parent.canadaRidingBoundaries.first(where: { boundary in
-                    boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
-                }) {
-                    parent.selectedCanadaRiding = riding
-                    return
-                }
-                // Same reasoning for a Dáil constituency: far smaller than the
-                // country outline, so a hit there is the more specific answer.
-                if let constituency = parent.irelandConstituencyBoundaries.first(where: { boundary in
-                    boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
-                }) {
-                    parent.selectedIrelandConstituency = constituency
-                    return
-                }
-                // Same reasoning for a Commonwealth electoral division: far
-                // smaller than the country outline, so a hit there is the more
-                // specific answer.
-                if let electorate = parent.australiaElectorateBoundaries.first(where: { boundary in
-                    boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
-                }) {
-                    parent.selectedAustraliaElectorate = electorate
-                    return
-                }
-                // Same reasoning for a Bundestagswahlkreis: far smaller than the
-                // country outline, so a hit there is the more specific answer.
-                if let wahlkreis = parent.germanyWahlkreisBoundaries.first(where: { boundary in
-                    boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
-                }) {
-                    parent.selectedGermanyWahlkreis = wahlkreis
-                    return
+                // An electoral subdivision (UK constituency, Canadian riding,
+                // Dáil constituency, Australian electorate, German Wahlkreis) is
+                // far smaller than its country's outline, so a hit there is the
+                // more specific answer — test every subdivision layer first and
+                // only fall through to the country outlines on a miss.
+                for layer in parent.subdivisionLayers {
+                    if let hit = layer.boundaries.first(where: { boundary in
+                        boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
+                    }) {
+                        layer.select(hit)
+                        return
+                    }
                 }
                 parent.selectedCountry = parent.countryBoundaries.first { boundary in
                     guard boundary.boundingBox.contains(tapMapPoint) else { return false }
