@@ -23,6 +23,9 @@
 //  but it's still worth an occasional spot-check rather than treating it
 //  as permanently current.
 //
+//  Catalogued alongside the app's other curated snapshots in
+//  `docs/CuratedDataInventory.md`.
+//
 
 import Foundation
 

@@ -29,6 +29,9 @@
 //  it as best-effort and expect drift; it should be spot-checked and
 //  refreshed periodically rather than trusted as always-current.
 //
+//  Catalogued alongside the app's other curated snapshots in
+//  `docs/CuratedDataInventory.md`.
+//
 
 import Foundation
 

@@ -47,3 +47,5 @@
 Without a `Secrets.plist` key, the app falls back to bundled sample data.
 
 ### (See included `TO DO.md` for the project roadmap)
+
+Every hand-curated snapshot the app ships (world leaders, country political-process profiles, the "Beats the Market" figures, governors, elections, and the bundled boundary datasets) is catalogued in [`docs/CuratedDataInventory.md`](docs/CuratedDataInventory.md), with upstream sources and refresh cadences for periodic freshness passes.
