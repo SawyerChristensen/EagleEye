@@ -702,6 +702,85 @@ struct CanadaRidingDetailSheet: View {
     }
 }
 
+/// Shown when a Politica+ user taps a Dáil Éireann constituency on the
+/// world-zoom map. Mirrors `CanadaRidingDetailSheet` — a title header plus one
+/// short section giving the constituency name and one of its sitting TDs,
+/// looked up live from the Oireachtas roster. (A Dáil constituency returns
+/// three to five TDs; this surfaces the first match, enough to confirm the
+/// tap landed where the user expected.)
+struct IrelandConstituencyDetailSheet: View {
+    let constituency: IrelandConstituencyBoundary
+
+    private enum LoadState { case loading, loaded, failed }
+
+    @State private var td: IrelandMember?
+    @State private var loadState: LoadState = .loading
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(constituency.name)
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Dáil Éireann constituency")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+
+                    memberSection
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+        .task {
+            loadState = .loading
+            do {
+                td = try await OireachtasService().member(forConstituency: constituency.name)
+                loadState = .loaded
+            } catch {
+                loadState = .failed
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var memberSection: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Teachta Dála (TD)")
+                .font(.subheadline.bold())
+                .accessibilityAddTraits(.isHeader)
+
+            switch loadState {
+            case .loading:
+                ProgressView()
+                    .accessibilityLabel("Loading Teachta Dála")
+            case .loaded:
+                if let td {
+                    Text(td.name)
+                        .font(.subheadline)
+                    Text(td.party)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("No sitting TD is on record for this constituency.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            case .failed:
+                Text("Couldn’t load this constituency’s TD.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// A floating banner surfaced over the map when `ElectionDirectory` reports
 /// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
 /// Reveals the election's office/date only once Politica+ is unlocked — a

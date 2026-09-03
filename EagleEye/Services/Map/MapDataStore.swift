@@ -33,6 +33,10 @@ final class MapDataStore {
     /// expansion, drawn on the world map alongside the country outlines — see
     /// `CanadaRidingBoundaryLoader`.
     private(set) var canadaRidingBoundaries: [CanadaRidingBoundary] = []
+    /// Dáil Éireann constituency border geometry for the Ireland expansion,
+    /// drawn on the world map alongside the country outlines — see
+    /// `IrelandConstituencyBoundaryLoader`.
+    private(set) var irelandConstituencyBoundaries: [IrelandConstituencyBoundary] = []
 
     /// Every current House member nationwide (party colors for each district).
     let nationalHouseDirectory = NationalHouseDirectory()
@@ -75,11 +79,15 @@ final class MapDataStore {
         async let canadaRidings = Task.detached(priority: .utility) {
             CanadaRidingBoundaryLoader.loadRidingsCached()
         }.value
+        async let irelandConstituencies = Task.detached(priority: .utility) {
+            IrelandConstituencyBoundaryLoader.loadConstituenciesCached()
+        }.value
         districtBoundaries = await districts
         stateBoundaries = await states
         countryBoundaries = await countries
         disputedBorders = await disputed
         ukConstituencyBoundaries = await ukConstituencies
         canadaRidingBoundaries = await canadaRidings
+        irelandConstituencyBoundaries = await irelandConstituencies
     }
 }

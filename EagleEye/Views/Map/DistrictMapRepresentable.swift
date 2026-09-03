@@ -34,6 +34,10 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     /// the country outlines at the same zoom threshold and behind the same
     /// Politica+ gate — see `CanadaRidingBoundaryLoader`.
     let canadaRidingBoundaries: [CanadaRidingBoundary]
+    /// Dáil Éireann constituency outlines, drawn on top of the country outlines
+    /// at the same zoom threshold and behind the same Politica+ gate — see
+    /// `IrelandConstituencyBoundaryLoader`.
+    let irelandConstituencyBoundaries: [IrelandConstituencyBoundary]
     let partyByDistrict: [String: Party]
     let allRepresentatives: [Representative]
     let colorSchemeIsDark: Bool
@@ -50,6 +54,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     @Binding var selectedCountry: CountryBoundary?
     @Binding var selectedUKConstituency: UKConstituencyBoundary?
     @Binding var selectedCanadaRiding: CanadaRidingBoundary?
+    @Binding var selectedIrelandConstituency: IrelandConstituencyBoundary?
     @Binding var isCentered: Bool
 
     func makeCoordinator() -> Coordinator {
@@ -103,7 +108,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
 
         // Rebuild the polygon overlays only when the geometry, party roster, or
         // color scheme changes — never on a camera move.
-        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(disputedBorders.count)-\(ukConstituencyBoundaries.count)-\(canadaRidingBoundaries.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)-\(showWorldMap)"
+        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(disputedBorders.count)-\(ukConstituencyBoundaries.count)-\(canadaRidingBoundaries.count)-\(irelandConstituencyBoundaries.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)-\(showWorldMap)"
         if overlaySignature != coordinator.overlaySignature {
             coordinator.overlaySignature = overlaySignature
             coordinator.rebuildOverlays(on: mapView)
@@ -160,6 +165,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             case disputedBorder
             case ukConstituencyOutline
             case canadaRidingOutline
+            case irelandConstituencyOutline
         }
         private var overlayRoles: [ObjectIdentifier: Role] = [:]
         private var renderers: [ObjectIdentifier: MKOverlayRenderer] = [:]
@@ -180,6 +186,10 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         /// `worldOutlineZoomThreshold`. Added after the country outlines so they
         /// draw on top of them.
         private var canadaRidingOverlayList: [MKMultiPolygon] = []
+        /// Dáil constituency outlines, toggled with the country outlines at
+        /// `worldOutlineZoomThreshold`. Added after the country outlines so they
+        /// draw on top of them.
+        private var irelandConstituencyOverlayList: [MKMultiPolygon] = []
         private var worldOverlaysVisible = false
 
         /// One pin per country with a curated leader on record, built by the
@@ -218,6 +228,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             disputedBorderOverlayList.removeAll()
             ukConstituencyOverlayList.removeAll()
             canadaRidingOverlayList.removeAll()
+            irelandConstituencyOverlayList.removeAll()
             worldOverlaysVisible = false
 
             // The polygons themselves were already built off the main thread when
@@ -276,6 +287,12 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 overlayRoles[ObjectIdentifier(overlay)] = .canadaRidingOutline
                 canadaRidingOverlayList.append(overlay)
             }
+            for boundary in parent.irelandConstituencyBoundaries {
+                guard !boundary.fillPolygons.isEmpty else { continue }
+                let overlay = MKMultiPolygon(boundary.fillPolygons)
+                overlayRoles[ObjectIdentifier(overlay)] = .irelandConstituencyOutline
+                irelandConstituencyOverlayList.append(overlay)
+            }
         }
 
         /// Adds or removes the country-outline overlays, disputed-border
@@ -292,12 +309,14 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 mapView.addOverlays(countryOverlayList, level: .aboveLabels)
                 mapView.addOverlays(ukConstituencyOverlayList, level: .aboveLabels)
                 mapView.addOverlays(canadaRidingOverlayList, level: .aboveLabels)
+                mapView.addOverlays(irelandConstituencyOverlayList, level: .aboveLabels)
                 mapView.addOverlays(disputedBorderOverlayList, level: .aboveLabels)
                 mapView.addAnnotations(leaderAnnotationList)
             } else {
                 mapView.removeOverlays(countryOverlayList)
                 mapView.removeOverlays(ukConstituencyOverlayList)
                 mapView.removeOverlays(canadaRidingOverlayList)
+                mapView.removeOverlays(irelandConstituencyOverlayList)
                 mapView.removeOverlays(disputedBorderOverlayList)
                 mapView.removeAnnotations(leaderAnnotationList)
             }
@@ -368,6 +387,15 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             case .canadaRidingOutline:
                 // The same thin unfilled stroke as the UK constituencies,
                 // subdividing Canada into its 343 federal electoral districts.
+                let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
+                r.fillColor = nil
+                r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.45)
+                r.lineWidth = 0.75
+                r.alpha = 1.0
+                renderer = r
+            case .irelandConstituencyOutline:
+                // The same thin unfilled stroke as the UK/Canada subdivisions,
+                // splitting Ireland into its 43 Dáil constituencies.
                 let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
                 r.fillColor = nil
                 r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.45)
@@ -542,6 +570,14 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                     boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
                 }) {
                     parent.selectedCanadaRiding = riding
+                    return
+                }
+                // Same reasoning for a Dáil constituency: far smaller than the
+                // country outline, so a hit there is the more specific answer.
+                if let constituency = parent.irelandConstituencyBoundaries.first(where: { boundary in
+                    boundary.boundingBox.contains(tapMapPoint) && boundary.contains(coordinate)
+                }) {
+                    parent.selectedIrelandConstituency = constituency
                     return
                 }
                 parent.selectedCountry = parent.countryBoundaries.first { boundary in

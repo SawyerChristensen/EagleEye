@@ -31,6 +31,7 @@ struct DistrictMapView: View {
     private var disputedBorders: [DisputedBorder] { mapData.disputedBorders }
     private var ukConstituencyBoundaries: [UKConstituencyBoundary] { mapData.ukConstituencyBoundaries }
     private var canadaRidingBoundaries: [CanadaRidingBoundary] { mapData.canadaRidingBoundaries }
+    private var irelandConstituencyBoundaries: [IrelandConstituencyBoundary] { mapData.irelandConstituencyBoundaries }
     private var nationalHouseDirectory: NationalHouseDirectory { mapData.nationalHouseDirectory }
     private var nationalSenateDirectory: NationalSenateDirectory { mapData.nationalSenateDirectory }
 
@@ -51,6 +52,7 @@ struct DistrictMapView: View {
     @State private var selectedCountry: CountryBoundary?
     @State private var selectedUKConstituency: UKConstituencyBoundary?
     @State private var selectedCanadaRiding: CanadaRidingBoundary?
+    @State private var selectedIrelandConstituency: IrelandConstituencyBoundary?
     @State private var selectedElection: Election?
     @State private var isPresentingElectionPaywall = false
     @State private var hasSetInitialRegion = false
@@ -135,6 +137,7 @@ struct DistrictMapView: View {
                 disputedBorders: disputedBorders,
                 ukConstituencyBoundaries: ukConstituencyBoundaries,
                 canadaRidingBoundaries: canadaRidingBoundaries,
+                irelandConstituencyBoundaries: irelandConstituencyBoundaries,
                 partyByDistrict: partyByDistrictCache,
                 allRepresentatives: nationalHouseDirectory.members,
                 colorSchemeIsDark: colorScheme == .dark,
@@ -148,6 +151,7 @@ struct DistrictMapView: View {
                 selectedCountry: $selectedCountry,
                 selectedUKConstituency: $selectedUKConstituency,
                 selectedCanadaRiding: $selectedCanadaRiding,
+                selectedIrelandConstituency: $selectedIrelandConstituency,
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
@@ -259,6 +263,11 @@ struct DistrictMapView: View {
             }
             .sheet(item: $selectedCanadaRiding) { riding in
                 CanadaRidingDetailSheet(riding: riding)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $selectedIrelandConstituency) { constituency in
+                IrelandConstituencyDetailSheet(constituency: constituency)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }
