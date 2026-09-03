@@ -32,6 +32,18 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        PrivacyPolicyView()
+                    } label: {
+                        Label("Privacy Policy", systemImage: "hand.raised")
+                    }
+                } header: {
+                    Text("Privacy")
+                } footer: {
+                    Text("No accounts, no analytics — everything stays on your device.")
+                }
+
+                Section {
                     Button {
                         Task {
                             isRestoring = true

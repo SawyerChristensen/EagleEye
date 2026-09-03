@@ -23,7 +23,9 @@ struct PoliticaPlusPaywallView: View {
     /// IAP. Used until the project publishes its own EULA, at which point this
     /// is the only line that needs to change.
     private let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
-    /// PLACEHOLDER — swap for the project's real hosted privacy policy before
+    /// PLACEHOLDER — the canonical policy text now ships in-app as
+    /// `PrivacyPolicyView` (Settings › Privacy). The remaining human step is to
+    /// host a copy of that same text and point this URL at it before
     /// submission. The layout below is final; only this URL is provisional.
     private let privacyPolicyURL = URL(string: "https://example.com/politica/privacy-policy")
 
