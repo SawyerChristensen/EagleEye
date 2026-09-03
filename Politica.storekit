@@ -1,125 +1,141 @@
 {
-  "identifier" : "9823A0A7-032B-4BD5-8AC4-DCB2FA76B84B",
-  "nonRenewingSubscriptions" : [],
-  "products" : [],
-  "settings" : {
-    "_applicationInternalID" : "",
-    "_developerTeamID" : "",
-    "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 0,
-    "_locale" : "en_US",
-    "_storefront" : "USA",
-    "_storeKitErrors" : [
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Load Products"
-      },
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Purchase"
-      },
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Verification"
-      },
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "App Store Sync"
-      },
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Subscription Status"
-      },
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "App Transaction"
-      },
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Manage Subscriptions Sheet"
-      },
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Refund Request Sheet"
-      },
-      {
-        "current" : null,
-        "enabled" : false,
-        "name" : "Offer Code Redeem Sheet"
-      }
-    ]
-  },
-  "subscriptionGroups" : [
+  "identifier": "9823A0A7-032B-4BD5-8AC4-DCB2FA76B84B",
+  "nonRenewingSubscriptions": [],
+  "products": [
     {
-      "id" : "21500001",
-      "localizations" : [ ],
-      "name" : "Politica+",
-      "subscriptions" : [
+      "displayPrice": "49.99",
+      "familyShareable": true,
+      "internalID": "6740290003",
+      "localizations": [
         {
-          "adHocOffers" : [ ],
-          "codeOffers" : [ ],
-          "displayPrice" : "14.99",
-          "familyShareable" : true,
-          "groupNumber" : 1,
-          "internalID" : "6740290001",
-          "introductoryOffer" : {
-            "internalID" : "6740291001",
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P2W"
+          "description": "Politica+ forever, with no renewal.",
+          "displayName": "Politica+ Lifetime",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "Sawyer.EagleEye.PoliticaPlus",
+      "referenceName": "Politica+ Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_lastSynchronizedDate": 0,
+    "_locale": "en_US",
+    "_storeKitErrors": [
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Load Products"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Purchase"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Verification"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "App Store Sync"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Subscription Status"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "App Transaction"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Manage Subscriptions Sheet"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Refund Request Sheet"
+      },
+      {
+        "current": null,
+        "enabled": false,
+        "name": "Offer Code Redeem Sheet"
+      }
+    ],
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21500001",
+      "localizations": [],
+      "name": "Politica+",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "6740290001",
+          "introductoryOffer": {
+            "internalID": "6740291001",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
           },
-          "localizations" : [
+          "localizations": [
             {
-              "description" : "Politica+ billed yearly.",
-              "displayName" : "Politica+ Annual",
-              "locale" : "en_US"
+              "description": "Politica+ billed yearly.",
+              "displayName": "Politica+ Annual",
+              "locale": "en_US"
             }
           ],
-          "productID" : "Sawyer.EagleEye.PoliticaPlus.Annual",
-          "recurringSubscriptionPeriod" : "P1Y",
-          "referenceName" : "Politica+ Annual",
-          "subscriptionGroupID" : "21500001",
-          "type" : "RecurringSubscription",
-          "winbackOffers" : [ ]
+          "productID": "Sawyer.EagleEye.PoliticaPlus.Annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Politica+ Annual",
+          "subscriptionGroupID": "21500001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
         },
         {
-          "adHocOffers" : [ ],
-          "codeOffers" : [ ],
-          "displayPrice" : "1.99",
-          "familyShareable" : true,
-          "groupNumber" : 2,
-          "internalID" : "6740290002",
-          "introductoryOffer" : {
-            "internalID" : "6740291002",
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P2W"
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": true,
+          "groupNumber": 2,
+          "internalID": "6740290002",
+          "introductoryOffer": {
+            "internalID": "6740291002",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
           },
-          "localizations" : [
+          "localizations": [
             {
-              "description" : "Politica+ billed monthly.",
-              "displayName" : "Politica+ Monthly",
-              "locale" : "en_US"
+              "description": "Politica+ billed monthly.",
+              "displayName": "Politica+ Monthly",
+              "locale": "en_US"
             }
           ],
-          "productID" : "Sawyer.EagleEye.PoliticaPlus.Monthly",
-          "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Politica+ Monthly",
-          "subscriptionGroupID" : "21500001",
-          "type" : "RecurringSubscription",
-          "winbackOffers" : [ ]
+          "productID": "Sawyer.EagleEye.PoliticaPlus.Monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Politica+ Monthly",
+          "subscriptionGroupID": "21500001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
         }
       ]
     }
   ],
-  "version" : {
-    "major" : 3,
-    "minor" : 0
+  "version": {
+    "major": 3,
+    "minor": 0
   }
 }

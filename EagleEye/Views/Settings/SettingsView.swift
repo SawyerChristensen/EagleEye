@@ -24,20 +24,25 @@ struct SettingsView: View {
     /// project's real support inbox if one is set up.
     private let supportEmail = "schr5498@gmail.com"
 
-    /// Which plan is paying, for the status row.
+    /// Which plan is paying, for the status row. The Lifetime unlock wins:
+    /// it never lapses, so describing a holder by a subscription they may
+    /// also happen to have would be misleading.
     private var subscriptionPlanName: LocalizedStringKey {
+        if politicaPlusStore.hasLifetimeUnlock { return "Lifetime" }
         switch politicaPlusStore.activePlan {
-        case .monthly: "Monthly"
-        case .annual: "Annual"
-        case nil: "Active"
+        case .monthly: return "Monthly"
+        case .annual: return "Annual"
+        case nil: return "Active"
         }
     }
 
     /// Renewal or expiry line. `willAutoRenew` is the difference between a
     /// subscription that continues and one already cancelled but still inside
-    /// its paid period.
+    /// its paid period. Nothing to say for a Lifetime holder.
     private var renewalDetail: LocalizedStringKey? {
-        guard let expirationDate = politicaPlusStore.expirationDate else { return nil }
+        guard !politicaPlusStore.hasLifetimeUnlock,
+              let expirationDate = politicaPlusStore.expirationDate
+        else { return nil }
         let date = expirationDate.formatted(date: .abbreviated, time: .omitted)
         return politicaPlusStore.willAutoRenew ? "Renews \(date)" : "Ends \(date)"
     }
@@ -87,9 +92,13 @@ struct SettingsView: View {
 
                         // Apple's own sheet — the app can't cancel or switch
                         // plans itself, and Guideline 3.1.2 expects a path to
-                        // subscription management from inside the app.
-                        Button("Manage Subscription") {
-                            isShowingManageSubscriptions = true
+                        // subscription management from inside the app. A
+                        // Lifetime-only holder has no subscription to manage,
+                        // and the sheet would open empty.
+                        if politicaPlusStore.activePlan != nil {
+                            Button("Manage Subscription") {
+                                isShowingManageSubscriptions = true
+                            }
                         }
                     } else {
                         HStack {
@@ -120,7 +129,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Subscription")
                 } footer: {
-                    Text("Already subscribed to Politica+? Restore it here after reinstalling or on a new device.")
+                    Text("Already have Politica+? Restore it here after reinstalling or on a new device.")
                 }
 
                 Section {

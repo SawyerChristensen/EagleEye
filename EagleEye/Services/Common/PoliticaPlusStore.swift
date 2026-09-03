@@ -12,6 +12,15 @@
 //  between them is an upgrade/downgrade Apple handles inside the group, so
 //  the app only ever asks "is any plan in the group currently active?".
 //
+//  Alongside the group there is one non-consumable "Lifetime" unlock. It is
+//  deliberately absent from the paywall — it exists so promo codes can be
+//  handed out to friends and family, since Apple only issues promo codes for
+//  products cleared for sale and only a non-consumable grants access
+//  permanently. Redemption happens in the App Store app, not here; the
+//  resulting transaction arrives through `Transaction.updates`. Anything that
+//  merely asks "may this user see gated content?" should read `isUnlocked`,
+//  which covers both routes.
+//
 //  ---------------------------------------------------------------------------
 //  Testing purchases locally
 //  ---------------------------------------------------------------------------
@@ -46,6 +55,12 @@ final class PoliticaPlusStore {
         var id: String { rawValue }
     }
 
+    /// The non-consumable "Lifetime" unlock. Never offered on the paywall —
+    /// see the file header. Not fetched via `Product.products(for:)` either,
+    /// because the app never sells it; it only ever needs to *recognize* the
+    /// entitlement once a promo code has been redeemed elsewhere.
+    static let lifetimeProductID = "Sawyer.EagleEye.PoliticaPlus"
+
     /// What a `purchase(_:)` attempt actually did, so the paywall can react
     /// to each case rather than inferring from `isUnlocked` alone — in
     /// particular `.pending`, which succeeds later and off-screen.
@@ -72,7 +87,13 @@ final class PoliticaPlusStore {
     /// subscription group, not per product.
     private(set) var isEligibleForIntroOffer = false
 
-    /// The plan currently entitling the user, if any.
+    /// True when the user holds the non-consumable Lifetime unlock. Implies
+    /// `isUnlocked` and outranks any subscription state: there is nothing to
+    /// renew, expire, or manage.
+    private(set) var hasLifetimeUnlock = false
+
+    /// The subscription plan currently entitling the user, if any. Nil for a
+    /// Lifetime holder who never subscribed.
     private(set) var activePlan: Plan?
     /// When the current period ends. Nil when not subscribed.
     private(set) var expirationDate: Date?
@@ -167,21 +188,30 @@ final class PoliticaPlusStore {
     private func refreshEntitlement() async {
         var foundPlan: Plan?
         var foundExpiration: Date?
+        var foundLifetime = false
 
+        // No early exit: a user can hold both the Lifetime unlock and a
+        // subscription, and Settings should describe them accurately.
         for await result in Transaction.currentEntitlements {
             guard let transaction = try? checkVerified(result),
-                  let plan = Plan(rawValue: transaction.productID),
                   transaction.revocationDate == nil
             else { continue }
+
+            if transaction.productID == Self.lifetimeProductID {
+                foundLifetime = true
+                continue
+            }
+
+            guard let plan = Plan(rawValue: transaction.productID) else { continue }
             if let expiration = transaction.expirationDate, expiration <= .now { continue }
             foundPlan = plan
             foundExpiration = transaction.expirationDate
-            break
         }
 
+        hasLifetimeUnlock = foundLifetime
         activePlan = foundPlan
         expirationDate = foundExpiration
-        isUnlocked = foundPlan != nil
+        isUnlocked = foundLifetime || foundPlan != nil
         await refreshRenewalState()
         await refreshIntroOfferEligibility()
     }
@@ -190,7 +220,7 @@ final class PoliticaPlusStore {
     /// failure here leaves access intact — it only affects the wording shown
     /// in Settings, never the gate.
     private func refreshRenewalState() async {
-        guard isUnlocked, let groupID = products.first?.subscription?.subscriptionGroupID else {
+        guard activePlan != nil, let groupID = products.first?.subscription?.subscriptionGroupID else {
             willAutoRenew = false
             return
         }
@@ -227,7 +257,9 @@ final class PoliticaPlusStore {
     private func handle(_ update: VerificationResult<Transaction>) async {
         guard let transaction = try? checkVerified(update) else { return }
         await transaction.finish()
-        guard Plan(rawValue: transaction.productID) != nil else { return }
+        guard transaction.productID == Self.lifetimeProductID
+                || Plan(rawValue: transaction.productID) != nil
+        else { return }
         await refreshEntitlement()
     }
 
