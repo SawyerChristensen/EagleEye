@@ -78,15 +78,6 @@
 			);
 			target = BEF59A572FEB30D7009C2382 /* Politica */;
 		};
-		BE7E5700000000000000000A /* Exceptions for "EagleEyeTests" folder in "EagleEyeTests" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				EstimatedPortfolioReturnCalculatorTests.swift,
-				HistoricalStockPriceServiceTests.swift,
-				PTRDocumentParserTests.swift,
-			);
-			target = BEF59A642FEB30D9009C2382 /* EagleEyeTests */;
-		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -100,9 +91,6 @@
 		};
 		BEF59A682FEB30D9009C2382 /* EagleEyeTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				BE7E5700000000000000000A /* Exceptions for "EagleEyeTests" folder in "EagleEyeTests" target */,
-			);
 			path = EagleEyeTests;
 			sourceTree = "<group>";
 		};
