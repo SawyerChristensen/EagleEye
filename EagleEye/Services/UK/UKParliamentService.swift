@@ -154,6 +154,47 @@ struct UKParliamentService {
     }
 }
 
+// MARK: - Testable decoding
+//
+// Pure `Data` -> mapped-model seams over the file-private wire-format DTOs,
+// mirroring `HistoricalStockPriceService.parseChartJSON`: the DTOs stay
+// file-private, but the decode + mapping path each endpoint runs is reachable
+// from `UKParliamentServiceTests` without a live network fixture. Malformed
+// input yields an empty array / `nil` rather than throwing, so one bad page
+// can't crash a caller.
+
+extension UKParliamentService {
+    /// Decodes a members-api `Search` page into roster rows.
+    static func decodeMembers(_ data: Data) -> [UKMember] {
+        guard let payload = try? JSONDecoder().decode(UKMemberSearchResponse.self, from: data) else { return [] }
+        return payload.items.compactMap { UKMember(dto: $0.value) }
+    }
+
+    /// Decodes a bills-api list page into feed rows.
+    static func decodeBills(_ data: Data) -> [UKBill] {
+        guard let payload = try? JSONDecoder().decode(UKBillListResponse.self, from: data) else { return [] }
+        return payload.items.compactMap { UKBill(dto: $0) }
+    }
+
+    /// Decodes a single bills-api `Bills/{id}` record, including its long-title summary.
+    static func decodeBillDetail(_ data: Data) -> UKBill? {
+        guard let dto = try? JSONDecoder().decode(UKBillDetailDTO.self, from: data) else { return nil }
+        return UKBill(detailDTO: dto)
+    }
+
+    /// Decodes a commonsvotes-api `divisions.json/search` page into tally-only divisions.
+    static func decodeDivisions(_ data: Data) -> [UKDivision] {
+        guard let dtos = try? JSONDecoder().decode([UKDivisionSummaryDTO].self, from: data) else { return [] }
+        return dtos.map { UKDivision(summaryDTO: $0) }
+    }
+
+    /// Decodes a single commonsvotes-api `division/{id}.json` record with its per-member lobbies.
+    static func decodeDivisionDetail(_ data: Data) -> UKDivision? {
+        guard let dto = try? JSONDecoder().decode(UKDivisionDetailDTO.self, from: data) else { return nil }
+        return UKDivision(detailDTO: dto)
+    }
+}
+
 // MARK: - Date parsing
 
 /// The Parliament APIs return ISO-8601-ish timestamps with no timezone and,
