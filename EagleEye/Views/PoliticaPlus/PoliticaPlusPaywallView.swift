@@ -19,6 +19,14 @@ struct PoliticaPlusPaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isPurchasing = false
 
+    /// Apple's standard licence agreement for auto-renewable / non-consumable
+    /// IAP. Used until the project publishes its own EULA, at which point this
+    /// is the only line that needs to change.
+    private let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
+    /// PLACEHOLDER — swap for the project's real hosted privacy policy before
+    /// submission. The layout below is final; only this URL is provisional.
+    private let privacyPolicyURL = URL(string: "https://example.com/politica/privacy-policy")
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 24) {
@@ -81,6 +89,8 @@ struct PoliticaPlusPaywallView: View {
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                     }
+
+                    legalLinks
                 }
                 .padding(.horizontal, 32)
                 .padding(.bottom)
@@ -100,6 +110,26 @@ struct PoliticaPlusPaywallView: View {
             return "Unlock Politica+ — \(price)"
         }
         return "Unlock Politica+"
+    }
+
+    /// Terms of Use (EULA) + Privacy Policy — App Store review requires a
+    /// paid-IAP paywall to surface both.
+    @ViewBuilder
+    private var legalLinks: some View {
+        HStack(spacing: 4) {
+            if let termsOfUseURL {
+                Link("Terms of Use", destination: termsOfUseURL)
+            }
+            if termsOfUseURL != nil && privacyPolicyURL != nil {
+                Text("·")
+                    .accessibilityHidden(true)
+            }
+            if let privacyPolicyURL {
+                Link("Privacy Policy", destination: privacyPolicyURL)
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
     }
 }
 
