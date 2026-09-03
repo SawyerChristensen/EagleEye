@@ -1,7 +1,12 @@
 # International Expansion — Candidate Country Research
 
 *Working doc for the standing "implement Politica for another country" task in `TO DO.md`.*
-*Written 2026-09-02. This is a research/planning artifact only — no code and no country branch yet.*
+*Written 2026-09-02. **Status (2026-09-03):** the UK, Canada, Ireland, and Australia builds
+have all shipped — full in-app member roster + bill feed UI, bundled constituency/riding/
+electorate boundary overlays with world-zoom tap-to-detail, all reachable through the
+`OtherLegislaturesView` hub behind `PoliticaPlusGate`. Australia's roster needs a free
+TheyVoteForYou API key (a human-only step) and has no keyless federal bills source, so
+both of its feeds surface their empty/error state until a key / source is supplied.*
 
 ## What "implementable" means here
 
@@ -88,7 +93,14 @@ bilingual EN/FR support is expected there rather than optional.
 ## Next steps (tracked as subtasks under the standing task in `TO DO.md`)
 
 1. ~~Research & rank candidate countries~~ — this document.
-2. Create the `uk` country branch and scaffold a `UKParliamentService` (members + bills +
-   votes models hitting `members-api` / `bills-api` / `commonsvotes-api`), no UI wiring yet.
-3. Wire the UK service into a minimal representatives list + bill feed UI on that branch,
-   following existing view conventions; add constituency boundaries to the map.
+2. ~~United Kingdom~~ — shipped (service, roster + bill feed UI, ONS constituency overlay,
+   tap-to-detail, `OtherLegislaturesView` entry point).
+3. ~~Canada~~ — shipped (LEGISinfo + ourcommons.ca, roster + bill feed UI, riding overlay,
+   tap-to-detail, hub entry point).
+4. ~~Ireland~~ — shipped (`api.oireachtas.ie`, roster + bill feed UI, Dáil constituency
+   overlay, tap-to-detail, hub entry point).
+5. ~~Australia~~ — shipped (`AustraliaParliamentService` over TheyVoteForYou for
+   members/divisions + AEC electorate boundary overlay, roster + bill feed UI,
+   tap-to-detail, hub entry point). Needs a human to add a free TheyVoteForYou API key;
+   no keyless federal bills source, so the bill feed shows its error state.
+6. Next pick from the shortlist: Germany (needs a German i18n pass first).

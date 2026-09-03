@@ -406,6 +406,78 @@ struct IrelandBillsRow: View {
     }
 }
 
+/// The unlocked "Australia" row, styled to match `IrelandMembersRow` even though
+/// it links to the bicameral Commonwealth Parliament roster (House & Senate).
+struct AustraliaMembersRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "building.columns.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Parliament of Australia")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Members of the House & Senate")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Parliament of Australia, Members of the House and Senate")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "Australia Bills" row, styled to match `IrelandBillsRow` even
+/// though it links to a national bill feed rather than Ireland's.
+struct AustraliaBillsRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Parliament of Australia Bills")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Bills moving through the Parliament")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Parliament of Australia Bills, Bills moving through the Parliament")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The single always-visible row that opens the "Other Legislatures" hub
 /// (`OtherLegislaturesView`), styled to match the country rows it replaced at
 /// the bottom of the delegation list.
