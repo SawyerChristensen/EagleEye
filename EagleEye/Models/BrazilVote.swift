@@ -10,9 +10,9 @@
 //  the per-member breakdown), the Câmara open-data API DOES expose the per-member
 //  result: `/votacoes/{id}` gives the vote's metadata and `/votacoes/{id}/votos`
 //  gives one row per deputy with a `tipoVoto` of "Sim" / "Não" / "Abstenção" /
-//  "Obstrução" / "Art. 17". So this model is populated for real, via a
-//  list-then-detail fetch (mirroring `recentBills` / `billDetail`), rather than
-//  standing in for a missing source.
+//  "Obstrução" / "Artigo 17" (values confirmed against live responses). So this
+//  model is populated for real, via a list-then-detail fetch (mirroring
+//  `recentBills` / `billDetail`), rather than standing in for a missing source.
 //
 //  Scaffolding for the "implement Politica for Brazil" expansion (see
 //  `docs/InternationalExpansion.md`). No UI consumes this model yet.
@@ -28,8 +28,9 @@ enum BrazilVotePosition: String, Codable, Hashable {
     /// "Obstrução" — a recorded procedural stance that counts against quorum for
     /// the vote rather than as a Yes/No.
     case obstruction = "Obstrução"
-    /// "Art. 17" — the Câmara President, who votes only to break a tie.
-    case presiding = "Art. 17"
+    /// "Artigo 17" — the Câmara President, who votes only to break a tie. Live
+    /// responses spell this "Artigo 17"; older docs / other sources use "Art. 17".
+    case presiding = "Artigo 17"
 
     /// Maps the API's `tipoVoto` string onto a case, tolerating spacing/casing
     /// and the accent-free spellings some rows use.
@@ -40,7 +41,7 @@ enum BrazilVotePosition: String, Codable, Hashable {
         case "não", "nao": self = .no
         case "abstenção", "abstencao": self = .abstain
         case "obstrução", "obstrucao": self = .obstruction
-        case "art. 17", "art.17", "art 17": self = .presiding
+        case "artigo 17", "art. 17", "art.17", "art 17": self = .presiding
         default: return nil
         }
     }

@@ -13,9 +13,10 @@
 //    • the `BrazilVotePosition` API-string mapping and the `BrazilVote` /
 //      `BrazilBill` / `BrazilMember` derived properties.
 //
-//  These fixtures are modelled from the published API docs, not yet verified
-//  against live responses — a later subtask on the standing "another country"
-//  task live-verifies the shapes and updates both the DTOs and these fixtures.
+//  The fixtures below are shaped to match responses live-verified against the
+//  Dados Abertos API on 2026-09-03: `/deputados` is the bare current roster (no
+//  `idLegislatura` filter), `/votacoes` carries no `descricaoResultado`, and a
+//  `/votos` row's `tipoVoto` tie-break value is "Artigo 17".
 //
 
 import XCTest
@@ -191,8 +192,7 @@ final class BrazilCongressServiceTests: XCTestCase {
               "dataHoraRegistro": "2025-04-15T20:52:07",
               "siglaOrgao": "PLEN",
               "descricao": "Aprovação do Projeto de Lei 1234/2025",
-              "aprovacao": 1,
-              "descricaoResultado": "Aprovada"
+              "aprovacao": 1
             },
             { "id": "   " }
           ],
@@ -205,6 +205,8 @@ final class BrazilCongressServiceTests: XCTestCase {
         XCTAssertEqual(vote.voteID, "2265603-43")
         XCTAssertEqual(vote.organ, "PLEN")
         XCTAssertEqual(vote.subject, "Aprovação do Projeto de Lei 1234/2025")
+        // The API carries no result string; `passed` comes from `aprovacao`.
+        XCTAssertNil(vote.outcome)
         XCTAssertTrue(vote.passed)
         XCTAssertNotNil(vote.date)
         // List rows carry no per-member breakdown.
@@ -221,6 +223,7 @@ final class BrazilCongressServiceTests: XCTestCase {
             { "tipoVoto": "Abstenção", "deputado_": { "id": 3, "nome": "C" } },
             { "tipoVoto": "Obstrução", "deputado_": { "id": 4, "nome": "D" } },
             { "tipoVoto": "nao", "deputado_": { "id": 5, "nome": "E" } },
+            { "tipoVoto": "Artigo 17", "deputado_": { "id": 7, "nome": "G" } },
             { "tipoVoto": "???", "deputado_": { "id": 6, "nome": "F" } }
           ],
           "links": []
@@ -228,11 +231,13 @@ final class BrazilCongressServiceTests: XCTestCase {
         """.utf8)
         let members = BrazilCongressService.decodeVoteMembers(json)
         // The unrecognised "???" row is dropped.
-        XCTAssertEqual(members.count, 5)
+        XCTAssertEqual(members.count, 6)
         XCTAssertEqual(members.first?.position, .yes)
         XCTAssertEqual(members.first?.uf, "SP")
         XCTAssertEqual(members.first(where: { $0.name == "E" })?.position, .no)
         XCTAssertEqual(members.first(where: { $0.name == "C" })?.id, "3")
+        // "Artigo 17" — the live spelling of the President's tie-break vote.
+        XCTAssertEqual(members.first(where: { $0.name == "G" })?.position, .presiding)
     }
 
     func testBrazilVotePositionAPIValueMapping() {
@@ -240,6 +245,8 @@ final class BrazilCongressServiceTests: XCTestCase {
         XCTAssertEqual(BrazilVotePosition(apiValue: "Não"), .no)
         XCTAssertEqual(BrazilVotePosition(apiValue: "nao"), .no)
         XCTAssertEqual(BrazilVotePosition(apiValue: "abstencao"), .abstain)
+        XCTAssertEqual(BrazilVotePosition(apiValue: "Artigo 17"), .presiding)
+        XCTAssertEqual(BrazilVotePosition(apiValue: "art. 17"), .presiding)
         XCTAssertNil(BrazilVotePosition(apiValue: nil))
         XCTAssertNil(BrazilVotePosition(apiValue: "talvez"))
     }

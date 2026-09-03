@@ -29,14 +29,28 @@
 //  ---------------------------------------------------------------------------
 //  Endpoint shapes
 //  ---------------------------------------------------------------------------
-//  The DTOs / mapping / `decode*` seams below are modelled from the published
+//  The DTOs / mapping / `decode*` seams below were modelled from the published
 //  Dados Abertos API documentation (the Swagger at
-//  `dadosabertos.camara.leg.br/swagger/api.html`), NOT yet verified against live
-//  responses — a later subtask on the standing "another country" task
-//  live-verifies the `/deputados`, `/proposicoes`, and `/votacoes` shapes and
-//  corrects field names / envelope / pagination / `BrazilCongressServiceTests`
-//  as needed (this mirrors how the UK / Canada / Ireland / Australia / Germany
-//  scaffolds were built shape-first and verified in a following subtask).
+//  `dadosabertos.camara.leg.br/swagger/api.html`) and then live-verified against
+//  real responses on 2026-09-03. Corrections made in that pass:
+//
+//    • `/deputados` is now queried WITHOUT an `idLegislatura` filter. The bare
+//      endpoint returns exactly the 513 currently-sitting deputados with their
+//      current party; adding `idLegislatura=57` instead returns every person who
+//      held a 57th-legislature seat at any point — former members, mid-term
+//      substitutes, and a duplicate row per party switch (e.g. Amapá came back
+//      with 18 rows / 15 people). Each row still carries its own `idLegislatura`,
+//      so `BrazilMember.legislatura` is unaffected. `members(forUF:)` gained the
+//      same `camaraID` de-duplication `currentMembers` already had, defensively.
+//    • `/votacoes` (list and `/{id}`) carry no `descricaoResultado` field — only
+//      `descricao` prose plus the `aprovacao` 0/1 flag — so `BrazilVote.outcome`
+//      maps to `nil` and `passed` derives from `approvalFlag` / the tally.
+//    • `/votacoes/{id}/votos` rows use `tipoVoto` values "Sim" / "Não" /
+//      "Abstenção" / "Obstrução" / "Artigo 17" (the tie-break vote is spelled
+//      "Artigo 17", not "Art. 17" — see `BrazilVotePosition`).
+//
+//  `/proposicoes` + `/proposicoes/{id}` matched the modelled shape and needed no
+//  change.
 //
 //  Scaffolding for the "implement Politica for Brazil" expansion (see
 //  `docs/InternationalExpansion.md`); nothing wires these methods into the UI
@@ -78,7 +92,14 @@ struct BrazilCongressService {
 
     // MARK: - Members
 
-    /// The sitting deputados for the given legislatura, sorted by name.
+    /// The currently-sitting deputados, sorted by name.
+    ///
+    /// The bare `/deputados` endpoint (no `idLegislatura` filter) returns exactly
+    /// the 513 deputados in office right now, each with its current party — which
+    /// is what a "current roster" wants. Filtering by `idLegislatura` instead
+    /// folds in former members, substitutes, and a duplicate row per mid-term
+    /// party switch, so it is deliberately not sent; `legislatura` is kept only as
+    /// the value stamped onto a row whose payload somehow omits its own.
     ///
     /// `/deputados` pages via a `links` array carrying a `rel: "next"` href; this
     /// follows `next` until it stops appearing, keeping the loop capped
@@ -86,7 +107,6 @@ struct BrazilCongressService {
     func currentMembers(legislatura: Int = BrazilCongressService.currentLegislatura) async throws -> [BrazilMember] {
         var components = URLComponents(string: "\(Self.base)/deputados")!
         components.queryItems = [
-            URLQueryItem(name: "idLegislatura", value: String(legislatura)),
             URLQueryItem(name: "ordem", value: "ASC"),
             URLQueryItem(name: "ordenarPor", value: "nome"),
             URLQueryItem(name: "itens", value: "100"),
@@ -114,11 +134,13 @@ struct BrazilCongressService {
         }
     }
 
-    /// The sitting deputados elected in a given federal unit (state / Distrito
-    /// Federal), by its two-letter sigla, e.g. "SP". Brazil elects deputados
-    /// statewide by proportional representation, so a state has many — this
-    /// returns all of them, name-sorted. `/deputados` has a `siglaUf` filter, so
-    /// this is a single filtered request rather than a roster scan.
+    /// The currently-sitting deputados elected in a given federal unit (state /
+    /// Distrito Federal), by its two-letter sigla, e.g. "SP". Brazil elects
+    /// deputados statewide by proportional representation, so a state has many —
+    /// this returns all of them, name-sorted. `/deputados` has a `siglaUf`
+    /// filter, so this is a single filtered request rather than a roster scan.
+    /// Like `currentMembers`, it omits `idLegislatura` (the bare endpoint is
+    /// already the current roster) and de-duplicates on `camaraID`.
     func members(forUF sigla: String,
                  legislatura: Int = BrazilCongressService.currentLegislatura) async throws -> [BrazilMember] {
         let uf = sigla.trimmingCharacters(in: .whitespaces).uppercased()
@@ -126,7 +148,6 @@ struct BrazilCongressService {
 
         var components = URLComponents(string: "\(Self.base)/deputados")!
         components.queryItems = [
-            URLQueryItem(name: "idLegislatura", value: String(legislatura)),
             URLQueryItem(name: "siglaUf", value: uf),
             URLQueryItem(name: "ordem", value: "ASC"),
             URLQueryItem(name: "ordenarPor", value: "nome"),
@@ -134,9 +155,15 @@ struct BrazilCongressService {
         ]
 
         let payload = try await fetch(CAMListResponse<CAMDeputadoDTO>.self, url: components.url)
-        return payload.dados
-            .compactMap { BrazilMember(dto: $0, legislatura: legislatura) }
-            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        let members = payload.dados.compactMap { BrazilMember(dto: $0, legislatura: legislatura) }
+
+        var byID: [String: BrazilMember] = [:]
+        for member in members where byID[member.camaraID] == nil {
+            byID[member.camaraID] = member
+        }
+        return byID.values.sorted {
+            $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
+        }
     }
 
     // MARK: - Bills (legislative proposals)
@@ -379,8 +406,10 @@ private struct CAMVotacaoDTO: Decodable {
     let dataHoraRegistro: String?
     let siglaOrgao: String?
     let descricao: String?
+    // 0 / 1 approval flag. The API carries no separate result string on either
+    // `/votacoes` or `/votacoes/{id}` — `descricao` is the only prose — so this
+    // flag is what `BrazilVote.passed` reads.
     let aprovacao: Int?
-    let descricaoResultado: String?
 }
 
 private struct CAMVotoDTO: Decodable {
@@ -461,7 +490,9 @@ private extension BrazilVote {
             voteID: id,
             subject: dto.descricao?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty ?? "Votação",
             organ: dto.siglaOrgao?.trimmingCharacters(in: .whitespaces).nonEmpty,
-            outcome: dto.descricaoResultado?.trimmingCharacters(in: .whitespaces).nonEmpty,
+            // The API has no dedicated result string; `passed` falls back to the
+            // `aprovacao` flag below.
+            outcome: nil,
             approvalFlag: dto.aprovacao,
             date: CamaraDate.parse(dto.dataHoraRegistro) ?? CamaraDate.parse(dto.data),
             yesCount: counts[.yes] ?? 0,
