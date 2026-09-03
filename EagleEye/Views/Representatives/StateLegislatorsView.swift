@@ -20,13 +20,29 @@ struct StateLegislatorsView: View {
     let state: String
 
     @State private var store = StateLegislatorsStore()
+    /// Case-insensitive substring filter over both chambers (name + district).
+    /// A `safeAreaInset` capsule `TextField` rather than `.searchable`, matching
+    /// the shared `LegislatureMembersView` roster filter.
+    @State private var query = ""
 
     private var upperChamber: [StateLegislator] {
-        store.legislators.filter { $0.chamber == .upper }
+        filtered(store.legislators.filter { $0.chamber == .upper })
     }
 
     private var lowerChamber: [StateLegislator] {
-        store.legislators.filter { $0.chamber == .lower }
+        filtered(store.legislators.filter { $0.chamber == .lower })
+    }
+
+    /// `members` narrowed to the current `query` — a case-insensitive substring
+    /// match against the legislator's name and district, so a name or a district
+    /// number both filter. Empty query ⇒ the chamber unchanged.
+    private func filtered(_ members: [StateLegislator]) -> [StateLegislator] {
+        let trimmed = query.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return members }
+        return members.filter {
+            $0.name.localizedCaseInsensitiveContains(trimmed)
+                || $0.district.localizedCaseInsensitiveContains(trimmed)
+        }
     }
 
     var body: some View {
@@ -38,14 +54,29 @@ struct StateLegislatorsView: View {
                 noLegislatorsFound
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
+                let upper = upperChamber
+                let lower = lowerChamber
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        chamberSection(title: "Senate", members: upperChamber)
-                        chamberSection(title: "House", members: lowerChamber)
+                        chamberSection(title: "Senate", members: upper)
+                        chamberSection(title: "House", members: lower)
                     }
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                 }
+                .overlay {
+                    if upper.isEmpty && lower.isEmpty {
+                        ContentUnavailableView.search(text: query)
+                    }
+                }
+            }
+        }
+        .safeAreaInset(edge: .top) {
+            if !store.legislators.isEmpty {
+                searchField
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 8)
+                    .background(.bar)
             }
         }
         .navigationTitle("\(MapBoundary.stateName(for: state)) Legislature")
@@ -74,6 +105,32 @@ struct StateLegislatorsView: View {
                 }
             }
         }
+    }
+
+    /// The capsule search field pinned to the top inset, matching the shared
+    /// `LegislatureMembersView` roster filter.
+    private var searchField: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            TextField("Search by name", text: $query)
+                .textFieldStyle(.plain)
+                .autocorrectionDisabled()
+            if !query.isEmpty {
+                Button {
+                    query = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .background(Color(.systemGray6), in: .capsule)
     }
 
     /// Shown when the roster failed to load (no API key configured, or
