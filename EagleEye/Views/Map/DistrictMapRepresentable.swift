@@ -26,6 +26,10 @@ struct DistrictMapRepresentable: UIViewRepresentable {
     /// Disputed border lines, drawn dashed on top of `countryBoundaries` at
     /// the same zoom threshold — see `DisputedBorderLoader`.
     let disputedBorders: [DisputedBorder]
+    /// Westminster constituency outlines, drawn on top of the country outlines
+    /// at the same zoom threshold and behind the same Politica+ gate — see
+    /// `UKConstituencyBoundaryLoader`.
+    let ukConstituencyBoundaries: [UKConstituencyBoundary]
     let partyByDistrict: [String: Party]
     let allRepresentatives: [Representative]
     let colorSchemeIsDark: Bool
@@ -93,7 +97,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
 
         // Rebuild the polygon overlays only when the geometry, party roster, or
         // color scheme changes — never on a camera move.
-        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(disputedBorders.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)-\(showWorldMap)"
+        let overlaySignature = "\(districtBoundaries.count)-\(stateBoundaries.count)-\(countryBoundaries.count)-\(disputedBorders.count)-\(ukConstituencyBoundaries.count)-\(partyByDistrict.count)-\(colorSchemeIsDark)-\(showWorldMap)"
         if overlaySignature != coordinator.overlaySignature {
             coordinator.overlaySignature = overlaySignature
             coordinator.rebuildOverlays(on: mapView)
@@ -148,6 +152,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             case stateOutline
             case countryOutline(String)
             case disputedBorder
+            case ukConstituencyOutline
         }
         private var overlayRoles: [ObjectIdentifier: Role] = [:]
         private var renderers: [ObjectIdentifier: MKOverlayRenderer] = [:]
@@ -160,6 +165,10 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         /// they draw on top of them.
         private var countryOverlayList: [MKMultiPolygon] = []
         private var disputedBorderOverlayList: [MKPolyline] = []
+        /// UK constituency outlines, toggled with the country outlines at
+        /// `worldOutlineZoomThreshold`. Added after the country outlines so they
+        /// draw on top of them.
+        private var ukConstituencyOverlayList: [MKMultiPolygon] = []
         private var worldOverlaysVisible = false
 
         /// One pin per country with a curated leader on record, built by the
@@ -196,6 +205,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             renderers.removeAll()
             countryOverlayList.removeAll()
             disputedBorderOverlayList.removeAll()
+            ukConstituencyOverlayList.removeAll()
             worldOverlaysVisible = false
 
             // The polygons themselves were already built off the main thread when
@@ -225,11 +235,11 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             }
             mapView.addOverlays(stateOverlays, level: .aboveLabels)
 
-            // World country outlines + disputed border lines: built here but
-            // not added to the map yet — `updateWorldOverlayVisibility` adds
-            // them once the camera is zoomed out past
-            // `worldOutlineZoomThreshold`, and only when the Politica+ world
-            // map is unlocked.
+            // World country outlines, disputed border lines, and UK constituency
+            // outlines: built here but not added to the map yet —
+            // `updateWorldOverlayVisibility` adds them once the camera is zoomed
+            // out past `worldOutlineZoomThreshold`, and only when the Politica+
+            // world map is unlocked.
             guard parent.showWorldMap else { return }
             for boundary in parent.countryBoundaries {
                 guard !boundary.fillPolygons.isEmpty else { continue }
@@ -241,6 +251,12 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 guard border.points.count > 1 else { continue }
                 overlayRoles[ObjectIdentifier(border.polyline)] = .disputedBorder
                 disputedBorderOverlayList.append(border.polyline)
+            }
+            for boundary in parent.ukConstituencyBoundaries {
+                guard !boundary.fillPolygons.isEmpty else { continue }
+                let overlay = MKMultiPolygon(boundary.fillPolygons)
+                overlayRoles[ObjectIdentifier(overlay)] = .ukConstituencyOutline
+                ukConstituencyOverlayList.append(overlay)
             }
         }
 
@@ -256,10 +272,12 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             worldOverlaysVisible = shouldShow
             if shouldShow {
                 mapView.addOverlays(countryOverlayList, level: .aboveLabels)
+                mapView.addOverlays(ukConstituencyOverlayList, level: .aboveLabels)
                 mapView.addOverlays(disputedBorderOverlayList, level: .aboveLabels)
                 mapView.addAnnotations(leaderAnnotationList)
             } else {
                 mapView.removeOverlays(countryOverlayList)
+                mapView.removeOverlays(ukConstituencyOverlayList)
                 mapView.removeOverlays(disputedBorderOverlayList)
                 mapView.removeAnnotations(leaderAnnotationList)
             }
@@ -316,6 +334,15 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 r.strokeColor = UIColor.systemOrange.withAlphaComponent(0.85)
                 r.lineWidth = 1.5
                 r.lineDashPattern = [4, 3]
+                r.alpha = 1.0
+                renderer = r
+            case .ukConstituencyOutline:
+                // A thin unfilled stroke layered over the UK's country outline,
+                // subdividing it into its 650 Westminster constituencies.
+                let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
+                r.fillColor = nil
+                r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.45)
+                r.lineWidth = 0.75
                 r.alpha = 1.0
                 renderer = r
             }

@@ -29,6 +29,7 @@ struct DistrictMapView: View {
     private var districtBoundaries: [MapBoundary] { mapData.districtBoundaries }
     private var countryBoundaries: [CountryBoundary] { mapData.countryBoundaries }
     private var disputedBorders: [DisputedBorder] { mapData.disputedBorders }
+    private var ukConstituencyBoundaries: [UKConstituencyBoundary] { mapData.ukConstituencyBoundaries }
     private var nationalHouseDirectory: NationalHouseDirectory { mapData.nationalHouseDirectory }
     private var nationalSenateDirectory: NationalSenateDirectory { mapData.nationalSenateDirectory }
 
@@ -129,6 +130,7 @@ struct DistrictMapView: View {
                 stateBoundaries: stateBoundaries,
                 countryBoundaries: countryBoundaries,
                 disputedBorders: disputedBorders,
+                ukConstituencyBoundaries: ukConstituencyBoundaries,
                 partyByDistrict: partyByDistrictCache,
                 allRepresentatives: nationalHouseDirectory.members,
                 colorSchemeIsDark: colorScheme == .dark,
