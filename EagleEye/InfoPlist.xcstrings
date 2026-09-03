@@ -16,6 +16,12 @@
             "state" : "translated",
             "value" : "Política"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
         }
       }
     },
@@ -32,6 +38,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Política"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
           }
         }
       }
@@ -50,6 +62,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Política usa tu ubicación para encontrar a tus dos senadores y al representante de tu distrito en la Cámara."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica nutzt deinen Standort, um deine beiden Senatoren und den Abgeordneten deines Distrikts im Repräsentantenhaus zu finden."
           }
         }
       }
