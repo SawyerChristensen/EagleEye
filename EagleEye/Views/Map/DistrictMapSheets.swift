@@ -198,6 +198,12 @@ struct DistrictDetailSheet: View {
                         // Demographics Section
                         if let demographics {
                             demographicsSection(demographics)
+                        } else if demographicsDirectory.isNotConfigured {
+                            Text("Demographic data isn't available in this build.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .padding(.vertical, 8)
                         } else {
                             ProgressView("Loading demographics...")
                                 .font(.subheadline)
@@ -224,6 +230,12 @@ struct DistrictDetailSheet: View {
                                     .accessibilityElement(children: .combine)
                                 }
                             }
+                        } else if industryDirectory.isNotConfigured {
+                            Text("Industry data isn't available in this build.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .padding(.vertical, 8)
                         } else {
                             ProgressView("Loading industries...")
                                 .font(.subheadline)
@@ -367,6 +379,10 @@ struct StateDetailSheet: View {
                                 Text("Population: \(Self.populationFormatter.string(from: NSNumber(value: population)) ?? "\(population)")")
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
+                            } else if populationDirectory.isNotConfigured {
+                                Text("Population data isn't available in this build.")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -397,6 +413,15 @@ struct StateDetailSheet: View {
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
                             }
+                        }
+                    } else if industryDirectory.isNotConfigured {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Top Industries")
+                                .font(.subheadline.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            Text("Industry data isn't available in this build.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
                         }
                     }
 

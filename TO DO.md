@@ -46,7 +46,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   two of the nine "shipped" countries render empty. `TheyVoteForYouAPIKey` is not even
   listed in `Secrets.example.plist`, so a fresh clone has no way to learn it is needed.
   Blocked: both need a human to register. Add both to the example plist regardless.
-- [~] Audit the data sources themselves, not just the data. For each of the 11 services
+- [x] Audit the data sources themselves, not just the data. For each of the 11 services
   using the `apiKeyPlaceholder` pattern, record in `docs/` which key it needs, whether that
   key is configured, and exactly what the user sees when it is not. Three are currently dark
   (LegiScan, Bundestag DIP, TheyVoteForYou) and all three fail the same way: the error is
@@ -66,7 +66,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     misleading "Try Again" button and say "needs an API key" instead of "No members found";
     `.billsSourceUnavailable` gets its own "no source exists" copy. Strings across all six
     catalog languages.
-  - [~] Silent-`nil` surfaces: `MemberContactService`, `OpenFECService` funders, and the
+  - [x] Silent-`nil` surfaces: `MemberContactService`, `OpenFECService` funders, and the
     five `CensusAPIKey` ACS sections — distinguish not-configured from request-failed so the
     empty section is explainable. Then flip the parent to `- [x]`.
     - [x] `MemberContactService.officeInfo`: throw a typed `ServiceError.missingAPIKey`
@@ -79,7 +79,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       on `financeService.isConfigured` — surface an explicit "add an OpenFEC API key" note
       in place of the omitted PAC / individual funders sections, distinct from the existing
       "data unavailable" request-failure copy. Strings across all six catalog languages.
-    - [ ] Five `CensusAPIKey` ACS sections (`DistrictPopulationService`,
+    - [x] Five `CensusAPIKey` ACS sections (`DistrictPopulationService`,
       `StatePopulationService`, `DistrictIndustryService`, `StateIndustryService`,
       `DistrictDemographicsService`): throw `ServiceError.missingAPIKey` instead of
       `guard CensusAPIKey.isConfigured else { return nil }`, thread a typed not-configured

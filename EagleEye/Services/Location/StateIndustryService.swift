@@ -12,10 +12,13 @@ import Foundation
 
 struct StateIndustryService {
     enum ServiceError: LocalizedError {
+        case missingAPIKey
         case badResponse(Int)
 
         var errorDescription: String? {
             switch self {
+            case .missingAPIKey:
+                "No Census API key configured."
             case .badResponse(let code):
                 "The Census API returned HTTP \(code)."
             }
@@ -33,9 +36,9 @@ struct StateIndustryService {
     /// many industries are returned.
     func topIndustries(state: String, limit: Int = 3) async throws -> [String]? {
         guard let fips = CensusStateFIPS.byPostalCode[state] else { return nil }
-        // The Census Data API rejects keyless requests, so without a key there
-        // is nothing to fetch — leave the section empty rather than fail.
-        guard CensusAPIKey.isConfigured else { return nil }
+        // The Census Data API rejects keyless requests; without a key there is
+        // nothing to fetch, so signal that distinctly from a request failure.
+        guard CensusAPIKey.isConfigured else { throw ServiceError.missingAPIKey }
 
         var components = URLComponents(string: "https://api.census.gov/data/\(vintage)/acs/acs5/subject")!
         components.queryItems = [

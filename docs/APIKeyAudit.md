@@ -84,9 +84,9 @@ sibling `GovernorDetailView` fix lumped the Census ACS sections in with it.
 
 | Surface | Service | Not-configured behavior | Distinguishes 3 states? |
 |---|---|---|---|
-| District/state map sheet → population | `DistrictPopulationService` / `StatePopulationService` | `guard CensusAPIKey.isConfigured else { return nil }` → section stays empty. Request failure → also `nil`. | **No** |
-| District/state map sheet → top industries | `DistrictIndustryService` / `StateIndustryService` | Same. | **No** |
-| District map sheet → demographics | `DistrictDemographicsService` | Same. | **No** |
+| District/state map sheet → population | `DistrictPopulationService` / `StatePopulationService` | **Fixed** (silent-`nil` subtask): the service throws `ServiceError.missingAPIKey` instead of `return nil`; the directory catches it into `isNotConfigured`, and `StateDetailSheet` renders "Population data isn't available in this build." in place of the population line. Request failure still leaves the cache untouched and retries. | **Yes** |
+| District/state map sheet → top industries | `DistrictIndustryService` / `StateIndustryService` | **Fixed**: same pattern → `isNotConfigured`; `DistrictDetailSheet` / `StateDetailSheet` render "Industry data isn't available in this build." in place of the (otherwise perpetual) "Loading industries…" spinner / omitted section. | **Yes** |
+| District map sheet → demographics | `DistrictDemographicsService` | **Fixed**: same pattern → `isNotConfigured`; `DistrictDetailSheet` renders "Demographic data isn't available in this build." in place of the spinner. Three new strings added across de/es/nl/pt-BR/nb/sv. | **Yes** |
 
 ## Reconciliation with the TODO's "11 services"
 
@@ -108,8 +108,8 @@ genuinely-empty result (successful fetch, zero rows) render its own copy. The
 surfaces marked **No** above still need that split. Grouped into the remaining
 subtasks under this task's parent line:
 
-1. **LegiScan** — `StateBillsStore` + `StateLegislatorsStore` (and their views'
-   empty/error slots): distinguish not-configured / request-failed /
+1. **LegiScan** — *done.* `StateBillsStore` + `StateLegislatorsStore` (and their
+   views' empty/error slots) distinguish not-configured / request-failed /
    genuinely-empty, mirroring `GovernorDetailView`. New strings across all six
    catalog languages (`de` / `es` / `nl` / `pt-BR` / `nb` / `sv`).
 2. **Germany + Australia** — *done.* `LegislatureLoadDiagnosable` (in
@@ -120,8 +120,10 @@ subtasks under this task's parent line:
    `LegislatureMembersView` / `LegislatureBillsFeedView` empty states word each
    case and hide "Try Again" where it can't help. Five new strings across all six
    catalog languages (`de` / `es` / `nl` / `pt-BR` / `nb` / `sv`).
-3. **Silent-`nil` surfaces** — `MemberContactService`, `OpenFECService` funders,
-   and the five `CensusAPIKey` ACS sections: at minimum log/annotate
-   not-configured distinctly from request-failed so the empty section is
-   explainable (these are lower priority — all three keys are configured — but
-   listed here for completeness).
+3. **Silent-`nil` surfaces** — *done.* `MemberContactService`, `OpenFECService`
+   funders, and the five `CensusAPIKey` ACS sections all now separate
+   not-configured from request-failed: each service throws
+   `ServiceError.missingAPIKey` (rather than returning `nil` / `[]`), the
+   caller catches it into a typed flag, and the surface renders an explicit
+   "…isn't available in this build." note where the section would be. Strings
+   across all six catalog languages.

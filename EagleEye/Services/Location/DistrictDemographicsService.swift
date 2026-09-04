@@ -29,10 +29,13 @@ struct DistrictDemographics: Codable, Hashable {
 
 struct DistrictDemographicsService {
     enum ServiceError: LocalizedError {
+        case missingAPIKey
         case badResponse(Int)
 
         var errorDescription: String? {
             switch self {
+            case .missingAPIKey:
+                "No Census API key configured."
             case .badResponse(let code):
                 "The Census API returned HTTP \(code)."
             }
@@ -52,9 +55,9 @@ struct DistrictDemographicsService {
     /// the API has no matching row.
     func demographics(state: String, district: Int) async throws -> DistrictDemographics? {
         guard let fips = CensusStateFIPS.byPostalCode[state] else { return nil }
-        // The Census Data API rejects keyless requests, so without a key there
-        // is nothing to fetch — leave the section empty rather than fail.
-        guard CensusAPIKey.isConfigured else { return nil }
+        // The Census Data API rejects keyless requests; without a key there is
+        // nothing to fetch, so signal that distinctly from a request failure.
+        guard CensusAPIKey.isConfigured else { throw ServiceError.missingAPIKey }
         let districtParam = String(format: "%02d", district)
 
         var components = URLComponents(string: "https://api.census.gov/data/\(vintage)/acs/acs5")!

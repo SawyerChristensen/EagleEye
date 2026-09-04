@@ -17,6 +17,11 @@ final class StatePopulationDirectory {
     private var cache: [String: Int]
     private let service: StatePopulationService
 
+    /// Set once a fetch fails specifically because no Census API key is
+    /// configured in this build, so the map sheet can say so rather than
+    /// leaving the section blank as though the state had no data.
+    private(set) var isNotConfigured = false
+
     init(service: StatePopulationService = StatePopulationService()) {
         self.service = service
         self.cache = Self.loadCache()
@@ -33,9 +38,16 @@ final class StatePopulationDirectory {
     /// with no ACS state-level data).
     func loadIfNeeded(state: String) async {
         guard cache[state] == nil else { return }
-        guard let population = try? await service.population(state: state) else { return }
-        cache[state] = population
-        Self.saveCache(cache)
+        do {
+            guard let population = try await service.population(state: state) else { return }
+            cache[state] = population
+            Self.saveCache(cache)
+        } catch StatePopulationService.ServiceError.missingAPIKey {
+            isNotConfigured = true
+        } catch {
+            // Request failure (offline, transient API error): leave the cache
+            // untouched and retry next time the sheet opens.
+        }
     }
 
     // MARK: - Cache

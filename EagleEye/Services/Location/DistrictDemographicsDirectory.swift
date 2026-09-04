@@ -17,6 +17,11 @@ final class DistrictDemographicsDirectory {
     private var cache: [String: DistrictDemographics]
     private let service: DistrictDemographicsService
 
+    /// Set once a fetch fails specifically because no Census API key is
+    /// configured in this build, so the map sheet can say so rather than
+    /// leaving the section blank as though the district had no data.
+    private(set) var isNotConfigured = false
+
     init(service: DistrictDemographicsService = DistrictDemographicsService()) {
         self.service = service
         self.cache = Self.loadCache()
@@ -34,9 +39,16 @@ final class DistrictDemographicsDirectory {
     func loadIfNeeded(state: String, district: Int) async {
         let key = key(state: state, district: district)
         guard cache[key] == nil else { return }
-        guard let demographics = try? await service.demographics(state: state, district: district) else { return }
-        cache[key] = demographics
-        Self.saveCache(cache)
+        do {
+            guard let demographics = try await service.demographics(state: state, district: district) else { return }
+            cache[key] = demographics
+            Self.saveCache(cache)
+        } catch DistrictDemographicsService.ServiceError.missingAPIKey {
+            isNotConfigured = true
+        } catch {
+            // Request failure (offline, transient API error): leave the cache
+            // untouched and retry next time the sheet opens.
+        }
     }
 
     private func key(state: String, district: Int) -> String {
