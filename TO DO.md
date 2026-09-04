@@ -104,9 +104,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     geocoder miss (nil district → lowest-numbered House member), state-resolution failure
     (sets `statusMessage`, keeps the cached delegation on a silent refresh), and the
     missing-API-key path. Then flip the parent to `- [x]`.
-- [ ] Extend the `CongressService` tests past wire format to the mapping seam: a fixture per
-  chamber asserting party, state, district, term dates and portrait URL land on the right
-  `Representative` fields — the shape the foreign service tests already assert.
 - [ ] Add tests for the four curated map directories (`ElectionDirectory`,
   `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`, `CountryFlagDirectory`):
   every country ID resolves against `Resources/WorldBoundaries.json`, no duplicate or empty
