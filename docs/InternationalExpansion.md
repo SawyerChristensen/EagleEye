@@ -2,7 +2,7 @@
 
 *Working doc for the standing "implement Politica for another country" task in `TO DO.md`.*
 *Written 2026-09-02. **Status (2026-09-03):** the UK, Canada, Ireland, Australia, Germany,
-Brazil, Netherlands, and Sweden builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
+Brazil, Netherlands, Sweden, and Norway builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
 riding/electorate/Wahlkreis/federal-unit/province boundary overlays with world-zoom tap-to-detail, all
 reachable through the `OtherLegislaturesView` hub behind `PoliticaPlusGate`. Australia's roster needs a
 free TheyVoteForYou API key (a human-only step) and has no keyless federal bills source, so
@@ -20,7 +20,10 @@ context overlay and an `nl` String Catalog translation; the Eerste Kamer is defe
 Sweden's `RiksdagService` runs against the keyless Riksdag open-data API
 (`data.riksdagen.se`) — no human step — with a bundled 21-county (län) context overlay
 and an `sv` String Catalog translation; the Riksdag is unicameral, so no upper chamber
-is deferred.*
+is deferred. Norway's `StortingService` runs against the keyless Storting open-data API
+(`data.stortinget.no/eksport`) — no human step — with a bundled 19-valgdistrikt (pre-2020
+fylke) context overlay and an `nb` String Catalog translation; the Storting has been
+formally unicameral since 2009, so no upper chamber is deferred.*
 
 ## What "implementable" means here
 
@@ -146,15 +149,14 @@ bilingual EN/FR support is expected there rather than optional.
     multi-member valkretsar grouped on the 21 counties (no single-member districts), so the
     map layer is the counties, not constituencies; the Riksdag is unicameral, so no upper
     chamber is deferred.
-11. Norway — **in progress** (shortlist #8, the other half of "Sweden / Norway").
-    `StortingService` + `NorwayMember`/`NorwayBill`/`NorwayVote` models scaffolded over the
-    keyless `data.stortinget.no/eksport` open-data API (`/dagensrepresentanter` for members,
-    `/saker` + `/sak` for cases/bills, `/voteringer` + `/voteringsresultat` for the aggregate
-    tally + per-representative roll), mirroring `RiksdagService`. Endpoint field set modelled
-    from the published docs, not yet live-verified. Model-fit note: 169 seats filled by
-    party-list PR across 19 multi-member electoral districts (valgdistrikter) coinciding with
-    the pre-2020 counties (fylker) — no single-member districts — so the map subtask draws
-    the counties as a context layer; the Storting has been formally unicameral since 2009, so
-    no upper chamber is deferred. Remaining subtasks (i18n, live-verify + UI wiring, boundary
-    overlay, hub entry point) are tracked under the standing task in `TO DO.md`.
+11. ~~Norway~~ — shipped (shortlist #8, the other half of "Sweden / Norway").
+    `StortingService` over the keyless `data.stortinget.no/eksport` open-data API
+    (`/dagensrepresentanter` for members, `/saker` + `/sak` for cases/bills, `/voteringer` +
+    `/voteringsresultat` for the aggregate tally + per-representative roll), roster + bill
+    feed UI, 19-valgdistrikt (pre-2020 fylke) context boundary overlay, tap-to-detail,
+    `OtherLegislaturesView` hub block; full `nb` String Catalog i18n pass. Model-fit note:
+    169 seats filled by party-list PR across 19 multi-member electoral districts
+    (valgdistrikter) coinciding with the pre-2020 counties (fylker) — no single-member
+    districts — so the map layer is the valgdistrikter, not constituencies; the Storting has
+    been formally unicameral since 2009, so no upper chamber is deferred.
 12. Next pick — a candidate from the shortlist not yet built (see the ranked table above).

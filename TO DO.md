@@ -18,7 +18,7 @@ Conventions — keep this file short:
 - [~] Ship Politica for one more country at a time, each on its own branch, working down
   the ranking in `docs/InternationalExpansion.md` (UK / Canada / Ireland / Australia /
   Germany / Brazil / Netherlands / Sweden are done).
-  - [~] Next country: Norway — the doc's #8 pick (the other half of "Sweden / Norway";
+  - [x] Next country: Norway — the doc's #8 pick (the other half of "Sweden / Norway";
     `data.stortinget.no/eksport` — a mature, keyless, fully-documented open-data API for the
     unicameral Storting covering representatives (`/dagensrepresentanter`) + cases/bills
     (`/saker`, `/sak`) + votes (`/voteringer`, `/voteringsresultat`), all JSON via
@@ -72,7 +72,7 @@ Conventions — keep this file short:
       shared `SubdivisionBoundary` / `SubdivisionLayerKind` machinery (a
       `.norwayCountyOutline` overlay role, `MapDataStore.subdivisionLoaders` entry,
       `DistrictMapView` subdivision-layer entry with the tap/detail-sheet callback).
-    - [ ] Add a "Norway" block to the `OtherLegislaturesView` hub (a `SectionSubheader` + two
+    - [x] Add a "Norway" block to the `OtherLegislaturesView` hub (a `SectionSubheader` + two
       `PoliticaPlusGate`-wrapped `NavigationLink`s pushing `NorwayMembersDestination` /
       `NorwayBillsDestination`, plus the two `.navigationDestination` modifiers), mirroring
       how the UK / Canada / Ireland / Australia / Germany / Brazil / Netherlands / Sweden

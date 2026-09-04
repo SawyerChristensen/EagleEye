@@ -4,7 +4,7 @@
 //
 //  The "Other Legislatures" hub reached from a single always-visible row on the
 //  "Your Representatives" tab. Collects the national-legislature entry points
-//  (United Kingdom, Canada, Ireland, Australia, Germany, Brazil, Netherlands, Sweden) that used to be hard-coded onto the bottom
+//  (United Kingdom, Canada, Ireland, Australia, Germany, Brazil, Netherlands, Sweden, Norway) that used to be hard-coded onto the bottom
 //  of the delegation list — where a user with no U.S. delegation could never
 //  reach them. Each country is a `SectionSubheader` plus its Members / Bills
 //  rows, wrapped in `PoliticaPlusGate` and still pushing the same
@@ -213,6 +213,29 @@ struct OtherLegislaturesView: View {
                         .buttonStyle(.plain)
                     }
                 )
+
+                RowDivider()
+                    .padding(.top, 4)
+                    .padding(.bottom, 12)
+
+                countrySection(
+                    title: "Norway",
+                    legislature: .norway,
+                    membersTitle: "Storting",
+                    billsTitle: "Storting Bills",
+                    members: {
+                        NavigationLink(value: NorwayMembersDestination()) {
+                            NorwayMembersRow()
+                        }
+                        .buttonStyle(.plain)
+                    },
+                    bills: {
+                        NavigationLink(value: NorwayBillsDestination()) {
+                            NorwayBillsRow()
+                        }
+                        .buttonStyle(.plain)
+                    }
+                )
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
@@ -266,6 +289,12 @@ struct OtherLegislaturesView: View {
         }
         .navigationDestination(for: SwedenBillsDestination.self) { _ in
             SwedenBillsFeedView()
+        }
+        .navigationDestination(for: NorwayMembersDestination.self) { _ in
+            NorwayMembersView()
+        }
+        .navigationDestination(for: NorwayBillsDestination.self) { _ in
+            NorwayBillsFeedView()
         }
     }
 

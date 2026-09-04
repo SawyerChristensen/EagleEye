@@ -769,6 +769,79 @@ struct SwedenBillsRow: View {
     }
 }
 
+/// The unlocked "Norway" row, styled to match `SwedenMembersRow` — it links to
+/// the unicameral Storting roster (Norway has had no upper chamber since the
+/// Odelsting/Lagting split was abolished in 2009).
+struct NorwayMembersRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "building.columns.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Storting")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Members of the Storting")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Storting, Members of the Storting")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "Norway Bills" row, styled to match `SwedenBillsRow`; it links
+/// to the Storting's national legislation feed.
+struct NorwayBillsRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Storting Bills")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Bills moving through the Storting")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Storting Bills, Bills moving through the Storting")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The single always-visible row that opens the "Other Legislatures" hub
 /// (`OtherLegislaturesView`), styled to match the country rows it replaced at
 /// the bottom of the delegation list.
