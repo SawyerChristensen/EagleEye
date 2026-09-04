@@ -243,8 +243,12 @@ final class RepresentativesStore {
     /// Narrows a state's full membership down to the three representatives the
     /// app shows: both senators and the single House member for the user's
     /// district. When the district is unknown, falls back to the
-    /// lowest-numbered district so there's still a House member to show.
-    private static func delegation(from members: [Representative], district: Int?) -> [Representative] {
+    /// lowest-numbered district so there's still a House member to show — which
+    /// is also what seats a non-voting delegate / resident commissioner for
+    /// D.C., Puerto Rico, and the four territories, whose one seat carries no
+    /// district number. Exposed (not `private`) so `NonVotingMemberTests` can
+    /// pin that behaviour; see `docs/NonVotingMembers.md`.
+    nonisolated static func delegation(from members: [Representative], district: Int?) -> [Representative] {
         let senators = members.filter { $0.office == .senator }
         let houseMembers = members.filter { $0.office == .representative }
 
@@ -415,8 +419,9 @@ final class RepresentativesStore {
     }
 
     /// Senators first, then House members ordered by district — matching the
-    /// grid's "senators on top" layout.
-    private static func delegationOrder(_ lhs: Representative, _ rhs: Representative) -> Bool {
+    /// grid's "senators on top" layout. `nonisolated` so `delegation(from:district:)`
+    /// can hand it to `sorted(by:)` without picking up the main actor.
+    nonisolated private static func delegationOrder(_ lhs: Representative, _ rhs: Representative) -> Bool {
         if lhs.office != rhs.office {
             return lhs.office == .senator
         }

@@ -555,19 +555,23 @@ struct Representative: Identifiable, Codable, Hashable {
         )
     }
 
-    /// A short subtitle like "Senator · California (D)".
+    /// A short subtitle like "Senator · California (D)". A non-voting delegate
+    /// or resident commissioner is named as such rather than as "Rep." — see
+    /// `isNonVotingDelegate`.
     var subtitle: String {
         switch office {
         case .senator:
             "Senator · \(state) (\(party.abbreviation))"
         case .representative:
-            "Rep. · \(state)\(district.map { "-\($0)" } ?? "") (\(party.abbreviation))"
+            isNonVotingDelegate
+                ? "\(officeTitle) · \(state) (\(party.abbreviation))"
+                : "Rep. · \(state)\(district.map { "-\($0)" } ?? "") (\(party.abbreviation))"
         }
     }
 
-    /// Office and party only, e.g. "Senator, Democrat".
+    /// Office and party only, e.g. "Senator, Democrat" or "Delegate, Democrat".
     var roleDescription: String {
-        "\(office.rawValue), \(party.rawValue)"
+        "\(officeTitle), \(party.rawValue)"
     }
 
     /// A human-readable tenure length, e.g. "In office 8 years".
@@ -621,6 +625,78 @@ struct Representative: Identifiable, Codable, Hashable {
         self.contact = contact
         self.tradingActivity = tradingActivity
         self.marketPerformance = marketPerformance
+    }
+}
+
+// MARK: - Non-voting delegates
+//
+// Washington, D.C., Puerto Rico, and the four permanently-inhabited territories
+// (Guam, the U.S. Virgin Islands, American Samoa, the Northern Mariana Islands)
+// each send one member to the U.S. House: five "Delegates" and, for Puerto Rico,
+// a "Resident Commissioner". They are sworn in, sit on and vote in committee,
+// and sponsor legislation, but under House rules they cannot vote on final
+// passage on the floor.
+//
+// Congress.gov returns them on the `/member` roster exactly like an at-large
+// House member — chamber "House of Representatives", no district number — so
+// `Representative.init(member:)` maps them to `.representative` with a `nil`
+// district and `RepresentativesStore.delegation(from:district:)` seats them as
+// the user's sole House member (the lowest-district fallback catches them, since
+// no numbered district resolves for their seat). On the district map only D.C.
+// and Puerto Rico appear, as district `0`; the four territories have no bundled
+// boundary. This is deliberate: the app *seats* these members because they are
+// the only House representation their constituents have. `isNonVotingDelegate`
+// lets the UI and the roster tests tell them apart from a voting member.
+// See `docs/NonVotingMembers.md`.
+
+extension Representative {
+    /// Two-letter codes for the six jurisdictions represented in the House by a
+    /// non-voting delegate or resident commissioner rather than a voting member.
+    static let nonVotingDelegateJurisdictionCodes: Set<String> = ["DC", "PR", "GU", "VI", "AS", "MP"]
+
+    /// The full names Congress.gov returns for those six, keyed by code. Held
+    /// here as literals — rather than reusing `MapBoundary.stateName(for:)` —
+    /// because `Representative` is also compiled into the widget extension,
+    /// which does not include the map-boundary code. `NonVotingMemberTests`
+    /// pins these against `MapBoundary` so the two never drift.
+    static let nonVotingDelegateJurisdictionNamesByCode: [String: String] = [
+        "DC": "District of Columbia",
+        "PR": "Puerto Rico",
+        "GU": "Guam",
+        "VI": "U.S. Virgin Islands",
+        "AS": "American Samoa",
+        "MP": "Northern Mariana Islands",
+    ]
+
+    private static let nonVotingDelegateJurisdictionNames: Set<String> =
+        Set(nonVotingDelegateJurisdictionNamesByCode.values)
+
+    private static let nonVotingDelegateCodesByName: [String: String] = Dictionary(
+        uniqueKeysWithValues: nonVotingDelegateJurisdictionNamesByCode.map { ($0.value, $0.key) }
+    )
+
+    /// Whether this member is a non-voting House delegate or — for Puerto Rico —
+    /// the resident commissioner: seated and shown by the app, but without a
+    /// vote on final passage on the House floor.
+    var isNonVotingDelegate: Bool {
+        guard office == .representative else { return false }
+        return Representative.nonVotingDelegateJurisdictionCodes.contains(state.uppercased())
+            || Representative.nonVotingDelegateJurisdictionNames.contains(state)
+    }
+
+    /// The formal title of the seat this member holds: "Senator",
+    /// "Representative", "Delegate", or — for Puerto Rico — "Resident
+    /// Commissioner".
+    var officeTitle: String {
+        guard isNonVotingDelegate else { return office.rawValue }
+        return Representative.jurisdictionCode(for: state) == "PR" ? "Resident Commissioner" : "Delegate"
+    }
+
+    /// Two-letter code for a `state` value that may already be a code or one of
+    /// the six non-voting jurisdictions' full names.
+    static func jurisdictionCode(for state: String) -> String {
+        if state.count == 2 { return state.uppercased() }
+        return nonVotingDelegateCodesByName[state] ?? state
     }
 }
 

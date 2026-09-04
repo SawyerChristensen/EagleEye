@@ -46,10 +46,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   two of the nine "shipped" countries render empty. `TheyVoteForYouAPIKey` is not even
   listed in `Secrets.example.plist`, so a fresh clone has no way to learn it is needed.
   Blocked: both need a human to register. Add both to the example plist regardless.
-- [ ] Decide and test what the app does with the six non-voting members (DC, PR, GU, VI, AS,
-  MP). `DistrictBoundary` already carries all six territory codes, so they are half-modelled;
-  either seat their delegates and resident commissioner or exclude them deliberately, and
-  assert whichever it is — right now nothing pins the behaviour down.
 - [ ] Audit the data sources themselves, not just the data. For each of the 11 services
   using the `apiKeyPlaceholder` pattern, record in `docs/` which key it needs, whether that
   key is configured, and exactly what the user sees when it is not. Three are currently dark
