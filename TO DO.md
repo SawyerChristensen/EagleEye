@@ -104,7 +104,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     geocoder miss (nil district → lowest-numbered House member), state-resolution failure
     (sets `statusMessage`, keeps the cached delegation on a silent refresh), and the
     missing-API-key path. Then flip the parent to `- [x]`.
-- [~] Add tests for the four curated map directories (`ElectionDirectory`,
+- [x] Add tests for the four curated map directories (`ElectionDirectory`,
   `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`, `CountryFlagDirectory`):
   every country ID resolves against `Resources/WorldBoundaries.json`, no duplicate or empty
   entries, every date parses. Then verify the *content* — leaders change; check each named
@@ -121,7 +121,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   - [x] `CountryLeaderDirectoryTests`: every key resolves against `WorldBoundaries.json`,
     key == `countryID`, name/title non-empty, the documented dependent-territory exclusions
     absent, and every distinct `title` carries a `Localizable.xcstrings` key.
-  - [ ] Content-verify `CountryLeaderDirectory`: check each named head of state/government
+  - [x] Content-verify `CountryLeaderDirectory`: check each named head of state/government
     against an authoritative source, correct any drift (note which entries changed in the
     commit), bump `lastVerified`, then flip the parent to `- [x]`.
 - [ ] Verify `MarketPerformanceService`'s hand-curated year-end snapshot against actual
