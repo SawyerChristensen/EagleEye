@@ -172,7 +172,11 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         /// each overlay MapKit asks it to draw.
         private enum Role {
             case fill(Party)
-            case stateOutline
+            /// A state polygon shown at `stateZoomThreshold`: a bordered outline
+            /// filled with a flat tint of its governor's party, or a neutral
+            /// grey when no governor is on record. Deliberately not the old
+            /// per-state clipped-flag bitmap — that's what made this zoom slow.
+            case stateOutline(Party?)
             case countryOutline(String)
             case disputedBorder
             /// Any per-country electoral subdivision outline (UK constituency,
@@ -277,12 +281,15 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             }
             mapView.addOverlays(districtOverlays, level: .aboveLabels)
 
-            // State outlines, one overlay per state.
+            // State outlines, one overlay per state, each filled with a flat
+            // tint of its governor's party (neutral grey when unknown) so the
+            // state tier reads as a partisan map rather than bare borders.
             var stateOverlays: [MKMultiPolygon] = []
             for boundary in parent.stateBoundaries {
                 guard !boundary.fillPolygons.isEmpty else { continue }
                 let overlay = MKMultiPolygon(boundary.fillPolygons)
-                overlayRoles[ObjectIdentifier(overlay)] = .stateOutline
+                let party = GovernorDirectory.governor(forState: boundary.state)?.party
+                overlayRoles[ObjectIdentifier(overlay)] = .stateOutline(party)
                 stateOverlays.append(overlay)
             }
             mapView.addOverlays(stateOverlays, level: .aboveLabels)
@@ -397,9 +404,18 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 r.lineWidth = 1
                 r.alpha = 1.0 // Permanently fully opaque
                 renderer = r
-            case .stateOutline:
+            case .stateOutline(let party):
+                // Flat party tint (subtler than the district fill's 0.4 — the
+                // area is far larger and a governor's party is a looser signal
+                // than a district's rep), or a faint neutral grey where no
+                // governor is on record. No per-state bitmap clipping: see the
+                // "- [ ]" note in "TO DO.md".
                 let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
-                r.fillColor = nil
+                if let party {
+                    r.fillColor = Self.partyUIColor(party, dark: parent.colorSchemeIsDark).withAlphaComponent(0.22)
+                } else {
+                    r.fillColor = UIColor.systemGray.withAlphaComponent(0.1)
+                }
                 r.strokeColor = UIColor.label.withAlphaComponent(0.85)
                 r.lineWidth = 2
                 r.alpha = 1.0

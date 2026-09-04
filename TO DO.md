@@ -26,7 +26,7 @@ Conventions — keep this file short:
   - [x] Re-add governor pins at state zoom: `GovernorAnnotation` is commented out in
     `MapAnnotationViews.swift` and `rebuildAnnotations` still carries a
     "// Note: Governors loop removed." placeholder.
-  - [ ] Decide what fills the state outlines at that zoom. The old per-state clipped-flag
+  - [x] Decide what fills the state outlines at that zoom. The old per-state clipped-flag
     bitmaps are what made this slow; `MapFlagOverlay.swift`, `StateFlagZoomLayer.swift` and
     `StateFlagZoomController.swift` are design-outline-only sketches for a cheaper version.
     A flat party/neutral tint is an acceptable first slice — do not reintroduce per-state
