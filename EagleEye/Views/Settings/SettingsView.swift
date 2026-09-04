@@ -4,10 +4,15 @@
 //
 //  The in-app Settings / About screen, presented as a sheet from a toolbar
 //  button on the "Your Reps" tab. Holds the app version, the Politica+
-//  subscription status plus a restore path
+//  purchase status plus a restore path
 //  that works outside the paywall (App Store Guideline 3.1.1), a support
 //  contact link, and a "Data Sources & Attributions" section carrying every
 //  third-party data provider's required attribution / disclaimer text.
+//
+//  Politica+ is a one-time purchase, so this screen has nothing to manage —
+//  no plan, no renewal date, no "Manage Subscription" path to Apple's sheet.
+//  The subscription-era versions of those are kept in
+//  `// SUBSCRIPTION (DORMANT)` blocks; see the header of `PoliticaPlusStore`.
 //
 
 import StoreKit
@@ -18,34 +23,34 @@ struct SettingsView: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var isRestoring = false
-    @State private var isShowingManageSubscriptions = false
+
+    // SUBSCRIPTION (DORMANT):
+    // @State private var isShowingManageSubscriptions = false
 
     /// Where "Contact Support" opens a pre-addressed email. Swap for the
     /// project's real support inbox if one is set up.
     private let supportEmail = "schr5498@gmail.com"
 
-    /// Which plan is paying, for the status row. The Lifetime unlock wins:
-    /// it never lapses, so describing a holder by a subscription they may
-    /// also happen to have would be misleading.
-    private var subscriptionPlanName: LocalizedStringKey {
-        if politicaPlusStore.hasLifetimeUnlock { return "Lifetime" }
-        switch politicaPlusStore.activePlan {
-        case .monthly: return "Monthly"
-        case .annual: return "Annual"
-        case nil: return "Active"
-        }
-    }
-
-    /// Renewal or expiry line. `willAutoRenew` is the difference between a
-    /// subscription that continues and one already cancelled but still inside
-    /// its paid period. Nothing to say for a Lifetime holder.
-    private var renewalDetail: LocalizedStringKey? {
-        guard !politicaPlusStore.hasLifetimeUnlock,
-              let expirationDate = politicaPlusStore.expirationDate
-        else { return nil }
-        let date = expirationDate.formatted(date: .abbreviated, time: .omitted)
-        return politicaPlusStore.willAutoRenew ? "Renews \(date)" : "Ends \(date)"
-    }
+    // SUBSCRIPTION (DORMANT) — the plan and renewal lines. A one-time
+    // purchase has neither. See the file header.
+    //
+    // /// Which plan is paying, for the status row.
+    // private var subscriptionPlanName: LocalizedStringKey {
+    //     switch politicaPlusStore.activePlan {
+    //     case .monthly: return "Monthly"
+    //     case .annual: return "Annual"
+    //     case nil: return "Active"
+    //     }
+    // }
+    //
+    // /// Renewal or expiry line. `willAutoRenew` is the difference between a
+    // /// subscription that continues and one already cancelled but still
+    // /// inside its paid period.
+    // private var renewalDetail: LocalizedStringKey? {
+    //     guard let expirationDate = politicaPlusStore.expirationDate else { return nil }
+    //     let date = expirationDate.formatted(date: .abbreviated, time: .omitted)
+    //     return politicaPlusStore.willAutoRenew ? "Renews \(date)" : "Ends \(date)"
+    // }
 
     var body: some View {
         NavigationStack {
@@ -79,36 +84,30 @@ struct SettingsView: View {
                                     .foregroundStyle(.green)
                             }
                             Spacer()
-                            Text(subscriptionPlanName)
+                            Text("Unlocked")
                                 .foregroundStyle(.secondary)
                         }
                         .accessibilityElement(children: .combine)
-
-                        if let renewalDetail {
-                            Text(renewalDetail)
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
-
-                        // Apple's own sheet — the app can't cancel or switch
-                        // plans itself, and Guideline 3.1.2 expects a path to
-                        // subscription management from inside the app. A
-                        // Lifetime-only holder has no subscription to manage,
-                        // and the sheet would open empty.
-                        if politicaPlusStore.activePlan != nil {
-                            Button("Manage Subscription") {
-                                isShowingManageSubscriptions = true
-                            }
-                        }
                     } else {
                         HStack {
                             Label("Politica+", systemImage: "seal")
                             Spacer()
-                            Text("Not subscribed")
+                            Text("Not purchased")
                                 .foregroundStyle(.secondary)
                         }
                         .accessibilityElement(children: .combine)
                     }
+
+                    // SUBSCRIPTION (DORMANT) — Apple's own management sheet.
+                    // Guideline 3.1.2 expects a path to it from inside the
+                    // app, but only for a subscription; a non-consumable has
+                    // nothing to cancel and the sheet would open empty.
+                    //
+                    // if politicaPlusStore.activePlan != nil {
+                    //     Button("Manage Subscription") {
+                    //         isShowingManageSubscriptions = true
+                    //     }
+                    // }
 
                     Button {
                         Task {
@@ -126,10 +125,23 @@ struct SettingsView: View {
                         }
                     }
                     .disabled(isRestoring)
+
+                    #if DEBUG
+                    // Not compiled into Release. Lets a debug build be viewed
+                    // as a non-purchaser sees it without editing code and
+                    // rebuilding — see `PoliticaPlusStore.debugUnlocksEverything`.
+                    Toggle(
+                        "Debug: unlock everything",
+                        isOn: Binding(
+                            get: { politicaPlusStore.debugUnlocksEverything },
+                            set: { politicaPlusStore.setDebugUnlocksEverything($0) }
+                        )
+                    )
+                    #endif
                 } header: {
-                    Text("Subscription")
+                    Text("Politica+")
                 } footer: {
-                    Text("Already have Politica+? Restore it here after reinstalling or on a new device.")
+                    Text("Already bought Politica+? Restore it here after reinstalling or on a new device.")
                 }
 
                 Section {
@@ -168,7 +180,8 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
-            .manageSubscriptionsSheet(isPresented: $isShowingManageSubscriptions)
+            // SUBSCRIPTION (DORMANT):
+            // .manageSubscriptionsSheet(isPresented: $isShowingManageSubscriptions)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

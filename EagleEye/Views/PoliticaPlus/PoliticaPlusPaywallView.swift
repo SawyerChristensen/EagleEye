@@ -6,13 +6,17 @@
 //  behind `PoliticaPlusStore`. `PoliticaPlusGate` is the reusable wrapper
 //  that presents this automatically for a locked section.
 //
-//  Politica+ is an auto-renewable subscription, so App Review guideline 3.1.2
-//  requires this screen to state — in the binary, not just in App Store
-//  Connect — the plan's title, duration, and price per period, that payment
-//  is charged to the Apple Account, that it renews automatically unless
-//  cancelled, and to link both a functional privacy policy and the EULA.
-//  `renewalDisclosure` and `legalLinks` below exist for that; don't trim them
-//  without re-reading the guideline.
+//  Politica+ is a one-time, non-consumable purchase, so this screen states
+//  the price once and says plainly that it never renews — App Review reads a
+//  paywall for the promises it makes, and "one-time" has to be true of the
+//  product as well as the copy. The Terms of Use and Privacy Policy links are
+//  still required for a paid-IAP paywall; don't trim `legalLinks`.
+//
+//  The auto-renewable-subscription version of this screen — plan picker,
+//  free-trial framing, and the guideline 3.1.2 renewal disclosure — is kept
+//  below in `// SUBSCRIPTION (DORMANT)` blocks. See the header of
+//  `PoliticaPlusStore` for why, and for everything else that has to be
+//  uncommented alongside them.
 //
 
 import StoreKit
@@ -26,15 +30,14 @@ struct PoliticaPlusPaywallView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var selectedPlan: PoliticaPlusStore.Plan = .annual
     @State private var isPurchasing = false
     /// Set when a purchase returns `.pending` (Ask to Buy), which resolves
     /// later and off-screen — without this the sheet would look inert.
     @State private var isShowingPendingNotice = false
 
-    /// Apple's standard licence agreement for auto-renewable IAP. Used until
-    /// the project publishes its own EULA, at which point this is the only
-    /// line that needs to change.
+    /// Apple's standard licence agreement for IAP. Used until the project
+    /// publishes its own EULA, at which point this is the only line that
+    /// needs to change.
     private let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
     /// PLACEHOLDER — the canonical policy text now ships in-app as
     /// `PrivacyPolicyView` (Settings › Privacy). The remaining human step is to
@@ -42,7 +45,7 @@ struct PoliticaPlusPaywallView: View {
     /// submission. The layout below is final; only this URL is provisional.
     private let privacyPolicyURL = URL(string: "https://example.com/politica/privacy-policy")
 
-    private var selectedProduct: Product? { store.product(for: selectedPlan) }
+    private var product: Product? { store.unlockProduct }
 
     var body: some View {
         NavigationStack {
@@ -51,7 +54,7 @@ struct PoliticaPlusPaywallView: View {
                     header
                     benefitList
                         .padding(.horizontal, 32)
-                    planPicker
+                    priceCard
                         .padding(.horizontal, 24)
                 }
                 .padding(.top, 24)
@@ -84,7 +87,7 @@ struct PoliticaPlusPaywallView: View {
                     .font(.title.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
 
-                Text("One subscription unlocks:")
+                Text("One purchase unlocks:")
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -130,19 +133,37 @@ struct PoliticaPlusPaywallView: View {
         .accessibilityElement(children: .combine)
     }
 
-    // MARK: - Plan selection
+    // MARK: - Price
 
+    /// One product, so there is nothing to choose between — this states the
+    /// price and the thing that makes it worth stating, that it is paid once.
     @ViewBuilder
-    private var planPicker: some View {
-        if store.products.isEmpty {
-            // No products means the App Store Connect subscription group isn't
-            // reachable (not yet created, agreements incomplete, or offline).
-            // Say so instead of showing an inert, unexplained disabled button.
+    private var priceCard: some View {
+        if let product {
+            VStack(spacing: 4) {
+                Text(product.displayPrice)
+                    .font(.largeTitle.weight(.semibold))
+                Text("One-time purchase — no subscription, never renews")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .strokeBorder(.tint, lineWidth: 2)
+            )
+            .accessibilityElement(children: .combine)
+        } else {
+            // No product means the App Store Connect product isn't reachable
+            // (agreements incomplete, or offline). Say so instead of showing
+            // an inert, unexplained disabled button.
             VStack(spacing: 12) {
                 if store.isLoadingProducts {
                     ProgressView()
                 } else {
-                    Text("Subscription options couldn’t be loaded.")
+                    Text("Politica+ couldn’t be loaded.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -154,94 +175,122 @@ struct PoliticaPlusPaywallView: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 24)
-        } else {
-            VStack(spacing: 12) {
-                ForEach(PoliticaPlusStore.Plan.allCases) { plan in
-                    if let product = store.product(for: plan) {
-                        planRow(plan: plan, product: product)
-                    }
-                }
-            }
         }
     }
 
-    private func planRow(plan: PoliticaPlusStore.Plan, product: Product) -> some View {
-        let isSelected = selectedPlan == plan
-        return Button {
-            selectedPlan = plan
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(planTitle(plan))
-                        .font(.headline)
-                    if let detail = planDetail(plan: plan, product: product) {
-                        Text(detail)
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-
-                Spacer()
-
-                if let badge = savingsBadge(for: plan) {
-                    Text(badge)
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(.tint, in: Capsule())
-                        .foregroundStyle(.white)
-                }
-            }
-            .padding()
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary), lineWidth: isSelected ? 2 : 1)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 12))
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-    }
-
-    private func planTitle(_ plan: PoliticaPlusStore.Plan) -> LocalizedStringKey {
-        switch plan {
-        case .monthly: "Monthly"
-        case .annual: "Annual"
-        }
-    }
-
-    /// Price line for a plan: the charge per period, plus the per-month
-    /// equivalent for the annual plan so the two are comparable at a glance.
-    private func planDetail(plan: PoliticaPlusStore.Plan, product: Product) -> String? {
-        switch plan {
-        case .monthly:
-            return "\(product.displayPrice) per month"
-        case .annual:
-            let perMonth = (product.price / 12).formatted(product.priceFormatStyle)
-            return "\(product.displayPrice) per year — \(perMonth)/month"
-        }
-    }
-
-    /// "Save N%" on the annual plan, computed from the two live prices rather
-    /// than hardcoded, so it stays honest if either price changes in ASC.
-    private func savingsBadge(for plan: PoliticaPlusStore.Plan) -> String? {
-        guard plan == .annual,
-              let monthly = store.product(for: .monthly)?.price,
-              let annual = store.product(for: .annual)?.price,
-              monthly > 0
-        else { return nil }
-        let yearlyAtMonthlyRate = monthly * 12
-        guard yearlyAtMonthlyRate > annual else { return nil }
-        let saved = (yearlyAtMonthlyRate - annual) / yearlyAtMonthlyRate
-        let percent = Int((saved as NSDecimalNumber).doubleValue * 100)
-        guard percent > 0 else { return nil }
-        return "Save \(percent)%"
-    }
+    // SUBSCRIPTION (DORMANT) — the monthly/annual picker this replaced, plus
+    // the helpers only it used. See the file header.
+    //
+    // @State private var selectedPlan: PoliticaPlusStore.Plan = .annual
+    // private var selectedProduct: Product? { store.product(for: selectedPlan) }
+    //
+    // @ViewBuilder
+    // private var planPicker: some View {
+    //     if store.products.isEmpty {
+    //         VStack(spacing: 12) {
+    //             if store.isLoadingProducts {
+    //                 ProgressView()
+    //             } else {
+    //                 Text("Subscription options couldn’t be loaded.")
+    //                     .font(.subheadline)
+    //                     .foregroundStyle(.secondary)
+    //                     .multilineTextAlignment(.center)
+    //                 Button("Try Again") {
+    //                     Task { await store.loadProducts() }
+    //                 }
+    //                 .buttonStyle(.bordered)
+    //             }
+    //         }
+    //         .frame(maxWidth: .infinity)
+    //         .padding(.vertical, 24)
+    //     } else {
+    //         VStack(spacing: 12) {
+    //             ForEach(PoliticaPlusStore.Plan.allCases) { plan in
+    //                 if let product = store.product(for: plan) {
+    //                     planRow(plan: plan, product: product)
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+    //
+    // private func planRow(plan: PoliticaPlusStore.Plan, product: Product) -> some View {
+    //     let isSelected = selectedPlan == plan
+    //     return Button {
+    //         selectedPlan = plan
+    //     } label: {
+    //         HStack(spacing: 12) {
+    //             Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
+    //                 .font(.title3)
+    //                 .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+    //
+    //             VStack(alignment: .leading, spacing: 2) {
+    //                 Text(planTitle(plan))
+    //                     .font(.headline)
+    //                 if let detail = planDetail(plan: plan, product: product) {
+    //                     Text(detail)
+    //                         .font(.footnote)
+    //                         .foregroundStyle(.secondary)
+    //                 }
+    //             }
+    //
+    //             Spacer()
+    //
+    //             if let badge = savingsBadge(for: plan) {
+    //                 Text(badge)
+    //                     .font(.caption.weight(.semibold))
+    //                     .padding(.horizontal, 8)
+    //                     .padding(.vertical, 4)
+    //                     .background(.tint, in: Capsule())
+    //                     .foregroundStyle(.white)
+    //             }
+    //         }
+    //         .padding()
+    //         .background(
+    //             RoundedRectangle(cornerRadius: 12)
+    //                 .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary), lineWidth: isSelected ? 2 : 1)
+    //         )
+    //         .contentShape(RoundedRectangle(cornerRadius: 12))
+    //     }
+    //     .buttonStyle(.plain)
+    //     .accessibilityElement(children: .combine)
+    //     .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+    // }
+    //
+    // private func planTitle(_ plan: PoliticaPlusStore.Plan) -> LocalizedStringKey {
+    //     switch plan {
+    //     case .monthly: "Monthly"
+    //     case .annual: "Annual"
+    //     }
+    // }
+    //
+    // /// Price line for a plan: the charge per period, plus the per-month
+    // /// equivalent for the annual plan so the two are comparable at a glance.
+    // private func planDetail(plan: PoliticaPlusStore.Plan, product: Product) -> String? {
+    //     switch plan {
+    //     case .monthly:
+    //         return "\(product.displayPrice) per month"
+    //     case .annual:
+    //         let perMonth = (product.price / 12).formatted(product.priceFormatStyle)
+    //         return "\(product.displayPrice) per year — \(perMonth)/month"
+    //     }
+    // }
+    //
+    // /// "Save N%" on the annual plan, computed from the two live prices rather
+    // /// than hardcoded, so it stays honest if either price changes in ASC.
+    // private func savingsBadge(for plan: PoliticaPlusStore.Plan) -> String? {
+    //     guard plan == .annual,
+    //           let monthly = store.product(for: .monthly)?.price,
+    //           let annual = store.product(for: .annual)?.price,
+    //           monthly > 0
+    //     else { return nil }
+    //     let yearlyAtMonthlyRate = monthly * 12
+    //     guard yearlyAtMonthlyRate > annual else { return nil }
+    //     let saved = (yearlyAtMonthlyRate - annual) / yearlyAtMonthlyRate
+    //     let percent = Int((saved as NSDecimalNumber).doubleValue * 100)
+    //     guard percent > 0 else { return nil }
+    //     return "Save \(percent)%"
+    // }
 
     // MARK: - Purchase
 
@@ -258,7 +307,7 @@ struct PoliticaPlusPaywallView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .disabled(selectedProduct == nil)
+                .disabled(product == nil)
 
                 Button("Restore Purchases") {
                     Task {
@@ -286,7 +335,7 @@ struct PoliticaPlusPaywallView: View {
                     .multilineTextAlignment(.center)
             }
 
-            renewalDisclosure
+            purchaseDisclosure
             legalLinks
         }
         .padding(.horizontal, 32)
@@ -296,7 +345,7 @@ struct PoliticaPlusPaywallView: View {
     }
 
     private func buy() async {
-        guard let product = selectedProduct else { return }
+        guard let product else { return }
         isPurchasing = true
         isShowingPendingNotice = false
         let outcome = await store.purchase(product)
@@ -316,52 +365,74 @@ struct PoliticaPlusPaywallView: View {
         }
     }
 
-    private var purchaseButtonTitle: String {
-        guard let product = selectedProduct else { return "Subscribe" }
-        if let trial = trialDescription(for: product) {
-            return "Start \(trial) Free Trial"
-        }
-        return "Subscribe — \(product.displayPrice)"
+    /// `LocalizedStringKey`, not `String` — interpolating the price into a
+    /// plain `String` would hand `Text` an already-formed literal and skip
+    /// the string catalog entirely.
+    private var purchaseButtonTitle: LocalizedStringKey {
+        guard let product else { return "Unlock Politica+" }
+        return "Unlock Politica+ — \(product.displayPrice)"
     }
 
-    /// The introductory offer's length ("7-Day", "1-Month"), or nil when the
-    /// user has already used their trial for this subscription group.
-    private func trialDescription(for product: Product) -> String? {
-        guard store.isEligibleForIntroOffer,
-              let offer = product.subscription?.introductoryOffer,
-              offer.paymentMode == .freeTrial
-        else { return nil }
-        return "\(offer.period.value)-\(unitName(offer.period.unit))"
-    }
-
-    private func unitName(_ unit: Product.SubscriptionPeriod.Unit) -> String {
-        switch unit {
-        case .day: "Day"
-        case .week: "Week"
-        case .month: "Month"
-        case .year: "Year"
-        @unknown default: "Period"
-        }
-    }
-
-    /// Guideline 3.1.2's required renewal terms, phrased against whichever
-    /// plan is currently selected.
+    /// What the buyer is actually agreeing to. Short, because a one-time
+    /// purchase has no renewal terms to spell out — the point worth making is
+    /// that it is bought once and shared with the family group.
     @ViewBuilder
-    private var renewalDisclosure: some View {
-        if let product = selectedProduct {
-            let period = selectedPlan == .monthly ? "month" : "year"
-            Group {
-                if let trial = trialDescription(for: product) {
-                    Text("\(trial) free, then \(product.displayPrice) per \(period). Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings.")
-                } else {
-                    Text("\(product.displayPrice) per \(period). Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings.")
-                }
-            }
-            .font(.caption2)
-            .foregroundStyle(.secondary)
-            .multilineTextAlignment(.center)
+    private var purchaseDisclosure: some View {
+        if let product {
+            Text("\(product.displayPrice), charged once to your Apple Account. Politica+ never renews and is shared with your Family Sharing group. Restore it on your other devices at any time.")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
         }
     }
+
+    // SUBSCRIPTION (DORMANT) — guideline 3.1.2's required renewal terms and
+    // the free-trial wording that went with them. See the file header.
+    //
+    // private var purchaseButtonTitle: String {
+    //     guard let product = selectedProduct else { return "Subscribe" }
+    //     if let trial = trialDescription(for: product) {
+    //         return "Start \(trial) Free Trial"
+    //     }
+    //     return "Subscribe — \(product.displayPrice)"
+    // }
+    //
+    // /// The introductory offer's length ("7-Day", "1-Month"), or nil when the
+    // /// user has already used their trial for this subscription group.
+    // private func trialDescription(for product: Product) -> String? {
+    //     guard store.isEligibleForIntroOffer,
+    //           let offer = product.subscription?.introductoryOffer,
+    //           offer.paymentMode == .freeTrial
+    //     else { return nil }
+    //     return "\(offer.period.value)-\(unitName(offer.period.unit))"
+    // }
+    //
+    // private func unitName(_ unit: Product.SubscriptionPeriod.Unit) -> String {
+    //     switch unit {
+    //     case .day: "Day"
+    //     case .week: "Week"
+    //     case .month: "Month"
+    //     case .year: "Year"
+    //     @unknown default: "Period"
+    //     }
+    // }
+    //
+    // @ViewBuilder
+    // private var renewalDisclosure: some View {
+    //     if let product = selectedProduct {
+    //         let period = selectedPlan == .monthly ? "month" : "year"
+    //         Group {
+    //             if let trial = trialDescription(for: product) {
+    //                 Text("\(trial) free, then \(product.displayPrice) per \(period). Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings.")
+    //             } else {
+    //                 Text("\(product.displayPrice) per \(period). Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings.")
+    //             }
+    //         }
+    //         .font(.caption2)
+    //         .foregroundStyle(.secondary)
+    //         .multilineTextAlignment(.center)
+    //     }
+    // }
 
     /// Terms of Use (EULA) + Privacy Policy — App Store review requires a
     /// paid-IAP paywall to surface both.
@@ -431,8 +502,10 @@ struct PoliticaPlusGate<Content: View>: View {
 }
 
 #Preview("Locked Gate") {
+    // Previews are DEBUG builds, where the store unlocks everything by
+    // default — hence `.previewLocked`, or this shows the unlocked branch.
     PoliticaPlusGate(
-        store: PoliticaPlusStore(),
+        store: .previewLocked,
         title: "State Legislature",
         systemImage: "building.columns.fill"
     ) {

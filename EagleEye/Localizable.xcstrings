@@ -9300,6 +9300,286 @@
           }
         }
       }
+    },
+    "One purchase unlocks:" : {
+      "comment" : "A heading above the list of features a Politica+ purchase unlocks.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Kauf schaltet frei:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una compra desbloquea:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eén aankoop ontgrendelt:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma compra desbloqueia:"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett köp låser upp:"
+          }
+        }
+      }
+    },
+    "One-time purchase — no subscription, never renews" : {
+      "comment" : "Reassurance shown under the price on the paywall.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmaliger Kauf – kein Abo, keine Verlängerung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra única: sin suscripción, nunca se renueva"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eenmalige aankoop — geen abonnement, wordt nooit verlengd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra única — sem assinatura, nunca renova"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engångsköp – ingen prenumeration, förnyas aldrig"
+          }
+        }
+      }
+    },
+    "Politica+ couldn’t be loaded." : {
+      "comment" : "Shown on the paywall when the App Store product can’t be fetched.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ konnte nicht geladen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido cargar Politica+."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ kon niet worden geladen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o Politica+."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ kunde inte läsas in."
+          }
+        }
+      }
+    },
+    "Unlock Politica+" : {
+      "comment" : "The paywall’s purchase button, before the price is known.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ freischalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear Politica+"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ ontgrendelen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear o Politica+"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås upp Politica+"
+          }
+        }
+      }
+    },
+    "Unlock Politica+ — %@" : {
+      "comment" : "The paywall’s purchase button. The argument is the price.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ freischalten – %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear Politica+ por %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ ontgrendelen — %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear o Politica+ — %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås upp Politica+ – %@"
+          }
+        }
+      }
+    },
+    "%@, charged once to your Apple Account. Politica+ never renews and is shared with your Family Sharing group. Restore it on your other devices at any time." : {
+      "comment" : "The paywall’s purchase terms. The argument is the price.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, einmalig über deinen Apple-Account abgerechnet. Politica+ verlängert sich nie und wird über die Familienfreigabe geteilt. Du kannst es jederzeit auf deinen anderen Geräten wiederherstellen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, con un único cargo en tu cuenta de Apple. Politica+ nunca se renueva y se comparte con tu grupo de Compartir en Familia. Puedes restaurarlo en tus otros dispositivos cuando quieras."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, eenmalig in rekening gebracht op je Apple-account. Politica+ wordt nooit verlengd en wordt gedeeld met je gezinsgroep. Je kunt het op elk moment op je andere apparaten herstellen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, cobrado uma única vez na sua Conta Apple. O Politica+ nunca renova e é compartilhado com seu grupo de Compartilhamento Familiar. Restaure-o nos seus outros dispositivos quando quiser."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, debiteras en gång via ditt Apple-konto. Politica+ förnyas aldrig och delas med din familjedelningsgrupp. Du kan återställa det på dina andra enheter när som helst."
+          }
+        }
+      }
+    },
+    "Unlocked" : {
+      "comment" : "The Politica+ status shown in Settings when the purchase is active.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freigeschaltet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloqueado"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontgrendeld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloqueado"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upplåst"
+          }
+        }
+      }
+    },
+    "Not purchased" : {
+      "comment" : "The Politica+ status shown in Settings when the purchase is not active.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gekauft"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No comprado"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet gekocht"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não comprado"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inte köpt"
+          }
+        }
+      }
     }
   },
   "version" : "1.3"
