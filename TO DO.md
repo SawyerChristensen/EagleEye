@@ -86,11 +86,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       flag through the five directories to `DistrictMapSheets` / the state sheet, and
       render a one-line "needs a Census API key" note where the section would be. Strings
       across all six catalog languages. Then flip the parent (and grandparent) to `- [x]`.
-- [ ] Add `StateBoundaryLoaderTests` + `CongressionalDistrictBoundaryLoaderTests` for
-  `Resources/StateBoundaries.json` and `Resources/CongressionalDistricts.json`, mirroring
-  the per-country boundary loader tests that already exist: the bundled resource decodes,
-  the feature count is what it should be (50 states + DC; 435 seats + at-large handling),
-  no empty rings, and every district resolves to a real state code.
 - [ ] Add `RepresentativesStoreTests` for the ZIP → coordinate → district → member chain
   against fixtures, including the failure paths: unknown ZIP, geocoder miss, district with
   no seated member, and the at-large states (AK, DE, ND, SD, VT, WY).
