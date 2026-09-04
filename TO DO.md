@@ -18,8 +18,67 @@ Conventions — keep this file short:
 - [~] Ship Politica for one more country at a time, each on its own branch, working down
   the ranking in `docs/InternationalExpansion.md` (UK / Canada / Ireland / Australia /
   Germany / Brazil / Netherlands / Sweden are done).
-  - [ ] Pick the next country from `docs/InternationalExpansion.md`'s ranking and scaffold it
-    on its own branch, following the seven countries already shipped.
+  - [~] Next country: Norway — the doc's #8 pick (the other half of "Sweden / Norway";
+    `data.stortinget.no/eksport` — a mature, keyless, fully-documented open-data API for the
+    unicameral Storting covering representatives (`/dagensrepresentanter`) + cases/bills
+    (`/saker`, `/sak`) + votes (`/voteringer`, `/voteringsresultat`), all JSON via
+    `?format=json`; small but exceptionally civically-engaged market with a long open-data
+    tradition). Mirrors the completed Sweden build one section up. MODEL-FIT NOTE: the
+    Storting's 169 seats are filled by party-list PR across 19 multi-member electoral
+    districts (valgdistrikter) coinciding with the pre-2020 counties (fylker) — no
+    single-member districts — so (like Brazil / the Netherlands / Sweden) the map subtask
+    draws the counties/valgdistrikter as a context layer, not constituencies, and there is
+    no single-member seat to resolve on tap. The Storting has been formally unicameral since
+    2009 (Odelsting/Lagting split abolished), so like Sweden there is no deferred upper
+    chamber. Norwegian-language market, so an `nb` i18n pass is one of the subtasks.
+    - [x] Scaffold a `StortingService` + models (members, bills, votes) hitting the Storting
+      open-data API (`data.stortinget.no/eksport`: `/dagensrepresentanter` for members,
+      `/saker` + `/sak` for bills, `/voteringer` + `/voteringsresultat` for votes),
+      mirroring `RiksdagService` / `TweedeKamerService`. No UI wiring.
+    - [ ] `nb` (Norwegian Bokmål) i18n pass: add an `nb` String Catalog translation of the
+      app's own UI chrome (labels / onboarding / section headers), mirroring the completed
+      `de` / `pt-BR` / `nl` / `sv` i18n subtasks (the member/bill *content* already comes
+      back in Norwegian from the API). Add `nb` to `knownRegions` in `project.pbxproj` and an
+      `nb` `stringUnit` to every key in `EagleEye/Localizable.xcstrings` +
+      `EagleEye/InfoPlist.xcstrings` that already carries `es`/`de`/`pt-BR`/`nl`/`sv`,
+      following those conventions (informal address, `lovforslag` / `proposisjon` for
+      legislative "bill", `postnummer` for ZIP, proper-noun provider/licence strings left
+      verbatim). May need human input on wording nuance.
+    - [ ] Live-verify the Storting `/dagensrepresentanter`, `/saker`, `/sak`, `/voteringer`,
+      and `/voteringsresultat` response shapes against real `?format=json` responses,
+      correcting field names / the `*_liste` envelope keys / the `STDate` format (ISO vs the
+      legacy `/Date(...)/` form) in the `ST*DTO`s + mapping + `decode*` seams +
+      `StortingServiceTests` as needed, then wire `StortingService` into a minimal members +
+      bill feed UI mirroring the Sweden set. Storting-only (unicameral), so no house picker.
+      - [ ] Wire `StortingService` into the minimal members + bill feed UI using the shared
+        `LegislatureMembersView` / `LegislatureBillsFeedView` / `LegislatureListStore`
+        generics + per-country config literals (see
+        `docs/InternationalLegislatureSharedComponents.md`), mirroring the Sweden set:
+        `NorwayMembersView`/`NorwayMemberDetailView` + `NorwayBillsFeedView`/`NorwayBillDetailView`
+        (+ `NorwayMembersDestination`/`NorwayBillsDestination`). Not reachable from the
+        `OtherLegislaturesView` hub yet.
+      - [ ] Live-verify the Storting response shapes against real responses, correcting the
+        `ST*DTO`s + mapping + `decode*` seams + `StortingServiceTests` as needed. Flip the
+        parent to `- [x]` when done.
+    - [ ] Bundle a simplified Norwegian electoral-district (valgdistrikt) or county (fylke)
+      boundary GeoJSON under `EagleEye/Resources/` + a `NorwayCountyBoundary` model/loader
+      mirroring `SwedenConstituencyBoundary.swift` / its loader (bundle → Douglas-Peucker
+      simplify → disk cache; source from Kartverket / SSB published geometry). Context layer,
+      not single-member districts (see the model-fit note on the parent). Add
+      `EagleEyeTests/NorwayCountyBoundaryLoaderTests.swift`.
+    - [ ] Render the bundled boundaries on the map and wire a world-zoom tap on a district to
+      a minimal `NorwayCountyDetailSheet` (name + a short note that Storting members are
+      elected by multi-member PR), mirroring the Sweden county overlay/tap work via the
+      shared `SubdivisionBoundary` / `SubdivisionLayerKind` machinery (a
+      `.norwayCountyOutline` overlay role, `MapDataStore.subdivisionLoaders` entry,
+      `DistrictMapView` subdivision-layer entry with the tap/detail-sheet callback).
+    - [ ] Add a "Norway" block to the `OtherLegislaturesView` hub (a `SectionSubheader` + two
+      `PoliticaPlusGate`-wrapped `NavigationLink`s pushing `NorwayMembersDestination` /
+      `NorwayBillsDestination`, plus the two `.navigationDestination` modifiers), mirroring
+      how the UK / Canada / Ireland / Australia / Germany / Brazil / Netherlands / Sweden
+      blocks are wired there. Update the "International legislatures" Feature Summary bullet +
+      `docs/InternationalExpansion.md`'s status line + the "Next steps" list, then run the
+      full `xcodebuild test -scheme EagleEye`, and flip the parent to `- [x]`.
 
 ## Standing (never checked off)
 

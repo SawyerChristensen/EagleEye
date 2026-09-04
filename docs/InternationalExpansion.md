@@ -146,4 +146,15 @@ bilingual EN/FR support is expected there rather than optional.
     multi-member valkretsar grouped on the 21 counties (no single-member districts), so the
     map layer is the counties, not constituencies; the Riksdag is unicameral, so no upper
     chamber is deferred.
-11. Next pick — a candidate from the shortlist not yet built (see the ranked table above).
+11. Norway — **in progress** (shortlist #8, the other half of "Sweden / Norway").
+    `StortingService` + `NorwayMember`/`NorwayBill`/`NorwayVote` models scaffolded over the
+    keyless `data.stortinget.no/eksport` open-data API (`/dagensrepresentanter` for members,
+    `/saker` + `/sak` for cases/bills, `/voteringer` + `/voteringsresultat` for the aggregate
+    tally + per-representative roll), mirroring `RiksdagService`. Endpoint field set modelled
+    from the published docs, not yet live-verified. Model-fit note: 169 seats filled by
+    party-list PR across 19 multi-member electoral districts (valgdistrikter) coinciding with
+    the pre-2020 counties (fylker) — no single-member districts — so the map subtask draws
+    the counties as a context layer; the Storting has been formally unicameral since 2009, so
+    no upper chamber is deferred. Remaining subtasks (i18n, live-verify + UI wiring, boundary
+    overlay, hub entry point) are tracked under the standing task in `TO DO.md`.
+12. Next pick — a candidate from the shortlist not yet built (see the ranked table above).
