@@ -86,7 +86,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       flag through the five directories to `DistrictMapSheets` / the state sheet, and
       render a one-line "needs a Census API key" note where the section would be. Strings
       across all six catalog languages. Then flip the parent (and grandparent) to `- [x]`.
-- [~] Add `RepresentativesStoreTests` for the ZIP → coordinate → district → member chain
+- [x] Add `RepresentativesStoreTests` for the ZIP → coordinate → district → member chain
   against fixtures, including the failure paths: unknown ZIP, geocoder miss, district with
   no seated member, and the at-large states (AK, DE, ND, SD, VT, WY).
   - [x] Cover the in-memory seams available today: `delegation(from:district:)` (exact
@@ -98,7 +98,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   - [x] Extract an injectable coordinate → state seam (protocol wrapping
     `CLGeocoder.reverseGeocodeLocation`) on `RepresentativesStore`, defaulting to the live
     impl, so `loadDelegation(at:)` can run in tests without CoreLocation.
-  - [ ] Add a `URLProtocol` stub to the test target and drive `loadDelegation(at:)`
+  - [x] Add a `URLProtocol` stub to the test target and drive `loadDelegation(at:)`
     end-to-end against fixtures via the coordinate → state seam + stubbed `CongressService` /
     `CensusGeocoder` sessions: coordinate → state → district → delegation happy path,
     geocoder miss (nil district → lowest-numbered House member), state-resolution failure
