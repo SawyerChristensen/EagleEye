@@ -19,7 +19,7 @@ Conventions — keep this file short:
   Upgrades") deleted the district↔state crossfade along with the state-flag overlays, the
   governor pins and the state tap route, so today the map only has a district tier and a
   world tier. Consequences to fix together:
-  - [ ] Nothing ever assigns `DistrictMapView.selectedState`, so `StateDetailSheet` — which
+  - [x] Nothing ever assigns `DistrictMapView.selectedState`, so `StateDetailSheet` — which
     already renders the governor and pushes to `GovernorDetailView` — is unreachable dead
     code. Route taps to it above a `stateZoomThreshold`, the way `handleTap` already routes
     to countries above `worldOutlineZoomThreshold`.

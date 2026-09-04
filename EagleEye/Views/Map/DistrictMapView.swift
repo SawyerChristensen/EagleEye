@@ -103,6 +103,13 @@ struct DistrictMapView: View {
     /// as usual, with no world outlines competing for attention.
     static let worldOutlineZoomThreshold: CLLocationDegrees = 20
 
+    /// The camera's latitude span, past which a tap selects the whole state
+    /// rather than a single congressional district. Once the map is zoomed out
+    /// this far the districts are slivers too small to aim at, so `handleTap`
+    /// routes to `StateDetailSheet` instead — mirroring how it routes to a
+    /// country above `worldOutlineZoomThreshold`.
+    static let stateZoomThreshold: CLLocationDegrees = 6
+
     /// Members to show as pins. Senators are excluded — they represent a whole
     /// state rather than a single district, so they have no "middle of the
     /// district" point to pin at.

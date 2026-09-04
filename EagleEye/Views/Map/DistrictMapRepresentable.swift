@@ -605,6 +605,17 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 return
             }
 
+            // Zoomed out far enough that individual districts are slivers: a
+            // tap selects the whole state instead, opening `StateDetailSheet`.
+            // Same bounding-box-then-raycast fast path as the district hit-test.
+            if mapView.region.span.latitudeDelta > DistrictMapView.stateZoomThreshold {
+                parent.selectedState = parent.stateBoundaries.first { boundary in
+                    guard boundary.boundingBox.contains(tapMapPoint) else { return false }
+                    return boundary.contains(coordinate)
+                }
+                return
+            }
+
             parent.selectedDistrict = parent.districtBoundaries.first { boundary in
                 // FAST PATH: Does the tap fall inside the district's rough bounding box?
                 // This takes nanoseconds and eliminates ~433 districts immediately.
