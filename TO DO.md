@@ -86,11 +86,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       flag through the five directories to `DistrictMapSheets` / the state sheet, and
       render a one-line "needs a Census API key" note where the section would be. Strings
       across all six catalog languages. Then flip the parent (and grandparent) to `- [x]`.
-- [ ] Give every hand-curated directory a `lastVerified` date and a test that fails once it
-  is more than six months stale (`GovernorDirectory`, `ElectionDirectory`,
-  `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`, `CountryFlagDirectory`,
-  `MarketPerformanceService`'s snapshot). Curated tables go wrong silently as terms end and
-  leaders change; a failing test is the only thing that will surface it.
 - [ ] Add `StateBoundaryLoaderTests` + `CongressionalDistrictBoundaryLoaderTests` for
   `Resources/StateBoundaries.json` and `Resources/CongressionalDistricts.json`, mirroring
   the per-country boundary loader tests that already exist: the bundled resource decodes,

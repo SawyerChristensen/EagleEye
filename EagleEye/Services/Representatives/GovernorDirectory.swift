@@ -27,6 +27,12 @@
 import Foundation
 
 enum GovernorDirectory {
+    /// When the roster below was last audited end-to-end against the NGA
+    /// governors directory and Wikipedia's "List of current United States
+    /// governors" (see the file header). `CuratedDirectoryFreshnessTests`
+    /// fails once this is more than six months stale, forcing a re-audit.
+    static let lastVerified = Calendar.current.date(from: DateComponents(year: 2026, month: 9, day: 4)) ?? .distantPast
+
     static let all: [Governor] = [
         Governor(name: "Kay Ivey", party: .republican, state: "AL", portraitURL: URL(string: "https://www.nga.org/wp-content/uploads/2018/01/Governor-Ivey-2019-Headshot-scaled.jpg")),
         Governor(name: "Mike Dunleavy", party: .republican, state: "AK", portraitURL: URL(string: "https://www.nga.org/wp-content/uploads/2019/09/Gov_Dunleavy_Sep2023_square-scaled.jpg")),

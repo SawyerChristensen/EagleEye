@@ -19,6 +19,13 @@ import AppKit
 #endif
 
 enum CountryFlagDirectory {
+    /// When the ISO 3166-1 alpha-2 map below was last checked against
+    /// `WorldBoundaries.json`'s country set and the ISO 3166-1 standard.
+    /// These codes effectively never change, but `CuratedDirectoryFreshnessTests`
+    /// fails once this is more than six months stale so the mapping still gets
+    /// a periodic glance (e.g. after a `WorldBoundaries.json` refresh).
+    static let lastVerified = Calendar.current.date(from: DateComponents(year: 2026, month: 9, day: 4)) ?? .distantPast
+
     /// ISO 3166-1 alpha-2 code for each bundled country, keyed by
     /// `CountryBoundary.id` (Natural Earth's ISO 3166-1 alpha-3 id). A
     /// handful of disputed/unrecognized territories Natural Earth includes

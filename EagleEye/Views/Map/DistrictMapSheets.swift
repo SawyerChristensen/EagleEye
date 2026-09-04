@@ -522,7 +522,7 @@ struct CountryDetailSheet: View {
     /// The earlier of the two curated directories' last-audited dates, so the
     /// footnote reflects whichever snapshot is staler.
     private var curatedSnapshotAsOf: Date {
-        min(CountryLeaderDirectory.curatedAsOf, CountryPoliticalProfileDirectory.curatedAsOf)
+        min(CountryLeaderDirectory.lastVerified, CountryPoliticalProfileDirectory.lastVerified)
     }
 
     var body: some View {

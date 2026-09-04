@@ -23,6 +23,13 @@
 import Foundation
 
 enum ElectionDirectory {
+    /// When the schedule below was last checked against the statutory U.S.
+    /// federal election calendar (Article I / the 20th Amendment). These
+    /// dates are fixed years in advance, but `CuratedDirectoryFreshnessTests`
+    /// fails once this is more than six months stale so a lapsed cycle (e.g.
+    /// the 2026 midterm passing without the next one being added) gets caught.
+    static let lastVerified = makeUTCDate(year: 2026, month: 9, day: 4)
+
     /// Scheduled elections, keyed by country ID. Each country may have
     /// more than one election on the books (e.g. a midterm and the
     /// following presidential election).

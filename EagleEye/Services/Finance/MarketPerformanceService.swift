@@ -46,8 +46,14 @@ struct MarketPerformanceService {
     /// The report year these figures cover.
     private static let year = 2025
     /// When the curated `records` snapshot below was last audited against the
-    /// published report — shown in the UI so readers know how fresh it is.
-    static let curatedSnapshotAsOf = "August 2026"
+    /// published report. Checked by `CuratedDirectoryFreshnessTests`, which
+    /// fails once it is more than six months stale.
+    static let lastVerified = Calendar.current.date(from: DateComponents(year: 2026, month: 8)) ?? .distantPast
+    /// `lastVerified` rendered "Month Year" for the UI caption, so readers
+    /// know how fresh the figures are.
+    static var curatedSnapshotAsOf: String {
+        lastVerified.formatted(.dateTime.month(.wide).year())
+    }
     /// The S&P 500's total return for that year, the bar for "beating the market".
     private static let benchmarkPercent = 16.6
     /// The published report the figures come from.
