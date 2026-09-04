@@ -28,6 +28,11 @@ there are 25 test files and 24 of them are foreign-legislature tests — `Govern
 coverage percentage: where a task says verify, check the value against the authoritative source
 and correct it, and say in the commit message which entries changed.
 
+**And no legislature — foreign or domestic — is finished before its language is.** A country
+ships with every one of its official languages translated across *every* key in both String
+Catalogs, not just the keys the previous pass happened to cover. Full rule in
+`docs/InternationalExpansion.md` § "Definition of done for a region".
+
 - [-] Configure a LegiScan API key. `EagleEye/Secrets.plist` carries `CensusAPIKey`,
   `CongressGovAPIKey` and `OpenFECAPIKey` but no `LegiScanAPIKey`, so every LegiScan-backed
   surface is silently empty in every build: a governor's "Laws Passed" (reported live as
@@ -35,6 +40,12 @@ and correct it, and say in the commit message which entries changed.
   Free key at https://legiscan.com/legiscan → add as `LegiScanAPIKey` in `Secrets.plist`.
   Blocked: account registration is a human step. Nothing below that touches state-level
   data can be verified until it lands.
+- [-] Configure the other two missing API keys. `BundestagDIPAPIKey` (Bundestag DIP, free
+  published key) and `TheyVoteForYouAPIKey` (Australia roster) are both unconfigured, so
+  Germany's and Australia's feeds are dark in every build the same way LegiScan's are —
+  two of the nine "shipped" countries render empty. `TheyVoteForYouAPIKey` is not even
+  listed in `Secrets.example.plist`, so a fresh clone has no way to learn it is needed.
+  Blocked: both need a human to register. Add both to the example plist regardless.
 - [ ] Stop `GovernorDetailView` reporting a missing key as fact. `loadLaws()` swallows the
   thrown error with `try?`, so "No signed laws on record." is shown when the truth is "no
   LegiScan key configured" or "the request failed" — the one empty state that is a factual
@@ -43,6 +54,32 @@ and correct it, and say in the commit message which entries changed.
   own .gov: name spelling, party, two-letter state code, and a portrait URL that still
   returns 200. Add `GovernorDirectoryTests`: exactly 50 entries, no duplicate state codes,
   every code in the canonical 50, no empty names, every portrait URL parseable.
+- [ ] Audit every sitting member of Congress, not by eye — build a repeatable diff. Add a
+  `CongressRosterAudit` test/harness that pulls the authoritative roster (Congress.gov, with
+  the public `unitedstates/congress-legislators` dataset as the independent second source)
+  and diffs it against what `CongressService` + `RepresentativesStore` actually produce, per
+  member: full name, party, state, district, chamber, term start/end, and a portrait URL
+  that resolves. It must assert the totals — 100 senators, two per state; 435 voting
+  representatives — and fail loudly on any member present in one source and not the other,
+  any party/state/district mismatch, and any dead portrait. Report the diff; correct what
+  the app gets wrong. This is the "audit each one" pass, run as code so it stays true after
+  the next election rather than being a one-time eyeball.
+- [ ] Decide and test what the app does with the six non-voting members (DC, PR, GU, VI, AS,
+  MP). `DistrictBoundary` already carries all six territory codes, so they are half-modelled;
+  either seat their delegates and resident commissioner or exclude them deliberately, and
+  assert whichever it is — right now nothing pins the behaviour down.
+- [ ] Audit the data sources themselves, not just the data. For each of the 11 services
+  using the `apiKeyPlaceholder` pattern, record in `docs/` which key it needs, whether that
+  key is configured, and exactly what the user sees when it is not. Three are currently dark
+  (LegiScan, Bundestag DIP, TheyVoteForYou) and all three fail the same way: the error is
+  swallowed and an empty state is rendered as though the data were genuinely absent. Make
+  every one of them distinguish not-configured / request-failed / genuinely-empty, the same
+  fix as the `GovernorDetailView` task above.
+- [ ] Give every hand-curated directory a `lastVerified` date and a test that fails once it
+  is more than six months stale (`GovernorDirectory`, `ElectionDirectory`,
+  `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`, `CountryFlagDirectory`,
+  `MarketPerformanceService`'s snapshot). Curated tables go wrong silently as terms end and
+  leaders change; a failing test is the only thing that will surface it.
 - [ ] Add `StateBoundaryLoaderTests` + `CongressionalDistrictBoundaryLoaderTests` for
   `Resources/StateBoundaries.json` and `Resources/CongressionalDistricts.json`, mirroring
   the per-country boundary loader tests that already exist: the bundled resource decodes,
