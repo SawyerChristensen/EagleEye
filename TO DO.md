@@ -13,13 +13,6 @@ Conventions — keep this file short:
 
 ---
 
-## Main Feed
-- [~] Check the users current region and make that the free one. A US user should get the US congress for free. A swedish user should get the riksdag for free. All other legislative bodies that are outside of the users region should be gated behind a one time Politica+ purchase
-  - [x] Add a region→free-legislature resolver (device `Locale.current.region`, mapped to `HomeFeedLegislature`, U.S. fallback) and gate the Home feed legislature switcher: picking any legislature other than the free one shows the Politica+ paywall unless unlocked
-  - [x] Apply the same region-based free/gated split to the Other Legislatures hub on the Your Reps tab — don't gate the home-region country, and gate the U.S. rows for non-U.S. regions
-  - [ ] Reflect the region-based free legislature in the paywall copy / feature list and fix any README or docs still describing U.S. Congress as unconditionally free
-
-
 ## Map
 
 - [~] Restore the state-level tier of the district map. Commit 8c48ff2 ("Map Performance

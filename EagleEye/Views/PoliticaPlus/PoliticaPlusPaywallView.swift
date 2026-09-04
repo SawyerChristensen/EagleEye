@@ -87,7 +87,7 @@ struct PoliticaPlusPaywallView: View {
                     .font(.title.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
 
-                Text("One purchase unlocks:")
+                Text("One purchase. Every legislature, not just your region's.")
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -97,20 +97,28 @@ struct PoliticaPlusPaywallView: View {
     }
 
     /// The gated surfaces, one scannable row each, in place of a single
-    /// run-on value-proposition sentence.
+    /// run-on value-proposition sentence. The lead-in makes clear that the
+    /// legislature for the device's region is already free (see
+    /// `HomeFeedLegislature.freeForCurrentRegion`) — Politica+ adds every
+    /// other one on top of it.
     private var benefitList: some View {
         VStack(alignment: .leading, spacing: 16) {
+            Text("Your region's national legislature is always free. Politica+ adds:")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            benefitRow(
+                systemImage: "flag",
+                text: "Every other national legislature — the U.S. Congress, UK, Canada, Ireland, Australia, Germany, Brazil, Netherlands, and Sweden — with members and bill feeds"
+            )
             benefitRow(
                 systemImage: "building.columns",
-                text: "State legislature representatives and bill feeds"
+                text: "U.S. state legislature representatives and bill feeds"
             )
             benefitRow(
                 systemImage: "globe",
                 text: "World map: national leaders, legislatures, disputed borders, and country political-process profiles"
-            )
-            benefitRow(
-                systemImage: "flag",
-                text: "International legislatures — UK, Canada, Ireland, and Australia members and bills"
             )
             benefitRow(
                 systemImage: "checkmark.seal",
