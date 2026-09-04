@@ -75,4 +75,11 @@ enum SubdivisionLayerKind: CaseIterable {
     /// tap surfaces a note that members are elected by multi-member PR rather
     /// than any sitting member.
     case swedenConstituency
+    /// Norway has no single-member districts either — the Storting's 169 seats
+    /// are filled by party-list PR across 19 multi-member electoral districts
+    /// (valgdistrikter) coinciding with the pre-2020 counties (fylker) — so this
+    /// layer's boundaries are those districts (`NorwayCountyBoundary`), drawn
+    /// purely as a context overlay, and a tap surfaces a note that members are
+    /// elected by multi-member PR rather than any sitting member.
+    case norwayCounty
 }

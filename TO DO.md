@@ -66,7 +66,7 @@ Conventions — keep this file short:
       simplify → disk cache; source from Kartverket / SSB published geometry). Context layer,
       not single-member districts (see the model-fit note on the parent). Add
       `EagleEyeTests/NorwayCountyBoundaryLoaderTests.swift`.
-    - [ ] Render the bundled boundaries on the map and wire a world-zoom tap on a district to
+    - [x] Render the bundled boundaries on the map and wire a world-zoom tap on a district to
       a minimal `NorwayCountyDetailSheet` (name + a short note that Storting members are
       elected by multi-member PR), mirroring the Sweden county overlay/tap work via the
       shared `SubdivisionBoundary` / `SubdivisionLayerKind` machinery (a

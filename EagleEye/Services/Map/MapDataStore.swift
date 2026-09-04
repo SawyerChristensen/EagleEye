@@ -48,6 +48,7 @@ final class MapDataStore {
         (.brazilState, { BrazilStateBoundaryLoader.loadStatesCached() }),
         (.netherlandsProvince, { NetherlandsProvinceBoundaryLoader.loadProvincesCached() }),
         (.swedenConstituency, { SwedenConstituencyBoundaryLoader.loadConstituenciesCached() }),
+        (.norwayCounty, { NorwayCountyBoundaryLoader.loadCountiesCached() }),
     ]
 
     /// Every current House member nationwide (party colors for each district).

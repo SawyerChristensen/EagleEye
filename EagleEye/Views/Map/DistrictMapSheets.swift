@@ -953,6 +953,47 @@ struct SwedenConstituencyDetailSheet: View {
     }
 }
 
+/// Minimal sheet shown when a Politica+ user taps a Norwegian electoral
+/// district (valgdistrikt / pre-2020 fylke) at world zoom. Norway fills the
+/// Storting's 169 seats by party-list PR across those 19 multi-member districts,
+/// so — like `SwedenConstituencyDetailSheet` — the outline is context only and
+/// there is no single-member seat to resolve.
+struct NorwayCountyDetailSheet: View {
+    let boundary: NorwayCountyBoundary
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(boundary.name)
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Norwegian electoral district")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Representation")
+                            .font(.subheadline.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Norway fills the Storting's 169 seats by party-list proportional representation across 19 multi-member electoral districts coinciding with the pre-2020 counties. There is no single-member seat for a district — this outline is shown for context only.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+    }
+}
+
 /// A floating banner surfaced over the map when `ElectionDirectory` reports
 /// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
 /// Reveals the election's office/date only once Politica+ is unlocked — a

@@ -198,6 +198,13 @@ struct DistrictMapView: View {
             layer(.swedenConstituency, as: SwedenConstituencyBoundary.self) {
                 AnyView(SwedenConstituencyDetailSheet(boundary: $0))
             },
+            // Norway fills the Storting's 169 seats by multi-member PR across
+            // the 19 valgdistrikter coinciding with the pre-2020 counties, so a
+            // tapped district is context only — its sheet names the district and
+            // notes there is no single-member seat.
+            layer(.norwayCounty, as: NorwayCountyBoundary.self) {
+                AnyView(NorwayCountyDetailSheet(boundary: $0))
+            },
         ]
     }
 
