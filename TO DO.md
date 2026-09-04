@@ -16,11 +16,65 @@ Conventions — keep this file short:
 
 ---
 
+## Data accuracy & test coverage
+
+**Gate: no new countries until every task in this section is `- [x]`.** The international
+builds each shipped with service + boundary tests; the U.S. core they were modelled on has
+almost none, and every hand-curated directory in the app is unverified. As of 2026-09-03
+there are 25 test files and 24 of them are foreign-legislature tests — `GovernorDirectory`,
+`ElectionDirectory`, `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`,
+`CountryFlagDirectory`, `RepresentativesStore`, `LegiScanService`, `StateLegislatorService`,
+`StateBillsStore` and `MarketPerformanceService` have zero. Accuracy is the point here, not
+coverage percentage: where a task says verify, check the value against the authoritative source
+and correct it, and say in the commit message which entries changed.
+
+- [-] Configure a LegiScan API key. `EagleEye/Secrets.plist` carries `CensusAPIKey`,
+  `CongressGovAPIKey` and `OpenFECAPIKey` but no `LegiScanAPIKey`, so every LegiScan-backed
+  surface is silently empty in every build: a governor's "Laws Passed" (reported live as
+  "nothing loads for Tina Kotek"), the state legislator roster, and the state bill feed.
+  Free key at https://legiscan.com/legiscan → add as `LegiScanAPIKey` in `Secrets.plist`.
+  Blocked: account registration is a human step. Nothing below that touches state-level
+  data can be verified until it lands.
+- [ ] Stop `GovernorDetailView` reporting a missing key as fact. `loadLaws()` swallows the
+  thrown error with `try?`, so "No signed laws on record." is shown when the truth is "no
+  LegiScan key configured" or "the request failed" — the one empty state that is a factual
+  claim about a state. Distinguish not-configured / failed / genuinely-empty.
+- [ ] Audit all 50 `GovernorDirectory` entries against the NGA directory and each state's
+  own .gov: name spelling, party, two-letter state code, and a portrait URL that still
+  returns 200. Add `GovernorDirectoryTests`: exactly 50 entries, no duplicate state codes,
+  every code in the canonical 50, no empty names, every portrait URL parseable.
+- [ ] Add `StateBoundaryLoaderTests` + `CongressionalDistrictBoundaryLoaderTests` for
+  `Resources/StateBoundaries.json` and `Resources/CongressionalDistricts.json`, mirroring
+  the per-country boundary loader tests that already exist: the bundled resource decodes,
+  the feature count is what it should be (50 states + DC; 435 seats + at-large handling),
+  no empty rings, and every district resolves to a real state code.
+- [ ] Add `RepresentativesStoreTests` for the ZIP → coordinate → district → member chain
+  against fixtures, including the failure paths: unknown ZIP, geocoder miss, district with
+  no seated member, and the at-large states (AK, DE, ND, SD, VT, WY).
+- [ ] Extend the `CongressService` tests past wire format to the mapping seam: a fixture per
+  chamber asserting party, state, district, term dates and portrait URL land on the right
+  `Representative` fields — the shape the foreign service tests already assert.
+- [ ] Add tests for the four curated map directories (`ElectionDirectory`,
+  `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`, `CountryFlagDirectory`):
+  every country ID resolves against `Resources/WorldBoundaries.json`, no duplicate or empty
+  entries, every date parses. Then verify the *content* — leaders change; check each named
+  head of government is the sitting one and correct any that aren't.
+- [ ] Verify `MarketPerformanceService`'s hand-curated year-end snapshot against actual
+  index closes and add `MarketPerformanceServiceTests` alongside the existing
+  `EstimatedPortfolioReturnCalculatorTests`.
+- [ ] Once the LegiScan key lands: add `LegiScanServiceTests`, `StateLegislatorServiceTests`
+  and `StateBillsStoreTests` against recorded fixtures, then spot-check a handful of states
+  (start with OR, the reported one) that the roster and the "Laws Passed" list match the
+  legislature's own site.
+
 ## International expansion
 
-- [~] Ship Politica for one more country at a time, each on its own branch, working down
+- [-] Ship Politica for one more country at a time, each on its own branch, working down
   the ranking in `docs/InternationalExpansion.md` (UK / Canada / Ireland / Australia /
-  Germany / Brazil / Netherlands / Sweden are done).
+  Germany / Brazil / Netherlands / Sweden / Norway are done). BLOCKED 2026-09-03 at the
+  user's request: no further countries until "Data accuracy & test coverage" above is
+  clear. The France scaffold that was in flight is in `git stash` ("France scaffold WIP").
+  Flip back to `- [~]` to resume.
   - [x] Next country: Norway — the doc's #8 pick (the other half of "Sweden / Norway";
     `data.stortinget.no/eksport` — a mature, keyless, fully-documented open-data API for the
     unicameral Storting covering representatives (`/dagensrepresentanter`) + cases/bills
