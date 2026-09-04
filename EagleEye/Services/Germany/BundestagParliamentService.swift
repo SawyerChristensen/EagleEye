@@ -75,7 +75,7 @@ struct BundestagParliamentService {
 
     private static let base = "https://search.dip.bundestag.de/api/v1"
 
-    enum ServiceError: LocalizedError {
+    enum ServiceError: LocalizedError, LegislatureLoadDiagnosable {
         case missingAPIKey
         case votesSourceUnavailable
         case badURL
@@ -95,6 +95,13 @@ struct BundestagParliamentService {
             case .decodeFailed:
                 "The Bundestag DIP API returned an unexpected response."
             }
+        }
+
+        /// `LegislatureLoadDiagnosable` — lets `LegislatureListStore` word a
+        /// keyless build's empty roster / feed as "needs an API key" rather than
+        /// "No members found".
+        var isMissingAPIKey: Bool {
+            if case .missingAPIKey = self { true } else { false }
         }
     }
 

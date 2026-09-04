@@ -73,7 +73,7 @@ struct AustraliaParliamentService {
 
     private static let tvfyBase = "https://theyvoteforyou.org.au/api/v1"
 
-    enum ServiceError: LocalizedError {
+    enum ServiceError: LocalizedError, LegislatureLoadDiagnosable {
         case missingAPIKey
         case billsSourceUnavailable
         case badURL
@@ -93,6 +93,17 @@ struct AustraliaParliamentService {
             case .decodeFailed:
                 "The Australian parliament API returned an unexpected response."
             }
+        }
+
+        /// `LegislatureLoadDiagnosable` — lets `LegislatureListStore` tell a
+        /// keyless build apart from the permanent absence of any bills source,
+        /// so each empty state can be worded for its own case.
+        var isMissingAPIKey: Bool {
+            if case .missingAPIKey = self { true } else { false }
+        }
+
+        var isSourcePermanentlyUnavailable: Bool {
+            if case .billsSourceUnavailable = self { true } else { false }
         }
     }
 

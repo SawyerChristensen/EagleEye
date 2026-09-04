@@ -61,7 +61,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     empty/error slots in `StateBillsFeedView` / `StateLegislatorsView`) to distinguish
     not-configured / request-failed / genuinely-empty, mirroring the `GovernorDetailView`
     fix. New strings translated across all six catalog languages (`de`/`es`/`nl`/`pt-BR`/`nb`/`sv`).
-  - [ ] Germany + Australia surfaces: give `LegislatureListStore` (or its callers) a typed
+  - [x] Germany + Australia surfaces: give `LegislatureListStore` (or its callers) a typed
     "not configured" state so `LegislatureMembersView` / `LegislatureBillsFeedView` drop the
     misleading "Try Again" button and say "needs an API key" instead of "No members found";
     `.billsSourceUnavailable` gets its own "no source exists" copy. Strings across all six

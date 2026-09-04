@@ -11550,6 +11550,206 @@
           }
         }
       }
+    },
+    "Live data needs an API key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-Daten benötigen einen API-Schlüssel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos en vivo necesitan una clave de API"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live gegevens vereisen een API-sleutel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados ao vivo precisam de uma chave de API"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sanntidsdata krever en API-nøkkel"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Realtidsdata kräver en API-nyckel"
+          }
+        }
+      }
+    },
+    "This legislature's roster isn't available in this build." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Mitgliederliste dieses Parlaments ist in dieser Version nicht verfügbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La lista de miembros de este parlamento no está disponible en esta versión."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De ledenlijst van dit parlement is niet beschikbaar in deze versie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A lista de membros deste parlamento não está disponível nesta versão."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medlemslisten for denne nasjonalforsamlingen er ikke tilgjengelig i denne versjonen."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledamotslistan för det här parlamentet är inte tillgänglig i den här versionen."
+          }
+        }
+      }
+    },
+    "This legislature's bill feed isn't available in this build." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Gesetzentwurfs-Feed dieses Parlaments ist in dieser Version nicht verfügbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El feed de proyectos de ley de este parlamento no está disponible en esta versión."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De wetsvoorstellenfeed van dit parlement is niet beschikbaar in deze versie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O feed de projetos de lei deste parlamento não está disponível nesta versão."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslagsflyten for denne nasjonalforsamlingen er ikke tilgjengelig i denne versjonen."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagförslagsflödet för det här parlamentet är inte tillgängligt i den här versionen."
+          }
+        }
+      }
+    },
+    "No bill feed available" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Gesetzentwurfs-Feed verfügbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay feed de proyectos de ley disponible"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen wetsvoorstellenfeed beschikbaar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum feed de projetos de lei disponível"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen lovforslagsflyt tilgjengelig"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inget lagförslagsflöde tillgängligt"
+          }
+        }
+      }
+    },
+    "No machine-readable source of bills exists for this legislature." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für dieses Parlament gibt es keine maschinenlesbare Quelle für Gesetzentwürfe."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No existe una fuente legible por máquina de proyectos de ley para este parlamento."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er bestaat geen machineleesbare bron van wetsvoorstellen voor dit parlement."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não existe uma fonte legível por máquina de projetos de lei para este parlamento."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det finnes ingen maskinlesbar kilde for lovforslag for denne nasjonalforsamlingen."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det finns ingen maskinläsbar källa för lagförslag för det här parlamentet."
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

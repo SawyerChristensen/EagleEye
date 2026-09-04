@@ -205,16 +205,24 @@ struct LegislatureMembersView<Member: Identifiable & Hashable, House: Hashable, 
         .accessibilityAddTraits(.isButton)
     }
 
-    /// Shown when the roster failed to load (the upstream source was unreachable
-    /// or returned an error status).
+    /// Shown when the roster came back empty, worded per case: a build with no
+    /// API key for this legislature's source says so and drops the useless
+    /// "Try Again" button; a failed request keeps the button and its detail
+    /// line; a genuinely empty roster keeps the neutral heading. Mirrors
+    /// `StateLegislatorsView`'s empty state.
     private var noMembersFound: some View {
         VStack(spacing: 16) {
             VStack(spacing: 6) {
-                Text("No members found")
+                Text(emptyTitle)
                     .font(.title3.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
 
-                if let statusMessage = store.statusMessage {
+                if let emptyMessage {
+                    Text(emptyMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                } else if let statusMessage = store.statusMessage {
                     Text(statusMessage)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -222,15 +230,49 @@ struct LegislatureMembersView<Member: Identifiable & Hashable, House: Hashable, 
                 }
             }
 
-            Button {
-                Task { await store.load { try await load(house) } }
-            } label: {
-                Text("Try Again")
-                    .frame(maxWidth: .infinity)
+            if showsRetry {
+                Button {
+                    Task { await store.load { try await load(house) } }
+                } label: {
+                    Text("Try Again")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .frame(maxWidth: 200)
             }
-            .buttonStyle(.borderedProminent)
-            .frame(maxWidth: 200)
         }
         .padding(.horizontal, 32)
+    }
+
+    /// The heading over the empty roster — "needs an API key" when the source is
+    /// unconfigured or absent, the neutral "No members found" otherwise.
+    private var emptyTitle: LocalizedStringKey {
+        switch store.loadFailure {
+        case .notConfigured, .sourceUnavailable:
+            "Live data needs an API key"
+        case .requestFailed, nil:
+            "No members found"
+        }
+    }
+
+    /// A fixed explanatory line for the cases a raw `statusMessage` can't
+    /// describe; `nil` falls back to `store.statusMessage` (a `.requestFailed`
+    /// detail) or nothing (a genuinely empty roster).
+    private var emptyMessage: LocalizedStringKey? {
+        switch store.loadFailure {
+        case .notConfigured, .sourceUnavailable:
+            "This legislature's roster isn't available in this build."
+        case .requestFailed, nil:
+            nil
+        }
+    }
+
+    /// Retrying only helps when a request actually failed or the roster was
+    /// simply empty — not when there is no key or no source to reach.
+    private var showsRetry: Bool {
+        switch store.loadFailure {
+        case .notConfigured, .sourceUnavailable: false
+        case .requestFailed, nil: true
+        }
     }
 }

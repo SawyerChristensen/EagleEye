@@ -179,16 +179,24 @@ struct LegislatureBillsFeedView<Bill: Identifiable & Hashable, Detail: View>: Vi
         .accessibilityElement(children: .combine)
     }
 
-    /// Shown when the feed failed to load (the upstream source was unreachable
-    /// or returned an error status).
+    /// Shown when the feed came back empty, worded per case: a build with no API
+    /// key for this legislature's bill source, or a legislature for which no
+    /// machine-readable bill source exists at all, each says so and drops the
+    /// useless "Try Again" button; a failed request keeps the button and its
+    /// detail line. Mirrors `StateBillsFeedView`'s empty state.
     private var errorCollectingBills: some View {
         VStack(spacing: 16) {
             VStack(spacing: 6) {
-                Text("Error collecting bill information")
+                Text(emptyTitle)
                     .font(.title3.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
 
-                if let statusMessage = store.statusMessage {
+                if let emptyMessage {
+                    Text(emptyMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                } else if let statusMessage = store.statusMessage {
                     Text(statusMessage)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -196,15 +204,53 @@ struct LegislatureBillsFeedView<Bill: Identifiable & Hashable, Detail: View>: Vi
                 }
             }
 
-            Button {
-                Task { await runLoad() }
-            } label: {
-                Text("Try Again")
-                    .frame(maxWidth: .infinity)
+            if showsRetry {
+                Button {
+                    Task { await runLoad() }
+                } label: {
+                    Text("Try Again")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .frame(maxWidth: 200)
             }
-            .buttonStyle(.borderedProminent)
-            .frame(maxWidth: 200)
         }
         .padding(.horizontal, 32)
+    }
+
+    /// The heading over the empty feed, an error framing only when a request
+    /// actually failed.
+    private var emptyTitle: LocalizedStringKey {
+        switch store.loadFailure {
+        case .notConfigured:
+            "Live data needs an API key"
+        case .sourceUnavailable:
+            "No bill feed available"
+        case .requestFailed, nil:
+            "Error collecting bill information"
+        }
+    }
+
+    /// A fixed explanatory line for the cases a raw `statusMessage` can't
+    /// describe; `nil` falls back to `store.statusMessage` (a `.requestFailed`
+    /// detail) or nothing.
+    private var emptyMessage: LocalizedStringKey? {
+        switch store.loadFailure {
+        case .notConfigured:
+            "This legislature's bill feed isn't available in this build."
+        case .sourceUnavailable:
+            "No machine-readable source of bills exists for this legislature."
+        case .requestFailed, nil:
+            nil
+        }
+    }
+
+    /// Retrying only helps when a request actually failed or the feed was simply
+    /// empty — not when there is no key or no source to reach.
+    private var showsRetry: Bool {
+        switch store.loadFailure {
+        case .notConfigured, .sourceUnavailable: false
+        case .requestFailed, nil: true
+        }
     }
 }

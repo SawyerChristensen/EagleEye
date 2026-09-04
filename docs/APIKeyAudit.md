@@ -64,15 +64,15 @@ sibling `GovernorDetailView` fix lumped the Census ACS sections in with it.
 
 | Surface | Service | Not-configured behavior | Distinguishes 3 states? |
 |---|---|---|---|
-| Germany member roster | `BundestagParliamentService.currentMembers` via `LegislatureListStore` | `catch { items = []; statusMessage = error.localizedDescription }` → `LegislatureMembersView` shows a "No members found" heading + raw "No Bundestag DIP API key configured." + a **"Try Again"** button (retrying cannot help). No distinction from a genuine upstream failure or a genuinely empty roster. | **No** |
-| Germany bill feed | `BundestagParliamentService.recentBills` via `LegislatureListStore` | Same via `LegislatureBillsFeedView`. | **No** |
+| Germany member roster | `BundestagParliamentService.currentMembers` via `LegislatureListStore` | **Fixed** (completed TODO): `ServiceError` conforms to `LegislatureLoadDiagnosable`, so `LegislatureListStore.load` classifies the throw into `loadFailure = .notConfigured`; `LegislatureMembersView` now heads the empty state "Live data needs an API key" + "This legislature's roster isn't available in this build." and drops the "Try Again" button. | **Yes** |
+| Germany bill feed | `BundestagParliamentService.recentBills` via `LegislatureListStore` | Same via `LegislatureBillsFeedView` ("This legislature's bill feed isn't available in this build.", no retry). | **Yes** |
 
 ### `TheyVoteForYouAPIKey` — TheyVoteForYou (NOT configured ❌ — dark, not in example plist)
 
 | Surface | Service | Not-configured behavior | Distinguishes 3 states? |
 |---|---|---|---|
-| Australia member roster | `AustraliaParliamentService.currentMembers` via `LegislatureListStore` | Same shape as Germany: "No members found" + raw "No TheyVoteForYou API key configured." + "Try Again". | **No** |
-| Australia bill feed | `AustraliaParliamentService` (`.billsSourceUnavailable`, a *permanent* no-source condition, not a key problem) via `LegislatureListStore` | Raw "No machine-readable source for Australian federal bills is available." in the same undifferentiated slot. | **No** — but this one is genuinely-absent, not not-configured |
+| Australia member roster | `AustraliaParliamentService.currentMembers` via `LegislatureListStore` | **Fixed** (completed TODO): same `LegislatureLoadDiagnosable` path as Germany → `loadFailure = .notConfigured`, "Live data needs an API key" empty state, no "Try Again". | **Yes** |
+| Australia bill feed | `AustraliaParliamentService` (`.billsSourceUnavailable`, a *permanent* no-source condition, not a key problem) via `LegislatureListStore` | **Fixed**: `.billsSourceUnavailable` maps to `isSourcePermanentlyUnavailable` → `loadFailure = .sourceUnavailable`, its own "No bill feed available" / "No machine-readable source of bills exists for this legislature." copy, no "Try Again". | **Yes** — genuinely-absent, worded as such |
 
 ### `OpenFECAPIKey` — OpenFEC (configured ✅)
 
@@ -112,12 +112,14 @@ subtasks under this task's parent line:
    empty/error slots): distinguish not-configured / request-failed /
    genuinely-empty, mirroring `GovernorDetailView`. New strings across all six
    catalog languages (`de` / `es` / `nl` / `pt-BR` / `nb` / `sv`).
-2. **Germany + Australia** — teach `LegislatureListStore` (or its callers) to
-   carry a typed "not configured" state so `LegislatureMembersView` /
-   `LegislatureBillsFeedView` can drop the misleading "Try Again" button and say
-   "needs an API key" instead of "No members found". Applies to both dark
-   countries at once; `.billsSourceUnavailable` gets its own "no source exists"
-   copy.
+2. **Germany + Australia** — *done.* `LegislatureLoadDiagnosable` (in
+   `LegislatureListStore.swift`) lets a country `ServiceError` report
+   `isMissingAPIKey` / `isSourcePermanentlyUnavailable`; `load` classifies the
+   throw into a typed `LegislatureListStore.LoadFailure`
+   (`.notConfigured` / `.sourceUnavailable` / `.requestFailed`), and the shared
+   `LegislatureMembersView` / `LegislatureBillsFeedView` empty states word each
+   case and hide "Try Again" where it can't help. Five new strings across all six
+   catalog languages (`de` / `es` / `nl` / `pt-BR` / `nb` / `sv`).
 3. **Silent-`nil` surfaces** — `MemberContactService`, `OpenFECService` funders,
    and the five `CensusAPIKey` ACS sections: at minimum log/annotate
    not-configured distinctly from request-failed so the empty section is
