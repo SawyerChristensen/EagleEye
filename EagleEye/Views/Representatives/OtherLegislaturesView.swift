@@ -7,8 +7,10 @@
 //  (United Kingdom, Canada, Ireland, Australia, Germany, Brazil, Netherlands, Sweden) that used to be hard-coded onto the bottom
 //  of the delegation list — where a user with no U.S. delegation could never
 //  reach them. Each country is a `SectionSubheader` plus its Members / Bills
-//  rows, still wrapped in `PoliticaPlusGate` and still pushing the same
-//  `*Destination` navigation values.
+//  rows, wrapped in `PoliticaPlusGate` and still pushing the same
+//  `*Destination` navigation values — except the legislature this device's
+//  region reads for free (see `HomeFeedLegislature.freeForCurrentRegion`),
+//  whose rows are shown ungated.
 //
 
 import SwiftUI
@@ -19,14 +21,22 @@ import SwiftUI
 struct OtherLegislaturesDestination: Hashable {}
 
 struct OtherLegislaturesView: View {
-    /// Gates every country's rows behind the Politica+ entitlement.
+    /// Gates every country's rows behind the Politica+ entitlement — except
+    /// the one matching `freeLegislature`.
     var politicaPlusStore: PoliticaPlusStore
+
+    /// The national legislature this device's region reads for free (see
+    /// `HomeFeedLegislature.freeForCurrentRegion`). Its block in the hub is
+    /// shown ungated; every other country stays behind Politica+, mirroring
+    /// the Home feed's region-based split.
+    private var freeLegislature: HomeFeedLegislature { .freeForCurrentRegion }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 countrySection(
                     title: "United Kingdom",
+                    legislature: .unitedKingdom,
                     membersTitle: "UK Parliament",
                     billsTitle: "UK Parliament Bills",
                     members: {
@@ -49,6 +59,7 @@ struct OtherLegislaturesView: View {
 
                 countrySection(
                     title: "Canada",
+                    legislature: .canada,
                     membersTitle: "Parliament of Canada",
                     billsTitle: "Parliament of Canada Bills",
                     members: {
@@ -71,6 +82,7 @@ struct OtherLegislaturesView: View {
 
                 countrySection(
                     title: "Ireland",
+                    legislature: .ireland,
                     membersTitle: "Oireachtas Éireann",
                     billsTitle: "Oireachtas Éireann Bills",
                     members: {
@@ -93,6 +105,7 @@ struct OtherLegislaturesView: View {
 
                 countrySection(
                     title: "Australia",
+                    legislature: .australia,
                     membersTitle: "Parliament of Australia",
                     billsTitle: "Parliament of Australia Bills",
                     members: {
@@ -115,6 +128,7 @@ struct OtherLegislaturesView: View {
 
                 countrySection(
                     title: "Germany",
+                    legislature: .germany,
                     membersTitle: "Deutscher Bundestag",
                     billsTitle: "Deutscher Bundestag Bills",
                     members: {
@@ -137,6 +151,7 @@ struct OtherLegislaturesView: View {
 
                 countrySection(
                     title: "Brazil",
+                    legislature: .brazil,
                     membersTitle: "Câmara dos Deputados",
                     billsTitle: "Câmara dos Deputados Bills",
                     members: {
@@ -159,6 +174,7 @@ struct OtherLegislaturesView: View {
 
                 countrySection(
                     title: "Netherlands",
+                    legislature: .netherlands,
                     membersTitle: "Tweede Kamer",
                     billsTitle: "Tweede Kamer Bills",
                     members: {
@@ -181,6 +197,7 @@ struct OtherLegislaturesView: View {
 
                 countrySection(
                     title: "Sweden",
+                    legislature: .sweden,
                     membersTitle: "Riksdag",
                     billsTitle: "Riksdag Bills",
                     members: {
@@ -252,12 +269,15 @@ struct OtherLegislaturesView: View {
         }
     }
 
-    /// One country's block: a header plus its gated Members and Bills rows,
+    /// One country's block: a header plus its Members and Bills rows,
     /// separated by a hairline, matching the layout the country sections had
-    /// when they lived directly in `RepresentativesView`.
+    /// when they lived directly in `RepresentativesView`. The rows are wrapped
+    /// in `PoliticaPlusGate` unless `legislature` is the device region's free
+    /// one, in which case they're shown open.
     @ViewBuilder
     private func countrySection<Members: View, Bills: View>(
         title: LocalizedStringKey,
+        legislature: HomeFeedLegislature,
         membersTitle: LocalizedStringKey,
         billsTitle: LocalizedStringKey,
         @ViewBuilder members: @escaping () -> Members,
@@ -265,21 +285,29 @@ struct OtherLegislaturesView: View {
     ) -> some View {
         SectionSubheader(title: title)
 
-        PoliticaPlusGate(
-            store: politicaPlusStore,
-            title: membersTitle,
-            systemImage: "building.columns.fill",
-            content: members
-        )
+        if legislature == freeLegislature {
+            members()
 
-        RowDivider()
+            RowDivider()
 
-        PoliticaPlusGate(
-            store: politicaPlusStore,
-            title: billsTitle,
-            systemImage: "doc.text.fill",
-            content: bills
-        )
+            bills()
+        } else {
+            PoliticaPlusGate(
+                store: politicaPlusStore,
+                title: membersTitle,
+                systemImage: "building.columns.fill",
+                content: members
+            )
+
+            RowDivider()
+
+            PoliticaPlusGate(
+                store: politicaPlusStore,
+                title: billsTitle,
+                systemImage: "doc.text.fill",
+                content: bills
+            )
+        }
     }
 }
 

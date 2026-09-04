@@ -48,6 +48,81 @@ struct RepresentativesView: View {
         senators.sorted { $0.tenureStart < $1.tenureStart } + houseMembers
     }
 
+    /// Whether this device's region reads U.S. Congress for free (see
+    /// `HomeFeedLegislature.freeForCurrentRegion`, which also covers the
+    /// unshipped-region fallback). When false, the whole U.S. delegation /
+    /// state tier is gated behind Politica+.
+    private var isHomeRegionUS: Bool {
+        HomeFeedLegislature.freeForCurrentRegion == .unitedStates
+    }
+
+    /// The U.S. delegation: the congressional members, then — once a governor
+    /// (and so a state) is known — the governor row and the Politica+-gated
+    /// state legislature rows. Shown open for a U.S.-region device, wrapped in
+    /// a single `PoliticaPlusGate` otherwise.
+    @ViewBuilder
+    private var usDelegationSection: some View {
+        if !orderedRepresentatives.isEmpty {
+            SectionSubheader(title: "In Congress")
+        }
+
+        ForEach(orderedRepresentatives.indices, id: \.self) { index in
+            NavigationLink(value: orderedRepresentatives[index]) {
+                RepresentativeRow(representative: orderedRepresentatives[index])
+            }
+            .buttonStyle(.plain)
+
+            if index < orderedRepresentatives.count - 1 {
+                RowDivider()
+            }
+        }
+
+        if let governor {
+            if !orderedRepresentatives.isEmpty {
+                RowDivider()
+                    .padding(.top, 4)
+                    .padding(.bottom, 12)
+            }
+
+            SectionSubheader(title: "In \(governor.capitalCity)")
+
+            NavigationLink(value: governor) {
+                GovernorRow(governor: governor)
+            }
+            .buttonStyle(.plain)
+
+            RowDivider()
+                .padding(.top, 4)
+                .padding(.bottom, 12)
+
+            SectionSubheader(title: "State Legislature")
+
+            PoliticaPlusGate(
+                store: politicaPlusStore,
+                title: "\(MapBoundary.stateName(for: governor.state)) Legislature",
+                systemImage: "building.columns.fill"
+            ) {
+                NavigationLink(value: StateLegislatureDestination(state: governor.state)) {
+                    StateLegislatureRow(stateName: MapBoundary.stateName(for: governor.state))
+                }
+                .buttonStyle(.plain)
+            }
+
+            RowDivider()
+
+            PoliticaPlusGate(
+                store: politicaPlusStore,
+                title: "\(MapBoundary.stateName(for: governor.state)) Legislature Bills",
+                systemImage: "doc.text.fill"
+            ) {
+                NavigationLink(value: StateBillsDestination(state: governor.state)) {
+                    StateBillsRow(stateName: MapBoundary.stateName(for: governor.state))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             VStack(spacing: 0) {
@@ -64,63 +139,23 @@ struct RepresentativesView: View {
                     } else {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 0) {
-                                if !orderedRepresentatives.isEmpty {
-                                    SectionSubheader(title: "In Congress")
-                                }
-
-                                ForEach(orderedRepresentatives.indices, id: \.self) { index in
-                                    NavigationLink(value: orderedRepresentatives[index]) {
-                                        RepresentativeRow(representative: orderedRepresentatives[index])
-                                    }
-                                    .buttonStyle(.plain)
-
-                                    if index < orderedRepresentatives.count - 1 {
-                                        RowDivider()
-                                    }
-                                }
-
-                                if let governor {
-                                    if !orderedRepresentatives.isEmpty {
-                                        RowDivider()
-                                            .padding(.top, 4)
-                                            .padding(.bottom, 12)
-                                    }
-
-                                    SectionSubheader(title: "In \(governor.capitalCity)")
-
-                                    NavigationLink(value: governor) {
-                                        GovernorRow(governor: governor)
-                                    }
-                                    .buttonStyle(.plain)
-
-                                    RowDivider()
-                                        .padding(.top, 4)
-                                        .padding(.bottom, 12)
-
-                                    SectionSubheader(title: "State Legislature")
-
+                                if isHomeRegionUS {
+                                    usDelegationSection
+                                } else {
+                                    // Outside the U.S., Congress and the
+                                    // state tier are just another foreign
+                                    // legislature — gate the whole block
+                                    // behind Politica+, the way the Other
+                                    // Legislatures hub gates every country
+                                    // but the user's own.
                                     PoliticaPlusGate(
                                         store: politicaPlusStore,
-                                        title: "\(MapBoundary.stateName(for: governor.state)) Legislature",
+                                        title: "U.S. Congress",
                                         systemImage: "building.columns.fill"
                                     ) {
-                                        NavigationLink(value: StateLegislatureDestination(state: governor.state)) {
-                                            StateLegislatureRow(stateName: MapBoundary.stateName(for: governor.state))
+                                        VStack(alignment: .leading, spacing: 0) {
+                                            usDelegationSection
                                         }
-                                        .buttonStyle(.plain)
-                                    }
-
-                                    RowDivider()
-
-                                    PoliticaPlusGate(
-                                        store: politicaPlusStore,
-                                        title: "\(MapBoundary.stateName(for: governor.state)) Legislature Bills",
-                                        systemImage: "doc.text.fill"
-                                    ) {
-                                        NavigationLink(value: StateBillsDestination(state: governor.state)) {
-                                            StateBillsRow(stateName: MapBoundary.stateName(for: governor.state))
-                                        }
-                                        .buttonStyle(.plain)
                                     }
                                 }
 
