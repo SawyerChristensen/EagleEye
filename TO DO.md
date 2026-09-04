@@ -44,13 +44,13 @@ Conventions — keep this file short:
       following those conventions (informal address, `lovforslag` / `proposisjon` for
       legislative "bill", `postnummer` for ZIP, proper-noun provider/licence strings left
       verbatim). May need human input on wording nuance.
-    - [ ] Live-verify the Storting `/dagensrepresentanter`, `/saker`, `/sak`, `/voteringer`,
+    - [~] Live-verify the Storting `/dagensrepresentanter`, `/saker`, `/sak`, `/voteringer`,
       and `/voteringsresultat` response shapes against real `?format=json` responses,
       correcting field names / the `*_liste` envelope keys / the `STDate` format (ISO vs the
       legacy `/Date(...)/` form) in the `ST*DTO`s + mapping + `decode*` seams +
       `StortingServiceTests` as needed, then wire `StortingService` into a minimal members +
       bill feed UI mirroring the Sweden set. Storting-only (unicameral), so no house picker.
-      - [ ] Wire `StortingService` into the minimal members + bill feed UI using the shared
+      - [x] Wire `StortingService` into the minimal members + bill feed UI using the shared
         `LegislatureMembersView` / `LegislatureBillsFeedView` / `LegislatureListStore`
         generics + per-country config literals (see
         `docs/InternationalLegislatureSharedComponents.md`), mirroring the Sweden set:
