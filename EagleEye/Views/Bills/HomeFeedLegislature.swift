@@ -60,4 +60,25 @@ enum HomeFeedLegislature: String, CaseIterable, Identifiable {
     var flag: String {
         CountryFlagDirectory.flagEmoji(forCountryID: countryID) ?? "🏛️"
     }
+
+    /// The one legislature whose feed a user in this device's region reads for
+    /// free; every other legislature's feed is gated behind Politica+. Keyed to
+    /// `Locale.current.region` (the Settings › General › Language & Region
+    /// choice, no location permission needed), and falls back to the U.S.
+    /// Congress when the region isn't one Politica has shipped so the majority
+    /// of users still land on a free feed.
+    static var freeForCurrentRegion: HomeFeedLegislature {
+        switch Locale.current.region?.identifier {
+        case "US": .unitedStates
+        case "SE": .sweden
+        case "GB": .unitedKingdom
+        case "CA": .canada
+        case "IE": .ireland
+        case "AU": .australia
+        case "DE": .germany
+        case "BR": .brazil
+        case "NL": .netherlands
+        default: .unitedStates
+        }
+    }
 }

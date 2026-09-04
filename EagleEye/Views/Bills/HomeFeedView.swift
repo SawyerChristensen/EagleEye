@@ -18,10 +18,14 @@ struct HomeFeedView: View {
     /// Consumed (set back to `nil`) once pushed, so tapping the widget again
     /// still navigates even if the feed is already showing that bill.
     @Binding var deepLinkedBill: LegislationRef?
+    /// Gates every legislature other than the user's home-region one (see
+    /// `HomeFeedLegislature.freeForCurrentRegion`) behind Politica+.
+    var politicaPlusStore: PoliticaPlusStore
 
     @State private var path = NavigationPath()
     @State private var isSearchPresented = false
     @State private var isSavedBillsPresented = false
+    @State private var isPaywallPresented = false
     /// The last-picked topic filter, persisted across launches. Empty means
     /// "All"; a value no longer present in the loaded feed is ignored (see
     /// `selectedTopic`) rather than showing an empty feed.
@@ -38,7 +42,8 @@ struct HomeFeedView: View {
         isLoadingMore: Bool = false,
         onRefresh: (() async -> Void)? = nil,
         onLoadMore: (() async -> Void)? = nil,
-        deepLinkedBill: Binding<LegislationRef?> = .constant(nil)
+        deepLinkedBill: Binding<LegislationRef?> = .constant(nil),
+        politicaPlusStore: PoliticaPlusStore
     ) {
         self.bills = bills
         self.isLoading = isLoading
@@ -47,6 +52,7 @@ struct HomeFeedView: View {
         self.onRefresh = onRefresh
         self.onLoadMore = onLoadMore
         self._deepLinkedBill = deepLinkedBill
+        self.politicaPlusStore = politicaPlusStore
     }
 
     /// Topics actually present among the loaded `bills`, alphabetized, so the
@@ -83,6 +89,15 @@ struct HomeFeedView: View {
         HomeFeedLegislature(rawValue: storedLegislature) ?? .unitedStates
     }
 
+    /// The legislature this device's region reads for free.
+    private var freeLegislature: HomeFeedLegislature { .freeForCurrentRegion }
+
+    /// Whether the selected legislature's feed may be shown: the free one
+    /// always, any other only with Politica+.
+    private var isLegislatureAvailable: Bool {
+        legislature == freeLegislature || politicaPlusStore.isUnlocked
+    }
+
     private var legislatureBinding: Binding<HomeFeedLegislature> {
         Binding(
             get: { legislature },
@@ -93,7 +108,9 @@ struct HomeFeedView: View {
     var body: some View {
         NavigationStack(path: $path) {
             Group {
-                if legislature == .unitedStates {
+                if !isLegislatureAvailable {
+                    lockedLegislatureFeed
+                } else if legislature == .unitedStates {
                     unitedStatesFeed
                 } else {
                     internationalFeed
@@ -103,7 +120,7 @@ struct HomeFeedView: View {
                 ToolbarItem(placement: .navigationBarLeading) {
                     legislatureMenu
                 }
-                if legislature == .unitedStates {
+                if legislature == .unitedStates && isLegislatureAvailable {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Button {
                             isSavedBillsPresented = true
@@ -143,6 +160,25 @@ struct HomeFeedView: View {
         .sheet(isPresented: $isSavedBillsPresented) {
             SavedBillsView()
         }
+        .sheet(isPresented: $isPaywallPresented) {
+            PoliticaPlusPaywallView(store: politicaPlusStore)
+        }
+    }
+
+    /// Shown in place of the feed when a Politica+-gated legislature is
+    /// selected without the unlock. Selecting the free legislature from the
+    /// globe menu, or buying Politica+, swaps the real feed back in.
+    private var lockedLegislatureFeed: some View {
+        ContentUnavailableView {
+            Label(legislature.menuTitle, systemImage: "lock.fill")
+        } description: {
+            Text("\(legislature.menuTitle) is part of Politica+. \(freeLegislature.flag) \(freeLegislature.menuTitle) stays free in your region.")
+        } actions: {
+            Button("Unlock with Politica+") { isPaywallPresented = true }
+                .buttonStyle(.borderedProminent)
+        }
+        .navigationTitle(legislature.menuTitle)
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     /// The top-left globe menu that switches the feed between national
@@ -151,7 +187,8 @@ struct HomeFeedView: View {
         Menu {
             Picker("Legislature", selection: legislatureBinding) {
                 ForEach(HomeFeedLegislature.allCases) { option in
-                    Text(verbatim: "\(option.flag)  \(option.menuTitle)").tag(option)
+                    let locked = option != freeLegislature && !politicaPlusStore.isUnlocked
+                    Text(verbatim: "\(option.flag)  \(option.menuTitle)\(locked ? "  🔒" : "")").tag(option)
                 }
             }
         } label: {
@@ -473,7 +510,7 @@ struct StatusBadge: View {
 
 #if DEBUG
 #Preview {
-    HomeFeedView(bills: SampleData.bills)
+    HomeFeedView(bills: SampleData.bills, politicaPlusStore: PoliticaPlusStore())
         .environment(BookmarksStore())
 }
 #endif

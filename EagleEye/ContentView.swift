@@ -150,7 +150,8 @@ struct ContentView: View {
                     isLoadingMore: billsStore.isLoadingMore,
                     onRefresh: refreshBills,
                     onLoadMore: billsStore.loadMore,
-                    deepLinkedBill: $widgetDeepLinkedBill
+                    deepLinkedBill: $widgetDeepLinkedBill,
+                    politicaPlusStore: politicaPlusStore
                 )
             }
 
