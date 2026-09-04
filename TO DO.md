@@ -60,7 +60,7 @@ Conventions — keep this file short:
       - [x] Live-verify the Storting response shapes against real responses, correcting the
         `ST*DTO`s + mapping + `decode*` seams + `StortingServiceTests` as needed. Flip the
         parent to `- [x]` when done.
-    - [ ] Bundle a simplified Norwegian electoral-district (valgdistrikt) or county (fylke)
+    - [x] Bundle a simplified Norwegian electoral-district (valgdistrikt) or county (fylke)
       boundary GeoJSON under `EagleEye/Resources/` + a `NorwayCountyBoundary` model/loader
       mirroring `SwedenConstituencyBoundary.swift` / its loader (bundle → Douglas-Peucker
       simplify → disk cache; source from Kartverket / SSB published geometry). Context layer,
