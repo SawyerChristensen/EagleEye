@@ -5,6 +5,12 @@
       "comment" : "Bundle display name",
       "extractionState" : "manual",
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -52,6 +58,12 @@
     "CFBundleName" : {
       "comment" : "Bundle name",
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -100,6 +112,12 @@
       "comment" : "Privacy - Location When In Use Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica utilise ta position pour trouver tes sénateurs d’État et le représentant de ton district à la Chambre des représentants."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",

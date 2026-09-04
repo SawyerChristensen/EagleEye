@@ -221,7 +221,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       `/votes/json` + `/scrutin/{numero}/json` for scrutins), mirroring `StortingService` /
       `RiksdagService`. Formal abstention exists in France (`pour` / `contre` / `abstention`
       / `nonvotant`), unlike Norway. No UI wiring.
-    - [ ] `fr` (French) i18n pass: add an `fr` String Catalog translation of the app's own
+    - [x] `fr` (French) i18n pass: add an `fr` String Catalog translation of the app's own
       UI chrome (labels / onboarding / section headers), mirroring the completed `de` /
       `pt-BR` / `nl` / `sv` / `nb` passes. Add `fr` to `knownRegions` in `project.pbxproj`
       and an `fr` `stringUnit` to every key in `EagleEye/Localizable.xcstrings` +
