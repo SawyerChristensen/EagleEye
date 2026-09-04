@@ -441,8 +441,7 @@ private struct ANDeputeEnvelope: Decodable {
 
     init(from decoder: Decoder) throws {
         if let keyed = try? decoder.container(keyedBy: CodingKeys.self),
-           let wrapped = try? keyed.decodeIfPresent(ANDeputeDTO.self, forKey: .depute),
-           wrapped != nil {
+           let wrapped = try? keyed.decodeIfPresent(ANDeputeDTO.self, forKey: .depute) {
             depute = wrapped
         } else {
             depute = try? ANDeputeDTO(from: decoder)
@@ -519,7 +518,7 @@ private struct ANSectionEnvelope: Decodable {
 
     init(from decoder: Decoder) throws {
         let keyed = try? decoder.container(keyedBy: CodingKeys.self)
-        if let wrapped = try? keyed?.decodeIfPresent(ANDossierDTO.self, forKey: .section), wrapped != nil {
+        if let wrapped = try? keyed?.decodeIfPresent(ANDossierDTO.self, forKey: .section) {
             section = wrapped
         } else {
             section = try? ANDossierDTO(from: decoder)
@@ -583,7 +582,7 @@ private struct ANVoteEnvelope: Decodable {
 
     init(from decoder: Decoder) throws {
         let keyed = try? decoder.container(keyedBy: CodingKeys.self)
-        if let wrapped = try? keyed?.decodeIfPresent(ANVoteDTO.self, forKey: .scrutin), wrapped != nil {
+        if let wrapped = try? keyed?.decodeIfPresent(ANVoteDTO.self, forKey: .scrutin) {
             scrutin = wrapped
         } else {
             scrutin = try? ANVoteDTO(from: decoder)
