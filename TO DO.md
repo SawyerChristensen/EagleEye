@@ -229,7 +229,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       following those conventions (informal address, `proposition de loi` / `projet de loi`
       for legislative "bill", `code postal` for ZIP, proper-noun provider/licence strings
       left verbatim). May need human input on wording nuance.
-    - [ ] Live-verify the `nosdeputes.fr` `/deputes/enmandat/json`, `/{slug}/json`,
+    - [~] Live-verify the `nosdeputes.fr` `/deputes/enmandat/json`, `/{slug}/json`,
       `/dossiers/json`, `/votes/json`, and `/scrutin/{numero}/json` response shapes against
       real responses, correcting field names / envelope keys / date formats in the
       `AN*DTO`s + mapping + `decode*` seams + `AssembleeNationaleServiceTests` as needed,
@@ -240,6 +240,31 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       `FranceMembersView`/`FranceMemberDetailView` + `FranceBillsFeedView`/`FranceBillDetailView`
       (+ `FranceMembersDestination`/`FranceBillsDestination`). Assemblée-only (Sénat
       deferred), so no house picker. Not reachable from the `OtherLegislaturesView` hub yet.
+      - [x] Re-create the `AssembleeNationaleService` (`EagleEye/Services/France/`) +
+        `FranceMember` / `FranceBill` / `FranceVote` models + `decode*` seams +
+        `AssembleeNationaleServiceTests`, mirroring `StortingService` / `NorwayMember` /
+        `NorwayBill` / `NorwayVote` — tolerant `AN*DTO`s (every field optional, flexible
+        `*` list / per-element `{ "depute": … }` envelope decoding), an `ANDate` lenient
+        parser, and a `FranceVotePosition` (`pour` / `contre` / `abstention` / `nonvotant`).
+        The earlier scaffold subtask was lost from `git stash` (empty stash entry). No UI.
+      - [x] Live-verify the five `nosdeputes.fr` response shapes against real responses,
+        correcting the `AN*DTO`s + envelope keys + date formats + mapping + `decode*` seams
+        + `AssembleeNationaleServiceTests` as needed. Found the roster/dossiers/scrutins
+        endpoints materially differ from the scaffold's guesses (dossiers/scrutins need a
+        `/{legislature}/…` path prefix, wrap under `sections`/`section` and
+        `scrutins`/`scrutin` not `dossiers`/`dossier` and `votes`/`vote`, and the member
+        detail's nested `groupe` object is `{organisme, fonction, debut_fonction}` not
+        `{nom, acronyme}`); corrected all of it and added `AssembleeNationaleServiceTests`
+        (didn't exist despite the parent subtask's checkbox). `/deputes/enmandat/json`
+        (current roster) is live-empty — nosdeputes.fr hasn't ingested the 17th
+        législature yet — and the individual `/16/scrutin/{numero}/json` detail endpoint
+        returned HTTP 500 for every numero tried, so its per-deputy `votes` bucket shape
+        remains an unverified best guess; both are documented in the service file's header.
+      - [ ] Wire `AssembleeNationaleService` into the minimal members + bill feed UI via the
+        shared `LegislatureMembersView` / `LegislatureBillsFeedView` / `LegislatureListStore`
+        generics + per-country config literals: `FranceMembersView`/`FranceMemberDetailView`
+        + `FranceBillsFeedView`/`FranceBillDetailView` (+ `FranceMembersDestination` /
+        `FranceBillsDestination`). Not reachable from the hub yet. Flip the parent to `- [x]`.
     - [ ] Bundle a simplified French circonscription législative (single-member) boundary
       GeoJSON under `EagleEye/Resources/` + a `FranceConstituencyBoundary` model/loader
       mirroring `SwedenConstituencyBoundary.swift` / `NorwayCountyBoundary.swift` / its
