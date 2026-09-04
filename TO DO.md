@@ -75,7 +75,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       not-configured / request-failed note in the (otherwise hidden) contact section,
       mirroring `GovernorDetailView.lawsLoadFailure`. New strings across all six catalog
       languages (`de`/`es`/`nl`/`pt-BR`/`nb`/`sv`).
-    - [ ] `OpenFECService` funders: `RepresentativeDetailView`'s Money tab already gates
+    - [x] `OpenFECService` funders: `RepresentativeDetailView`'s Money tab already gates
       on `financeService.isConfigured` — surface an explicit "add an OpenFEC API key" note
       in place of the omitted PAC / individual funders sections, distinct from the existing
       "data unavailable" request-failure copy. Strings across all six catalog languages.

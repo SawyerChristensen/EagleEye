@@ -52,6 +52,12 @@ struct RepresentativeDetailView: View {
     private let contactService = MemberContactService()
     private let financeService = OpenFECService()
 
+    /// Whether an OpenFEC API key is configured in this build. The Money tab's
+    /// funder sections consult it so a missing key reads as "needs a key"
+    /// rather than the same "data unavailable" note a failed request gets.
+    /// Internal for the `+MoneyTab` section builders.
+    var isFinanceConfigured: Bool { financeService.isConfigured }
+
     /// The three top-level sections of a member's profile.
     private enum ProfileTab: String, CaseIterable, Identifiable {
         case about = "About"

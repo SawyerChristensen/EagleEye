@@ -78,7 +78,7 @@ sibling `GovernorDetailView` fix lumped the Census ACS sections in with it.
 
 | Surface | Service | Not-configured behavior | Distinguishes 3 states? |
 |---|---|---|---|
-| Profile → "Top Funders" (PAC + individual) | `OpenFECService` via `RepresentativeDetailView` | `financeService.isConfigured` is checked before the call; when false the funders sections are simply omitted. A request failure also yields empty sections. | **No** — not-configured and failed both render as "section absent" (acceptable per the example plist's "simply stays empty", but not differentiated) |
+| Profile → "Top Funders" (PAC + individual) | `OpenFECService` via `RepresentativeDetailView` | **Fixed** (silent-`nil` subtask): `RepresentativeDetailView` exposes `isFinanceConfigured`, and the Money tab's `pacFundersSection` / `individualFundersSection` now render "Add an OpenFEC API key to load top PAC/individual funders." when the key is absent, keeping "Funding data unavailable." / "Individual contributor data unavailable." for a failed request or a member who genuinely took no such money. Both new strings added across de/es/nl/pt-BR/nb/sv. | **Yes** — profile surface (`isConfigured` note vs the existing unavailable copy) |
 
 ### `CensusAPIKey` — Census ACS (configured ✅)
 

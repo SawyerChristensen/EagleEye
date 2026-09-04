@@ -145,6 +145,8 @@ extension RepresentativeDetailView {
             if member.funders.isEmpty {
                 if isEnriching {
                     loadingNote
+                } else if !isFinanceConfigured {
+                    EmptyNote("Add an OpenFEC API key to load top PAC funders.")
                 } else {
                     EmptyNote("Funding data unavailable.")
                 }
@@ -168,6 +170,8 @@ extension RepresentativeDetailView {
             if member.individualFunders.isEmpty {
                 if isEnriching {
                     loadingNote
+                } else if !isFinanceConfigured {
+                    EmptyNote("Add an OpenFEC API key to load top individual funders.")
                 } else {
                     EmptyNote("Individual contributor data unavailable.")
                 }
