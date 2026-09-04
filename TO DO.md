@@ -13,27 +13,6 @@ Conventions — keep this file short:
 
 ---
 
-## Map
-
-- [~] Restore the state-level tier of the district map. Commit 8c48ff2 ("Map Performance
-  Upgrades") deleted the district↔state crossfade along with the state-flag overlays, the
-  governor pins and the state tap route, so today the map only has a district tier and a
-  world tier. Consequences to fix together:
-  - [x] Nothing ever assigns `DistrictMapView.selectedState`, so `StateDetailSheet` — which
-    already renders the governor and pushes to `GovernorDetailView` — is unreachable dead
-    code. Route taps to it above a `stateZoomThreshold`, the way `handleTap` already routes
-    to countries above `worldOutlineZoomThreshold`.
-  - [x] Re-add governor pins at state zoom: `GovernorAnnotation` is commented out in
-    `MapAnnotationViews.swift` and `rebuildAnnotations` still carries a
-    "// Note: Governors loop removed." placeholder.
-  - [x] Decide what fills the state outlines at that zoom. The old per-state clipped-flag
-    bitmaps are what made this slow; `MapFlagOverlay.swift`, `StateFlagZoomLayer.swift` and
-    `StateFlagZoomController.swift` are design-outline-only sketches for a cheaper version.
-    A flat party/neutral tint is an acceptable first slice — do not reintroduce per-state
-    bitmap clipping without profiling it.
-  - [ ] `README.md` currently claims "Zooming out fades district outlines into a state-level
-    view." Correct it, or land the feature that makes it true.
-
 ## International expansion
 
 - [~] Ship Politica for one more country at a time, each on its own branch, working down

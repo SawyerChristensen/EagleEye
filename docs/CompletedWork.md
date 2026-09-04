@@ -122,6 +122,11 @@ detail for any item is in that task's commit.
   - [x] Extract the flag-overlay types (`ClippedFlag`, `FlagOverlay`, `FlagOverlayRenderer`) into `Views/Map/MapFlagOverlay.swift`, no behavior change
   - [x] Extract `DistrictMapRepresentable` + its `Coordinator` into `Views/Map/DistrictMapRepresentable.swift`, leaving only the `DistrictMapView` SwiftUI…
   - [x] Add filler/stub files outlining the future "state flags when zoomed out" feature (doc comments describing the design only, no implementation, nothing…
+- [x] Restore the state-level tier of the district map (deleted by commit 8c48ff2 "Map Performance Upgrades" along with the district↔state crossfade, state-flag overlays, governor pins and state tap route)
+  - [x] Route taps above `stateZoomThreshold` to `StateDetailSheet` — was dead code, nothing assigned `DistrictMapView.selectedState`
+  - [x] Re-add governor pins at state zoom (`GovernorAnnotation` + the `rebuildAnnotations` governors loop)
+  - [x] Fill the state outlines at that zoom with a flat governor-party / neutral-grey tint (no per-state bitmap clipping)
+  - [x] Correct `README.md`'s "Zooming out fades district outlines into a state-level view" claim to describe the shipped state tier (party tint + governor pin + tap-to-governor) instead
 - [x] If a district is a U around a dot, the representative could be misplaced within the dot instead of actually in their district
 - [x] Dark mode onboarding animation?
   - [x] UNDO THAT ^ — reverted the "Adapt onboarding overlay to dark mode" change in `ContentView.onboardingView`: the bottom strip/fade are back to hard…
