@@ -1,9 +1,9 @@
 # International Expansion — Candidate Country Research
 
 *Working doc for the standing "implement Politica for another country" task in `TO DO.md`.*
-*Written 2026-09-02. **Status (2026-09-03):** the UK, Canada, Ireland, Australia, Germany, and
-Brazil builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
-riding/electorate/Wahlkreis/federal-unit boundary overlays with world-zoom tap-to-detail, all
+*Written 2026-09-02. **Status (2026-09-03):** the UK, Canada, Ireland, Australia, Germany,
+Brazil, and Netherlands builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
+riding/electorate/Wahlkreis/federal-unit/province boundary overlays with world-zoom tap-to-detail, all
 reachable through the `OtherLegislaturesView` hub behind `PoliticaPlusGate`. Australia's roster needs a
 free TheyVoteForYou API key (a human-only step) and has no keyless federal bills source, so
 both of its feeds surface their empty/error state until a key / source is supplied. Germany's
@@ -13,7 +13,10 @@ namentliche-Abstimmung breakdown, so the votes call surfaces its unavailable sta
 German-language i18n pass shipped a full `de` String Catalog translation. Brazil's
 `BrazilCongressService` runs against the keyless Câmara dos Deputados open-data API
 (`dadosabertos.camara.leg.br`) — no human step — with a bundled 27-unit (26 states + DF)
-boundary overlay and a `pt-BR` String Catalog translation; the Senado Federal is deferred.*
+boundary overlay and a `pt-BR` String Catalog translation; the Senado Federal is deferred.
+The Netherlands' `TweedeKamerService` runs against the keyless Tweede Kamer OData API
+(`gegevensmagazijn.tweedekamer.nl/OData/v4/2.0`) — no human step — with a bundled 12-province
+context overlay and an `nl` String Catalog translation; the Eerste Kamer is deferred.*
 
 ## What "implementable" means here
 
@@ -124,11 +127,11 @@ bilingual EN/FR support is expected there rather than optional.
    portal `data.parliament.nz`) needs a subscription key that is not currently being
    granted to new applicants, and the only visible API is Hansard — no keyless
    member/bill/vote source.
-9. ~~Netherlands~~ — in progress (shortlist #7). `TweedeKamerService` scaffolded over the
-   keyless Tweede Kamer OData API (`gegevensmagazijn.tweedekamer.nl/OData/v4/2.0` —
-   `Persoon`/`Fractie` for members, `Zaak`/`Wetgeving` for bills, `Besluit`/`Stemming`
-   for votes) with `NetherlandsMember`/`NetherlandsBill`/`NetherlandsVote` models + tests.
-   Remaining: `nl` i18n pass, live-verify + roster/bill-feed UI, province context overlay,
-   `OtherLegislaturesView` hub block. Model-fit note: 150 seats elected nationwide by
-   open-list PR (no districts), so the map layer is the 12 provincies, not constituencies;
-   the Eerste Kamer is deferred.
+9. ~~Netherlands~~ — shipped (shortlist #7). `TweedeKamerService` over the keyless Tweede
+   Kamer OData API (`gegevensmagazijn.tweedekamer.nl/OData/v4/2.0` — `Persoon`/`Fractie`
+   for members, `Zaak`/`Wetgeving` for bills, `Besluit`/`Stemming` for votes), roster +
+   bill feed UI, 12-province context boundary overlay, tap-to-detail, `OtherLegislaturesView`
+   hub block; full `nl` String Catalog i18n pass. Model-fit note: 150 seats elected
+   nationwide by open-list PR (no districts), so the map layer is the 12 provincies, not
+   constituencies; the Eerste Kamer is deferred to its own later subtask.
+10. Next pick — a candidate from the shortlist not yet built (see the ranked table above).
