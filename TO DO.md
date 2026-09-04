@@ -118,7 +118,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     `flagEmoji` round-trips to a pair of regional-indicator scalars.
   - [x] `CountryPoliticalProfileDirectoryTests`: every key resolves against
     `WorldBoundaries.json`, key == `countryID`, all four prose fields non-empty, no dup.
-  - [ ] `CountryLeaderDirectoryTests`: every key resolves against `WorldBoundaries.json`,
+  - [x] `CountryLeaderDirectoryTests`: every key resolves against `WorldBoundaries.json`,
     key == `countryID`, name/title non-empty, the documented dependent-territory exclusions
     absent, and every distinct `title` carries a `Localizable.xcstrings` key.
   - [ ] Content-verify `CountryLeaderDirectory`: check each named head of state/government
