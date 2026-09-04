@@ -43,6 +43,7 @@ final class RepresentativesStore {
 
     private let service: CongressService
     private let geocoder: CensusGeocoder
+    private let stateResolver: CoordinateStateResolver
     private let committeeService: CommitteeService
     private let contactService: MemberContactService
     private let financeService: OpenFECService
@@ -58,6 +59,7 @@ final class RepresentativesStore {
     init(
         service: CongressService = CongressService(),
         geocoder: CensusGeocoder = CensusGeocoder(),
+        stateResolver: CoordinateStateResolver = CoreLocationStateResolver(),
         committeeService: CommitteeService = CommitteeService(),
         contactService: MemberContactService = MemberContactService(),
         financeService: OpenFECService = OpenFECService(),
@@ -66,6 +68,7 @@ final class RepresentativesStore {
     ) {
         self.service = service
         self.geocoder = geocoder
+        self.stateResolver = stateResolver
         self.committeeService = committeeService
         self.contactService = contactService
         self.financeService = financeService
@@ -412,11 +415,10 @@ final class RepresentativesStore {
         }
     }
 
-    /// Reverse-geocodes a coordinate to its two-letter state postal code.
+    /// Reverse-geocodes a coordinate to its two-letter state postal code, via the
+    /// injectable `stateResolver` seam so this path is testable without CoreLocation.
     private func stateCode(for coordinate: CLLocationCoordinate2D) async throws -> String {
-        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-        let placemarks = try await CLGeocoder().reverseGeocodeLocation(location)
-        guard let stateCode = placemarks.first?.administrativeArea, !stateCode.isEmpty else {
+        guard let stateCode = try await stateResolver.stateCode(at: coordinate), !stateCode.isEmpty else {
             throw CLError(.geocodeFoundNoResult)
         }
         return stateCode

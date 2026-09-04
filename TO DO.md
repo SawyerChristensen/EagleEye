@@ -95,7 +95,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     member for any district-lookup result; senators always included; senators-first then
     by-district ordering; empty roster), plus `loadDelegation(forZIP:)` input validation and
     the `beginLocating()` / `locationAccessDenied()` state transitions.
-  - [ ] Extract an injectable coordinate → state seam (protocol wrapping
+  - [x] Extract an injectable coordinate → state seam (protocol wrapping
     `CLGeocoder.reverseGeocodeLocation`) on `RepresentativesStore`, defaulting to the live
     impl, so `loadDelegation(at:)` can run in tests without CoreLocation.
   - [ ] Add a `URLProtocol` stub to the test target and drive `loadDelegation(at:)`
