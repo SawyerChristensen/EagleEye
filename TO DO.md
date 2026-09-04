@@ -116,7 +116,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   - [x] `CountryFlagDirectoryTests`: every mapped ID resolves against `WorldBoundaries.json`,
     ISO 3166-1 alpha-2 codes unique and well-formed, the documented exclusions absent, and
     `flagEmoji` round-trips to a pair of regional-indicator scalars.
-  - [ ] `CountryPoliticalProfileDirectoryTests`: every key resolves against
+  - [x] `CountryPoliticalProfileDirectoryTests`: every key resolves against
     `WorldBoundaries.json`, key == `countryID`, all four prose fields non-empty, no dup.
   - [ ] `CountryLeaderDirectoryTests`: every key resolves against `WorldBoundaries.json`,
     key == `countryID`, name/title non-empty, the documented dependent-territory exclusions
