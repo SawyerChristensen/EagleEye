@@ -184,6 +184,13 @@ struct DistrictMapView: View {
             layer(.netherlandsProvince, as: NetherlandsProvinceBoundary.self) {
                 AnyView(NetherlandsProvinceDetailSheet(boundary: $0))
             },
+            // Sweden fills the Riksdag's 349 seats by multi-member PR across
+            // constituencies grouped on the counties, so a tapped county is
+            // context only — its sheet names the county and notes there is no
+            // single-member seat.
+            layer(.swedenConstituency, as: SwedenConstituencyBoundary.self) {
+                AnyView(SwedenConstituencyDetailSheet(boundary: $0))
+            },
         ]
     }
 

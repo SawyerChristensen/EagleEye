@@ -68,4 +68,11 @@ enum SubdivisionLayerKind: CaseIterable {
     /// a tap surfaces a note that members are elected nationwide rather than
     /// any sitting member.
     case netherlandsProvince
+    /// Sweden has no single-member districts — the Riksdag's 349 seats are
+    /// filled by party-list PR across 29 multi-member constituencies grouped on
+    /// the 21 counties (län) — so this layer's boundaries are the counties
+    /// (`SwedenConstituencyBoundary`), drawn purely as a context overlay, and a
+    /// tap surfaces a note that members are elected by multi-member PR rather
+    /// than any sitting member.
+    case swedenConstituency
 }

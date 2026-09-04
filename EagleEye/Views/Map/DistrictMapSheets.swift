@@ -912,6 +912,47 @@ struct NetherlandsProvinceDetailSheet: View {
     }
 }
 
+/// Minimal sheet shown when a Politica+ user taps a Swedish county at world
+/// zoom. Sweden fills the Riksdag's 349 seats by party-list PR across 29
+/// multi-member constituencies grouped on the 21 counties (län), so — like
+/// `NetherlandsProvinceDetailSheet` — the county outline is context only and
+/// there is no single-member seat to resolve.
+struct SwedenConstituencyDetailSheet: View {
+    let boundary: SwedenConstituencyBoundary
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(boundary.name)
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Swedish county")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Representation")
+                            .font(.subheadline.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Sweden fills the Riksdag's 349 seats by party-list proportional representation across multi-member constituencies grouped on the counties. There is no single-member seat for a county — this outline is shown for context only.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+                }
+                .padding()
+                .padding(.top, 16)
+            }
+        }
+    }
+}
+
 /// A floating banner surfaced over the map when `ElectionDirectory` reports
 /// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
 /// Reveals the election's office/date only once Politica+ is unlocked — a
