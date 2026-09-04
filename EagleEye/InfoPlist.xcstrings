@@ -34,6 +34,12 @@
             "state" : "translated",
             "value" : "Politica"
           }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
         }
       }
     },
@@ -65,6 +71,12 @@
           }
         },
         "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
+        "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica"
@@ -104,6 +116,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica gebruikt je locatie om je twee senatoren en de afgevaardigde van je district in het Huis van Afgevaardigden te vinden."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica använder din plats för att hitta dina delstatssenatorer och representanthusledamoten för ditt distrikt."
           }
         }
       }
