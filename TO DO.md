@@ -265,7 +265,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
         generics + per-country config literals: `FranceMembersView`/`FranceMemberDetailView`
         + `FranceBillsFeedView`/`FranceBillDetailView` (+ `FranceMembersDestination` /
         `FranceBillsDestination`). Not reachable from the hub yet. Flip the parent to `- [x]`.
-    - [ ] Bundle a simplified French circonscription législative (single-member) boundary
+    - [x] Bundle a simplified French circonscription législative (single-member) boundary
       GeoJSON under `EagleEye/Resources/` + a `FranceConstituencyBoundary` model/loader
       mirroring `SwedenConstituencyBoundary.swift` / `NorwayCountyBoundary.swift` / its
       loader (bundle → Douglas-Peucker simplify → disk cache; source from data.gouv.fr /
