@@ -206,6 +206,9 @@ detail for any item is in that task's commit.
 ### Data accuracy & test coverage
 
 - [x] Stop `GovernorDetailView` reporting a missing key as fact — `loadLaws()` no longer swallows the LegiScan error with `try?`; it catches `ServiceError.missingAPIKey` vs any other throw and the empty "Laws Passed" state now distinguishes not-configured / request-failed / genuinely-empty (a stale cached list still shows through a failed refresh). Two new strings translated across all six catalog languages (`de`/`es`/`nl`/`pt-BR`/`nb`/`sv`).
+- [x] Audit all 50 `GovernorDirectory` entries — name spelling, party, two-letter state code, portrait URL.
+  - [x] Add `GovernorDirectoryTests`: exactly 50 entries, no duplicate state codes, every code in the canonical 50 present exactly once, no empty names, every portrait URL present, parseable, `https`, and NGA-hosted; plus `governor(forState:)` case-insensitive lookup.
+  - [x] Live-audit all 50 entries against the NGA governors directory and Wikipedia's "List of current United States governors" (2026-09-04): all 50 names, parties, two-letter codes, and portrait URLs (each returning HTTP 200) verified — no corrections needed. Recorded the audit date in the `GovernorDirectory` header and corrected its stale "backend-only, nothing consumes this" comment (the map and `RepresentativesStore` now do).
 
 ### International expansion (one country per branch)
 

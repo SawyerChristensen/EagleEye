@@ -14,8 +14,14 @@
 //  Governors Association's governors directory (nga.org/governors) — the
 //  same source used for the "Photos" NGA maintains per sitting governor.
 //
-//  Backend-only for now: nothing in the map view consumes this yet. Updating
-//  after an election: replace the affected state's entry below.
+//  The map (state-zoom governor pins + party-tinted state outlines) and
+//  `RepresentativesStore` both resolve entries from this table. Updating after
+//  an election: replace the affected state's entry below.
+//
+//  Roster live-audited 2026-09-04 against the NGA governors directory and
+//  Wikipedia's "List of current United States governors": all 50 names,
+//  parties, two-letter state codes, and portrait URLs (each returning HTTP
+//  200) verified — no corrections were needed.
 //
 
 import Foundation
