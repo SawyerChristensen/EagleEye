@@ -46,10 +46,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   two of the nine "shipped" countries render empty. `TheyVoteForYouAPIKey` is not even
   listed in `Secrets.example.plist`, so a fresh clone has no way to learn it is needed.
   Blocked: both need a human to register. Add both to the example plist regardless.
-- [ ] Stop `GovernorDetailView` reporting a missing key as fact. `loadLaws()` swallows the
-  thrown error with `try?`, so "No signed laws on record." is shown when the truth is "no
-  LegiScan key configured" or "the request failed" — the one empty state that is a factual
-  claim about a state. Distinguish not-configured / failed / genuinely-empty.
 - [ ] Audit all 50 `GovernorDirectory` entries against the NGA directory and each state's
   own .gov: name spelling, party, two-letter state code, and a portrait URL that still
   returns 200. Add `GovernorDirectoryTests`: exactly 50 entries, no duplicate state codes,

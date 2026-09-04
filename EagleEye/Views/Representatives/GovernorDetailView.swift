@@ -21,6 +21,19 @@ struct GovernorDetailView: View {
     /// once `loadLaws()` returns a fresh list.
     @State private var laws: [StateLaw] = []
 
+    /// Why the last `loadLaws()` produced nothing, so the empty section can say
+    /// which of the three it is rather than always claiming "no signed laws".
+    /// Only consulted when `laws` is empty — a stale cached list still shows.
+    @State private var lawsLoadFailure: LawsLoadFailure?
+
+    private enum LawsLoadFailure {
+        /// No LegiScan key in this build — the section's emptiness is about the
+        /// build, not the state.
+        case notConfigured
+        /// The key is present but the request didn't complete.
+        case requestFailed
+    }
+
     private var partyColor: Color {
         switch governor.party {
         case .democrat: .blue
@@ -65,15 +78,21 @@ struct GovernorDetailView: View {
     }
 
     /// Fetches this governor's state's recently enacted bills from LegiScan
-    /// and caches them to disk. Silently keeps whatever was already showing
-    /// (cached or empty) when no key is configured or the request fails —
-    /// same "fail quiet" behavior as the funders sections.
+    /// and caches them to disk. Keeps whatever was already showing (cached or
+    /// empty) on failure, but records *why* it failed so the empty state can
+    /// distinguish a missing key from a failed request from a genuinely empty
+    /// legislative record.
     private func loadLaws() async {
-        guard let fetched = try? await legiScanService.signedLaws(forState: governor.state) else {
-            return
+        do {
+            let fetched = try await legiScanService.signedLaws(forState: governor.state)
+            laws = fetched
+            lawsLoadFailure = nil
+            StateLawCache.cacheLaws(fetched, forState: governor.state)
+        } catch LegiScanService.ServiceError.missingAPIKey {
+            lawsLoadFailure = .notConfigured
+        } catch {
+            lawsLoadFailure = .requestFailed
         }
-        laws = fetched
-        StateLawCache.cacheLaws(fetched, forState: governor.state)
     }
 
     /// The "Laws Passed" section: notable bills this governor has signed,
@@ -86,7 +105,7 @@ struct GovernorDetailView: View {
                 .accessibilityAddTraits(.isHeader)
 
             if laws.isEmpty {
-                Text("No signed laws on record.")
+                Text(emptyLawsMessage)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
@@ -100,6 +119,19 @@ struct GovernorDetailView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+    }
+
+    /// The line shown in place of the law list when it's empty — a factual
+    /// claim about the state only when the data actually loaded.
+    private var emptyLawsMessage: LocalizedStringKey {
+        switch lawsLoadFailure {
+        case .notConfigured:
+            "Signed-law data isn't available in this build."
+        case .requestFailed:
+            "Couldn't load signed laws. Check your connection and try again."
+        case nil:
+            "No signed laws on record."
+        }
     }
 
     /// Top PAC contributors to this governor's campaign, mirroring

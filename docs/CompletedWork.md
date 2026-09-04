@@ -203,6 +203,10 @@ detail for any item is in that task's commit.
 - [x] Add a world toggle in the top left of the Home tab to switch the bill feed between national legislatures. New `HomeFeedLegislature` enum (US + the 8 shipped countries, flag from `CountryFlagDirectory`); `HomeFeedView` gained a top-left globe `Menu`/`Picker` (persisted in `@AppStorage("homeFeed.legislature")`) that swaps its body between the native U.S. `unitedStatesFeed` and the country's existing `*BillsFeedView`. The Saved/Search toolbar buttons and the topic-filter inset stay U.S.-only; widget/share deep links force the legislature back to U.S. before pushing. No Politica+ gating yet — that's the next Main Feed task.
 - [x] Make the device region's national legislature the free one; gate every other legislature behind Politica+. `HomeFeedLegislature.freeForCurrentRegion` resolves `Locale.current.region` → free legislature (U.S. fallback); the Home feed switcher and the "Your Reps" tab's Other Legislatures hub both show the home-region legislature ungated and gate the rest. `PoliticaPlusPaywallView` copy reworked to lead with "your region's national legislature is always free" and list "every other national legislature" instead of naming U.S. Congress as the free baseline. (README/other docs carry no unconditional-free-Congress claim to fix.)
 
+### Data accuracy & test coverage
+
+- [x] Stop `GovernorDetailView` reporting a missing key as fact — `loadLaws()` no longer swallows the LegiScan error with `try?`; it catches `ServiceError.missingAPIKey` vs any other throw and the empty "Laws Passed" state now distinguishes not-configured / request-failed / genuinely-empty (a stale cached list still shows through a failed refresh). Two new strings translated across all six catalog languages (`de`/`es`/`nl`/`pt-BR`/`nb`/`sv`).
+
 ### International expansion (one country per branch)
 
 See `docs/InternationalExpansion.md` for the country ranking and per-country status.
