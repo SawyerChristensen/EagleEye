@@ -195,6 +195,7 @@ detail for any item is in that task's commit.
 - [x] Review pass (pull-to-refresh consistency angle)
 - [x] Review pass (error-recovery consistency angle)
 - [x] Review pass (curated-data freshness angle)
+- [x] Add a world toggle in the top left of the Home tab to switch the bill feed between national legislatures. New `HomeFeedLegislature` enum (US + the 8 shipped countries, flag from `CountryFlagDirectory`); `HomeFeedView` gained a top-left globe `Menu`/`Picker` (persisted in `@AppStorage("homeFeed.legislature")`) that swaps its body between the native U.S. `unitedStatesFeed` and the country's existing `*BillsFeedView`. The Saved/Search toolbar buttons and the topic-filter inset stay U.S.-only; widget/share deep links force the legislature back to U.S. before pushing. No Politica+ gating yet — that's the next Main Feed task.
 
 ### International expansion (one country per branch)
 

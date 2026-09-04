@@ -13,6 +13,10 @@ Conventions — keep this file short:
 
 ---
 
+## Main Feed
+- [ ] Check the users current region and make that the free one. A US user should get the US congress for free. A swedish user should get the riksdag for free. All other legislative bodies that are outside of the users region should be gated behind a one time Politica+ purchase
+
+
 ## Map
 
 - [~] Restore the state-level tier of the district map. Commit 8c48ff2 ("Map Performance

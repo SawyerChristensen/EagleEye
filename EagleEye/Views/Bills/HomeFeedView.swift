@@ -26,6 +26,10 @@ struct HomeFeedView: View {
     /// "All"; a value no longer present in the loaded feed is ignored (see
     /// `selectedTopic`) rather than showing an empty feed.
     @AppStorage("homeFeed.topicFilter") private var storedTopic = ""
+    /// The last-picked legislature, persisted across launches. Defaults to the
+    /// U.S. Congress feed this view renders natively; any other value swaps the
+    /// feed for that country's `*BillsFeedView` (see `internationalFeed`).
+    @AppStorage("homeFeed.legislature") private var storedLegislature = HomeFeedLegislature.unitedStates.rawValue
 
     init(
         bills: [Bill],
@@ -74,104 +78,48 @@ struct HomeFeedView: View {
         return bills.filter { $0.topics.contains(selectedTopic) }
     }
 
+    /// The active legislature, resolved from the persisted raw value.
+    private var legislature: HomeFeedLegislature {
+        HomeFeedLegislature(rawValue: storedLegislature) ?? .unitedStates
+    }
+
+    private var legislatureBinding: Binding<HomeFeedLegislature> {
+        Binding(
+            get: { legislature },
+            set: { storedLegislature = $0.rawValue }
+        )
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             Group {
-                if bills.isEmpty && isLoading {
-                    ProgressView("Loading bills…")
-                } else if bills.isEmpty {
-                    errorCollectingBills
+                if legislature == .unitedStates {
+                    unitedStatesFeed
                 } else {
-                    List {
-                        ForEach(displayedBills) { bill in
-                            NavigationLink(value: bill) {
-                                BillRow(bill: bill)
-                            }
-                            // Pin the row separator to the leading edge so it
-                            // spans the full width; otherwise SwiftUI insets it
-                            // to align with the row's content and it only covers
-                            // the right portion of the screen.
-                            .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
-                            .onAppear {
-                                // Fire a bit before the true last row so the next
-                                // page is ready before the user hits the bottom.
-                                // Keyed to the full `bills` list, not the filtered
-                                // one, so pagination keeps advancing the feed.
-                                guard let index = bills.firstIndex(where: { $0.id == bill.id }) else { return }
-                                if index >= bills.count - 3 {
-                                    Task { await onLoadMore?() }
-                                }
-                            }
-                        }
-                        if isLoadingMore {
-                            HStack {
-                                Spacer()
-                                ProgressView()
-                                Spacer()
-                            }
-                            .listRowSeparator(.hidden)
-                            .accessibilityLabel("Loading more bills")
-                        }
-                    }
-                    .listStyle(.plain)
-                    .overlay {
-                        // A persisted topic that matches nothing in the current
-                        // feed leaves the list empty — offer a way back to "All".
-                        if displayedBills.isEmpty, let selectedTopic {
-                            ContentUnavailableView {
-                                Label("No \(selectedTopic) Bills", systemImage: "line.3.horizontal.decrease.circle")
-                            } description: {
-                                Text("None of the loaded bills are tagged \(selectedTopic).")
-                            } actions: {
-                                Button("Show All Bills") { storedTopic = "" }
-                            }
-                        }
-                    }
-                    .refreshable {
-                        await onRefresh?()
-                    }
+                    internationalFeed
                 }
             }
-            .safeAreaInset(edge: .top, spacing: 0) {
-                VStack(spacing: 0) {
-                    // The empty-state below already surfaces `statusMessage`
-                    // itself, so the banner is only needed when there are bills
-                    // on screen for it to sit above.
-                    if let statusMessage, !bills.isEmpty {
-                        FeedStatusBanner(text: statusMessage)
-                    }
-                    // Hidden until the feed carries at least two distinct topics,
-                    // so a single-chip (or empty) bar never shows.
-                    if availableTopics.count >= 2 {
-                        FilterChipRow(
-                            items: availableTopics,
-                            label: { $0 },
-                            icon: { PolicyArea.symbolName(for: $0) },
-                            selection: topicBinding
-                        )
-                        .padding(.vertical, 8)
-                        .background(.bar)
-                    }
-                }
-            }
-            .navigationTitle("Recent Bills")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        isSavedBillsPresented = true
-                    } label: {
-                        Image(systemName: "bookmark")
-                    }
-                    .accessibilityLabel("Saved Bills")
+                ToolbarItem(placement: .navigationBarLeading) {
+                    legislatureMenu
                 }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        isSearchPresented = true
-                    } label: {
-                        Image(systemName: "magnifyingglass")
+                if legislature == .unitedStates {
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        Button {
+                            isSavedBillsPresented = true
+                        } label: {
+                            Image(systemName: "bookmark")
+                        }
+                        .accessibilityLabel("Saved Bills")
                     }
-                    .accessibilityLabel("Search Bills")
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        Button {
+                            isSearchPresented = true
+                        } label: {
+                            Image(systemName: "magnifyingglass")
+                        }
+                        .accessibilityLabel("Search Bills")
+                    }
                 }
             }
             .navigationDestination(for: Bill.self) { bill in
@@ -183,6 +131,9 @@ struct HomeFeedView: View {
         }
         .onChange(of: deepLinkedBill, initial: true) { _, newValue in
             guard let newValue else { return }
+            // Widget / share deep links are always U.S. bills — make sure that
+            // feed is showing before pushing onto its navigation stack.
+            storedLegislature = HomeFeedLegislature.unitedStates.rawValue
             path.append(newValue)
             deepLinkedBill = nil
         }
@@ -192,6 +143,124 @@ struct HomeFeedView: View {
         .sheet(isPresented: $isSavedBillsPresented) {
             SavedBillsView()
         }
+    }
+
+    /// The top-left globe menu that switches the feed between national
+    /// legislatures. Present on every legislature so it's always reachable.
+    private var legislatureMenu: some View {
+        Menu {
+            Picker("Legislature", selection: legislatureBinding) {
+                ForEach(HomeFeedLegislature.allCases) { option in
+                    Text(verbatim: "\(option.flag)  \(option.menuTitle)").tag(option)
+                }
+            }
+        } label: {
+            Image(systemName: "globe")
+        }
+        .accessibilityLabel("Choose Legislature")
+    }
+
+    /// The selected non-U.S. legislature's recent-bill feed — the same screen
+    /// reached from the Other Legislatures hub. Each supplies its own
+    /// navigation title and destinations.
+    @ViewBuilder
+    private var internationalFeed: some View {
+        switch legislature {
+        case .unitedStates: EmptyView()
+        case .unitedKingdom: UKBillsFeedView()
+        case .canada: CanadaBillsFeedView()
+        case .ireland: IrelandBillsFeedView()
+        case .australia: AustraliaBillsFeedView()
+        case .germany: GermanyBillsFeedView()
+        case .brazil: BrazilBillsFeedView()
+        case .netherlands: NetherlandsBillsFeedView()
+        case .sweden: SwedenBillsFeedView()
+        }
+    }
+
+    /// The native U.S. Congress feed — the list, filter chips, and status
+    /// banner this view has always rendered.
+    private var unitedStatesFeed: some View {
+        Group {
+            if bills.isEmpty && isLoading {
+                ProgressView("Loading bills…")
+            } else if bills.isEmpty {
+                errorCollectingBills
+            } else {
+                List {
+                    ForEach(displayedBills) { bill in
+                        NavigationLink(value: bill) {
+                            BillRow(bill: bill)
+                        }
+                        // Pin the row separator to the leading edge so it
+                        // spans the full width; otherwise SwiftUI insets it
+                        // to align with the row's content and it only covers
+                        // the right portion of the screen.
+                        .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+                        .onAppear {
+                            // Fire a bit before the true last row so the next
+                            // page is ready before the user hits the bottom.
+                            // Keyed to the full `bills` list, not the filtered
+                            // one, so pagination keeps advancing the feed.
+                            guard let index = bills.firstIndex(where: { $0.id == bill.id }) else { return }
+                            if index >= bills.count - 3 {
+                                Task { await onLoadMore?() }
+                            }
+                        }
+                    }
+                    if isLoadingMore {
+                        HStack {
+                            Spacer()
+                            ProgressView()
+                            Spacer()
+                        }
+                        .listRowSeparator(.hidden)
+                        .accessibilityLabel("Loading more bills")
+                    }
+                }
+                .listStyle(.plain)
+                .overlay {
+                    // A persisted topic that matches nothing in the current
+                    // feed leaves the list empty — offer a way back to "All".
+                    if displayedBills.isEmpty, let selectedTopic {
+                        ContentUnavailableView {
+                            Label("No \(selectedTopic) Bills", systemImage: "line.3.horizontal.decrease.circle")
+                        } description: {
+                            Text("None of the loaded bills are tagged \(selectedTopic).")
+                        } actions: {
+                            Button("Show All Bills") { storedTopic = "" }
+                        }
+                    }
+                }
+                .refreshable {
+                    await onRefresh?()
+                }
+            }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            VStack(spacing: 0) {
+                // The empty-state below already surfaces `statusMessage`
+                // itself, so the banner is only needed when there are bills
+                // on screen for it to sit above.
+                if let statusMessage, !bills.isEmpty {
+                    FeedStatusBanner(text: statusMessage)
+                }
+                // Hidden until the feed carries at least two distinct topics,
+                // so a single-chip (or empty) bar never shows.
+                if availableTopics.count >= 2 {
+                    FilterChipRow(
+                        items: availableTopics,
+                        label: { $0 },
+                        icon: { PolicyArea.symbolName(for: $0) },
+                        selection: topicBinding
+                    )
+                    .padding(.vertical, 8)
+                    .background(.bar)
+                }
+            }
+        }
+        .navigationTitle("Recent Bills")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     /// Shown when the feed failed to load and there's nothing cached to fall
