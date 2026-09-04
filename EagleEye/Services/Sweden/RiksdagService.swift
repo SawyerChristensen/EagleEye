@@ -33,16 +33,42 @@
 //  there is no deferred upper chamber.
 //
 //  ---------------------------------------------------------------------------
-//  Endpoint shapes
+//  Endpoint shapes — verified live against data.riksdagen.se on 2026-09-04
 //  ---------------------------------------------------------------------------
-//  The DTOs / mapping / `decode*` seams below were modelled from the published
-//  data.riksdagen.se API documentation and NOT yet verified against a live
-//  response in this environment — a live-verification pass is the next subtask.
-//  In particular the Riksdag's JSON renders a one-element collection as a bare
-//  object instead of a single-element array; `RiksdagFlexibleList` decodes either
-//  shape, but the exact fields that hit that quirk still need a real-response
-//  check. Fields the API returns but the app has no use for are simply left out
-//  of the DTOs (every property is optional, so that is safe).
+//    • /dokumentlista/  — matches the DTO as modelled: a `dokumentlista` object
+//                         with `@nasta_sida` (an absolute `http://…` page link)
+//                         and a `dokument` array; each row carries `dok_id`,
+//                         `titel`, `undertitel`, `summary`/`notis`, `rm`,
+//                         `beteckning`, `dokumentnamn`, `doktyp`/`subtyp`,
+//                         `organ`, `status`, `datum` (bare `yyyy-MM-dd`),
+//                         `dokument_url_html`.
+//    • /dokument/<id>.json — wraps the row in `dokumentstatus.dokument`. It uses
+//                         `subtitel` (not `undertitel`), adds `mottagare` (the
+//                         receiving committee, e.g. "SkU" — `organ` on a prop is
+//                         the originating ministry), and OMITS `summary`/`notis`
+//                         (it carries the full `html` instead). `datum` here is
+//                         `yyyy-MM-dd HH:mm:ss`.
+//    • /personlista/    — `rdlstatus=tjanst` does NOT narrow to the sitting
+//                         ~349; it returns the whole current-mandate roster
+//                         (~650 rows) including former members whose `status`
+//                         reads "Tidigare riksdagsledamot". The `SwedenMember`
+//                         mapping filters on `status` to keep only serving
+//                         members / serving substitutes.
+//    • /voteringlista/  — with `gruppering=votering_id` each row carries ONLY
+//                         `votering_id` + `Ja`/`Nej`/`Avstår`/`Frånvarande`
+//                         (a zero tally comes back as `""`), and the endpoint
+//                         ignores `sort`/`sortorder` — rows come back ordered by
+//                         `votering_id`. So the grouped feed has no per-vote
+//                         label/date; that detail (and the per-member roll)
+//                         comes from `voteDetail(voteID:)`, whose ungrouped rows
+//                         carry `beteckning`, `punkt`, `avser`, `rm`, `namn`,
+//                         `parti`, `valkrets`, `rost`, and `systemdatum` (there
+//                         is no `datum` field on a votering row).
+//
+//  The Riksdag's JSON renders a one-element collection as a bare object instead
+//  of a single-element array; `RiksdagFlexibleList` decodes either shape. Fields
+//  the API returns but the app has no use for are simply left out of the DTOs
+//  (every property is optional, so that is safe).
 //
 //  Scaffolding for the "implement Politica for Sweden" expansion (see
 //  `docs/InternationalExpansion.md`); nothing wires these methods into the UI
@@ -151,10 +177,15 @@ struct RiksdagService {
 
     // MARK: - Votes (voteringar)
 
-    /// The most recent recorded votes for the current riksmöte, most-recent
-    /// first. Requested with `gruppering=votering_id` so each row is the
-    /// aggregate tally for one vote (no per-member breakdown — that comes from
-    /// `voteDetail(voteID:)`).
+    /// The recorded votes for the current riksmöte. Requested with
+    /// `gruppering=votering_id` so each row is the aggregate tally for one vote
+    /// (no per-member breakdown — that comes from `voteDetail(voteID:)`).
+    ///
+    /// Live check (2026-09-04): the grouped endpoint ignores `sort`/`sortorder`
+    /// and returns rows ordered by `votering_id`, and a grouped row carries only
+    /// the id and the four tallies — no `beteckning`/`punkt`/`avser`/`datum`. So
+    /// these rows have `designation == voteID` and a `nil` `date` until
+    /// `voteDetail(voteID:)` fills them in from the ungrouped roll.
     ///
     /// - Parameter limit: how many votes to keep.
     func recentVotes(limit: Int = 40) async throws -> [SwedenVote] {
@@ -220,11 +251,13 @@ struct RiksdagService {
     }
 
     /// The API hands back page links and asset URLs protocol-relative
-    /// ("//data.riksdagen.se/...") or occasionally bare; this makes an absolute
-    /// `https` string or returns `nil`.
+    /// ("//data.riksdagen.se/...") or occasionally bare, and the absolute links
+    /// it does return (`@nasta_sida`, `votering_url_xml`, …) come over `http://`;
+    /// this makes an absolute `https` string or returns `nil`.
     static func normalizeURLString(_ raw: String?) -> String? {
         guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
-        if raw.hasPrefix("http://") || raw.hasPrefix("https://") { return raw }
+        if raw.hasPrefix("https://") { return raw }
+        if raw.hasPrefix("http://") { return "https://" + raw.dropFirst("http://".count) }
         if raw.hasPrefix("//") { return "https:\(raw)" }
         if raw.hasPrefix("/") { return "https://data.riksdagen.se\(raw)" }
         return raw
@@ -417,7 +450,9 @@ private struct RDDokumentDTO: Decodable {
     let id: String?
     let dokID: String?
     let titel: String?
+    /// List rows use `undertitel`; the `/dokument/<id>.json` detail uses `subtitel`.
     let undertitel: String?
+    let subtitel: String?
     let summary: String?
     let notis: String?
     let rm: String?
@@ -425,7 +460,10 @@ private struct RDDokumentDTO: Decodable {
     let dokumentnamn: String?
     let doktyp: String?
     let subtyp: String?
+    /// On a government bill `organ` is the originating ministry; the detail
+    /// endpoint also carries `mottagare`, the receiving committee (e.g. "SkU").
     let organ: String?
+    let mottagare: String?
     let status: String?
     let datum: String?
     let publicerad: String?
@@ -436,6 +474,7 @@ private struct RDDokumentDTO: Decodable {
         case dokID = "dok_id"
         case titel
         case undertitel
+        case subtitel
         case summary
         case notis
         case rm
@@ -444,6 +483,7 @@ private struct RDDokumentDTO: Decodable {
         case doktyp
         case subtyp
         case organ
+        case mottagare
         case status
         case datum
         case publicerad
@@ -461,16 +501,22 @@ private struct RDVoteringlista: Decodable {
     let votering: RiksdagFlexibleList<RDVoteringDTO>?
 }
 
-/// One `/voteringlista/` row. The grouped feed populates the four tally fields
-/// and leaves the per-member fields nil; the ungrouped roll does the reverse.
+/// One `/voteringlista/` row. A grouped (`gruppering=votering_id`) row carries
+/// only `votering_id` + the four tally fields (a zero tally is `""`). An
+/// ungrouped roll row carries the per-member fields plus `beteckning` / `punkt`
+/// / `avser` / `rm` / `dok_id` and a `systemdatum` timestamp — there is no
+/// `datum` field on a votering row, though `datum` is kept as a tolerant
+/// fallback in case a future response adds one.
 private struct RDVoteringDTO: Decodable {
     let voteringID: String?
+    let dokID: String?
     let rm: String?
     let beteckning: String?
     let punkt: String?
     let avser: String?
     let datum: String?
-    // Grouped tallies (strings in the JSON).
+    let systemdatum: String?
+    // Grouped tallies (strings in the JSON; "" for a zero count).
     let ja: String?
     let nej: String?
     let avstar: String?
@@ -486,11 +532,13 @@ private struct RDVoteringDTO: Decodable {
 
     enum CodingKeys: String, CodingKey {
         case voteringID = "votering_id"
+        case dokID = "dok_id"
         case rm
         case beteckning
         case punkt
         case avser
         case datum
+        case systemdatum
         case ja = "Ja"
         case nej = "Nej"
         case avstar = "Avstår"
@@ -521,14 +569,19 @@ private extension SwedenMember {
         guard let party = dto.parti?.trimmedNonEmpty else { return nil }
 
         // Keep sitting members and serving substitutes; drop former members,
-        // deceased, leave-of-absence, etc.
+        // deceased, leave-of-absence, etc. `/personlista/?rdlstatus=tjanst`
+        // returns the whole current-mandate roster, so this is what narrows it
+        // to the ~349 currently serving: "Tidigare riksdagsledamot" (former
+        // member) contains "riksdagsledamot", so the `former` check is what
+        // actually excludes it.
         let status = dto.status?.trimmedNonEmpty
         if let status {
             let lower = status.lowercased()
             let serving = lower.contains("riksdagsledamot") || lower.contains("ersättare")
+            let former = lower.contains("tidigare")
             let inactive = lower.contains("avliden") || lower.contains("ledig")
                 || lower.contains("föräldraledig") || lower.contains("tjänstledig")
-            guard serving, !inactive else { return nil }
+            guard serving, !former, !inactive else { return nil }
         }
 
         self.init(
@@ -555,12 +608,12 @@ private extension SwedenBill {
         self.init(
             documentID: documentID,
             title: title.isEmpty ? documentID : title,
-            subtitle: dto.undertitel?.trimmedNonEmpty,
+            subtitle: dto.undertitel?.trimmedNonEmpty ?? dto.subtitel?.trimmedNonEmpty,
             summary: dto.summary?.trimmedNonEmpty ?? dto.notis?.trimmedNonEmpty,
             parliamentaryYear: dto.rm?.trimmedNonEmpty,
             number: dto.beteckning?.trimmedNonEmpty,
             documentType: dto.dokumentnamn?.trimmedNonEmpty,
-            committee: dto.organ?.trimmedNonEmpty,
+            committee: dto.mottagare?.trimmedNonEmpty ?? dto.organ?.trimmedNonEmpty,
             status: dto.status?.trimmedNonEmpty,
             documentKind: (dto.doktyp ?? dto.subtyp)?.trimmedNonEmpty,
             date: RiksdagDate.parse(dto.datum) ?? RiksdagDate.parse(dto.publicerad),
@@ -571,6 +624,10 @@ private extension SwedenBill {
 
 private extension SwedenVote {
     /// Builds an aggregate vote from a grouped (`gruppering=votering_id`) row.
+    /// Such a row carries only `votering_id` + the four tallies, so `report` /
+    /// `point` / `matter` / `parliamentaryYear` / `date` are all nil here and
+    /// come from `voteDetail(voteID:)` — the reads below are kept for the
+    /// ungrouped shape and in case a future grouped response widens.
     init?(groupedDTO dto: RDVoteringDTO) {
         guard let id = dto.voteringID?.trimmedNonEmpty else { return nil }
         self.init(
@@ -579,7 +636,7 @@ private extension SwedenVote {
             point: dto.punkt?.trimmedNonEmpty,
             matter: dto.avser?.trimmedNonEmpty,
             parliamentaryYear: dto.rm?.trimmedNonEmpty,
-            date: RiksdagDate.parse(dto.datum),
+            date: RiksdagDate.parse(dto.systemdatum ?? dto.datum),
             yesVotes: Int(dto.ja ?? "") ?? 0,
             noVotes: Int(dto.nej ?? "") ?? 0,
             abstainVotes: Int(dto.avstar ?? "") ?? 0,
@@ -619,7 +676,7 @@ private extension SwedenVote {
             point: first?.punkt?.trimmedNonEmpty,
             matter: first?.avser?.trimmedNonEmpty,
             parliamentaryYear: first?.rm?.trimmedNonEmpty,
-            date: RiksdagDate.parse(first?.datum),
+            date: RiksdagDate.parse(first?.systemdatum ?? first?.datum),
             yesVotes: memberVotes.filter { $0.position == .yes }.count,
             noVotes: memberVotes.filter { $0.position == .no }.count,
             abstainVotes: memberVotes.filter { $0.position == .abstain }.count,

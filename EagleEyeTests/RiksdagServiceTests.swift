@@ -13,8 +13,11 @@
 //    • the `SwedenVotePosition` API-string mapping and the `SwedenVote` /
 //      `SwedenBill` / `SwedenMember` derived properties.
 //
-//  The wire-format field set is modelled from the published data.riksdagen.se
-//  docs and not yet live-verified — a real-response pass is a later subtask.
+//  The wire-format field set was live-verified against data.riksdagen.se on
+//  2026-09-04; the fixtures below are shaped like the real responses (grouped
+//  votering rows carry only the id + tallies, votering rows date off
+//  `systemdatum` not `datum`, `/personlista/?rdlstatus=tjanst` includes former
+//  members, the document detail uses `subtitel`/`mottagare`).
 //
 
 import XCTest
@@ -49,6 +52,14 @@ final class RiksdagServiceTests: XCTestCase {
             "status": "Ledig"
           },
           {
+            "intressent_id": "5554443332221",
+            "tilltalsnamn": "Frida",
+            "efternamn": "Forna",
+            "parti": "MP",
+            "valkrets": "Uppsala län",
+            "status": "Tidigare riksdagsledamot"
+          },
+          {
             "intressent_id": "",
             "tilltalsnamn": "Ingen",
             "efternamn": "Id",
@@ -62,7 +73,9 @@ final class RiksdagServiceTests: XCTestCase {
 
     func testDecodesPersonlista() {
         let members = RiksdagService.decodeMembers(personlistaFixture)
-        // The "Ledig" row and the blank-id row are dropped.
+        // The "Ledig" row, the "Tidigare riksdagsledamot" (former member) row —
+        // `/personlista/?rdlstatus=tjanst` returns those too — and the blank-id
+        // row are all dropped.
         XCTAssertEqual(members.count, 1)
 
         guard let anna = members.first else { return XCTFail("expected Anna Andersson") }
@@ -172,12 +185,14 @@ final class RiksdagServiceTests: XCTestCase {
             "dokument": {
               "dok_id": "HB03100",
               "titel": "Vårändringsbudget för 2026",
+              "subtitel": "Proposition 2025/26:100",
               "rm": "2025/26",
               "beteckning": "100",
               "doktyp": "prop",
-              "organ": "FiU",
+              "organ": "Finansdepartementet",
+              "mottagare": "FiU",
               "status": "Bordlagd",
-              "datum": "2026-04-15"
+              "datum": "2026-04-15 00:00:00"
             }
           }
         }
@@ -186,6 +201,11 @@ final class RiksdagServiceTests: XCTestCase {
         XCTAssertEqual(bill?.documentID, "HB03100")
         XCTAssertEqual(bill?.designation, "Prop. 2025/26:100")
         XCTAssertEqual(bill?.statusDescription, "Prop. 2025/26:100 · Bordlagd")
+        // The detail endpoint uses `subtitel`, not `undertitel`.
+        XCTAssertEqual(bill?.subtitle, "Proposition 2025/26:100")
+        // `mottagare` (receiving committee) wins over `organ` (the ministry).
+        XCTAssertEqual(bill?.committee, "FiU")
+        XCTAssertNotNil(bill?.date)
     }
 
     func testDecodeBillDetailReturnsNilOnGarbage() {
@@ -195,23 +215,21 @@ final class RiksdagServiceTests: XCTestCase {
 
     // MARK: - Votes (`GET /voteringlista/`)
 
+    // A grouped (`gruppering=votering_id`) row, as the live API actually returns
+    // it: only the id and the four tallies, and a zero tally comes back as "".
     private let groupedVoteringFixture = Data("""
     {
       "voteringlista": {
+        "@gruppering": "votering_id",
         "votering": [
           {
             "votering_id": "AA11-1",
-            "rm": "2025/26",
-            "beteckning": "FiU10",
-            "punkt": "1",
-            "avser": "sakfrågan",
-            "datum": "2026-04-10",
             "Ja": "170",
             "Nej": "140",
-            "Avstår": "19",
+            "Avstår": "",
             "Frånvarande": "20"
           },
-          { "beteckning": "NoId" }
+          { "Ja": "1" }
         ]
       }
     }
@@ -219,18 +237,22 @@ final class RiksdagServiceTests: XCTestCase {
 
     func testDecodesGroupedVotering() {
         let votes = RiksdagService.decodeVotes(groupedVoteringFixture)
+        // The row with no votering_id is dropped.
         XCTAssertEqual(votes.count, 1)
         let vote = votes[0]
         XCTAssertEqual(vote.voteID, "AA11-1")
-        XCTAssertEqual(vote.designation, "FiU10, punkt 1")
+        // A grouped row carries no beteckning/punkt, so the label falls back to
+        // the id and there is no date — both are filled in by voteDetail().
+        XCTAssertEqual(vote.designation, "AA11-1")
+        XCTAssertNil(vote.date)
         XCTAssertEqual(vote.yesVotes, 170)
         XCTAssertEqual(vote.noVotes, 140)
-        XCTAssertEqual(vote.abstainVotes, 19)
+        // "" → 0.
+        XCTAssertEqual(vote.abstainVotes, 0)
         XCTAssertEqual(vote.absentVotes, 20)
         XCTAssertTrue(vote.passed)
         XCTAssertEqual(vote.tallyDescription, "Ja 170 · Nej 140")
         XCTAssertTrue(vote.memberVotes.isEmpty)
-        XCTAssertNotNil(vote.date)
     }
 
     func testDecodesVoteDetailRoll() {
@@ -239,7 +261,7 @@ final class RiksdagServiceTests: XCTestCase {
           "voteringlista": {
             "votering": [
               { "votering_id": "AA11-1", "beteckning": "FiU10", "punkt": "1", "rm": "2025/26",
-                "datum": "2026-04-10", "namn": "Anna Andersson", "parti": "S", "valkrets": "Stockholms kommun",
+                "systemdatum": "2026-04-10 13:37:00", "namn": "Anna Andersson", "parti": "S", "valkrets": "Stockholms kommun",
                 "intressent_id": "0123456789012", "rost": "Ja" },
               { "votering_id": "AA11-1", "fornamn": "Bengt", "efternamn": "Bengtsson", "parti": "M",
                 "intressent_id": "999", "rost": "Nej" },
@@ -252,6 +274,8 @@ final class RiksdagServiceTests: XCTestCase {
         """.utf8)
         let vote = RiksdagService.decodeVoteDetail(json, voteID: "AA11-1")
         XCTAssertEqual(vote?.voteID, "AA11-1")
+        // The roll's date comes from `systemdatum` (a votering row has no `datum`).
+        XCTAssertNotNil(vote?.date)
         // The unrecognised "???" row is dropped.
         XCTAssertEqual(vote?.memberVotes.count, 4)
         XCTAssertEqual(vote?.yesVotes, 1)
@@ -317,6 +341,10 @@ final class RiksdagServiceTests: XCTestCase {
                        "https://data.riksdagen.se/dokument/y")
         XCTAssertEqual(RiksdagService.normalizeURLString("https://example.com/z"),
                        "https://example.com/z")
+        // The API's absolute links (`@nasta_sida`, `votering_url_xml`, …) come
+        // over http:// — upgrade them.
+        XCTAssertEqual(RiksdagService.normalizeURLString("http://data.riksdagen.se/dokumentlista/?p=2"),
+                       "https://data.riksdagen.se/dokumentlista/?p=2")
         XCTAssertNil(RiksdagService.normalizeURLString(nil))
         XCTAssertNil(RiksdagService.normalizeURLString("   "))
     }

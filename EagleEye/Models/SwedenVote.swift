@@ -66,7 +66,9 @@ struct SwedenVote: Identifiable, Codable, Hashable {
     let matter: String?
     /// The riksmöte the vote belongs to (`rm`), e.g. "2025/26".
     let parliamentaryYear: String?
-    /// The date of the vote (`datum`).
+    /// The date of the vote (from the roll rows' `systemdatum` — a votering row
+    /// has no `datum` field). `nil` on a row that came from the grouped
+    /// (`gruppering=votering_id`) list, which carries only the id and tallies.
     let date: Date?
     /// Members voting "Ja".
     let yesVotes: Int
