@@ -62,7 +62,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     decoder, and `CongressRosterAuditTests` pinning its shape and totals — 100 senators two
     per state, 430–435 seated voting House members, the six non-voting delegates, core fields
     present and term dates parseable.
-  - [ ] Diff the app against the fixture: run a recorded Congress.gov nationwide `/member`
+  - [x] Diff the app against the fixture: run a recorded Congress.gov nationwide `/member`
     roster page through `CongressService`'s mapping and compare per member against the
     fixture — full name, party, state, district, chamber, term start/end — failing on any
     member in one source and not the other and on any party/state/district mismatch. Correct

@@ -81,12 +81,20 @@ extension Representative {
         )
     }
 
+    /// Reorders Congress.gov's "Last, First Middle" member name into
+    /// "First Middle Last". A generational suffix Congress.gov appends after a
+    /// second comma ("Bishop, Sanford D., Jr.") is kept trailing the reordered
+    /// name ("Sanford D. Bishop, Jr.") rather than being folded into the given
+    /// names, which the old first-comma-only split did ("Sanford D., Jr. Bishop").
     private static func displayName(fromInvertedOrder name: String) -> String {
         let parts = name
-            .split(separator: ",", maxSplits: 1)
+            .split(separator: ",")
             .map { $0.trimmingCharacters(in: .whitespaces) }
-        guard parts.count == 2 else { return name }
-        return "\(parts[1]) \(parts[0])"
+            .filter { !$0.isEmpty }
+        guard parts.count >= 2 else { return name }
+        let reordered = "\(parts[1]) \(parts[0])"
+        let suffixes = parts.dropFirst(2)
+        return suffixes.isEmpty ? reordered : "\(reordered), \(suffixes.joined(separator: ", "))"
     }
 }
 

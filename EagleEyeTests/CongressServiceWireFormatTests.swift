@@ -79,6 +79,24 @@ struct CongressServiceWireFormatTests {
         #expect(members[1].district == 4)
     }
 
+    @Test func decodeMembersKeepsAGenerationalSuffixTrailingTheName() {
+        let json = """
+        {"members":[
+          {"bioguideId":"B000490","name":"Bishop, Sanford D., Jr.","partyName":"Democratic",
+           "state":"Georgia","district":2,"depiction":null,
+           "terms":{"item":[{"chamber":"House of Representatives","startYear":1993,"endYear":1995}]}},
+          {"bioguideId":"K000383","name":"King, Angus S., Jr.","partyName":"Independent",
+           "state":"Maine","district":null,"depiction":null,
+           "terms":{"item":[{"chamber":"Senate","startYear":2013,"endYear":2019}]}}
+        ]}
+        """
+        let members = CongressService.decodeMembers(Data(json.utf8))
+        #expect(members.count == 2)
+        // Old first-comma-only split produced "Sanford D., Jr. Bishop".
+        #expect(members[0].name == "Sanford D. Bishop, Jr.")
+        #expect(members[1].name == "Angus S. King, Jr.")
+    }
+
     @Test func decodeMembersReturnsEmptyOnGarbage() {
         #expect(CongressService.decodeMembers(Data("not json".utf8)).isEmpty)
         #expect(CongressService.decodeMembers(Data("{}".utf8)).isEmpty)
