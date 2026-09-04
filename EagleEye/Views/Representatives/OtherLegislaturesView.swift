@@ -4,7 +4,7 @@
 //
 //  The "Other Legislatures" hub reached from a single always-visible row on the
 //  "Your Representatives" tab. Collects the national-legislature entry points
-//  (United Kingdom, Canada, Ireland, Australia, Germany, Brazil, Netherlands) that used to be hard-coded onto the bottom
+//  (United Kingdom, Canada, Ireland, Australia, Germany, Brazil, Netherlands, Sweden) that used to be hard-coded onto the bottom
 //  of the delegation list — where a user with no U.S. delegation could never
 //  reach them. Each country is a `SectionSubheader` plus its Members / Bills
 //  rows, still wrapped in `PoliticaPlusGate` and still pushing the same
@@ -174,6 +174,28 @@ struct OtherLegislaturesView: View {
                         .buttonStyle(.plain)
                     }
                 )
+
+                RowDivider()
+                    .padding(.top, 4)
+                    .padding(.bottom, 12)
+
+                countrySection(
+                    title: "Sweden",
+                    membersTitle: "Riksdag",
+                    billsTitle: "Riksdag Bills",
+                    members: {
+                        NavigationLink(value: SwedenMembersDestination()) {
+                            SwedenMembersRow()
+                        }
+                        .buttonStyle(.plain)
+                    },
+                    bills: {
+                        NavigationLink(value: SwedenBillsDestination()) {
+                            SwedenBillsRow()
+                        }
+                        .buttonStyle(.plain)
+                    }
+                )
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
@@ -221,6 +243,12 @@ struct OtherLegislaturesView: View {
         }
         .navigationDestination(for: NetherlandsBillsDestination.self) { _ in
             NetherlandsBillsFeedView()
+        }
+        .navigationDestination(for: SwedenMembersDestination.self) { _ in
+            SwedenMembersView()
+        }
+        .navigationDestination(for: SwedenBillsDestination.self) { _ in
+            SwedenBillsFeedView()
         }
     }
 

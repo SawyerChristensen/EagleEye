@@ -2,7 +2,7 @@
 
 *Working doc for the standing "implement Politica for another country" task in `TO DO.md`.*
 *Written 2026-09-02. **Status (2026-09-03):** the UK, Canada, Ireland, Australia, Germany,
-Brazil, and Netherlands builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
+Brazil, Netherlands, and Sweden builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
 riding/electorate/Wahlkreis/federal-unit/province boundary overlays with world-zoom tap-to-detail, all
 reachable through the `OtherLegislaturesView` hub behind `PoliticaPlusGate`. Australia's roster needs a
 free TheyVoteForYou API key (a human-only step) and has no keyless federal bills source, so
@@ -16,7 +16,11 @@ German-language i18n pass shipped a full `de` String Catalog translation. Brazil
 boundary overlay and a `pt-BR` String Catalog translation; the Senado Federal is deferred.
 The Netherlands' `TweedeKamerService` runs against the keyless Tweede Kamer OData API
 (`gegevensmagazijn.tweedekamer.nl/OData/v4/2.0`) — no human step — with a bundled 12-province
-context overlay and an `nl` String Catalog translation; the Eerste Kamer is deferred.*
+context overlay and an `nl` String Catalog translation; the Eerste Kamer is deferred.
+Sweden's `RiksdagService` runs against the keyless Riksdag open-data API
+(`data.riksdagen.se`) — no human step — with a bundled 21-county (län) context overlay
+and an `sv` String Catalog translation; the Riksdag is unicameral, so no upper chamber
+is deferred.*
 
 ## What "implementable" means here
 
@@ -134,4 +138,12 @@ bilingual EN/FR support is expected there rather than optional.
    hub block; full `nl` String Catalog i18n pass. Model-fit note: 150 seats elected
    nationwide by open-list PR (no districts), so the map layer is the 12 provincies, not
    constituencies; the Eerste Kamer is deferred to its own later subtask.
-10. Next pick — a candidate from the shortlist not yet built (see the ranked table above).
+10. ~~Sweden~~ — shipped (shortlist #8). `RiksdagService` over the keyless Riksdag open-data
+    API (`data.riksdagen.se` — `/personlista/` for members, `/dokumentlista/?doktyp=prop`
+    for bills, `/voteringlista/` for votes), roster + bill feed UI, 21-county (län) context
+    boundary overlay, tap-to-detail, `OtherLegislaturesView` hub block; full `sv` String
+    Catalog i18n pass. Model-fit note: 349 seats filled by party-list PR across 29
+    multi-member valkretsar grouped on the 21 counties (no single-member districts), so the
+    map layer is the counties, not constituencies; the Riksdag is unicameral, so no upper
+    chamber is deferred.
+11. Next pick — a candidate from the shortlist not yet built (see the ranked table above).

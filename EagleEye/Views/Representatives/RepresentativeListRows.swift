@@ -696,6 +696,79 @@ struct NetherlandsBillsRow: View {
     }
 }
 
+/// The unlocked "Sweden" row, styled to match `NetherlandsMembersRow` even
+/// though it links to the unicameral Riksdag roster (Sweden has no upper
+/// chamber).
+struct SwedenMembersRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "building.columns.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Riksdag")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Members of the Riksdag")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Riksdag, Members of the Riksdag")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "Sweden Bills" row, styled to match `NetherlandsBillsRow` even
+/// though it links to a national bill feed rather than the Netherlands'.
+struct SwedenBillsRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Riksdag Bills")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Bills moving through the Riksdag")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Riksdag Bills, Bills moving through the Riksdag")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The single always-visible row that opens the "Other Legislatures" hub
 /// (`OtherLegislaturesView`), styled to match the country rows it replaced at
 /// the bottom of the delegation list.
