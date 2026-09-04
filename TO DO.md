@@ -44,7 +44,7 @@ Conventions — keep this file short:
       following those conventions (informal address, `lovforslag` / `proposisjon` for
       legislative "bill", `postnummer` for ZIP, proper-noun provider/licence strings left
       verbatim). May need human input on wording nuance.
-    - [~] Live-verify the Storting `/dagensrepresentanter`, `/saker`, `/sak`, `/voteringer`,
+    - [x] Live-verify the Storting `/dagensrepresentanter`, `/saker`, `/sak`, `/voteringer`,
       and `/voteringsresultat` response shapes against real `?format=json` responses,
       correcting field names / the `*_liste` envelope keys / the `STDate` format (ISO vs the
       legacy `/Date(...)/` form) in the `ST*DTO`s + mapping + `decode*` seams +
@@ -57,7 +57,7 @@ Conventions — keep this file short:
         `NorwayMembersView`/`NorwayMemberDetailView` + `NorwayBillsFeedView`/`NorwayBillDetailView`
         (+ `NorwayMembersDestination`/`NorwayBillsDestination`). Not reachable from the
         `OtherLegislaturesView` hub yet.
-      - [ ] Live-verify the Storting response shapes against real responses, correcting the
+      - [x] Live-verify the Storting response shapes against real responses, correcting the
         `ST*DTO`s + mapping + `decode*` seams + `StortingServiceTests` as needed. Flip the
         parent to `- [x]` when done.
     - [ ] Bundle a simplified Norwegian electoral-district (valgdistrikt) or county (fylke)

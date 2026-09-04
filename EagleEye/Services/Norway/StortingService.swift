@@ -49,18 +49,36 @@
 //  votes, capped by `maxCasesScanned`.
 //
 //  ---------------------------------------------------------------------------
-//  Endpoint shapes — modelled from the published docs, NOT yet live-verified
+//  Endpoint shapes — live-verified against real `?format=json` responses
 //  ---------------------------------------------------------------------------
-//  The field set, the `*_liste` envelope keys, and the date encoding below are
-//  taken from data.stortinget.no's API documentation; a live-verification pass
-//  against real `?format=json` responses (correcting field names / envelope /
-//  the date format in `STDate` as needed) is a later subtask on the standing
-//  "another country" task (see `docs/InternationalExpansion.md`). `STDate`
-//  already tolerates both the ISO `yyyy-MM-dd'T'HH:mm:ss` form and the legacy
-//  `/Date(ms±zone)/` form the older Storting JSON emitted. `STFlexibleList`
-//  decodes a `*_liste` value whether it arrives as an array, a bare single
-//  object, or `null`. Fields the API returns but the app has no use for are
-//  simply left out of the DTOs (every property is optional, so that is safe).
+//  The `*_liste` envelope keys and the field set below were reconciled with
+//  live `data.stortinget.no/eksport` responses. Two things the published docs
+//  (which describe the XML export) do NOT make obvious about the JSON export:
+//
+//    • Several fields the XML renders as string enums come back as **integer
+//      codes** in JSON — `kjoenn` (1 = kvinne, 2 = mann), a `sak`'s `status`
+//      (1 behandlet · 2 til_behandling · 3 mottatt · 4 varslet · 5 trukket ·
+//      6 bortfalt), `type` (1 budsjett · 2 alminneligsak · 3 lovsak),
+//      `dokumentgruppe` (0 ikke_spesifisert · 1 proposisjon · 2 melding ·
+//      3 redegjorelse · 4 representantforslag · 5 grunnlovsforslag ·
+//      6 dokumentserien · 7 innstillingssaker · 8 innberetning), and a
+//      `voteringsresultat` row's `votering` (1 = ikke_tilstede · 2 = for ·
+//      3 = mot). The `ST*Code` mappers below fold each integer back onto the
+//      XML-style token the models and views already expect, and pass an
+//      already-textual value straight through so an older/string payload still
+//      decodes.
+//    • A `voteringer` row dates the vote with `votering_tid` (not `dato`), and
+//      reports `antall_for` / `antall_mot` / `antall_ikke_tilstede` as `-1`
+//      when the vote was not a personal (roll-call) vote — the mapping clamps
+//      those to `0`.
+//
+//  `STDate` tolerates both the ISO `yyyy-MM-dd'T'HH:mm:ss` form and the legacy
+//  `/Date(ms±zone)/` form (dates in the live JSON use the latter). A `/sak`
+//  detail names its session `sak_sesjon` where a `/saker` list row uses
+//  `behandlet_sesjon_id`; both are read. `STFlexibleList` decodes a `*_liste`
+//  value whether it arrives as an array, a bare single object, or `null`.
+//  Fields the API returns but the app has no use for are simply left out of the
+//  DTOs (every property is optional, so that is safe).
 //
 //  Scaffolding for the "implement Politica for Norway" expansion; nothing wires
 //  these methods into the UI yet.
@@ -428,6 +446,81 @@ private struct STNamed: Decodable {
     let navn: String?
 }
 
+// MARK: Integer-code → token mappers
+//
+// The JSON export encodes as integers several fields the published (XML)
+// documentation describes as string enums. Each mapper folds the integer code
+// onto the XML-style token the models / views already switch on, and returns an
+// already-textual value unchanged so a string payload still decodes.
+
+private enum STGenderCode {
+    static func token(_ raw: String?) -> String? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
+        switch raw {
+        case "1": return "kvinne"
+        case "2": return "mann"
+        default: return raw.lowercased()
+        }
+    }
+}
+
+private enum STSakStatusCode {
+    static func token(_ raw: String?) -> String? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
+        switch raw {
+        case "1": return "behandlet"
+        case "2": return "til_behandling"
+        case "3": return "mottatt"
+        case "4": return "varslet"
+        case "5": return "trukket"
+        case "6": return "bortfalt"
+        default: return raw.lowercased()
+        }
+    }
+}
+
+private enum STSakTypeCode {
+    static func token(_ raw: String?) -> String? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
+        switch raw {
+        case "1": return "budsjett"
+        case "2": return "alminneligsak"
+        case "3": return "lovsak"
+        default: return raw.lowercased()
+        }
+    }
+}
+
+private enum STDokumentgruppeCode {
+    static func token(_ raw: String?) -> String? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
+        switch raw {
+        case "0": return "ikke_spesifisert"
+        case "1": return "proposisjon"
+        case "2": return "melding"
+        case "3": return "redegjorelse"
+        case "4": return "representantforslag"
+        case "5": return "grunnlovsforslag"
+        case "6": return "dokumentserien"
+        case "7": return "innstillingssaker"
+        case "8": return "innberetning"
+        default: return raw.lowercased()
+        }
+    }
+}
+
+private enum STVotePositionCode {
+    static func token(_ raw: String?) -> String? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
+        switch raw {
+        case "1": return "ikke_tilstede"
+        case "2": return "for"
+        case "3": return "mot"
+        default: return raw
+        }
+    }
+}
+
 // MARK: dagensrepresentanter
 
 private struct STRepresentantListResponse: Decodable {
@@ -442,7 +535,10 @@ private struct STRepresentantDTO: Decodable {
     let id: String?
     let fornavn: String?
     let etternavn: String?
-    let kjoenn: String?
+    /// `kjoenn` arrives as an integer code in the JSON export (1 = kvinne,
+    /// 2 = mann) and as a token in the XML-style payloads — `STGenderCode`
+    /// normalises both.
+    let kjoenn: STLooseID?
     let foedselsdato: String?
     let parti: STNamed?
     let fylke: STNamed?
@@ -493,10 +589,15 @@ private struct STSakDTO: Decodable {
     let korttittel: String?
     let henvisning: String?
     let parentestekst: String?
-    let status: String?
-    let type: String?
-    let dokumentgruppe: String?
+    /// `status` / `type` / `dokumentgruppe` are integer codes in the JSON
+    /// export and tokens in the XML-style payloads — the `ST*Code` mappers
+    /// fold both onto the token vocabulary the models use.
+    let status: STLooseID?
+    let type: STLooseID?
+    let dokumentgruppe: STLooseID?
+    /// A `/saker` list row; `/sak` detail names the same thing `sak_sesjon`.
     let behandletSesjonID: String?
+    let sakSesjon: String?
     let sistOppdatertDato: String?
     let komite: STNamed?
 
@@ -510,6 +611,7 @@ private struct STSakDTO: Decodable {
         case type
         case dokumentgruppe
         case behandletSesjonID = "behandlet_sesjon_id"
+        case sakSesjon = "sak_sesjon"
         case sistOppdatertDato = "sist_oppdatert_dato"
         case komite
     }
@@ -531,7 +633,9 @@ private struct STVoteringDTO: Decodable {
     let antallFor: Int?
     let antallMot: Int?
     let antallIkkeTilstede: Int?
-    let dato: String?
+    /// The vote's timestamp — `votering_tid` in the live JSON (there is no
+    /// `dato` field on a `voteringer` row).
+    let voteringTid: String?
     let vedtatt: Bool?
     let personligVotering: Bool?
     let voteringTema: String?
@@ -543,7 +647,7 @@ private struct STVoteringDTO: Decodable {
         case antallFor = "antall_for"
         case antallMot = "antall_mot"
         case antallIkkeTilstede = "antall_ikke_tilstede"
-        case dato
+        case voteringTid = "votering_tid"
         case vedtatt
         case personligVotering = "personlig_votering"
         case voteringTema = "votering_tema"
@@ -562,7 +666,11 @@ private struct STVoteringsresultatResponse: Decodable {
 }
 
 private struct STVoteringsresultatDTO: Decodable {
-    let votering: String?
+    /// The per-representative position — an integer code in the JSON export
+    /// (1 = ikke_tilstede, 2 = for, 3 = mot) and a token in the XML-style
+    /// payloads; `STVotePositionCode` normalises both before it reaches
+    /// `NorwayVotePosition`.
+    let votering: STLooseID?
     let representant: STRepresentantDTO?
 }
 
@@ -593,7 +701,7 @@ private extension NorwayMember {
             constituency: (dto.fylke?.navn ?? dto.fylke?.id)?.trimmedNonEmpty,
             personID: id,
             birthYear: birthYear,
-            gender: dto.kjoenn?.trimmedNonEmpty,
+            gender: STGenderCode.token(dto.kjoenn?.value),
             isSubstitute: dto.varaRepresentant ?? false
         )
     }
@@ -618,11 +726,13 @@ private extension NorwayBill {
             shortTitle: shortTitle,
             summary: dto.parentestekst?.trimmedNonEmpty,
             reference: dto.henvisning?.trimmedNonEmpty,
-            session: dto.behandletSesjonID?.trimmedNonEmpty ?? fallbackSession?.trimmedNonEmpty,
-            caseType: dto.type?.trimmedNonEmpty,
-            documentGroup: dto.dokumentgruppe?.trimmedNonEmpty,
+            session: dto.behandletSesjonID?.trimmedNonEmpty
+                ?? dto.sakSesjon?.trimmedNonEmpty
+                ?? fallbackSession?.trimmedNonEmpty,
+            caseType: STSakTypeCode.token(dto.type?.value),
+            documentGroup: STDokumentgruppeCode.token(dto.dokumentgruppe?.value),
             committee: dto.komite?.navn?.trimmedNonEmpty,
-            status: dto.status?.trimmedNonEmpty,
+            status: STSakStatusCode.token(dto.status?.value),
             lastUpdated: STDate.parse(dto.sistOppdatertDato)
         )
     }
@@ -632,18 +742,20 @@ private extension NorwayVote {
     /// Builds an aggregate vote from a `/voteringer` row.
     init?(aggregateDTO dto: STVoteringDTO) {
         guard let id = dto.voteringID?.value.trimmedNonEmpty else { return nil }
+        // A non-roll-call row reports the three tallies as -1; clamp to 0.
+        func tally(_ n: Int?) -> Int { max(n ?? 0, 0) }
         self.init(
             voteID: id,
             caseID: dto.sakID?.value.trimmedNonEmpty,
             subject: dto.voteringTema?.trimmedNonEmpty,
             resultText: dto.voteringResultatTypeTekst?.trimmedNonEmpty,
             session: nil,
-            date: STDate.parse(dto.dato),
+            date: STDate.parse(dto.voteringTid),
             adopted: dto.vedtatt ?? false,
             isRollCall: dto.personligVotering ?? false,
-            forVotes: dto.antallFor ?? 0,
-            againstVotes: dto.antallMot ?? 0,
-            absentVotes: dto.antallIkkeTilstede ?? 0,
+            forVotes: tally(dto.antallFor),
+            againstVotes: tally(dto.antallMot),
+            absentVotes: tally(dto.antallIkkeTilstede),
             memberVotes: []
         )
     }
@@ -654,7 +766,8 @@ private extension NorwayVote {
         guard !id.isEmpty else { return nil }
 
         let memberVotes: [NorwayMemberVote] = rows.compactMap { row in
-            guard let position = NorwayVotePosition(apiValue: row.votering) else { return nil }
+            let positionToken = STVotePositionCode.token(row.votering?.value)
+            guard let position = NorwayVotePosition(apiValue: positionToken) else { return nil }
             let rep = row.representant
             let name = [rep?.fornavn?.trimmedNonEmpty, rep?.etternavn?.trimmedNonEmpty]
                 .compactMap { $0 }

@@ -15,10 +15,13 @@
 //    • the `NorwayVotePosition` API-string mapping and the `NorwayVote` /
 //      `NorwayBill` / `NorwayMember` derived properties.
 //
-//  The wire-format field set is modelled from data.stortinget.no's published
-//  docs and is NOT yet live-verified — a live-verification subtask on the
-//  standing "another country" task will reconcile these fixtures with real
-//  responses.
+//  The fixtures below were reconciled with live `data.stortinget.no/eksport`
+//  `?format=json` responses: `kjoenn`, a `sak`'s `status` / `type` /
+//  `dokumentgruppe`, and a `voteringsresultat` row's `votering` all arrive as
+//  integer codes (not the tokens the XML export documents), a `voteringer` row
+//  dates the vote with `votering_tid`, and a `/sak` detail names its session
+//  `sak_sesjon`. Tests that still feed string tokens cover the passthrough the
+//  `ST*Code` mappers keep for older/string payloads.
 //
 
 import XCTest
@@ -36,16 +39,17 @@ final class StortingServiceTests: XCTestCase {
           "id": "JGS",
           "fornavn": "Jonas Gahr",
           "etternavn": "Støre",
-          "kjoenn": "mann",
+          "kjoenn": 2,
           "foedselsdato": "1960-08-25T00:00:00",
-          "parti": { "id": "A", "navn": "Arbeiderpartiet" },
-          "fylke": { "id": "Oslo", "navn": "Oslo" },
+          "parti": { "id": "A", "navn": "Arbeiderpartiet", "representert_parti": true },
+          "fylke": { "id": "Oslo", "navn": "Oslo", "historisk_fylke": false },
           "vara_representant": false
         },
         {
           "id": "VARA1",
           "fornavn": "Kari",
           "etternavn": "Nordmann",
+          "kjoenn": 1,
           "parti": { "id": "H", "navn": "Høyre" },
           "fylke": { "id": "Hordaland", "navn": "Hordaland" },
           "vara_representant": true
@@ -78,6 +82,7 @@ final class StortingServiceTests: XCTestCase {
         XCTAssertEqual(jonas.partyName, "Arbeiderpartiet")
         XCTAssertEqual(jonas.constituency, "Oslo")
         XCTAssertEqual(jonas.birthYear, 1960)
+        // kjoenn arrives as an integer code: 2 -> mann, 1 -> kvinne.
         XCTAssertEqual(jonas.gender, "mann")
         XCTAssertFalse(jonas.isSubstitute)
         XCTAssertEqual(jonas.roleDescription, "Stortingsrepresentant · A")
@@ -90,7 +95,22 @@ final class StortingServiceTests: XCTestCase {
             return XCTFail("expected the substitute row")
         }
         XCTAssertTrue(vara.isSubstitute)
+        XCTAssertEqual(vara.gender, "kvinne")
         XCTAssertEqual(vara.roleDescription, "Vararepresentant · H")
+    }
+
+    func testDecodeMembersAcceptsStringGenderToken() {
+        // Older / XML-style payloads spell `kjoenn` out; the mapper passes a
+        // non-numeric value straight through (lower-cased).
+        let json = Data("""
+        {
+          "dagensrepresentanter_liste": [
+            { "id": "X1", "fornavn": "Nils", "etternavn": "Hansen",
+              "kjoenn": "Mann", "parti": { "id": "Sp", "navn": "Senterpartiet" } }
+          ]
+        }
+        """.utf8)
+        XCTAssertEqual(StortingService.decodeMembers(json).first?.gender, "mann")
     }
 
     func testDecodeMembersHandlesSingleObjectInsteadOfArray() {
@@ -124,9 +144,9 @@ final class StortingServiceTests: XCTestCase {
           "tittel": "Statsbudsjettet   2025",
           "korttittel": "Statsbudsjettet 2025",
           "henvisning": "Prop. 1 S (2024-2025)",
-          "status": "til_behandling",
-          "type": "budsjett",
-          "dokumentgruppe": "proposisjon",
+          "status": 2,
+          "type": 1,
+          "dokumentgruppe": 1,
           "behandlet_sesjon_id": "2024-2025",
           "sist_oppdatert_dato": "2024-11-20T14:03:00",
           "komite": { "id": "FINANS", "navn": "Finanskomiteen" }
@@ -135,7 +155,8 @@ final class StortingServiceTests: XCTestCase {
           "id": "98700",
           "tittel": "Representantforslag om et eller annet",
           "henvisning": "Dok. 8:12 S (2024-2025)",
-          "status": "mottatt",
+          "status": 3,
+          "dokumentgruppe": 4,
           "sist_oppdatert_dato": "2024-10-02T09:00:00"
         },
         { "tittel": "Uten id" }
@@ -156,6 +177,10 @@ final class StortingServiceTests: XCTestCase {
         XCTAssertEqual(budget.designation, "Prop. 1 S (2024-2025)")
         XCTAssertEqual(budget.committee, "Finanskomiteen")
         XCTAssertEqual(budget.session, "2024-2025")
+        // status / type / dokumentgruppe integer codes fold onto the tokens.
+        XCTAssertEqual(budget.status, "til_behandling")
+        XCTAssertEqual(budget.caseType, "budsjett")
+        XCTAssertEqual(budget.documentGroup, "proposisjon")
         XCTAssertEqual(budget.statusDescription, "Prop. 1 S (2024-2025) · Til behandling")
         XCTAssertEqual(budget.publicURL?.absoluteString,
                        "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=98765")
@@ -167,7 +192,30 @@ final class StortingServiceTests: XCTestCase {
             return XCTFail("expected case 98700")
         }
         XCTAssertEqual(repForslag.designation, "Dok. 8:12 S (2024-2025)")
+        XCTAssertEqual(repForslag.documentGroup, "representantforslag")
         XCTAssertEqual(repForslag.statusDescription, "Dok. 8:12 S (2024-2025) · Mottatt")
+    }
+
+    func testDecodeBillsFoldsRemainingStatusCodesAndAcceptsTokens() {
+        let json = Data("""
+        {
+          "saker_liste": [
+            { "id": 1, "tittel": "Varslet sak", "status": 4, "type": 3, "dokumentgruppe": 5 },
+            { "id": 2, "tittel": "Trukket sak", "status": 5 },
+            { "id": 3, "tittel": "Bortfalt sak", "status": 6 },
+            { "id": 4, "tittel": "Token-sak", "status": "behandlet", "type": "lovsak" }
+          ]
+        }
+        """.utf8)
+        let bills = StortingService.decodeBills(json)
+        XCTAssertEqual(bills.first { $0.caseID == "1" }?.status, "varslet")
+        XCTAssertEqual(bills.first { $0.caseID == "1" }?.caseType, "lovsak")
+        XCTAssertEqual(bills.first { $0.caseID == "1" }?.documentGroup, "grunnlovsforslag")
+        XCTAssertEqual(bills.first { $0.caseID == "2" }?.status, "trukket")
+        XCTAssertEqual(bills.first { $0.caseID == "3" }?.status, "bortfalt")
+        // A string token (older payloads) passes straight through.
+        XCTAssertEqual(bills.first { $0.caseID == "4" }?.status, "behandlet")
+        XCTAssertEqual(bills.first { $0.caseID == "4" }?.caseType, "lovsak")
     }
 
     func testRecentBillsSortsByLastUpdatedInDecodeSeamOrder() {
@@ -188,11 +236,10 @@ final class StortingServiceTests: XCTestCase {
           "korttittel": "Budsjett",
           "henvisning": "Prop. 1 S (2024-2025)",
           "parentestekst": "Regjeringens forslag til statsbudsjett.",
-          "status": "behandlet",
-          "type": "budsjett",
-          "dokumentgruppe": "proposisjon",
-          "behandlet_sesjon_id": "2024-2025",
-          "sist_oppdatert_dato": "/Date(1732111380000+0100)/",
+          "status": 1,
+          "type": 1,
+          "dokumentgruppe": 1,
+          "sak_sesjon": "2024-2025",
           "komite": { "id": "FINANS", "navn": "Finanskomiteen" }
         }
         """.utf8)
@@ -201,9 +248,10 @@ final class StortingServiceTests: XCTestCase {
         XCTAssertEqual(bill?.designation, "Prop. 1 S (2024-2025)")
         XCTAssertEqual(bill?.summary, "Regjeringens forslag til statsbudsjett.")
         XCTAssertEqual(bill?.shortTitle, "Budsjett")
+        // `/sak` detail names its session `sak_sesjon`, not `behandlet_sesjon_id`.
+        XCTAssertEqual(bill?.session, "2024-2025")
+        XCTAssertEqual(bill?.status, "behandlet")
         XCTAssertEqual(bill?.statusDescription, "Prop. 1 S (2024-2025) · Behandlet")
-        // The legacy /Date(...)/ stamp parses.
-        XCTAssertNotNil(bill?.lastUpdated)
     }
 
     func testDecodesSakDetailFromWrapperKey() {
@@ -233,11 +281,21 @@ final class StortingServiceTests: XCTestCase {
           "antall_for": 85,
           "antall_mot": 84,
           "antall_ikke_tilstede": 0,
-          "dato": "2024-12-05T15:30:00",
+          "votering_tid": "/Date(1733412600000+0100)/",
           "vedtatt": true,
           "personlig_votering": true,
           "votering_tema": "Forslag nr. 1 fra Høyre",
           "votering_resultat_type_tekst": "Bifalt"
+        },
+        {
+          "votering_id": 87655,
+          "sak_id": 98765,
+          "antall_for": -1,
+          "antall_mot": -1,
+          "antall_ikke_tilstede": -1,
+          "personlig_votering": false,
+          "vedtatt": true,
+          "votering_resultat_type_tekst": "Enstemmig vedtatt"
         },
         { "sak_id": 98765 }
       ]
@@ -247,9 +305,11 @@ final class StortingServiceTests: XCTestCase {
     func testDecodesVoteringer() {
         let votes = StortingService.decodeVotes(voteringerFixture)
         // The row with no votering_id is dropped.
-        XCTAssertEqual(votes.count, 1)
-        let vote = votes[0]
-        XCTAssertEqual(vote.voteID, "87654")
+        XCTAssertEqual(votes.count, 2)
+
+        guard let vote = votes.first(where: { $0.voteID == "87654" }) else {
+            return XCTFail("expected votering 87654")
+        }
         XCTAssertEqual(vote.caseID, "98765")
         XCTAssertEqual(vote.designation, "Forslag nr. 1 fra Høyre")
         XCTAssertEqual(vote.forVotes, 85)
@@ -260,8 +320,19 @@ final class StortingServiceTests: XCTestCase {
         XCTAssertTrue(vote.passed)
         XCTAssertEqual(vote.tallyDescription, "For 85 · Mot 84")
         XCTAssertEqual(vote.resultText, "Bifalt")
+        // Dated from `votering_tid` (legacy /Date(...)/), not a `dato` field.
         XCTAssertNotNil(vote.date)
         XCTAssertTrue(vote.memberVotes.isEmpty)
+
+        guard let plain = votes.first(where: { $0.voteID == "87655" }) else {
+            return XCTFail("expected votering 87655")
+        }
+        // A non-roll-call row reports the tallies as -1; they clamp to 0.
+        XCTAssertFalse(plain.isRollCall)
+        XCTAssertEqual(plain.forVotes, 0)
+        XCTAssertEqual(plain.againstVotes, 0)
+        XCTAssertEqual(plain.absentVotes, 0)
+        XCTAssertNil(plain.date)
     }
 
     func testDecodesVoteDetailRoll() {
@@ -269,23 +340,24 @@ final class StortingServiceTests: XCTestCase {
         {
           "votering_id": 87654,
           "voteringsresultat_liste": [
-            { "votering": "for",
+            { "votering": 2,
               "representant": { "id": "JGS", "fornavn": "Jonas Gahr", "etternavn": "Støre",
                 "parti": { "id": "A", "navn": "Arbeiderpartiet" },
                 "fylke": { "id": "Oslo", "navn": "Oslo" } } },
-            { "votering": "mot",
+            { "votering": 3,
               "representant": { "id": "ERS", "fornavn": "Erna", "etternavn": "Solberg",
                 "parti": { "id": "H", "navn": "Høyre" } } },
-            { "votering": "ikke_tilstede",
+            { "votering": 1,
               "representant": { "id": "ABC", "fornavn": "Absent", "etternavn": "Rep" } },
-            { "votering": "tja",
+            { "votering": 9,
               "representant": { "id": "XYZ", "fornavn": "Ukjent", "etternavn": "Stemme" } }
           ]
         }
         """.utf8)
         let vote = StortingService.decodeVoteDetail(json, voteID: "unused")
         XCTAssertEqual(vote?.voteID, "87654")
-        // The unrecognised "tja" row is dropped.
+        // `votering` is an integer code (1 ikke_tilstede · 2 for · 3 mot); the
+        // unrecognised code 9 is dropped.
         XCTAssertEqual(vote?.memberVotes.count, 3)
         XCTAssertEqual(vote?.forVotes, 1)
         XCTAssertEqual(vote?.againstVotes, 1)
@@ -293,6 +365,25 @@ final class StortingServiceTests: XCTestCase {
         XCTAssertTrue(vote?.isRollCall ?? false)
         XCTAssertEqual(vote?.memberVotes.first(where: { $0.name == "Jonas Gahr Støre" })?.party, "A")
         XCTAssertEqual(vote?.memberVotes.first(where: { $0.name == "Jonas Gahr Støre" })?.constituency, "Oslo")
+    }
+
+    func testDecodeVoteDetailRollAcceptsLegacyStringTokens() {
+        // Older / XML-style payloads spell `votering` out; those still map.
+        let json = Data("""
+        {
+          "votering_id": 1,
+          "voteringsresultat_liste": [
+            { "votering": "for",
+              "representant": { "id": "A", "fornavn": "Ola", "etternavn": "Nordmann" } },
+            { "votering": "mot",
+              "representant": { "id": "B", "fornavn": "Kari", "etternavn": "Nordmann" } }
+          ]
+        }
+        """.utf8)
+        let vote = StortingService.decodeVoteDetail(json, voteID: "1")
+        XCTAssertEqual(vote?.memberVotes.count, 2)
+        XCTAssertEqual(vote?.forVotes, 1)
+        XCTAssertEqual(vote?.againstVotes, 1)
     }
 
     func testDecodeVoteDetailReturnsNilWhenNoUsableRows() {
