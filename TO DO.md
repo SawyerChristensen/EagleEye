@@ -104,11 +104,26 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     geocoder miss (nil district → lowest-numbered House member), state-resolution failure
     (sets `statusMessage`, keeps the cached delegation on a silent refresh), and the
     missing-API-key path. Then flip the parent to `- [x]`.
-- [ ] Add tests for the four curated map directories (`ElectionDirectory`,
+- [~] Add tests for the four curated map directories (`ElectionDirectory`,
   `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`, `CountryFlagDirectory`):
   every country ID resolves against `Resources/WorldBoundaries.json`, no duplicate or empty
   entries, every date parses. Then verify the *content* — leaders change; check each named
   head of government is the sitting one and correct any that aren't.
+  - [x] `ElectionDirectoryTests`: every key resolves against `WorldBoundaries.json`, each
+    `Election.countryID` matches its key, non-empty office/summary/per-country list, no
+    duplicate office+date, dates sane and chronologically ordered, and the
+    `ongoingElection` / `isElectionOngoing` 30-day-window logic.
+  - [ ] `CountryFlagDirectoryTests`: every mapped ID resolves against `WorldBoundaries.json`,
+    ISO 3166-1 alpha-2 codes unique and well-formed, the documented exclusions absent, and
+    `flagEmoji` round-trips to a pair of regional-indicator scalars.
+  - [ ] `CountryPoliticalProfileDirectoryTests`: every key resolves against
+    `WorldBoundaries.json`, key == `countryID`, all four prose fields non-empty, no dup.
+  - [ ] `CountryLeaderDirectoryTests`: every key resolves against `WorldBoundaries.json`,
+    key == `countryID`, name/title non-empty, the documented dependent-territory exclusions
+    absent, and every distinct `title` carries a `Localizable.xcstrings` key.
+  - [ ] Content-verify `CountryLeaderDirectory`: check each named head of state/government
+    against an authoritative source, correct any drift (note which entries changed in the
+    commit), bump `lastVerified`, then flip the parent to `- [x]`.
 - [ ] Verify `MarketPerformanceService`'s hand-curated year-end snapshot against actual
   index closes and add `MarketPerformanceServiceTests` alongside the existing
   `EstimatedPortfolioReturnCalculatorTests`.
