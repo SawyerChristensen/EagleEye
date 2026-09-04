@@ -25,6 +25,33 @@ is deferred. Norway's `StortingService` runs against the keyless Storting open-d
 fylke) context overlay and an `nb` String Catalog translation; the Storting has been
 formally unicameral since 2009, so no upper chamber is deferred.*
 
+## Definition of done for a region
+
+**A country is not shipped until its own language ships with it.** A per-country branch is
+`- [x]` only once all of these have landed:
+
+1. **Data + UI** — service, models, member roster, bill feed, boundary overlay, and an
+   `OtherLegislaturesView` hub entry.
+2. **`knownRegions`** — every official language of that country added to `knownRegions` in
+   `EagleEye.xcodeproj/project.pbxproj`.
+3. **Full catalog coverage** — a `stringUnit` for each of those languages on **every** key
+   in `EagleEye/Localizable.xcstrings` *and* `EagleEye/InfoPlist.xcstrings`.
+
+Point 3 says *every key*, not "every key that already carries the other languages". That
+second phrasing is what the `de` / `pt-BR` / `nl` / `sv` / `nb` passes were each written
+against, and it is self-perpetuating: a key added after the last pass never enters the set,
+so every later language inherits the same hole. As of 2026-09-03 that hole is 118 of 373
+keys untranslated in all six non-English languages simultaneously — the identical set in
+each. Translate against the full key list, and treat any key the source language gained
+since the previous pass as part of the work.
+
+A country with more than one official language needs each of them, not just the most
+convenient one: Canada is `en` + `fr`, not `en` alone. Where a language differs meaningfully
+by country, use the regional tag (`fr-CA` alongside `fr`, as `pt-BR` is already used).
+
+A region whose language work is incomplete stays `- [~]` with the outstanding i18n subtask
+listed under it. It is not done.
+
 ## What "implementable" means here
 
 The current app is built entirely around four data primitives that `CongressService`

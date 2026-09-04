@@ -10,6 +10,9 @@ Conventions — keep this file short:
 - `- [ ]` todo · `- [~]` in progress, decomposed into indented subtasks · `- [-]` blocked
   (one short clause saying why).
 - Long-form design notes belong in a `docs/` file, linked from the task line.
+- A country is not `- [x]` until every one of its official languages is in `knownRegions`
+  **and** carries a translation for *every* key in both String Catalogs — see
+  `docs/InternationalExpansion.md` § "Definition of done for a region".
 
 ---
 
@@ -79,7 +82,7 @@ Conventions — keep this file short:
       blocks are wired there. Update the "International legislatures" Feature Summary bullet +
       `docs/InternationalExpansion.md`'s status line + the "Next steps" list, then run the
       full `xcodebuild test -scheme EagleEye`, and flip the parent to `- [x]`.
-  - [ ] Next country: France — the doc's #9 pick (the entry after "Sweden / Norway" #8).
+  - [~] Next country: France — the doc's #9 pick (the entry after "Sweden / Norway" #8).
     Data: the Assemblée nationale open-data dumps (`data.assemblee-nationale.fr` — bulk
     JSON/XML of députés, dossiers législatifs, scrutins/votes) plus the cleaner
     `nosdeputes.fr` REST wrapper (Regards Citoyens) for députés + votes; the Sénat is a
@@ -91,9 +94,61 @@ Conventions — keep this file short:
     majority vote — so (like the UK / Canada / Ireland / Australia / Germany) the map
     subtask draws circonscriptions as real single-member districts and a world-zoom tap
     resolves the sitting député, via the shared `SubdivisionBoundary` /
-    `SubdivisionLayerKind` machinery. Mirrors the completed Norway build one section up;
-    decompose into scaffold-service / `fr` i18n / live-verify+wire-UI / bundle-boundary /
-    render-map-tap / hub-block subtasks on the run that picks this up.
+    `SubdivisionLayerKind` machinery. Mirrors the completed Norway build one section up.
+    - [x] Scaffold an `AssembleeNationaleService` + models (`FranceMember` députés,
+      `FranceBill` dossiers législatifs, `FranceVote` scrutins) hitting the `nosdeputes.fr`
+      REST wrapper (`/deputes/enmandat/json` for sitting députés, `/{slug}/json` for one
+      député, `/dossiers/json` + `/dossier/{slug}/json` for legislative dossiers,
+      `/votes/json` + `/scrutin/{numero}/json` for scrutins), mirroring `StortingService` /
+      `RiksdagService`. Formal abstention exists in France (`pour` / `contre` / `abstention`
+      / `nonvotant`), unlike Norway. No UI wiring.
+    - [ ] `fr` (French) i18n pass: add an `fr` String Catalog translation of the app's own
+      UI chrome (labels / onboarding / section headers), mirroring the completed `de` /
+      `pt-BR` / `nl` / `sv` / `nb` passes. Add `fr` to `knownRegions` in `project.pbxproj`
+      and an `fr` `stringUnit` to every key in `EagleEye/Localizable.xcstrings` +
+      `EagleEye/InfoPlist.xcstrings` that already carries `es`/`de`/`pt-BR`/`nl`/`sv`/`nb`,
+      following those conventions (informal address, `proposition de loi` / `projet de loi`
+      for legislative "bill", `code postal` for ZIP, proper-noun provider/licence strings
+      left verbatim). May need human input on wording nuance.
+    - [ ] Live-verify the `nosdeputes.fr` `/deputes/enmandat/json`, `/{slug}/json`,
+      `/dossiers/json`, `/votes/json`, and `/scrutin/{numero}/json` response shapes against
+      real responses, correcting field names / envelope keys / date formats in the
+      `AN*DTO`s + mapping + `decode*` seams + `AssembleeNationaleServiceTests` as needed,
+      then wire `AssembleeNationaleService` into a minimal members + bill feed UI using the
+      shared `LegislatureMembersView` / `LegislatureBillsFeedView` / `LegislatureListStore`
+      generics + per-country config literals (see
+      `docs/InternationalLegislatureSharedComponents.md`), mirroring the Norway set:
+      `FranceMembersView`/`FranceMemberDetailView` + `FranceBillsFeedView`/`FranceBillDetailView`
+      (+ `FranceMembersDestination`/`FranceBillsDestination`). Assemblée-only (Sénat
+      deferred), so no house picker. Not reachable from the `OtherLegislaturesView` hub yet.
+    - [ ] Bundle a simplified French circonscription législative (single-member) boundary
+      GeoJSON under `EagleEye/Resources/` + a `FranceConstituencyBoundary` model/loader
+      mirroring `SwedenConstituencyBoundary.swift` / `NorwayCountyBoundary.swift` / its
+      loader (bundle → Douglas-Peucker simplify → disk cache; source from data.gouv.fr /
+      IGN published geometry). Real single-member districts (see the model-fit note on the
+      parent). Add `EagleEyeTests/FranceConstituencyBoundaryLoaderTests.swift`.
+    - [ ] Render the bundled boundaries on the map and wire a world-zoom tap on a
+      circonscription to resolve the sitting député (a minimal `FranceConstituencyDetailSheet`
+      / member lookup), mirroring the UK / Canada / Ireland single-member overlay/tap work
+      via the shared `SubdivisionBoundary` / `SubdivisionLayerKind` machinery (a
+      `.franceConstituencyOutline` overlay role, `MapDataStore.subdivisionLoaders` entry,
+      `DistrictMapView` subdivision-layer entry with the tap/detail-sheet callback).
+    - [ ] Add a "France" block to the `OtherLegislaturesView` hub (a `SectionSubheader` +
+      two `PoliticaPlusGate`-wrapped `NavigationLink`s pushing `FranceMembersDestination` /
+      `FranceBillsDestination`, plus the two `.navigationDestination` modifiers), mirroring
+      how the UK / Canada / Ireland / Australia / Germany / Brazil / Netherlands / Sweden /
+      Norway blocks are wired there. Update the "International legislatures" Feature Summary
+      bullet + `docs/InternationalExpansion.md`'s status line + the "Next steps" list, then
+      run the full `xcodebuild test -scheme EagleEye`, and flip the parent to `- [x]`.
+
+- [ ] Back-fill the String Catalog holes the per-country i18n passes inherited from each
+  other: 118 of 373 keys in `EagleEye/Localizable.xcstrings` carry no translation in any of
+  `de`/`es`/`nb`/`nl`/`pt-BR`/`sv` (the identical set in all six — Bundestag ×10, Australia
+  ×5, Câmara ×3, the privacy-policy body, and the Politica+ purchase strings). Translate
+  against the full key list, not against "keys that already have the other languages".
+- [ ] Canada shipped without French. Add `fr-CA` to `knownRegions` and to both String
+  Catalogs (`docs/InternationalExpansion.md` scores Canada "bilingual EN/FR"), or fold it
+  into the in-flight France `fr` pass if that lands first.
 
 ## Polish & tech debt
 
