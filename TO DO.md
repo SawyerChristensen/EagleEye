@@ -35,7 +35,7 @@ Conventions — keep this file short:
       open-data API (`data.stortinget.no/eksport`: `/dagensrepresentanter` for members,
       `/saker` + `/sak` for bills, `/voteringer` + `/voteringsresultat` for votes),
       mirroring `RiksdagService` / `TweedeKamerService`. No UI wiring.
-    - [ ] `nb` (Norwegian Bokmål) i18n pass: add an `nb` String Catalog translation of the
+    - [x] `nb` (Norwegian Bokmål) i18n pass: add an `nb` String Catalog translation of the
       app's own UI chrome (labels / onboarding / section headers), mirroring the completed
       `de` / `pt-BR` / `nl` / `sv` i18n subtasks (the member/bill *content* already comes
       back in Norwegian from the API). Add `nb` to `knownRegions` in `project.pbxproj` and an

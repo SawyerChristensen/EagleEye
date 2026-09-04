@@ -29,6 +29,12 @@
             "value" : "\t%@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\t%@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -65,6 +71,12 @@
             "value" : " "
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " "
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -95,6 +107,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "·"
@@ -142,6 +160,12 @@
             "value" : "(%1$@-%2$@)"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(%1$@-%2$@)"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -184,6 +208,12 @@
             "value" : "%1$@ (%2$lld)"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$lld)"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -220,6 +250,12 @@
             "value" : "Projeto de lei de %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag fra %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -254,6 +290,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projetos de lei de %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag fra %@"
           }
         },
         "sv" : {
@@ -304,6 +346,12 @@
             "value" : "Legislatura de %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstatsforsamlingen i %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -338,6 +386,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projetos de lei da legislatura de %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i delstatsforsamlingen i %@"
           }
         },
         "sv" : {
@@ -376,6 +430,12 @@
             "value" : "Projetos de lei da legislatura de %@, Projetos de lei em tramitação na legislatura"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i delstatsforsamlingen i %@, Lovforslag på vei gjennom forsamlingen"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -410,6 +470,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Legislatura de %@, Senadores e deputados estaduais"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstatsforsamlingen i %@, Delstatens senatorer og representanter"
           }
         },
         "sv" : {
@@ -466,6 +532,12 @@
             "value" : "%1$@ pts em relação ao S&P 500, que rendeu %2$@ em %3$@."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ poeng mot S&P 500, som ga %2$@ i %3$@."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -500,6 +572,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votação da %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avstemning i %@"
           }
         },
         "sv" : {
@@ -539,6 +617,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@"
@@ -586,6 +670,12 @@
             "value" : "%1$@, %2$@, Distrito %3$@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, distrikt %3$@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -628,6 +718,12 @@
             "value" : "%1$@, %2$@. Ver detalhes da eleição."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@. Vis valgdetaljer."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -659,6 +755,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld"
@@ -706,6 +808,12 @@
             "value" : "%1$lld %2$@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld %2$@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -737,6 +845,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• %@"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "• %@"
@@ -785,6 +899,12 @@
             "value" : "Sobre"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -823,6 +943,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Já comprou o Politica+? Restaure aqui após reinstalar ou em um novo dispositivo."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Har du allerede kjøpt Politica+? Gjenopprett det her etter en ny installering eller på en ny enhet."
           }
         },
         "sv" : {
@@ -867,6 +993,12 @@
             "value" : "Uma eleição está em andamento"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et valg pågår"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -899,6 +1031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma eleição está em andamento. Desbloqueie os detalhes da eleição com o Politica+."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et valg pågår. Lås opp valgdetaljer med Politica+."
           }
         },
         "sv" : {
@@ -949,6 +1087,12 @@
             "value" : "Superou o mercado"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slo markedet"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -989,6 +1133,12 @@
             "value" : "Projeto de lei"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1025,6 +1175,12 @@
             "value" : "Projeto de lei indisponível"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslaget er ikke tilgjengelig"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1058,6 +1214,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projetos de lei em tramitação no Parlamento"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag på vei gjennom parlamentet"
           }
         },
         "sv" : {
@@ -1097,6 +1259,12 @@
             "value" : "Projetos de lei em tramitação na legislatura"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag på vei gjennom forsamlingen"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1130,6 +1298,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projetos de lei em tramitação no Oireachtas"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag på vei gjennom Oireachtas"
           }
         },
         "sv" : {
@@ -1169,6 +1343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adicionar marcador"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bokmerk"
           }
         },
         "sv" : {
@@ -1238,6 +1418,12 @@
             "value" : "Dados de financiamento de campanha da API OpenFEC, fornecidos pela Comissão Eleitoral Federal dos EUA. Os dados da FEC são de domínio público; a FEC não endossa nem certifica este aplicativo."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kampanjefinansieringsdata fra OpenFEC-API-et, levert av U.S. Federal Election Commission. FEC-data er offentlig eiendom; FEC verken støtter eller sertifiserer denne appen."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1273,6 +1459,12 @@
             "value" : "Canadá"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canada"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1303,6 +1495,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence – Canada."
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence – Canada."
@@ -1344,6 +1542,12 @@
             "value" : "Centralizar no meu distrito"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentrer på distriktet mitt"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1378,6 +1582,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente do Conselho de Ministros"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leder av ministerrådet"
           }
         },
         "sv" : {
@@ -1416,6 +1626,12 @@
             "value" : "Presidente do Conselho de Liderança Presidencial"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leder av det presidentielle lederskapsrådet"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1450,6 +1666,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente do Conselho Soberano"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leder av suverenitetsrådet"
           }
         },
         "sv" : {
@@ -1492,6 +1714,12 @@
             "value" : "Chanceler"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forbundskansler"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1526,6 +1754,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Assessor-chefe"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sjefrådgiver"
           }
         },
         "sv" : {
@@ -1568,6 +1802,12 @@
             "value" : "Limpar busca"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tøm søk"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1601,6 +1841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comuns"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underhuset"
           }
         },
         "sv" : {
@@ -1637,6 +1883,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov / Library of Congress"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Congress.gov / Library of Congress"
@@ -1681,6 +1933,12 @@
             "value" : "Circunscrição"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valgkrets"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1716,6 +1974,12 @@
             "value" : "Contatar o suporte"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakt kundestøtte"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1746,6 +2010,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains Parliamentary information licensed under the Open Parliament Licence v3.0."
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contains Parliamentary information licensed under the Open Parliament Licence v3.0."
@@ -1786,6 +2056,12 @@
             "value" : "Não foi possível carregar o parlamentar desta circunscrição."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke laste inn parlamentsmedlemmet for denne valgkretsen."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1819,6 +2095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível carregar o TD desta circunscrição."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke laste inn TD-en for denne valgkretsen."
           }
         },
         "sv" : {
@@ -1861,6 +2143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível carregar o parlamentar deste distrito eleitoral."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke laste inn parlamentsmedlemmet for denne valgkretsen."
           }
         },
         "sv" : {
@@ -1920,6 +2208,12 @@
             "value" : "Os resumos do processo político estão disponíveis apenas em inglês."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammendrag av den politiske prosessen er bare tilgjengelig på engelsk."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1961,6 +2255,12 @@
             "value" : "%1$@: %2$@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1997,6 +2297,12 @@
             "value" : "Príncipe herdeiro e primeiro-ministro"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kronprins og statsminister"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2027,6 +2333,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáil"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dáil"
@@ -2067,6 +2379,12 @@
             "value" : "Dáil constituency boundaries © Tailte Éireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáil constituency boundaries © Tailte Éireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2102,6 +2420,12 @@
             "value" : "Circunscrição do Dáil Éireann"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valgkrets for Dáil Éireann"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2135,6 +2459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fontes de dados e atribuições"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datakilder og krediteringer"
           }
         },
         "sv" : {
@@ -2175,6 +2505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demografia"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demografi"
           }
         },
         "sv" : {
@@ -2232,6 +2568,12 @@
             "value" : "Contribuições diretas do comitê de ação política (PAC) de cada organização."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direkte bidrag fra hver organisasjons political action committee (PAC)."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2268,6 +2610,12 @@
             "value" : "Contribuições diretas do comitê de ação política (PAC) de cada organização. A lei federal proíbe que empresas e sindicatos doem diretamente a candidatos."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direkte bidrag fra hver organisasjons political action committee (PAC). Føderal lov forbyr selskaper og fagforeninger å donere direkte til kandidater."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2302,6 +2650,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Distrito"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distrikt"
           }
         },
         "sv" : {
@@ -2346,6 +2700,12 @@
             "value" : "Distrito %1$@ · %2$@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distrikt %1$@ · %2$@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2380,6 +2740,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapa do distrito"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distriktskart"
           }
         },
         "sv" : {
@@ -2418,6 +2784,12 @@
             "value" : "Não negocia ações individuais"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handler ikke med enkeltaksjer"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2452,6 +2824,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Concluído"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferdig"
           }
         },
         "sv" : {
@@ -2499,6 +2877,12 @@
             "value" : "Os resumos eleitorais estão disponíveis apenas em inglês."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valgsammendrag er bare tilgjengelig på engelsk."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2529,6 +2913,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elections Canada"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elections Canada"
@@ -2574,6 +2964,12 @@
             "value" : "Emir"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emir"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2612,6 +3008,12 @@
             "value" : "Erro ao obter informações de projetos de lei"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feil ved innhenting av informasjon om lovforslag"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2646,6 +3048,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erro ao obter informações recentes de projetos de lei"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feil ved innhenting av nylig informasjon om lovforslag"
           }
         },
         "sv" : {
@@ -2683,6 +3091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimado com base nas operações com ações declaradas pelo parlamentar, cujos valores são informados em faixas — portanto, este número é aproximado."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anslått ut fra representantens rapporterte aksjehandler, der beløpene oppgis som intervaller — tallet er derfor omtrentlig."
           }
         },
         "sv" : {
@@ -2724,6 +3138,12 @@
             "value" : "Poder Executivo"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utøvende makt"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2759,6 +3179,12 @@
             "value" : "Rejeitado na %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falt i %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2789,6 +3215,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Federal Election Commission (OpenFEC)"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Federal Election Commission (OpenFEC)"
@@ -2829,6 +3261,12 @@
             "value" : "Distrito eleitoral federal"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Føderal valgkrets"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2862,6 +3300,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limites dos distritos eleitorais federais (ridings) © Elections Canada, utilizados de acordo com os termos de uso de dados abertos da Elections Canada. A Elections Canada não endossa este aplicativo."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grenser for føderale valgkretser (ridings) © Elections Canada, brukt i henhold til Elections Canadas vilkår for åpne data. Elections Canada støtter ikke denne appen."
           }
         },
         "sv" : {
@@ -2904,6 +3348,12 @@
             "value" : "Buscar"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2940,6 +3390,12 @@
             "value" : "Encontre seus representantes"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finn representantene dine"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2972,6 +3428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscando seus representantes…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søker etter representantene dine …"
           }
         },
         "sv" : {
@@ -3025,6 +3487,12 @@
             "value" : "Dados de financiamento indisponíveis."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finansieringsdata er ikke tilgjengelig."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3059,6 +3527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Secretário-Geral"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generalsekretær"
           }
         },
         "sv" : {
@@ -3101,6 +3575,12 @@
             "value" : "Começar"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kom i gang"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3134,6 +3614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo de governo"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Styreform"
           }
         },
         "sv" : {
@@ -3172,6 +3658,12 @@
             "value" : "Ocultar votação nominal completa"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skjul fullstendig avstemning"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3206,6 +3698,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ocultar marcadores de representantes"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skjul representantnåler"
           }
         },
         "sv" : {
@@ -3243,6 +3741,12 @@
             "value" : "Preços históricos de fechamento de ações obtidos do Yahoo Finance. “Yahoo” e “Yahoo Finance” são marcas registradas da Yahoo Inc.; este aplicativo não é afiliado à Yahoo nem conta com seu endosso."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historiske sluttkurser for aksjer hentet fra Yahoo Finance. «Yahoo» og «Yahoo Finance» er varemerker som tilhører Yahoo Inc.; denne appen er ikke tilknyttet eller anbefalt av Yahoo."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3276,6 +3780,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Câmara"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representantenes hus"
           }
         },
         "sv" : {
@@ -3314,6 +3824,12 @@
             "value" : "Delegação na Câmara"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegasjon i Representantenes hus"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3344,6 +3860,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houses of the Oireachtas"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Houses of the Oireachtas"
@@ -3388,6 +3910,12 @@
             "value" : "Em %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3421,6 +3949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Em %@ desde"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I %@ siden"
           }
         },
         "sv" : {
@@ -3458,6 +3992,12 @@
             "value" : "No Congresso"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I Kongressen"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3493,6 +4033,12 @@
             "value" : "Em %@ desde"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I %@ siden"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3525,6 +4071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dados de contribuintes individuais indisponíveis."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data om enkeltbidragsytere er ikke tilgjengelig."
           }
         },
         "sv" : {
@@ -3563,6 +4115,12 @@
             "value" : "Doações individuais totalizadas pelo empregador ou ocupação informados por cada contribuinte."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enkeltdonasjoner summert etter arbeidsgiveren eller yrket hver bidragsyter oppga."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3597,6 +4155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Doações individuais totalizadas pelo empregador ou ocupação informados por cada contribuinte. \"Funcionários\" significa que o pessoal dessa organização doou a título pessoal — a organização em si não pode."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enkeltdonasjoner summert etter arbeidsgiveren eller yrket hver bidragsyter oppga. «Ansatte» betyr at personer som jobber i organisasjonen ga personlig — organisasjonen selv kan ikke."
           }
         },
         "sv" : {
@@ -3650,6 +4214,12 @@
             "value" : "Apresentado em %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagt fram i %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3683,6 +4253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apresentado na %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagt fram i %@"
           }
         },
         "sv" : {
@@ -3720,6 +4296,12 @@
             "value" : "Irlanda"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irland"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3750,6 +4332,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
@@ -3790,6 +4378,12 @@
             "value" : "Poder Judiciário"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dømmende makt"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3826,6 +4420,12 @@
             "value" : "Rei"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konge"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3860,6 +4460,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Última ação em %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siste behandling %@"
           }
         },
         "sv" : {
@@ -3900,6 +4506,12 @@
             "value" : "Leis aprovadas"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedtatte lover"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3930,6 +4542,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LegiScan"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "LegiScan"
@@ -3973,6 +4591,12 @@
             "value" : "Poder Legislativo"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovgivende makt"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4013,6 +4637,12 @@
             "value" : "Carregando projeto de lei…"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn lovforslag …"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4049,6 +4679,12 @@
             "value" : "Carregando projetos de lei…"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn lovforslag …"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4081,6 +4717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carregando cidades…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn byer …"
           }
         },
         "sv" : {
@@ -4121,6 +4763,12 @@
             "value" : "Carregando dados demográficos…"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn demografi …"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4155,6 +4803,12 @@
             "value" : "Carregando setores…"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn bransjer …"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4187,6 +4841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carregando legislatura…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn forsamling …"
           }
         },
         "sv" : {
@@ -4228,6 +4888,12 @@
             "value" : "Carregando parlamentar"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn parlamentsmedlem"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4267,6 +4933,12 @@
             "value" : "Carregando membros…"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn medlemmer …"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4301,6 +4973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carregando mais projetos de lei"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn flere lovforslag"
           }
         },
         "sv" : {
@@ -4338,6 +5016,12 @@
             "value" : "Carregando Teachta Dála"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn Teachta Dála"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4370,6 +5054,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carregando universidades…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn universiteter …"
           }
         },
         "sv" : {
@@ -4408,6 +5098,12 @@
             "value" : "Carregando votação…"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn avstemning …"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4444,6 +5140,12 @@
             "value" : "Carregando…"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn …"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4478,6 +5180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localizando…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finner posisjon …"
           }
         },
         "sv" : {
@@ -4517,6 +5225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lordes"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overhuset"
           }
         },
         "sv" : {
@@ -4559,6 +5273,12 @@
             "value" : "Mapa"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kart"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4593,6 +5313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conheça seus representantes"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bli kjent med representantene dine"
           }
         },
         "sv" : {
@@ -4632,6 +5358,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlamentar"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamentsmedlem"
           }
         },
         "sv" : {
@@ -4681,6 +5413,12 @@
             "value" : "Membros dos Comuns e dos Lordes"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medlemmer av Underhuset og Overhuset"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4714,6 +5452,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Membros do Dáil e do Seanad"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medlemmer av Dáil og Seanad"
           }
         },
         "sv" : {
@@ -4753,6 +5497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Membros da Câmara dos Comuns"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medlemmer av Underhuset"
           }
         },
         "sv" : {
@@ -4799,6 +5549,12 @@
             "value" : "Mais recente: %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyeste: %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4829,6 +5585,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N/V"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "N/V"
@@ -4869,6 +5631,12 @@
             "value" : "Nome"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navn"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4904,6 +5672,12 @@
             "value" : "Parlamentos nacionais de todo o mundo"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasjonalforsamlinger rundt om i verden"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4934,6 +5708,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural Earth"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Natural Earth"
@@ -4974,6 +5754,12 @@
             "value" : "Não"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nei"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5007,6 +5793,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nova lei"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny lov"
           }
         },
         "sv" : {
@@ -5060,6 +5852,12 @@
             "value" : "Nenhuma informação da legislatura encontrada"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fant ingen informasjon om forsamlingen"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5093,6 +5891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum membro encontrado"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fant ingen medlemmer"
           }
         },
         "sv" : {
@@ -5129,6 +5933,12 @@
             "value" : "Ainda não há um resumo do processo político registrado para este país."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det finnes ennå ikke noe sammendrag av den politiske prosessen for dette landet."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5163,6 +5973,12 @@
             "value" : "Nenhum representante registrado no momento para este distrito."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen representant er for øyeblikket registrert for dette distriktet."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5195,6 +6011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum representante encontrado"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fant ingen representanter"
           }
         },
         "sv" : {
@@ -5233,6 +6055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhuma lei sancionada registrada."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen signerte lover er registrert."
           }
         },
         "sv" : {
@@ -5277,6 +6105,12 @@
             "value" : "Nenhum parlamentar em exercício está registrado para esta circunscrição."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen sittende parlamentsmedlem er registrert for denne valgkretsen."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5310,6 +6144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum parlamentar em exercício está registrado para este distrito eleitoral."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen sittende parlamentsmedlem er registrert for denne valgkretsen."
           }
         },
         "sv" : {
@@ -5347,6 +6187,12 @@
             "value" : "Nenhum TD em exercício está registrado para esta circunscrição."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen sittende TD er registrert for denne valgkretsen."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5380,6 +6226,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ainda não há um resumo registrado para este projeto de lei."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det finnes ennå ikke noe sammendrag for dette lovforslaget."
           }
         },
         "sv" : {
@@ -5420,6 +6272,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agora não"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke nå"
           }
         },
         "sv" : {
@@ -5465,6 +6323,12 @@
             "value" : "Office for National Statistics"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Office for National Statistics"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5495,6 +6359,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oireachtas"
@@ -5535,6 +6405,12 @@
             "value" : "Projeto de lei do Oireachtas"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas-lovforslag"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5570,6 +6446,12 @@
             "value" : "Projetos de lei do Oireachtas"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas-lovforslag"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5600,6 +6482,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas Éireann"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oireachtas Éireann"
@@ -5640,6 +6528,12 @@
             "value" : "Projetos de lei do Oireachtas Éireann"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Oireachtas Éireann"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5673,6 +6567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projetos de lei do Oireachtas Éireann, Projetos de lei em tramitação no Oireachtas"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Oireachtas Éireann, Lovforslag på vei gjennom Oireachtas"
           }
         },
         "sv" : {
@@ -5710,6 +6610,12 @@
             "value" : "Oireachtas Éireann, Membros do Dáil e do Seanad"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas Éireann, Medlemmer av Dáil og Seanad"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5742,6 +6648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De férias? Digite o código postal da sua residência para encontrar seus representantes:"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "På ferie? Skriv inn postnummeret der du bor for å finne representantene dine:"
           }
         },
         "sv" : {
@@ -5784,6 +6696,12 @@
             "value" : "Abrir Ajustes"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne Innstillinger"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5820,6 +6738,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ou insira seu código postal"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eller skriv inn postnummeret ditt"
           }
         },
         "sv" : {
@@ -5861,6 +6785,12 @@
             "value" : "Outros parlamentos"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andre nasjonalforsamlinger"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5894,6 +6824,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outros parlamentos, Parlamentos nacionais de todo o mundo"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andre nasjonalforsamlinger, Nasjonalforsamlinger rundt om i verden"
           }
         },
         "sv" : {
@@ -5951,6 +6887,12 @@
             "value" : "Parlamento do Canadá"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canadas parlament"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5984,6 +6926,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projeto de lei do Parlamento do Canadá"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Canadas parlament"
           }
         },
         "sv" : {
@@ -6021,6 +6969,12 @@
             "value" : "Projetos de lei do Parlamento do Canadá"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Canadas parlament"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6054,6 +7008,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projetos de lei do Parlamento do Canadá, Projetos de lei em tramitação no Parlamento"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Canadas parlament, Lovforslag på vei gjennom parlamentet"
           }
         },
         "sv" : {
@@ -6091,6 +7051,12 @@
             "value" : "Parlamento do Canadá, Membros da Câmara dos Comuns"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canadas parlament, Medlemmer av Underhuset"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6124,6 +7090,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partido"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parti"
           }
         },
         "sv" : {
@@ -6162,6 +7134,12 @@
             "value" : "Relatórios periódicos de transações divulgados nos termos da STOCK Act."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periodiske transaksjonsrapporter offentliggjort i henhold til STOCK Act."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6193,6 +7171,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica"
@@ -6241,6 +7225,12 @@
             "value" : "O Politica não é afiliado, endossado nem certificado por nenhum desses provedores."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica er ikke tilknyttet, anbefalt av eller sertifisert av noen av disse leverandørene."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6277,6 +7267,12 @@
             "value" : "O Politica usa sua localização para encontrar seus dois senadores e o deputado do seu distrito na Câmara."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica bruker posisjonen din for å finne de to senatorene dine og representanten for distriktet ditt i Representantenes hus."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6308,6 +7304,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica+"
@@ -6353,6 +7355,12 @@
             "value" : "População: %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Befolkning: %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6390,6 +7398,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presente"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til stede"
           }
         },
         "sv" : {
@@ -6432,6 +7446,12 @@
             "value" : "Presidente"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "President"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6466,6 +7486,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente (de transição)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "President (overgang)"
           }
         },
         "sv" : {
@@ -6504,6 +7530,12 @@
             "value" : "Presidente da Confederação"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forbundspresident"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6538,6 +7570,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presidente do Conselho de Ministros"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leder av ministerrådet"
           }
         },
         "sv" : {
@@ -6576,6 +7614,12 @@
             "value" : "Presidente do Conselho Presidencial de Transição"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leder av det midlertidige presidentrådet"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6612,6 +7656,12 @@
             "value" : "Anteriormente: %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidligere: %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6646,6 +7696,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primeiro-ministro"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statsminister"
           }
         },
         "sv" : {
@@ -6687,6 +7743,12 @@
             "value" : "Política de Privacidade"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personvernerklæring"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6724,6 +7786,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Província ou território"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provins eller territorium"
           }
         },
         "sv" : {
@@ -6770,6 +7838,12 @@
             "value" : "Compras"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kjøp"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6804,6 +7878,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leia mais"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les mer"
           }
         },
         "sv" : {
@@ -6842,6 +7922,12 @@
             "value" : "Recentes"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nylige"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6878,6 +7964,12 @@
             "value" : "Projetos de lei recentes"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nylige lovforslag"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6911,6 +8003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover marcador"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjern bokmerke"
           }
         },
         "sv" : {
@@ -6953,6 +8051,12 @@
             "value" : "Restaurar compras"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjenopprett kjøp"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6986,6 +8090,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Distrito eleitoral"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valgkrets"
           }
         },
         "sv" : {
@@ -7031,6 +8141,12 @@
             "value" : "Seanad"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seanad"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7065,6 +8181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar projetos de lei"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk i lovforslag"
           }
         },
         "sv" : {
@@ -7107,6 +8229,12 @@
             "value" : "Buscar por título ou descrição"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk i tittel eller beskrivelse"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7139,6 +8267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seção"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avsnitt"
           }
         },
         "sv" : {
@@ -7177,6 +8311,12 @@
             "value" : "Veja como eles votam"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se hvordan de stemmer"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7212,6 +8352,12 @@
             "value" : "Senado"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senatet"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7245,6 +8391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Innstillinger"
           }
         },
         "sv" : {
@@ -7283,6 +8435,12 @@
             "value" : "Compartilhar minha localização"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Del posisjonen min"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7319,6 +8477,12 @@
             "value" : "Mostrar todos os %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis alle %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7353,6 +8517,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar todos os %lld votos"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis alle %lld stemmer"
           }
         },
         "sv" : {
@@ -7394,6 +8564,12 @@
             "value" : "Mostrar menos %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis færre %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7428,6 +8604,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar marcadores de representantes"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis representantnåler"
           }
         },
         "sv" : {
@@ -7468,6 +8650,12 @@
             "value" : "Iniciado na %@"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet i %@"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7501,6 +8689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Legislatura estadual"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstatsforsamling"
           }
         },
         "sv" : {
@@ -7540,6 +8734,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dados de membros e projetos de lei das legislaturas estaduais fornecidos pela LegiScan (legiscan.com) sob a LegiScan Public Data License. A LegiScan não é afiliada a este aplicativo nem o endossa."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opplysninger om delstatsforsamlingenes medlemmer og lovforslag leveres av LegiScan (legiscan.com) i henhold til LegiScan Public Data License. LegiScan er ikke tilknyttet og anbefaler ikke denne appen."
           }
         },
         "sv" : {
@@ -7582,6 +8782,12 @@
             "value" : "Senadores e deputados estaduais"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstatens senatorer og representanter"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7617,6 +8823,12 @@
             "value" : "declaração de operação com ações no último ano"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aksjehandelsrapport det siste året"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7650,6 +8862,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "declarações de operações com ações no último ano"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aksjehandelsrapporter det siste året"
           }
         },
         "sv" : {
@@ -7696,6 +8914,12 @@
             "value" : "Sultão"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sultan"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7732,6 +8956,12 @@
             "value" : "Resumo"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammendrag"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7765,6 +8995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suporte"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kundestøtte"
           }
         },
         "sv" : {
@@ -7803,6 +9039,12 @@
             "value" : "Líder Supremo"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Øverste leder"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7833,6 +9075,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tailte Éireann"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tailte Éireann"
@@ -7869,6 +9117,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taoiseach"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taoiseach"
@@ -7913,6 +9167,12 @@
             "value" : "Teachta Dála (TD)"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teachta Dála (TD)"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7946,6 +9206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Termos de Uso"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruksvilkår"
           }
         },
         "sv" : {
@@ -7986,6 +9252,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível carregar os detalhes deste projeto de lei."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke laste inn detaljene for dette lovforslaget."
           }
         },
         "sv" : {
@@ -8031,6 +9303,12 @@
             "value" : "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8067,6 +9345,12 @@
             "value" : "Principais cidades"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Største byer"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8099,6 +9383,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principais doadores individuais"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Største enkeltbidragsytere"
           }
         },
         "sv" : {
@@ -8137,6 +9427,12 @@
             "value" : "Principais setores"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Største bransjer"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8169,6 +9465,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principais doadores PAC"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Største PAC-bidragsytere"
           }
         },
         "sv" : {
@@ -8207,6 +9509,12 @@
             "value" : "Principais universidades"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Største universiteter"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8241,6 +9549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tema:"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emne:"
           }
         },
         "sv" : {
@@ -8279,6 +9593,12 @@
             "value" : "Acompanhe projetos de lei individuais"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Følg enkeltlovforslag"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8311,6 +9631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ficou abaixo do mercado"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lå bak markedet"
           }
         },
         "sv" : {
@@ -8349,6 +9675,12 @@
             "value" : "Tentar de novo"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igjen"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8379,6 +9711,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau"
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "U.S. Census Bureau"
@@ -8423,6 +9761,12 @@
             "value" : "Dados federais dos EUA sobre projetos de lei, membros e votações nominais da API do Congress.gov, um serviço da Library of Congress. Os dados do Congress.gov são obra do Governo dos EUA e são de domínio público."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Føderale amerikanske data om lovforslag, medlemmer og avstemninger fra Congress.gov-API-et, en tjeneste fra Library of Congress. Dataene fra Congress.gov er et verk av USAs regjering og er offentlig eiendom."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8457,6 +9801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eleições gerais de meio de mandato dos EUA"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midtveisvalget i USA"
           }
         },
         "sv" : {
@@ -8495,6 +9845,12 @@
             "value" : "Eleições presidenciais gerais dos EUA"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presidentvalget i USA"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8528,6 +9884,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlamento do Reino Unido"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storbritannias parlament"
           }
         },
         "sv" : {
@@ -8565,6 +9927,12 @@
             "value" : "Projeto de lei do Parlamento do Reino Unido"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Storbritannias parlament"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8598,6 +9966,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projetos de lei do Parlamento do Reino Unido"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Storbritannias parlament"
           }
         },
         "sv" : {
@@ -8635,6 +10009,12 @@
             "value" : "Projetos de lei do Parlamento do Reino Unido, Projetos de lei em tramitação no Parlamento"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Storbritannias parlament, Lovforslag på vei gjennom parlamentet"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8668,6 +10048,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlamento do Reino Unido, Membros dos Comuns e dos Lordes"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storbritannias parlament, Medlemmer av Underhuset og Overhuset"
           }
         },
         "sv" : {
@@ -8709,6 +10095,12 @@
             "value" : "Reino Unido"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storbritannia"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8744,6 +10136,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desbloqueie os representantes e projetos de lei das legislaturas estaduais, os líderes e parlamentos do mundo e a cobertura eleitoral ao vivo."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås opp delstatsforsamlingenes representanter og lovforslag, verdens ledere og nasjonalforsamlinger, og direktedekning av valg."
           }
         },
         "sv" : {
@@ -8782,6 +10180,12 @@
             "value" : "Desbloquear com o Politica+"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås opp med Politica+"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8815,6 +10219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versão"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versjon"
           }
         },
         "sv" : {
@@ -8851,6 +10261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ver texto do projeto de lei"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis lovforslagets tekst"
           }
         },
         "sv" : {
@@ -8912,6 +10328,12 @@
             "value" : "Site"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettsted"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8946,6 +10368,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boas-vindas ao Politica"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velkommen til Politica"
           }
         },
         "sv" : {
@@ -8983,6 +10411,12 @@
             "value" : "Circunscrição parlamentar de Westminster"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valgkrets for Westminster-parlamentet"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9013,6 +10447,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Westminster parliamentary constituency boundaries contain National Statistics data © Crown copyright and database right 2024 and Ordnance Survey data © Crown copyright and database right 2024, licensed under the Open Government Licence v3.0."
+          }
+        },
+        "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Westminster parliamentary constituency boundaries contain National Statistics data © Crown copyright and database right 2024 and Ordnance Survey data © Crown copyright and database right 2024, licensed under the Open Government Licence v3.0."
@@ -9062,6 +10502,12 @@
             "value" : "O que está em votação"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hva som står på stemmeseddelen"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9099,6 +10545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contornos de países e linhas de fronteiras contestadas do Natural Earth (naturalearthdata.com), um conjunto de dados cartográficos gratuito e de domínio público."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Landkonturer og omstridte grenselinjer fra Natural Earth (naturalearthdata.com), et fritt kartdatasett i offentlig eiendom."
           }
         },
         "sv" : {
@@ -9144,6 +10596,12 @@
             "value" : "Yahoo Finance"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yahoo Finance"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9177,6 +10635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sim"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
           }
         },
         "sv" : {
@@ -9217,6 +10681,12 @@
             "value" : "Seus representantes"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representantene dine"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9251,6 +10721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Representantes"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representanter"
           }
         },
         "sv" : {
@@ -9293,6 +10769,12 @@
             "value" : "Código postal"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postnummer"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9326,6 +10808,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma compra desbloqueia:"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett kjøp låser opp:"
           }
         },
         "sv" : {
@@ -9363,6 +10851,12 @@
             "value" : "Compra única — sem assinatura, nunca renova"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engangskjøp – ikke noe abonnement, fornyes aldri"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9396,6 +10890,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível carregar o Politica+."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ kunne ikke lastes inn."
           }
         },
         "sv" : {
@@ -9433,6 +10933,12 @@
             "value" : "Desbloquear o Politica+"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås opp Politica+"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9466,6 +10972,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desbloquear o Politica+ — %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lås opp Politica+ – %@"
           }
         },
         "sv" : {
@@ -9503,6 +11015,12 @@
             "value" : "%@, cobrado uma única vez na sua Conta Apple. O Politica+ nunca renova e é compartilhado com seu grupo de Compartilhamento Familiar. Restaure-o nos seus outros dispositivos quando quiser."
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, belastes Apple-kontoen din én gang. Politica+ fornyes aldri og deles med gruppen din for familiedeling. Du kan gjenopprette det på de andre enhetene dine når som helst."
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9538,6 +11056,12 @@
             "value" : "Desbloqueado"
           }
         },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Låst opp"
+          }
+        },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9571,6 +11095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não comprado"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke kjøpt"
           }
         },
         "sv" : {
