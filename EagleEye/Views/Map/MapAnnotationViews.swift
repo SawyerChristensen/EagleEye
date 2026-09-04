@@ -24,9 +24,9 @@ final class RepresentativeAnnotation: NSObject, MKAnnotation {
     }
 }
 
-/// The annotation view for a representative pin: a circular portrait with a
-/// party-colored ring, falling back to colored initials until (or unless) the
-/// photo loads.
+/// The annotation view for a representative or governor pin: a circular
+/// portrait with a party-colored ring, falling back to colored initials until
+/// (or unless) the photo loads.
 ///
 /// This deliberately renders the portrait with a plain `UIImageView` and loads
 /// it directly through `ImageCache`, rather than hosting a SwiftUI
@@ -101,14 +101,36 @@ final class RepresentativePortraitAnnotationView: MKAnnotationView {
     /// hundreds of simultaneous downloads and starve the shared URL session.
     /// Safe to call on a recycled view.
     func configure(with representative: Representative) {
-        let ringColor = UIColor(representative.party.color).withAlphaComponent(0.6).cgColor
-        placeholderView.backgroundColor = UIColor(representative.party.color)
+        apply(
+            name: representative.name,
+            party: representative.party,
+            portraitURL: representative.portraitURL,
+            accessibilityLabel: "\(representative.name), \(representative.roleDescription)"
+        )
+    }
+
+    /// Points the view at `governor`: the same portrait treatment as a
+    /// representative pin, used for the governor pins shown at state zoom.
+    func configure(with governor: Governor) {
+        apply(
+            name: governor.name,
+            party: governor.party,
+            portraitURL: governor.portraitURL,
+            accessibilityLabel: "\(governor.name), \(governor.roleDescription)"
+        )
+    }
+
+    /// Shared body of the `configure` overloads: applies the party
+    /// color/initials, sets the VoiceOver label, and records the portrait to
+    /// fetch lazily. Safe to call on a recycled view.
+    private func apply(name: String, party: Party, portraitURL url: URL?, accessibilityLabel label: String) {
+        let ringColor = UIColor(party.color).withAlphaComponent(0.6).cgColor
+        placeholderView.backgroundColor = UIColor(party.color)
         placeholderView.layer.borderColor = ringColor
         imageView.layer.borderColor = ringColor
-        initialsLabel.text = Self.initials(for: representative.name)
-        accessibilityLabel = "\(representative.name), \(representative.roleDescription)"
+        initialsLabel.text = Self.initials(for: name)
+        accessibilityLabel = label
 
-        let url = representative.portraitURL
         // Reused for the same subject — keep whatever's loaded or in flight.
         if url == portraitURL { return }
 
@@ -234,8 +256,8 @@ final class LeaderAnnotationView: MKAnnotationView {
         accessibilityLabel = "\(leader.name), \(leader.localizedTitle)"
     }
 }
-/*
-/// A pin for a state's governor, shown when zoomed out to state level.
+/// A pin for a state's governor, shown at state zoom alongside the state
+/// outlines once the districts are too small to aim at — see `GovernorDirectory`.
 final class GovernorAnnotation: NSObject, MKAnnotation {
     let governor: Governor
     let coordinate: CLLocationCoordinate2D
@@ -246,6 +268,5 @@ final class GovernorAnnotation: NSObject, MKAnnotation {
         self.coordinate = coordinate
     }
 }
-*/
 
 #endif

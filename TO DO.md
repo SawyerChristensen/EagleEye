@@ -23,7 +23,7 @@ Conventions — keep this file short:
     already renders the governor and pushes to `GovernorDetailView` — is unreachable dead
     code. Route taps to it above a `stateZoomThreshold`, the way `handleTap` already routes
     to countries above `worldOutlineZoomThreshold`.
-  - [ ] Re-add governor pins at state zoom: `GovernorAnnotation` is commented out in
+  - [x] Re-add governor pins at state zoom: `GovernorAnnotation` is commented out in
     `MapAnnotationViews.swift` and `rebuildAnnotations` still carries a
     "// Note: Governors loop removed." placeholder.
   - [ ] Decide what fills the state outlines at that zoom. The old per-state clipped-flag

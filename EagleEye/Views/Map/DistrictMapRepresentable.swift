@@ -133,6 +133,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             coordinator.annotationSignature = annotationSignature
             coordinator.rebuildAnnotations(on: mapView)
         }
+        coordinator.updateGovernorVisibility(on: mapView)
 
         if let initialRegion, !coordinator.didApplyInitialRegion {
             coordinator.didApplyInitialRegion = true
@@ -217,6 +218,13 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         /// map immediately) so they can be added/removed together with the
         /// world outlines as the camera crosses `worldOutlineZoomThreshold`.
         private var leaderAnnotationList: [CountryLeaderAnnotation] = []
+
+        /// One pin per state with a governor on record, built by the last
+        /// `rebuildAnnotations` and toggled by `updateGovernorVisibility` as the
+        /// camera crosses `stateZoomThreshold` — the same held-list pattern as
+        /// `leaderAnnotationList`.
+        private var governorAnnotationList: [GovernorAnnotation] = []
+        private var governorsVisible = false
 
         /// Pre-clipped flag bitmaps keyed by state, kept so they survive an overlay
         /// rebuild (color-scheme change) without re-clipping.
@@ -485,6 +493,8 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             let stale = mapView.annotations.filter { !($0 is MKUserLocation) }
             mapView.removeAnnotations(stale)
             leaderAnnotationList.removeAll()
+            governorAnnotationList.removeAll()
+            governorsVisible = false
 
             // The user's own House delegation, pinned at the district's middle.
             for rep in parent.allRepresentatives {
@@ -494,7 +504,15 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 }) else { continue }
                 mapView.addAnnotation(RepresentativeAnnotation(representative: rep, coordinate: boundary.centroid))
             }
-            // Note: Governors loop removed.
+
+            // One governor pin per state, at the state's centroid: built here
+            // but only added once the camera is zoomed out past
+            // `stateZoomThreshold` (see `updateGovernorVisibility`), where the
+            // districts are slivers and the state is the legible, tappable layer.
+            for boundary in parent.stateBoundaries {
+                guard let governor = GovernorDirectory.governor(forState: boundary.state) else { continue }
+                governorAnnotationList.append(GovernorAnnotation(governor: governor, coordinate: boundary.centroid))
+            }
 
             // Country-leader pins: built here but not added to the map unless
             // the world outlines are already showing — mirrors
@@ -511,6 +529,26 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             }
         }
 
+        /// Adds or removes the governor pins as the camera crosses
+        /// `stateZoomThreshold`, so they only appear once the districts are too
+        /// small to aim at and the state is the tappable layer — and hides them
+        /// again past `worldOutlineZoomThreshold`, where the country-leader pins
+        /// take over. Mirrors `updateWorldOverlayVisibility`; there are only ~50
+        /// pins so they attach in one pass rather than in chunks.
+        func updateGovernorVisibility(on mapView: MKMapView) {
+            guard !governorAnnotationList.isEmpty else { return }
+            let span = mapView.region.span.latitudeDelta
+            let worldShowing = parent.showWorldMap && span > DistrictMapView.worldOutlineZoomThreshold
+            let shouldShow = span > DistrictMapView.stateZoomThreshold && !worldShowing
+            guard shouldShow != governorsVisible else { return }
+            governorsVisible = shouldShow
+            if shouldShow {
+                mapView.addAnnotations(governorAnnotationList)
+            } else {
+                mapView.removeAnnotations(governorAnnotationList)
+            }
+        }
+
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
             if annotation is MKUserLocation { return nil }
 
@@ -524,29 +562,39 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 return view
             }
 
-            guard let rep = annotation as? RepresentativeAnnotation else { return nil }
+            if let governorAnnotation = annotation as? GovernorAnnotation {
+                return portraitView(for: annotation, on: mapView) {
+                    $0.configure(with: governorAnnotation.governor)
+                }
+            }
 
+            guard let rep = annotation as? RepresentativeAnnotation else { return nil }
+            return portraitView(for: annotation, on: mapView) {
+                $0.configure(with: rep.representative)
+            }
+        }
+
+        /// Dequeues (or builds) a `RepresentativePortraitAnnotationView`, runs
+        /// `configure` on it, and applies the current `showIcons` alpha —
+        /// kicking off the deferred portrait fetch only when the pins are
+        /// actually visible. Shared by the representative and governor pins,
+        /// which render identically.
+        private func portraitView(
+            for annotation: MKAnnotation,
+            on mapView: MKMapView,
+            configure: (RepresentativePortraitAnnotationView) -> Void
+        ) -> RepresentativePortraitAnnotationView {
             let view = mapView.dequeueReusableAnnotationView(withIdentifier: RepresentativePortraitAnnotationView.reuseIdentifier)
                 as? RepresentativePortraitAnnotationView
                 ?? RepresentativePortraitAnnotationView(annotation: annotation, reuseIdentifier: RepresentativePortraitAnnotationView.reuseIdentifier)
             view.annotation = annotation
-            view.configure(with: rep.representative)
+            configure(view)
 
             let shouldShow = parent.showIcons
             view.alpha = shouldShow ? 1.0 : 0.0
             if shouldShow { view.loadImageIfNeeded() }
 
             return view
-
-            /*
-            // Only fetch the portrait when the pin is actually visible. When
-            // zoomed out the pins are hidden, so loading them just floods the
-            // shared URL session with hundreds of requests for photos no one
-            // can see — which is what starved every other image load.
-            let isZoomedIn = mapView.camera.centerCoordinateDistance < 2_000_000
-            view.alpha = isZoomedIn ? 1.0 : 0.0
-            if isZoomedIn { view.loadImageIfNeeded() }
-            return view*/
         }
 
         // MARK: - Camera
@@ -558,6 +606,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         func mapViewDidChangeVisibleRegion(_ mapView: MKMapView) {
             updateAnnotationVisibility(on: mapView)
             updateWorldOverlayVisibility(on: mapView)
+            updateGovernorVisibility(on: mapView)
         }
 
         private func updateCenteredState(for region: MKCoordinateRegion) {
