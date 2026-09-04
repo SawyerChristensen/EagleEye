@@ -46,10 +46,17 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   two of the nine "shipped" countries render empty. `TheyVoteForYouAPIKey` is not even
   listed in `Secrets.example.plist`, so a fresh clone has no way to learn it is needed.
   Blocked: both need a human to register. Add both to the example plist regardless.
-- [ ] Audit all 50 `GovernorDirectory` entries against the NGA directory and each state's
+- [~] Audit all 50 `GovernorDirectory` entries against the NGA directory and each state's
   own .gov: name spelling, party, two-letter state code, and a portrait URL that still
   returns 200. Add `GovernorDirectoryTests`: exactly 50 entries, no duplicate state codes,
   every code in the canonical 50, no empty names, every portrait URL parseable.
+  - [x] Add `GovernorDirectoryTests`: exactly 50 entries, no duplicate state codes, every
+    code in the canonical 50 present exactly once, no empty names, every portrait URL
+    present, parseable, `https`, and NGA-hosted; plus `governor(forState:)` case-insensitive
+    lookup.
+  - [ ] Live-audit all 50 entries against the NGA directory and each state's own .gov —
+    name spelling, party, and a portrait URL that still returns 200 — correcting entries
+    and listing every changed entry in the commit message.
 - [ ] Audit every sitting member of Congress, not by eye — build a repeatable diff. Add a
   `CongressRosterAudit` test/harness that pulls the authoritative roster (Congress.gov, with
   the public `unitedstates/congress-legislators` dataset as the independent second source)
