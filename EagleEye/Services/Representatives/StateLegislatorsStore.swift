@@ -17,9 +17,24 @@ import Observation
 final class StateLegislatorsStore {
     private(set) var legislators: [StateLegislator] = []
     private(set) var isLoading = false
-    /// A user-facing note when the roster failed to load (e.g. no API key
-    /// configured, or LegiScan has no session on file for this state).
-    private(set) var statusMessage: String?
+    /// Why the last `load` produced no roster, so `StateLegislatorsView`'s
+    /// empty state can say which of the four it is rather than framing every
+    /// empty roster as a failure. Only consulted when `legislators` is empty;
+    /// `nil` there means the fetch succeeded and returned no members.
+    private(set) var loadFailure: LoadFailure?
+
+    /// The distinguishable non-empty reasons the roster can come back with
+    /// nothing, mirroring `GovernorDetailView.LawsLoadFailure`.
+    enum LoadFailure {
+        /// No LegiScan key in this build — the emptiness is about the build,
+        /// not the state.
+        case notConfigured
+        /// LegiScan has no legislative session on file for this state, so
+        /// there is no roster to return (retrying cannot help).
+        case noSession
+        /// The key is present but the request didn't complete.
+        case requestFailed
+    }
 
     private let service: StateLegislatorService
 
@@ -30,14 +45,21 @@ final class StateLegislatorsStore {
     /// Loads the given two-letter state's current legislature roster.
     func load(forState state: String) async {
         isLoading = true
-        statusMessage = nil
+        loadFailure = nil
         defer { isLoading = false }
 
         do {
             legislators = try await service.legislators(forState: state)
+            loadFailure = nil
+        } catch StateLegislatorService.ServiceError.missingAPIKey {
+            legislators = []
+            loadFailure = .notConfigured
+        } catch StateLegislatorService.ServiceError.noSessionFound {
+            legislators = []
+            loadFailure = .noSession
         } catch {
             legislators = []
-            statusMessage = error.localizedDescription
+            loadFailure = .requestFailed
         }
     }
 }

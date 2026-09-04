@@ -57,7 +57,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     surface (plus the parallel `CensusAPIKey` ACS lookups), the key each needs, whether it
     is configured in `Secrets.plist`, the exact not-configured behavior, and whether the
     surface already distinguishes not-configured / request-failed / genuinely-empty.
-  - [ ] LegiScan surfaces: teach `StateBillsStore` + `StateLegislatorsStore` (and the
+  - [x] LegiScan surfaces: teach `StateBillsStore` + `StateLegislatorsStore` (and the
     empty/error slots in `StateBillsFeedView` / `StateLegislatorsView`) to distinguish
     not-configured / request-failed / genuinely-empty, mirroring the `GovernorDetailView`
     fix. New strings translated across all six catalog languages (`de`/`es`/`nl`/`pt-BR`/`nb`/`sv`).

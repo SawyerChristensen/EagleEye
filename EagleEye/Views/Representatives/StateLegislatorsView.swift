@@ -51,7 +51,7 @@ struct StateLegislatorsView: View {
                 ProgressView("Loading legislature…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if store.legislators.isEmpty {
-                noLegislatorsFound
+                emptyState
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 let upper = upperChamber
@@ -136,33 +136,60 @@ struct StateLegislatorsView: View {
         .background(Color(.systemGray6), in: .capsule)
     }
 
-    /// Shown when the roster failed to load (no API key configured, or
-    /// LegiScan has no session on file for this state).
-    private var noLegislatorsFound: some View {
+    /// Shown when the roster is empty, worded to distinguish a build with no
+    /// LegiScan key from a state LegiScan has no session for from a failed
+    /// request from a genuinely empty roster — mirroring `GovernorDetailView`'s
+    /// empty state. The retry button is hidden when retrying cannot help.
+    private var emptyState: some View {
         VStack(spacing: 16) {
             VStack(spacing: 6) {
-                Text("No legislature information found")
+                Text(emptyTitle)
                     .font(.title3.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
 
-                if let statusMessage = store.statusMessage {
-                    Text(statusMessage)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                }
+                Text(emptyMessage)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
 
-            Button {
-                Task { await store.load(forState: state) }
-            } label: {
-                Text("Try Again")
-                    .frame(maxWidth: .infinity)
+            if store.loadFailure == .requestFailed || store.loadFailure == nil {
+                Button {
+                    Task { await store.load(forState: state) }
+                } label: {
+                    Text("Try Again")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .frame(maxWidth: 200)
             }
-            .buttonStyle(.borderedProminent)
-            .frame(maxWidth: 200)
         }
         .padding(.horizontal, 32)
+    }
+
+    /// The heading over the empty state — an error framing only when something
+    /// actually went wrong.
+    private var emptyTitle: LocalizedStringKey {
+        switch store.loadFailure {
+        case .notConfigured, .noSession, .requestFailed:
+            "No legislature information found"
+        case nil:
+            "No legislators listed"
+        }
+    }
+
+    /// The line under the heading, saying which of the four empty cases this is.
+    private var emptyMessage: LocalizedStringKey {
+        switch store.loadFailure {
+        case .notConfigured:
+            "State legislature data isn't available in this build."
+        case .noSession:
+            "LegiScan has no legislative session on file for this state."
+        case .requestFailed:
+            "Couldn't load the legislature. Check your connection and try again."
+        case nil:
+            "No legislators are listed for this state yet."
+        }
     }
 }
 

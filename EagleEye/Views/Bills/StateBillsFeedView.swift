@@ -28,7 +28,7 @@ struct StateBillsFeedView: View {
                 ProgressView("Loading bills…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if store.bills.isEmpty {
-                errorCollectingBills
+                emptyState
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List(store.bills) { bill in
@@ -55,33 +55,58 @@ struct StateBillsFeedView: View {
         }
     }
 
-    /// Shown when the feed failed to load (no API key configured, or
-    /// LegiScan has no session on file for this state).
-    private var errorCollectingBills: some View {
+    /// Shown when the feed has no bills, worded to distinguish a build with no
+    /// LegiScan key from a failed request from a session that genuinely has no
+    /// bills on record — mirroring `GovernorDetailView`'s "Laws Passed" empty
+    /// state. The retry button is hidden when retrying cannot help.
+    private var emptyState: some View {
         VStack(spacing: 16) {
             VStack(spacing: 6) {
-                Text("Error collecting bill information")
+                Text(emptyTitle)
                     .font(.title3.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
 
-                if let statusMessage = store.statusMessage {
-                    Text(statusMessage)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                }
+                Text(emptyMessage)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
 
-            Button {
-                Task { await store.load(forState: state) }
-            } label: {
-                Text("Try Again")
-                    .frame(maxWidth: .infinity)
+            if store.loadFailure != .notConfigured {
+                Button {
+                    Task { await store.load(forState: state) }
+                } label: {
+                    Text("Try Again")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .frame(maxWidth: 200)
             }
-            .buttonStyle(.borderedProminent)
-            .frame(maxWidth: 200)
         }
         .padding(.horizontal, 32)
+    }
+
+    /// The heading over the empty state — an error framing only when something
+    /// actually went wrong.
+    private var emptyTitle: LocalizedStringKey {
+        switch store.loadFailure {
+        case .notConfigured, .requestFailed:
+            "Error collecting bill information"
+        case nil:
+            "No bills to show"
+        }
+    }
+
+    /// The line under the heading, saying which of the three empty cases this is.
+    private var emptyMessage: LocalizedStringKey {
+        switch store.loadFailure {
+        case .notConfigured:
+            "State bill data isn't available in this build."
+        case .requestFailed:
+            "Couldn't load bills. Check your connection and try again."
+        case nil:
+            "No bills are on record for this legislative session yet."
+        }
     }
 }
 
