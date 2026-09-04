@@ -295,7 +295,11 @@ final class RepresentativesStore {
             for (index, rep) in delegation.enumerated() {
                 group.addTask {
                     let enriched = await service.enrichedProfile(for: rep)
-                    let office = await contactService.officeInfo(forBioguideID: rep.bioguideID)
+                    // A missing key or failed request both leave `office` nil
+                    // here; the delegation roster already carries its own
+                    // status line, so a per-member contact gap stays silent on
+                    // this path. The profile screen explains it on demand.
+                    let office = try? await contactService.officeInfo(forBioguideID: rep.bioguideID)
                     // Stash the office fields on `contact` for now; social links
                     // are folded in below once the shared dataset resolves.
                     var withOffice = office.map {

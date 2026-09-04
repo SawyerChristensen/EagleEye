@@ -45,7 +45,9 @@ extension RepresentativeDetailView {
     }
 
     /// Office address, phone, website, and social links. Hidden entirely until
-    /// contact details have loaded so the profile doesn't show an empty card.
+    /// contact details have loaded so the profile doesn't show an empty card —
+    /// unless the load failed, in which case a one-line note says why rather
+    /// than leaving the gap unexplained.
     @ViewBuilder
     var contactSection: some View {
         if let contact = member.contact, contact.hasContent {
@@ -74,6 +76,25 @@ extension RepresentativeDetailView {
                     }
                 }
             }
+        } else if let failure = contactLoadFailure {
+            ProfileSection(title: "Contact", systemImage: "envelope") {
+                Text(contactUnavailableMessage(failure))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    /// The note shown in place of the contact section when its load produced
+    /// nothing, worded by cause — mirrors `GovernorDetailView.emptyLawsMessage`.
+    private func contactUnavailableMessage(
+        _ failure: ContactLoadFailure
+    ) -> LocalizedStringKey {
+        switch failure {
+        case .notConfigured:
+            "Contact details aren't available in this build."
+        case .requestFailed:
+            "Couldn't load contact details. Check your connection and try again."
         }
     }
 

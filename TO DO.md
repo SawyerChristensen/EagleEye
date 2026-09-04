@@ -66,9 +66,26 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     misleading "Try Again" button and say "needs an API key" instead of "No members found";
     `.billsSourceUnavailable` gets its own "no source exists" copy. Strings across all six
     catalog languages.
-  - [ ] Silent-`nil` surfaces: `MemberContactService`, `OpenFECService` funders, and the
+  - [~] Silent-`nil` surfaces: `MemberContactService`, `OpenFECService` funders, and the
     five `CensusAPIKey` ACS sections — distinguish not-configured from request-failed so the
     empty section is explainable. Then flip the parent to `- [x]`.
+    - [x] `MemberContactService.officeInfo`: throw a typed `ServiceError.missingAPIKey`
+      when the Congress.gov key is absent, distinct from returning `nil` on request
+      failure, and give `RepresentativeDetailView` a `contactLoadFailure` state +
+      not-configured / request-failed note in the (otherwise hidden) contact section,
+      mirroring `GovernorDetailView.lawsLoadFailure`. New strings across all six catalog
+      languages (`de`/`es`/`nl`/`pt-BR`/`nb`/`sv`).
+    - [ ] `OpenFECService` funders: `RepresentativeDetailView`'s Money tab already gates
+      on `financeService.isConfigured` — surface an explicit "add an OpenFEC API key" note
+      in place of the omitted PAC / individual funders sections, distinct from the existing
+      "data unavailable" request-failure copy. Strings across all six catalog languages.
+    - [ ] Five `CensusAPIKey` ACS sections (`DistrictPopulationService`,
+      `StatePopulationService`, `DistrictIndustryService`, `StateIndustryService`,
+      `DistrictDemographicsService`): throw `ServiceError.missingAPIKey` instead of
+      `guard CensusAPIKey.isConfigured else { return nil }`, thread a typed not-configured
+      flag through the five directories to `DistrictMapSheets` / the state sheet, and
+      render a one-line "needs a Census API key" note where the section would be. Strings
+      across all six catalog languages. Then flip the parent (and grandparent) to `- [x]`.
 - [ ] Give every hand-curated directory a `lastVerified` date and a test that fails once it
   is more than six months stale (`GovernorDirectory`, `ElectionDirectory`,
   `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`, `CountryFlagDirectory`,

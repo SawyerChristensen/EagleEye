@@ -32,8 +32,24 @@ struct RepresentativeDetailView: View {
     /// otherwise the value passed in. Internal for the per-tab extensions.
     var member: Representative { enriched ?? representative }
 
+    /// Why the on-demand contact fetch produced nothing, so the (otherwise
+    /// hidden) contact section can say which of the two it is rather than just
+    /// disappearing. Only consulted when `member.contact` has nothing to show.
+    /// Internal so the `+AboutTab` section builder can read it.
+    @State var contactLoadFailure: ContactLoadFailure?
+
+    /// The distinguishable outcomes of loading a member's office contact
+    /// details, mirroring `GovernorDetailView.LawsLoadFailure`.
+    enum ContactLoadFailure {
+        /// No Congress.gov API key is configured in this build.
+        case notConfigured
+        /// The request reached Congress.gov but failed.
+        case requestFailed
+    }
+
     private let congressService = CongressService()
     private let committeeService = CommitteeService()
+    private let contactService = MemberContactService()
     private let financeService = OpenFECService()
 
     /// The three top-level sections of a member's profile.
@@ -162,6 +178,25 @@ struct RepresentativeDetailView: View {
                 if !pacFunders.isEmpty || !individualFunders.isEmpty {
                     result = result.withFunders(pac: pacFunders, individual: individualFunders)
                 }
+            }
+            // The delegation store fetches office contact details up front, but
+            // the nationwide roster the district map opens profiles from does
+            // not — pull them here, and record why they're absent so the
+            // contact section can explain an empty state instead of vanishing.
+            do {
+                if let contact = try await contactService.officeInfo(forBioguideID: id) {
+                    result = result.withContact(ContactInfo(
+                        officeAddress: contact.officeAddress,
+                        phone: contact.phone,
+                        website: contact.website,
+                        socialLinks: result.contact?.socialLinks ?? []
+                    ))
+                }
+                contactLoadFailure = nil
+            } catch MemberContactService.ServiceError.missingAPIKey {
+                contactLoadFailure = .notConfigured
+            } catch {
+                contactLoadFailure = .requestFailed
             }
         }
         RepresentativeProfileCache.store(result)

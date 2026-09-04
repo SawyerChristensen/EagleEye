@@ -15,6 +15,26 @@ import Foundation
 /// Congress.gov (office address, phone, website) and the community-maintained
 /// congress-legislators social-media dataset (X, Facebook, YouTube, Instagram).
 struct MemberContactService {
+    /// Why an `officeInfo(forBioguideID:)` call couldn't return details, so the
+    /// caller can tell a missing key apart from a failed request rather than
+    /// collapsing both to `nil`. Mirrors `LegiScanService.ServiceError`.
+    enum ServiceError: LocalizedError {
+        /// No Congress.gov API key is configured, so there's nothing to fetch.
+        case missingAPIKey
+        /// The request reached Congress.gov but failed — offline, an HTTP
+        /// error, or an unreadable payload.
+        case requestFailed
+
+        var errorDescription: String? {
+            switch self {
+            case .missingAPIKey:
+                "No Congress.gov API key is configured."
+            case .requestFailed:
+                "Couldn't load office contact details from Congress.gov."
+            }
+        }
+    }
+
     var apiKey: String = CongressService.configuredAPIKey
     var session: URLSession = NetworkingSession.shared
 
@@ -26,12 +46,17 @@ struct MemberContactService {
     )!
 
     /// Loads a member's Washington office address, phone, and official website
-    /// from Congress.gov. Returns `nil` for sample members (no Bioguide ID) or on
-    /// any failure, leaving the profile's contact section to fall back gracefully.
-    func officeInfo(forBioguideID bioguideID: String?) async -> OfficeInfo? {
-        guard let bioguideID,
-              !apiKey.isEmpty, apiKey != CongressService.apiKeyPlaceholder else {
-            return nil
+    /// from Congress.gov. Returns `nil` for sample members (no Bioguide ID) or
+    /// when Congress.gov simply has no contact fields on file; throws
+    /// `ServiceError.missingAPIKey` when no key is configured and
+    /// `ServiceError.requestFailed` on a network/decoding failure, so the caller
+    /// can explain an empty contact section rather than silently hiding it.
+    func officeInfo(forBioguideID bioguideID: String?) async throws -> OfficeInfo? {
+        // Sample members carry no Bioguide ID — nothing to look up, and not a
+        // failure worth surfacing.
+        guard let bioguideID else { return nil }
+        guard !apiKey.isEmpty, apiKey != CongressService.apiKeyPlaceholder else {
+            throw ServiceError.missingAPIKey
         }
 
         var components = URLComponents(
@@ -41,12 +66,12 @@ struct MemberContactService {
             URLQueryItem(name: "format", value: "json"),
             URLQueryItem(name: "api_key", value: apiKey),
         ]
-        guard let url = components.url else { return nil }
+        guard let url = components.url else { throw ServiceError.requestFailed }
 
         guard let (data, response) = try? await session.data(from: url),
               let http = response as? HTTPURLResponse, 200..<300 ~= http.statusCode,
               let payload = try? JSONDecoder().decode(MemberDetailResponse.self, from: data) else {
-            return nil
+            throw ServiceError.requestFailed
         }
 
         let member = payload.member
