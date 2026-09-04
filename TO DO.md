@@ -113,7 +113,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
     `Election.countryID` matches its key, non-empty office/summary/per-country list, no
     duplicate office+date, dates sane and chronologically ordered, and the
     `ongoingElection` / `isElectionOngoing` 30-day-window logic.
-  - [ ] `CountryFlagDirectoryTests`: every mapped ID resolves against `WorldBoundaries.json`,
+  - [x] `CountryFlagDirectoryTests`: every mapped ID resolves against `WorldBoundaries.json`,
     ISO 3166-1 alpha-2 codes unique and well-formed, the documented exclusions absent, and
     `flagEmoji` round-trips to a pair of regional-indicator scalars.
   - [ ] `CountryPoliticalProfileDirectoryTests`: every key resolves against

@@ -29,10 +29,14 @@ enum CountryFlagDirectory {
     /// ISO 3166-1 alpha-2 code for each bundled country, keyed by
     /// `CountryBoundary.id` (Natural Earth's ISO 3166-1 alpha-3 id). A
     /// handful of disputed/unrecognized territories Natural Earth includes
-    /// have no standard alpha-2 code (Antarctica, Northern Cyprus,
-    /// Somaliland) and are simply absent — `flagEmoji`/`flagImage` return
-    /// `nil` for them rather than guessing.
-    private static let iso2ByCountryID: [String: String] = [
+    /// have no standard alpha-2 code (Antarctica `ATA`, Northern Cyprus
+    /// `CYN`, Somaliland `SOL`) and are simply absent — `flagEmoji`/
+    /// `flagImage` return `nil` for them rather than guessing.
+    ///
+    /// Not `private`: `CountryFlagDirectoryTests` walks this map to check
+    /// every key resolves against `WorldBoundaries.json` and every value is
+    /// a well-formed, unique alpha-2 code.
+    static let iso2ByCountryID: [String: String] = [
         "AFG": "AF",
         "AGO": "AO",
         "ALB": "AL",
