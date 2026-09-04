@@ -46,13 +46,29 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   two of the nine "shipped" countries render empty. `TheyVoteForYouAPIKey` is not even
   listed in `Secrets.example.plist`, so a fresh clone has no way to learn it is needed.
   Blocked: both need a human to register. Add both to the example plist regardless.
-- [ ] Audit the data sources themselves, not just the data. For each of the 11 services
+- [~] Audit the data sources themselves, not just the data. For each of the 11 services
   using the `apiKeyPlaceholder` pattern, record in `docs/` which key it needs, whether that
   key is configured, and exactly what the user sees when it is not. Three are currently dark
   (LegiScan, Bundestag DIP, TheyVoteForYou) and all three fail the same way: the error is
   swallowed and an empty state is rendered as though the data were genuinely absent. Make
   every one of them distinguish not-configured / request-failed / genuinely-empty, the same
   fix as the `GovernorDetailView` task above.
+  - [x] Inventory half: `docs/APIKeyAudit.md` — every `apiKeyPlaceholder`-pattern service
+    surface (plus the parallel `CensusAPIKey` ACS lookups), the key each needs, whether it
+    is configured in `Secrets.plist`, the exact not-configured behavior, and whether the
+    surface already distinguishes not-configured / request-failed / genuinely-empty.
+  - [ ] LegiScan surfaces: teach `StateBillsStore` + `StateLegislatorsStore` (and the
+    empty/error slots in `StateBillsFeedView` / `StateLegislatorsView`) to distinguish
+    not-configured / request-failed / genuinely-empty, mirroring the `GovernorDetailView`
+    fix. New strings translated across all six catalog languages (`de`/`es`/`nl`/`pt-BR`/`nb`/`sv`).
+  - [ ] Germany + Australia surfaces: give `LegislatureListStore` (or its callers) a typed
+    "not configured" state so `LegislatureMembersView` / `LegislatureBillsFeedView` drop the
+    misleading "Try Again" button and say "needs an API key" instead of "No members found";
+    `.billsSourceUnavailable` gets its own "no source exists" copy. Strings across all six
+    catalog languages.
+  - [ ] Silent-`nil` surfaces: `MemberContactService`, `OpenFECService` funders, and the
+    five `CensusAPIKey` ACS sections — distinguish not-configured from request-failed so the
+    empty section is explainable. Then flip the parent to `- [x]`.
 - [ ] Give every hand-curated directory a `lastVerified` date and a test that fails once it
   is more than six months stale (`GovernorDirectory`, `ElectionDirectory`,
   `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`, `CountryFlagDirectory`,

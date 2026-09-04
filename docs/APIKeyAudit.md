@@ -1,0 +1,125 @@
+# API key audit — the `apiKeyPlaceholder` services
+
+Inventory half of the "Audit the data sources themselves" task in `TO DO.md`
+(§ Data accuracy & test coverage). For every service that gates a live feed on a
+configured API key, this records: which key it needs, whether that key is
+configured in the checked-in `Secrets.plist`, and exactly what the user sees when
+the key is absent — plus whether that surface currently *distinguishes*
+not-configured / request-failed / genuinely-empty, which is the code half of the
+task (tracked as the remaining subtasks under the same parent).
+
+Last audited: 2026-09-04.
+
+## Key configuration status
+
+`Secrets.plist` (gitignored, checked into the working tree here) currently holds:
+
+| Key | In `Secrets.plist` | In `Secrets.example.plist` | Real value configured |
+|---|---|---|---|
+| `CongressGovAPIKey` | yes (pool of 4) | yes | **yes** |
+| `OpenFECAPIKey` | yes (1) | yes | **yes** |
+| `CensusAPIKey` | yes (pool of 4) | yes | **yes** |
+| `LegiScanAPIKey` | **no** | yes | **no** |
+| `BundestagDIPAPIKey` | **no** | yes | **no** |
+| `TheyVoteForYouAPIKey` | **no** | **no** | **no** |
+
+So three keys are unconfigured and every surface below that depends on one of
+them is dark. `TheyVoteForYouAPIKey` is not even named in the example plist, so a
+fresh clone has no way to learn Australia needs it — see the blocked TODO line
+"Configure the other two missing API keys".
+
+## The `apiKeyPlaceholder` pattern
+
+Each of these services declares `static let apiKeyPlaceholder = "YOUR_…"` and a
+`static var configuredAPIKey` that resolves, in order: an environment variable →
+a per-install-assigned key drawn from the `Secrets.plist` pool (via `APIKeyPool`)
+→ the placeholder. A call then does
+`guard !apiKey.isEmpty, apiKey != Self.apiKeyPlaceholder else { throw .missingAPIKey }`
+(or, for the non-throwing services, `guard isConfigured else { return nil/[] }`).
+
+`CensusAPIKey` (an `enum` helper, not a `struct` service) is the same shape with
+`placeholder` / `configured` / `isConfigured` and is included below because the
+sibling `GovernorDetailView` fix lumped the Census ACS sections in with it.
+
+## Surfaces, by key
+
+### `CongressGovAPIKey` — Congress.gov (configured ✅)
+
+| Surface | Service | Not-configured behavior | Distinguishes 3 states? |
+|---|---|---|---|
+| Federal representative roster | `CongressService` (+`Members`) via `RepresentativesStore` | Falls back to bundled sample delegation; `statusMessage` = "Showing sample data — add a Congress.gov API key to load live representatives." Request failure → "Representatives are temporarily unavailable." | **Yes** — model surface (`catch .missingAPIKey` vs `catch`), plus sample fallback |
+| Federal bill feed | `CongressService` (+`Bills`) via `BillsStore` | Falls back to bundled sample bills; `statusMessage` = "Showing sample data — add a Congress.gov API key to load live bills." Request failure → "Couldn't load bills just now" / "showing saved bills". | **Yes** — model surface |
+| Member DC office / phone / website | `MemberContactService.officeInfo` | Returns `nil` silently (`guard … != placeholder else { return nil }`); the contact section falls back to whatever it already holds. Identical to a request failure — also `return nil`. | **No** — not-configured and request-failed both collapse to `nil` |
+| Widget "top bill" | `EagleEyeWidget/TopBillWidget` | Widget stuck on "No bill available" (widget bundle has its own `Secrets.plist`; see the comment there). | **No** — one terminal string |
+
+### `LegiScanAPIKey` — LegiScan (NOT configured ❌ — dark)
+
+| Surface | Service | Not-configured behavior | Distinguishes 3 states? |
+|---|---|---|---|
+| Governor → "Laws Passed" | `LegiScanService.signedLaws` via `GovernorDetailView.loadLaws` | **Fixed** (completed TODO): `catch .missingAPIKey` vs other throw; empty state now says not-configured / request-failed / genuinely-empty separately, stale cache still shows through. | **Yes** — the reference fix for this task |
+| State bill feed | `LegiScanService.masterList` via `StateBillsStore` | `catch { bills = []; statusMessage = error.localizedDescription }` → raw "No LegiScan API key configured." shown in `StateBillsFeedView`'s status slot, framed the same as any other failure. Genuinely-empty (no bills, no throw) shows no message. | **No** — raw `errorDescription`, no not-configured vs failed vs empty split |
+| State legislator roster | `StateLegislatorService.legislators` via `StateLegislatorsStore` | Same as above: `catch { … statusMessage = error.localizedDescription }` → raw "No LegiScan API key configured." `noSessionFound` ("LegiScan has no legislative session on file for this state.") is a distinct throw but is surfaced the same undifferentiated way. | **No** — raw `errorDescription` |
+
+### `BundestagDIPAPIKey` — Bundestag DIP (NOT configured ❌ — dark)
+
+| Surface | Service | Not-configured behavior | Distinguishes 3 states? |
+|---|---|---|---|
+| Germany member roster | `BundestagParliamentService.currentMembers` via `LegislatureListStore` | `catch { items = []; statusMessage = error.localizedDescription }` → `LegislatureMembersView` shows a "No members found" heading + raw "No Bundestag DIP API key configured." + a **"Try Again"** button (retrying cannot help). No distinction from a genuine upstream failure or a genuinely empty roster. | **No** |
+| Germany bill feed | `BundestagParliamentService.recentBills` via `LegislatureListStore` | Same via `LegislatureBillsFeedView`. | **No** |
+
+### `TheyVoteForYouAPIKey` — TheyVoteForYou (NOT configured ❌ — dark, not in example plist)
+
+| Surface | Service | Not-configured behavior | Distinguishes 3 states? |
+|---|---|---|---|
+| Australia member roster | `AustraliaParliamentService.currentMembers` via `LegislatureListStore` | Same shape as Germany: "No members found" + raw "No TheyVoteForYou API key configured." + "Try Again". | **No** |
+| Australia bill feed | `AustraliaParliamentService` (`.billsSourceUnavailable`, a *permanent* no-source condition, not a key problem) via `LegislatureListStore` | Raw "No machine-readable source for Australian federal bills is available." in the same undifferentiated slot. | **No** — but this one is genuinely-absent, not not-configured |
+
+### `OpenFECAPIKey` — OpenFEC (configured ✅)
+
+| Surface | Service | Not-configured behavior | Distinguishes 3 states? |
+|---|---|---|---|
+| Profile → "Top Funders" (PAC + individual) | `OpenFECService` via `RepresentativeDetailView` | `financeService.isConfigured` is checked before the call; when false the funders sections are simply omitted. A request failure also yields empty sections. | **No** — not-configured and failed both render as "section absent" (acceptable per the example plist's "simply stays empty", but not differentiated) |
+
+### `CensusAPIKey` — Census ACS (configured ✅)
+
+| Surface | Service | Not-configured behavior | Distinguishes 3 states? |
+|---|---|---|---|
+| District/state map sheet → population | `DistrictPopulationService` / `StatePopulationService` | `guard CensusAPIKey.isConfigured else { return nil }` → section stays empty. Request failure → also `nil`. | **No** |
+| District/state map sheet → top industries | `DistrictIndustryService` / `StateIndustryService` | Same. | **No** |
+| District map sheet → demographics | `DistrictDemographicsService` | Same. | **No** |
+
+## Reconciliation with the TODO's "11 services"
+
+Counting distinct service *files* carrying `apiKeyPlaceholder` gives 10
+(`CongressService` + its `+Members` / `+Bills` extensions counted once,
+`MemberContactService`, `LegiScanService`, `StateLegislatorService`,
+`AustraliaParliamentService`, `BundestagParliamentService`, `OpenFECService`,
+`TopBillWidget`). Counting user-visible *surfaces* gives ~15 (the table rows
+above). Adding the five `CensusAPIKey` ACS lookups — the parallel helper the
+`GovernorDetailView` task treated as in-scope — lands near the "11" figure
+depending on how `CongressService`'s two surfaces and the widget are grouped. The
+exact number is not load-bearing; the tables above are the authoritative list.
+
+## What the code half must still do
+
+The federal Congress surfaces and `GovernorDetailView` already model the target:
+`catch ServiceError.missingAPIKey` separately from any other `catch`, and let a
+genuinely-empty result (successful fetch, zero rows) render its own copy. The
+surfaces marked **No** above still need that split. Grouped into the remaining
+subtasks under this task's parent line:
+
+1. **LegiScan** — `StateBillsStore` + `StateLegislatorsStore` (and their views'
+   empty/error slots): distinguish not-configured / request-failed /
+   genuinely-empty, mirroring `GovernorDetailView`. New strings across all six
+   catalog languages (`de` / `es` / `nl` / `pt-BR` / `nb` / `sv`).
+2. **Germany + Australia** — teach `LegislatureListStore` (or its callers) to
+   carry a typed "not configured" state so `LegislatureMembersView` /
+   `LegislatureBillsFeedView` can drop the misleading "Try Again" button and say
+   "needs an API key" instead of "No members found". Applies to both dark
+   countries at once; `.billsSourceUnavailable` gets its own "no source exists"
+   copy.
+3. **Silent-`nil` surfaces** — `MemberContactService`, `OpenFECService` funders,
+   and the five `CensusAPIKey` ACS sections: at minimum log/annotate
+   not-configured distinctly from request-failed so the empty section is
+   explainable (these are lower priority — all three keys are configured — but
+   listed here for completeness).
