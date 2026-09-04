@@ -357,6 +357,42 @@
             "state" : "new",
             "value" : "%1$@ free, then %2$@ per %3$@. Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ gratis, danach %2$@ pro %3$@. Die Zahlung erfolgt über deinen Apple-Account. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalte oder kündige es in den Einstellungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ gratis y luego %2$@ por %3$@. El pago se carga a tu cuenta de Apple. La suscripción se renueva automáticamente a menos que se cancele al menos 24 horas antes de que finalice el periodo actual. Adminístrala o cancélala en Ajustes."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ gratis, deretter %2$@ per %3$@. Betalingen belastes Apple-kontoen din. Abonnementet fornyes automatisk med mindre det sies opp minst 24 timer før slutten av gjeldende periode. Administrer eller si opp i Innstillinger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ gratis, daarna %2$@ per %3$@. De betaling wordt in rekening gebracht op je Apple-account. Het abonnement wordt automatisch verlengd, tenzij het minstens 24 uur voor het einde van de huidige periode wordt opgezegd. Beheer of zeg op in Instellingen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ grátis e depois %2$@ por %3$@. O pagamento é cobrado na sua Conta Apple. A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual. Gerencie ou cancele em Ajustes."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ gratis, sedan %2$@ per %3$@. Betalningen debiteras via ditt Apple-konto. Prenumerationen förnyas automatiskt om den inte sägs upp minst 24 timmar innan den aktuella perioden slutar. Hantera eller säg upp i Inställningar."
+          }
         }
       }
     },
@@ -560,6 +596,42 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ per %2$@. Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pro %2$@. Die Zahlung erfolgt über deinen Apple-Account. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalte oder kündige es in den Einstellungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ por %2$@. El pago se carga a tu cuenta de Apple. La suscripción se renueva automáticamente a menos que se cancele al menos 24 horas antes de que finalice el periodo actual. Adminístrala o cancélala en Ajustes."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ per %2$@. Betalingen belastes Apple-kontoen din. Abonnementet fornyes automatisk med mindre det sies opp minst 24 timer før slutten av gjeldende periode. Administrer eller si opp i Innstillinger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ per %2$@. De betaling wordt in rekening gebracht op je Apple-account. Het abonnement wordt automatisch verlengd, tenzij het minstens 24 uur voor het einde van de huidige periode wordt opgezegd. Beheer of zeg op in Instellingen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ por %2$@. O pagamento é cobrado na sua Conta Apple. A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual. Gerencie ou cancele em Ajustes."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ per %2$@. Betalningen debiteras via ditt Apple-konto. Prenumerationen förnyas automatiskt om den inte sägs upp minst 24 timmar innan den aktuella perioden slutar. Hantera eller säg upp i Inställningar."
           }
         }
       }
@@ -980,11 +1052,87 @@
     },
     "A stock ticker symbol and a date range, used to compute a member's disclosed-trade performance. No data about you is included." : {
       "comment" : "A description of a data source that provides financial data for a politician.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Börsenkürzel und ein Datumsbereich, verwendet, um die Performance der offengelegten Trades eines Mitglieds zu berechnen. Es werden keine Daten über dich einbezogen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un símbolo bursátil y un rango de fechas, usados para calcular el rendimiento de las operaciones declaradas de un miembro. No se incluye ningún dato sobre ti."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et børssymbol og et datointervall, brukt til å beregne resultatet av et medlems opplyste transaksjoner. Ingen data om deg er inkludert."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een tickersymbool en een datumbereik, gebruikt om het rendement van de openbaar gemaakte transacties van een lid te berekenen. Er worden geen gegevens over jou opgenomen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um código de ação e um intervalo de datas, usados para calcular o desempenho das operações declaradas de um membro. Nenhum dado sobre você é incluído."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En aktiesymbol och ett datumintervall, används för att beräkna avkastningen på en ledamots redovisade transaktioner. Inga uppgifter om dig ingår."
+          }
+        }
+      }
     },
     "A typed ZIP code is resolved to an approximate coordinate by Apple's geocoder. That coordinate is then sent to the U.S. Census Bureau geocoder to look up the district. Your location is not stored after that lookup and is not linked to any identity." : {
       "comment" : "A description of how a user's location is used by the app.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine eingegebene Postleitzahl wird von Apples Geocoder in eine ungefähre Koordinate umgewandelt. Diese Koordinate wird dann an den Geocoder des U.S. Census Bureau gesendet, um den Wahlbezirk zu ermitteln. Dein Standort wird nach dieser Abfrage nicht gespeichert und keiner Identität zugeordnet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un código postal introducido se convierte en una coordenada aproximada mediante el geocodificador de Apple. Esa coordenada se envía después al geocodificador de la Oficina del Censo de EE. UU. para buscar el distrito. Tu ubicación no se almacena después de esa consulta y no se vincula a ninguna identidad."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et innskrevet postnummer omgjøres til en omtrentlig koordinat av Apples geokoder. Denne koordinaten sendes deretter til geokoderen til U.S. Census Bureau for å slå opp distriktet. Posisjonen din lagres ikke etter dette oppslaget og kobles ikke til noen identitet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een ingevoerde postcode wordt door Apple's geocoder omgezet in een geschatte coördinaat. Die coördinaat wordt vervolgens naar de geocoder van het Amerikaanse Census Bureau gestuurd om het district op te zoeken. Je locatie wordt na die opzoeking niet opgeslagen en niet aan een identiteit gekoppeld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um CEP digitado é convertido em uma coordenada aproximada pelo geocodificador da Apple. Essa coordenada é então enviada ao geocodificador do U.S. Census Bureau para localizar o distrito. Sua localização não é armazenada após essa consulta e não é vinculada a nenhuma identidade."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett inskrivet postnummer omvandlas till en ungefärlig koordinat av Apples geokodare. Den koordinaten skickas sedan till U.S. Census Bureaus geokodare för att slå upp distriktet. Din plats lagras inte efter den uppslagningen och kopplas inte till någon identitet."
+          }
+        }
+      }
     },
     "About" : {
       "comment" : "Settings screen section header for the app name and version rows.",
@@ -1035,7 +1183,45 @@
     },
     "Active" : {
       "comment" : "A label displayed for the active state of a subscription.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actief"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativa"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        }
+      }
     },
     "Add an OpenFEC API key to load top individual funders." : {
       "comment" : "Shown in place of a representative's Top Individual Funders list when no OpenFEC API key is configured in this build, distinct from the \"data unavailable\" note a failed request gets.",
@@ -1181,11 +1367,87 @@
     },
     "Already subscribed to Politica+? Restore it here after reinstalling or on a new device." : {
       "comment" : "A description of the restore purchases button.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ bereits abonniert? Stelle es hier nach einer Neuinstallation oder auf einem neuen Gerät wieder her."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Ya tienes una suscripción a Politica+? Restáurala aquí después de reinstalar o en un dispositivo nuevo."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Har du allerede abonnert på Politica+? Gjenopprett det her etter en ny installering eller på en ny enhet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al geabonneerd op Politica+? Herstel het hier na een herinstallatie of op een nieuw apparaat."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já assina o Politica+? Restaure aqui após reinstalar ou em um novo dispositivo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prenumererar du redan på Politica+? Återställ det här efter en ominstallation eller på en ny enhet."
+          }
+        }
+      }
     },
     "An approximate latitude/longitude (or a ZIP-derived coordinate) to resolve a congressional district. No name or identifier is sent." : {
       "comment" : "A description of the U.S. Census Bureau geocoder.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein ungefährer Breiten-/Längengrad (oder eine aus der Postleitzahl abgeleitete Koordinate) zur Ermittlung eines Kongresswahlbezirks. Es wird kein Name oder keine Kennung gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una latitud/longitud aproximada (o una coordenada derivada del código postal) para determinar un distrito del Congreso. No se envía ningún nombre ni identificador."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En omtrentlig breddegrad/lengdegrad (eller en koordinat utledet fra postnummeret) for å fastslå en kongressvalgkrets. Ingen navn eller identifikator sendes."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een geschatte breedte-/lengtegraad (of een op de postcode gebaseerde coördinaat) om een congresdistrict te bepalen. Er wordt geen naam of identificatie verzonden."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma latitude/longitude aproximada (ou uma coordenada derivada do CEP) para determinar um distrito do Congresso. Nenhum nome ou identificador é enviado."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En ungefärlig latitud/longitud (eller en koordinat härledd från postnumret) för att fastställa en kongressvalkrets. Inget namn eller ingen identifierare skickas."
+          }
+        }
+      }
     },
     "An Election Is Underway" : {
       "localizations" : {
@@ -1281,15 +1543,129 @@
     },
     "Annual" : {
       "comment" : "A title for the annual subscription plan.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jährlich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anual"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Årlig"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaarlijks"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anual"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Årlig"
+          }
+        }
+      }
     },
     "Apple (StoreKit)" : {
       "comment" : "A third-party data provider that is a part of the Apple Store.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple (StoreKit)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple (StoreKit)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple (StoreKit)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple (StoreKit)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple (StoreKit)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple (StoreKit)"
+          }
+        }
+      }
     },
     "Australia" : {
       "comment" : "Name of a country.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australien"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australia"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australia"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australië"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Austrália"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australien"
+          }
+        }
+      }
     },
     "Beat the market" : {
       "comment" : "A label that describes a positive market performance.",
@@ -1341,7 +1717,45 @@
     },
     "Because there are no accounts and no analytics, the app has no personal information to collect." : {
       "comment" : "A description of the app's privacy policy.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da es keine Konten und keine Analysen gibt, hat die App keine persönlichen Daten zu erfassen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como no hay cuentas ni análisis, la app no tiene información personal que recopilar."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siden det ikke finnes kontoer eller analyseverktøy, har appen ingen personopplysninger å samle inn."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omdat er geen accounts en geen analyses zijn, heeft de app geen persoonlijke gegevens te verzamelen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como não há contas nem análises, o aplicativo não tem informações pessoais para coletar."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eftersom det inte finns några konton eller någon analys har appen inga personuppgifter att samla in."
+          }
+        }
+      }
     },
     "Bill" : {
       "comment" : "A label for a legislative bill",
@@ -1487,7 +1901,44 @@
       }
     },
     "Bills moving through the Bundestag" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesetzentwürfe im Bundestag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyectos de ley en trámite en el Bundestag"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag på vei gjennom Bundestag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen die door de Bundestag gaan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei em tramitação no Bundestag"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagförslag på väg genom Bundestag"
+          }
+        }
+      }
     },
     "Bills moving through the legislature" : {
       "localizations" : {
@@ -1584,7 +2035,45 @@
     },
     "Bills moving through the Parliament" : {
       "comment" : "A description of the content of the \"Parliament of Australia Bills\" row.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesetzentwürfe im parlamentarischen Verfahren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyectos de ley en trámite en el Parlamento"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag på vei gjennom parlamentet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen die door het parlement gaan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei em tramitação no Parlamento"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagförslag på väg genom parlamentet"
+          }
+        }
+      }
     },
     "Bookmark" : {
       "comment" : "Accessibility label for the button that bookmarks a bill so the user is notified when its status changes.",
@@ -1635,35 +2124,339 @@
     },
     "Brazilian federal unit" : {
       "comment" : "A label describing the type of the federal unit.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brasilianische Bundeseinheit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidad federativa brasileña"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brasiliansk føderal enhet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Braziliaanse federale eenheid"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidade federativa brasileira"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brasiliansk federal enhet"
+          }
+        }
+      }
     },
     "Bundesland" : {
       "comment" : "A heading for the member's state.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundesland"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundesland"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundesland"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundesland"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundesland"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundesland"
+          }
+        }
+      }
     },
     "Bundestag" : {
       "comment" : "Title of the navigation bar for the Bundestag roster.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag"
+          }
+        }
+      }
     },
     "Bundestag Legislation" : {
       "comment" : "Title of the feed.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag-Gesetzgebung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislación del Bundestag"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag-lovgivning"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag-wetgeving"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislação do Bundestag"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag-lagstiftning"
+          }
+        }
+      }
     },
     "Bundestagswahlkreis" : {
       "comment" : "The name of the federal election district level.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestagswahlkreis"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestagswahlkreis"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestagswahlkreis"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestagswahlkreis"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestagswahlkreis"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestagswahlkreis"
+          }
+        }
+      }
     },
     "Câmara dos Deputados" : {
       "comment" : "Title of the Brazil Members view, for the screen title bar.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara dos Deputados"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara dos Deputados"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara dos Deputados"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara dos Deputados"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara dos Deputados"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara dos Deputados"
+          }
+        }
+      }
     },
     "Câmara dos Deputados Bills" : {
       "comment" : "Title of the screen that shows a list of Brazil bills.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesetzentwürfe der Câmara dos Deputados"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyectos de ley de la Câmara dos Deputados"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag fra Câmara dos Deputados"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van de Câmara dos Deputados"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei da Câmara dos Deputados"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagförslag från Câmara dos Deputados"
+          }
+        }
+      }
     },
     "Câmara dos Deputados delegation" : {
       "comment" : "A heading for the list of Brazil's federal unit",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegation der Câmara dos Deputados"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegación de la Câmara dos Deputados"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegasjon fra Câmara dos Deputados"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegatie van de Câmara dos Deputados"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegação da Câmara dos Deputados"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegation från Câmara dos Deputados"
+          }
+        }
+      }
     },
     "Campaign finance data from the OpenFEC API, provided by the U.S. Federal Election Commission. FEC data is in the public domain; the FEC does not endorse or certify this application." : {
       "comment" : "Data Sources & Attributions row: attribution text for the Federal Election Commission (OpenFEC).",
@@ -2000,7 +2793,45 @@
     },
     "Chamber" : {
       "comment" : "A label for the chamber of the member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kammer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kammer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kammare"
+          }
+        }
+      }
     },
     "Chancellor" : {
       "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
@@ -2100,7 +2931,45 @@
     },
     "Children's Privacy & Changes" : {
       "comment" : "A section of the privacy policy that explains the app's handling of children's data.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz für Kinder & Änderungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad de menores y cambios"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barns personvern og endringer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy van kinderen en wijzigingen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade infantil e alterações"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barns integritet och ändringar"
+          }
+        }
+      }
     },
     "Clear search" : {
       "comment" : "A button to clear the search field.",
@@ -2199,7 +3068,45 @@
     },
     "Commonwealth electoral division" : {
       "comment" : "Label for the type of electoral division used in Australia.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlbezirk des Commonwealth"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circunscripción del Commonwealth"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valgkrets i Commonwealth"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiesdistrict van het Commonwealth"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circunscrição da Commonwealth"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valkrets i Commonwealth"
+          }
+        }
+      }
     },
     "Congress.gov / Library of Congress" : {
       "comment" : "Data Sources & Attributions row: provider name.",
@@ -2250,7 +3157,45 @@
     },
     "Congress.gov, LegiScan, OpenFEC" : {
       "comment" : "A list of data providers that are used by Politica.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov, LegiScan, OpenFEC"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov, LegiScan, OpenFEC"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov, LegiScan, OpenFEC"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov, LegiScan, OpenFEC"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov, LegiScan, OpenFEC"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov, LegiScan, OpenFEC"
+          }
+        }
+      }
     },
     "Constituency" : {
       "comment" : "Info row label on a UK or Ireland member detail screen: the electoral district the member represents.",
@@ -2536,10 +3481,85 @@
     },
     "Couldn’t load this electorate’s member." : {
       "comment" : "Error message when an electorate’s member can’t be loaded.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Mitglied dieses Wahlbezirks konnte nicht geladen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cargar el miembro de esta circunscripción."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke laste inn medlemmet for denne valgkretsen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan het lid van dit kiesdistrict niet laden."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o membro desta circunscrição."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att läsa in ledamoten för den här valkretsen."
+          }
+        }
+      }
     },
     "Couldn’t load this federal unit’s delegation." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Delegation dieser Bundeseinheit konnte nicht geladen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cargar la delegación de esta unidad federativa."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke laste inn delegasjonen for denne føderale enheten."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan de delegatie van deze federale eenheid niet laden."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar a delegação desta unidade federativa."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att läsa in delegationen för den här federala enheten."
+          }
+        }
+      }
     },
     "Couldn’t load this riding’s MP." : {
       "comment" : "Error text in the Canadian riding tap sheet on the world map.",
@@ -2590,7 +3610,45 @@
     },
     "Couldn’t load this Wahlkreis’s member." : {
       "comment" : "Error message when a Wahlkreis’s member can’t be loaded.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Mitglied dieses Wahlkreises konnte nicht geladen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cargar el miembro de este Wahlkreis."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke laste inn medlemmet for denne Wahlkreis."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan het lid van deze Wahlkreis niet laden."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o membro deste Wahlkreis."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att läsa in ledamoten för den här Wahlkreis."
+          }
+        }
+      }
     },
     "countryDetail.curatedSnapshotFootnote" : {
       "comment" : "Country detail sheet footnote noting the leader and political-process data is a periodically hand-refreshed snapshot rather than a live feed, with the month and year it was last audited, e.g. “… current as of August 2026.”.",
@@ -2600,6 +3658,42 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Leadership and political-process details are a curated snapshot, current as of %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angaben zu Staatsführung und politischem Prozess sind eine kuratierte Momentaufnahme, aktuell zum Stand %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los detalles sobre el liderazgo y el proceso político son una instantánea curada, actualizada a %@."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detaljer om ledelse og politiske prosesser er et kuratert øyeblikksbilde, oppdatert per %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details over leiderschap en politiek proces zijn een samengestelde momentopname, actueel per %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os detalhes sobre liderança e processo político são um retrato curado, atualizado em %@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppgifter om ledarskap och politiska processer är en kurerad ögonblicksbild, aktuell per %@."
           }
         }
       }
@@ -2948,7 +4042,45 @@
     },
     "Datum" : {
       "comment" : "A label for the date of a bill.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        }
+      }
     },
     "Demographic data isn't available in this build." : {
       "comment" : "Shown in a district map sheet in place of the demographics section when no Census API key is configured in this build, distinct from a section left blank because the district genuinely has no data.",
@@ -3047,22 +4179,211 @@
     },
     "Detailed Summary" : {
       "comment" : "A label for the detailed summary of a proposal.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausführliche Zusammenfassung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumen detallado"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detaljert sammendrag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitgebreide samenvatting"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo detalhado"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detaljerad sammanfattning"
+          }
+        }
+      }
     },
     "Deutscher Bundestag" : {
       "comment" : "Title of the German parliament.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag"
+          }
+        }
+      }
     },
     "Deutscher Bundestag Bills" : {
       "comment" : "Title of the section of the \"Other Legislatures\" view that lists the bills of the German Bundestag.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesetzentwürfe des Deutschen Bundestages"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyectos de ley del Deutscher Bundestag"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag fra Deutscher Bundestag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van de Deutscher Bundestag"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Deutscher Bundestag"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagförslag från Deutscher Bundestag"
+          }
+        }
+      }
     },
     "Deutscher Bundestag Bills, Bills moving through the Bundestag" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesetzentwürfe des Deutschen Bundestages, Gesetzentwürfe im Bundestag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyectos de ley del Deutscher Bundestag, Proyectos de ley en trámite en el Bundestag"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag fra Deutscher Bundestag, Lovforslag på vei gjennom Bundestag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van de Deutscher Bundestag, Wetsvoorstellen die door de Bundestag gaan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Deutscher Bundestag, Projetos de lei em tramitação no Bundestag"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagförslag från Deutscher Bundestag, Lagförslag på väg genom Bundestag"
+          }
+        }
+      }
     },
     "Deutscher Bundestag, Members of the Bundestag" : {
       "comment" : "A label describing the Bundestag and its members.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag, Mitglieder des Bundestages"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag, Miembros del Bundestag"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag, Medlemmer av Bundestag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag, Leden van de Bundestag"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag, Membros do Bundestag"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag, Ledamöter i Bundestag"
+          }
+        }
+      }
     },
     "Direct contributions from each organization's political action committee (PAC)." : {
       "comment" : "A description of the funding data shown in the",
@@ -3408,7 +4729,45 @@
     },
     "E-mail" : {
       "comment" : "A label for the user's email address.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correo electrónico"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-post"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-post"
+          }
+        }
+      }
     },
     "election.englishOnlySummaryFootnote" : {
       "comment" : "Election detail sheet footnote shown only in non-English app locales, noting the curated election summary is not translated.",
@@ -3512,7 +4871,45 @@
     },
     "Electorate" : {
       "comment" : "A heading for the electorate of a member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlbezirk"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circunscripción"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valgkrets"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiesdistrict"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circunscrição"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valkrets"
+          }
+        }
+      }
     },
     "Emir" : {
       "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
@@ -3564,7 +4961,45 @@
     },
     "Ends %@" : {
       "comment" : "A line that says \"Renews\" or \"Ends\" followed by a date.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endet %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finaliza %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slutter %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eindigt %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termina %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slutar %@"
+          }
+        }
+      }
     },
     "Error collecting bill information" : {
       "localizations" : {
@@ -3661,7 +5096,45 @@
       }
     },
     "Estimated from disclosed trades" : {
-      "comment" : "Caption under the Beats the Market figure when it's computed in-app from the member's own STOCK Act disclosure filings."
+      "comment" : "Caption under the Beats the Market figure when it's computed in-app from the member's own STOCK Act disclosure filings.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzt aus offengelegten Trades"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimado a partir de operaciones declaradas"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anslått ut fra opplyste transaksjoner"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschat op basis van openbaar gemaakte transacties"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimado a partir de operações declaradas"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppskattat utifrån redovisade transaktioner"
+          }
+        }
+      }
     },
     "Estimated from the member's disclosed stock trades, whose amounts are reported as ranges — so this figure is approximate." : {
       "localizations" : {
@@ -3711,7 +5184,45 @@
     },
     "Every external data provider Politica reads from, along with its required attribution, is listed in Settings › “Data Sources & Attributions.” Requests to those providers are made directly from your device over HTTPS." : {
       "comment" : "A description of the data sources that the app uses.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder externe Datenanbieter, von dem Politica liest, ist zusammen mit der erforderlichen Namensnennung unter Einstellungen › „Datenquellen und Nachweise“ aufgeführt. Anfragen an diese Anbieter werden direkt von deinem Gerät aus über HTTPS gestellt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los proveedores de datos externos de los que lee Politica, junto con la atribución requerida, aparecen en Ajustes › «Fuentes de datos y atribuciones». Las solicitudes a esos proveedores se realizan directamente desde tu dispositivo mediante HTTPS."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle eksterne dataleverandører Politica henter fra, sammen med nødvendig kreditering, er oppført under Innstillinger › «Datakilder og krediteringer». Forespørsler til disse leverandørene sendes direkte fra enheten din via HTTPS."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elke externe gegevensleverancier waar Politica gegevens van leest, samen met de vereiste bronvermelding, staat vermeld onder Instellingen › 'Gegevensbronnen en vermeldingen'. Verzoeken aan die leveranciers worden rechtstreeks vanaf je apparaat via HTTPS verzonden."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo provedor de dados externo do qual o Politica lê, junto com a atribuição exigida, está listado em Ajustes › “Fontes de dados e atribuições”. As solicitações a esses provedores são feitas diretamente do seu dispositivo por HTTPS."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varje extern datakälla som Politica läser från, tillsammans med dess obligatoriska erkännande, listas under Inställningar › ”Datakällor och erkännanden”. Förfrågningar till dessa källor skickas direkt från din enhet via HTTPS."
+          }
+        }
+      }
     },
     "Executive Branch" : {
       "comment" : "Section header in the country political-process detail sheet.",
@@ -3950,7 +5461,45 @@
     },
     "Federal Unit" : {
       "comment" : "A heading for the federal unit of a Brazilian member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundeseinheit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidad federativa"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Føderal enhet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Federale eenheid"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidade federativa"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Federal enhet"
+          }
+        }
+      }
     },
     "Find" : {
       "comment" : "A button to find a location by ZIP code.",
@@ -4096,7 +5645,45 @@
     },
     "Fraktion" : {
       "comment" : "A label for the party affiliation of a member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraktion"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraktion"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraktion"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraktion"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraktion"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraktion"
+          }
+        }
+      }
     },
     "From Unusual Whales' %@ report (as of %@)" : {
       "comment" : "Caption under the Beats the Market figure when it comes from the curated year-end trading report. First placeholder is the report year, second is a 'Month Year' snapshot date.",
@@ -4105,6 +5692,42 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "From Unusual Whales' %1$@ report (as of %2$@)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem %1$@-Bericht von Unusual Whales (Stand: %2$@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Del informe de %1$@ de Unusual Whales (a fecha de %2$@)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra Unusual Whales' %1$@-rapport (per %2$@)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uit het %1$@-rapport van Unusual Whales (per %2$@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do relatório de %1$@ da Unusual Whales (em %2$@)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Från Unusual Whales %1$@-rapport (per %2$@)"
           }
         }
       }
@@ -4207,7 +5830,45 @@
     },
     "Germany" : {
       "comment" : "Name of a country.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutschland"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alemania"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyskland"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duitsland"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alemanha"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyskland"
+          }
+        }
+      }
     },
     "Get Started" : {
       "comment" : "A button that says \"Get Started\" in the onboarding view.",
@@ -4591,7 +6252,45 @@
     },
     "If this policy changes, the updated text will ship in an app update and be reflected on this screen. Questions can be sent to schr5498@gmail.com." : {
       "comment" : "A footer that explains that the privacy policy will be updated in future app updates and that users can contact the app's author.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn sich diese Richtlinie ändert, wird der aktualisierte Text mit einem App-Update ausgeliefert und auf diesem Bildschirm angezeigt. Fragen können an schr5498@gmail.com gesendet werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si esta política cambia, el texto actualizado se incluirá en una actualización de la app y se reflejará en esta pantalla. Puedes enviar preguntas a schr5498@gmail.com."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis denne policyen endres, leveres den oppdaterte teksten med en appoppdatering og vises på denne skjermen. Spørsmål kan sendes til schr5498@gmail.com."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als dit beleid verandert, wordt de bijgewerkte tekst geleverd met een app-update en weergegeven op dit scherm. Vragen kunnen worden gestuurd naar schr5498@gmail.com."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se esta política mudar, o texto atualizado será incluído em uma atualização do aplicativo e refletido nesta tela. Dúvidas podem ser enviadas para schr5498@gmail.com."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om den här policyn ändras levereras den uppdaterade texten med en appuppdatering och visas på den här skärmen. Frågor kan skickas till schr5498@gmail.com."
+          }
+        }
+      }
     },
     "In %@" : {
       "comment" : "Section header above a place's officials on the Representatives tab. The argument is a place name, e.g. “In Sacramento”.",
@@ -4972,19 +6671,171 @@
     },
     "Initiative" : {
       "comment" : "A heading for the initiative of a bill.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiative"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciativa"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiativ"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiatief"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciativa"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiativ"
+          }
+        }
+      }
     },
     "Initiative: %@" : {
       "comment" : "\"Initiative: [initiative name]\"",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiative: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciativa: %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiativ: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiatief: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciativa: %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiativ: %@"
+          }
+        }
+      }
     },
     "International legislatures — UK, Canada, Ireland, and Australia members and bills" : {
       "comment" : "A description of the international legislatures paywall.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internationale Parlamente — Mitglieder und Gesetzentwürfe aus Großbritannien, Kanada, Irland und Australien"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Órganos legislativos internacionales: miembros y proyectos de ley del Reino Unido, Canadá, Irlanda y Australia"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internasjonale nasjonalforsamlinger — medlemmer og lovforslag fra Storbritannia, Canada, Irland og Australia"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internationale parlementen — leden en wetsvoorstellen uit het VK, Canada, Ierland en Australië"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Órgãos legislativos internacionais — membros e projetos de lei do Reino Unido, Canadá, Irlanda e Austrália"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internationella lagstiftande församlingar – ledamöter och lagförslag från Storbritannien, Kanada, Irland och Australien"
+          }
+        }
+      }
     },
     "Introduced" : {
       "comment" : "A label for the date a bill was introduced.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingebracht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presentado"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fremmet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingediend"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apresentado"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Väckt"
+          }
+        }
+      }
     },
     "Introduced in %@" : {
       "comment" : "Caption on an Irish bill row/detail: the house the bill was introduced in. The argument is the house name (e.g. “Dáil”).",
@@ -5319,7 +7170,45 @@
     },
     "Latest Step" : {
       "comment" : "A label for the latest step in the legislative process.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Schritt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último paso"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siste steg"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste stap"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última etapa"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senaste steg"
+          }
+        }
+      }
     },
     "Laws Passed" : {
       "localizations" : {
@@ -5415,7 +7304,44 @@
       }
     },
     "Legislatura" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura"
+          }
+        }
+      }
     },
     "Legislature" : {
       "comment" : "Section header in the country political-process detail sheet.",
@@ -5466,7 +7392,45 @@
     },
     "Live election coverage while voting is underway" : {
       "comment" : "A description of a feature that is available with",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-Wahlberichterstattung, während die Abstimmung läuft"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cobertura electoral en vivo mientras la votación está en curso"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direktedekning av valg mens avstemningen pågår"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live verkiezingsverslaggeving terwijl de stemming bezig is"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cobertura eleitoral ao vivo enquanto a votação está em andamento"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direktbevakning av val medan röstningen pågår"
+          }
+        }
+      }
     },
     "Loading bill…" : {
       "comment" : "A placeholder text that appears while a bill is being loaded.",
@@ -5612,7 +7576,45 @@
     },
     "Loading delegation" : {
       "comment" : "A label for a loading spinner.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegation wird geladen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando delegación"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn delegasjon"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delegatie laden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando delegação"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läser in delegation"
+          }
+        }
+      }
     },
     "Loading demographics..." : {
       "localizations" : {
@@ -5754,7 +7756,45 @@
     },
     "Loading member" : {
       "comment" : "Title of the loading label for the Australia electorate detail view.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied wird geladen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando miembro"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn medlem"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lid laden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando membro"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läser in ledamot"
+          }
+        }
+      }
     },
     "Loading member of Parliament" : {
       "comment" : "VoiceOver label for the progress indicator on a UK or Canada member detail screen.",
@@ -5805,7 +7845,45 @@
     },
     "Loading member…" : {
       "comment" : "A placeholder text that appears while loading a member's profile.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied wird geladen…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando miembro…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster inn medlem …"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lid laden…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando membro…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läser in ledamot…"
+          }
+        }
+      }
     },
     "Loading members…" : {
       "comment" : "Progress indicator shown while a legislature's member roster loads.",
@@ -6141,7 +8219,45 @@
     },
     "Location & ZIP Code" : {
       "comment" : "A section of the privacy policy that describes how location and ZIP code data is handled.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standort & Postleitzahl"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubicación y código postal"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posisjon og postnummer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locatie en postcode"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localização e CEP"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plats och postnummer"
+          }
+        }
+      }
     },
     "Lords" : {
       "comment" : "Chamber picker label for the UK House of Lords on the UK Parliament roster.",
@@ -6192,7 +8308,45 @@
     },
     "Manage Subscription" : {
       "comment" : "A button that opens a sheet for managing subscriptions.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo verwalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionar suscripción"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Administrer abonnement"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement beheren"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerenciar assinatura"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hantera prenumeration"
+          }
+        }
+      }
     },
     "Map" : {
       "comment" : "A tab that shows a map of the representatives' offices.",
@@ -6292,7 +8446,45 @@
     },
     "Member" : {
       "comment" : "A title for a view that displays a member's profile.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miembro"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medlem"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lid"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membro"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledamot"
+          }
+        }
+      }
     },
     "Member of Parliament" : {
       "comment" : "Role label for a UK or Canadian member of parliament.",
@@ -6343,15 +8535,129 @@
     },
     "Member of the House of Representatives" : {
       "comment" : "Title of the role of a Commonwealth electoral division’s sitting member of the House of Representatives.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied des Repräsentantenhauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miembro de la Cámara de Representantes"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medlem av Representantenes hus"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lid van het Huis van Afgevaardigden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membro da Câmara dos Representantes"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledamot av representanthuset"
+          }
+        }
+      }
     },
     "Member Unavailable" : {
       "comment" : "A title for a view that indicates a member's profile couldn't be loaded.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied nicht verfügbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miembro no disponible"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medlem utilgjengelig"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lid niet beschikbaar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membro indisponível"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledamot ej tillgänglig"
+          }
+        }
+      }
     },
     "Members of the Bundestag" : {
       "comment" : "A description of the Bundestag.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglieder des Bundestages"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miembros del Bundestag"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medlemmer av Bundestag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leden van de Bundestag"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membros do Bundestag"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledamöter i Bundestag"
+          }
+        }
+      }
     },
     "Members of the Commons & Lords" : {
       "comment" : "Politica+ gate subtitle for the UK Parliament member roster.",
@@ -6449,7 +8755,45 @@
     },
     "Members of the House & Senate" : {
       "comment" : "A description of the members of the House and Senate of",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglieder von Repräsentantenhaus und Senat"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miembros de la Cámara y el Senado"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medlemmer av Representantenes hus og Senatet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leden van het Huis en de Senaat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membros da Câmara e do Senado"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledamöter i representanthuset och senaten"
+          }
+        }
+      }
     },
     "Members of the House of Commons" : {
       "comment" : "Politica+ gate subtitle for the Parliament of Canada member roster.",
@@ -6500,11 +8844,87 @@
     },
     "Mitglied des Bundestages (MdB)" : {
       "comment" : "The role of a Bundestag member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied des Bundestages (MdB)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied des Bundestages (MdB)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied des Bundestages (MdB)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied des Bundestages (MdB)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied des Bundestages (MdB)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied des Bundestages (MdB)"
+          }
+        }
+      }
     },
     "Monthly" : {
       "comment" : "A title for a monthly subscription plan.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monatlich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensual"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Månedlig"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maandelijks"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensal"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Månadsvis"
+          }
+        }
+      }
     },
     "Most recent: %@" : {
       "comment" : "A label showing the most recent date of a stock-trade disclosure.",
@@ -6838,18 +9258,169 @@
     },
     "No %@ Bills" : {
       "comment" : "A label that reads \"No [topic] Bills\" and has a circle icon.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine %@-Gesetzentwürfe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin proyectos de ley de %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen %@-lovforslag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen %@-wetsvoorstellen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum projeto de lei de %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga %@-lagförslag"
+          }
+        }
+      }
     },
     "No accounts, no analytics — everything stays on your device." : {
       "comment" : "A footer for the settings view.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Konten, keine Analysen – alles bleibt auf deinem Gerät."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cuentas, sin análisis: todo permanece en tu dispositivo."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen kontoer, ingen analyseverktøy – alt forblir på enheten din."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen accounts, geen analyses — alles blijft op je apparaat."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem contas, sem análises — tudo permanece no seu dispositivo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga konton, ingen analys – allt stannar på din enhet."
+          }
+        }
+      }
     },
     "No deputados are on record for this federal unit." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diese Bundeseinheit sind keine deputados erfasst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay deputados registrados para esta unidad federativa."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen deputados er registrert for denne føderale enheten."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er zijn geen deputados geregistreerd voor deze federale eenheid."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum deputado está registrado para esta unidade federativa."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga deputados är registrerade för den här federala enheten."
+          }
+        }
+      }
     },
     "No further detail is on record for this proposal yet." : {
       "comment" : "A message that is displayed when there is no detailed",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diesen Vorschlag sind noch keine weiteren Details erfasst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay más detalles registrados para esta propuesta."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen ytterligere detaljer er registrert for dette forslaget ennå."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er zijn nog geen verdere details bekend voor dit voorstel."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há mais detalhes registrados para esta proposta."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga ytterligare detaljer är registrerade för det här förslaget ännu."
+          }
+        }
+      }
     },
     "No legislature information found" : {
       "comment" : "A message displayed when a state's legislature is",
@@ -7086,7 +9657,45 @@
     },
     "No Saved Bills Yet" : {
       "comment" : "A label displayed when a user has no saved bills.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine gespeicherten Gesetzentwürfe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay proyectos de ley guardados"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen lagrede lovforslag ennå"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen opgeslagen wetsvoorstellen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há projetos de lei salvos"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga sparade lagförslag ännu"
+          }
+        }
+      }
     },
     "No signed laws on record." : {
       "localizations" : {
@@ -7275,10 +9884,85 @@
     },
     "No sitting member is on record for this electorate." : {
       "comment" : "Text to display when an electorate has no sitting member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diesen Wahlbezirk ist kein amtierendes Mitglied erfasst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay ningún miembro en funciones registrado para esta circunscripción."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen sittende medlem er registrert for denne valgkretsen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is geen zittend lid geregistreerd voor dit kiesdistrict."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum membro em exercício está registrado para esta circunscrição."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen sittande ledamot är registrerad för den här valkretsen."
+          }
+        }
+      }
     },
     "No sitting member is on record for this Wahlkreis." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diesen Wahlkreis ist kein amtierendes Mitglied erfasst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay ningún miembro en funciones registrado para este Wahlkreis."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen sittende medlem er registrert for denne Wahlkreis."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is geen zittend lid geregistreerd voor deze Wahlkreis."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum membro em exercício está registrado para este Wahlkreis."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen sittande ledamot är registrerad för den här Wahlkreis."
+          }
+        }
+      }
     },
     "No sitting MP is on record for this constituency." : {
       "comment" : "Shown when a tapped UK constituency has no MP on file.",
@@ -7470,7 +10154,45 @@
     },
     "None of the loaded bills are tagged %@." : {
       "comment" : "A description of the",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keiner der geladenen Gesetzentwürfe ist mit %@ getaggt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguno de los proyectos de ley cargados está etiquetado como %@."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen av de innlastede lovforslagene er merket %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen van de geladen wetsvoorstellen is getagd met %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum dos projetos de lei carregados está marcado como %@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga av de inlästa lagförslagen är taggade med %@."
+          }
+        }
+      }
     },
     "Not Now" : {
       "comment" : "A button that dismisses a sheet.",
@@ -7522,11 +10244,87 @@
     },
     "Not subscribed" : {
       "comment" : "A label displayed in a button that lets the user restore purchases.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Abo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin suscripción"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke abonnert"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet geabonneerd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem assinatura"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen prenumeration"
+          }
+        }
+      }
     },
     "Nothing you do in the app is profiled, and nothing is used to track you across other apps or websites." : {
       "comment" : "A description of the privacy policy.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts, was du in der App tust, wird profiliert, und nichts wird verwendet, um dich über andere Apps oder Websites hinweg zu verfolgen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada de lo que hagas en la app se perfila, y nada se usa para rastrearte en otras apps o sitios web."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingenting du gjør i appen blir profilert, og ingenting brukes til å spore deg på tvers av andre apper eller nettsteder."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niets van wat je in de app doet wordt geprofileerd, en niets wordt gebruikt om je te volgen op andere apps of websites."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada do que você faz no aplicativo é perfilado, e nada é usado para rastrear você em outros aplicativos ou sites."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingenting du gör i appen profileras, och ingenting används för att spåra dig i andra appar eller på webbplatser."
+          }
+        }
+      }
     },
     "Office for National Statistics" : {
       "comment" : "Data Sources & Attributions row: provider name.",
@@ -7952,7 +10750,45 @@
     },
     "One subscription unlocks:" : {
       "comment" : "A heading for the benefits of subscribing to",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Abo schaltet frei:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una suscripción desbloquea:"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett abonnement låser opp:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eén abonnement ontgrendelt:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma assinatura desbloqueia:"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En prenumeration låser upp:"
+          }
+        }
+      }
     },
     "Open Settings" : {
       "comment" : "A label for a button that opens the user's device settings.",
@@ -8004,7 +10840,45 @@
     },
     "Opens in your browser" : {
       "comment" : "A description of a link that opens in a web browser.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet in deinem Browser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se abre en tu navegador"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpnes i nettleseren din"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt geopend in je browser"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre no seu navegador"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppnas i din webbläsare"
+          }
+        }
+      }
     },
     "or enter your ZIP code" : {
       "localizations" : {
@@ -8054,7 +10928,45 @@
     },
     "Originating Chamber" : {
       "comment" : "A label for the originating chamber of a bill.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ursprungskammer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara de origen"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opprinnelseskammer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamer van herkomst"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara de origem"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ursprungskammare"
+          }
+        }
+      }
     },
     "Other Legislatures" : {
       "comment" : "Title of the hub screen listing non-U.S. national legislatures, and the row that opens it.",
@@ -8152,23 +11064,213 @@
     },
     "Overview" : {
       "comment" : "A heading for the overview of the app's privacy policy.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumen general"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oversikt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overzicht"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visão geral"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Översikt"
+          }
+        }
+      }
     },
     "Parliament of Australia" : {
       "comment" : "Title of the Parliament of Australia roster.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlament von Australien"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamento de Australia"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australias parlament"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement van Australië"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamento da Austrália"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australiens parlament"
+          }
+        }
+      }
     },
     "Parliament of Australia Bills" : {
       "comment" : "Title of the feed.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesetzentwürfe des Parlaments von Australien"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyectos de ley del Parlamento de Australia"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Australias parlament"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van het parlement van Australië"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Parlamento da Austrália"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagförslag i Australiens parlament"
+          }
+        }
+      }
     },
     "Parliament of Australia Bills, Bills moving through the Parliament" : {
       "comment" : "A label describing the content of the \"Australia",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesetzentwürfe des Parlaments von Australien, Gesetzentwürfe im parlamentarischen Verfahren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyectos de ley del Parlamento de Australia, Proyectos de ley en trámite en el Parlamento"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslag i Australias parlament, Lovforslag på vei gjennom parlamentet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen van het parlement van Australië, Wetsvoorstellen die door het parlement gaan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei do Parlamento da Austrália, Projetos de lei em tramitação no Parlamento"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagförslag i Australiens parlament, Lagförslag på väg genom parlamentet"
+          }
+        }
+      }
     },
     "Parliament of Australia, Members of the House and Senate" : {
       "comment" : "A label describing the members of the House and Senate of the Parliament of Australia.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlament von Australien, Mitglieder von Repräsentantenhaus und Senat"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamento de Australia, Miembros de la Cámara de Representantes y el Senado"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australias parlament, Medlemmer av Representantenes hus og Senatet"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement van Australië, Leden van het Huis van Afgevaardigden en de Senaat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlamento da Austrália, Membros da Câmara dos Representantes e do Senado"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australiens parlament, Ledamöter i representanthuset och senaten"
+          }
+        }
+      }
     },
     "Parliament of Canada" : {
       "comment" : "Data Sources & Attributions row: provider name.",
@@ -8550,11 +11652,87 @@
     },
     "Politica does not knowingly collect any personal information from anyone, including children under 13." : {
       "comment" : "A description of the app's privacy policy.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica sammelt wissentlich keine personenbezogenen Daten von irgendjemandem, einschließlich Kindern unter 13 Jahren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica no recopila a sabiendas ninguna información personal de nadie, incluidos los menores de 13 años."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica samler ikke bevisst inn personopplysninger fra noen, inkludert barn under 13 år."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica verzamelt niet bewust persoonlijke gegevens van iemand, ook niet van kinderen onder de 13 jaar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Politica não coleta intencionalmente nenhuma informação pessoal de ninguém, incluindo crianças menores de 13 anos."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica samlar inte medvetet in några personuppgifter från någon, inklusive barn under 13 år."
+          }
+        }
+      }
     },
     "Politica has no user accounts and no login. It does not use analytics, advertising, attribution, or crash-reporting services, and no such third-party SDKs are linked into the app." : {
       "comment" : "A description of the app's privacy policy.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica hat keine Benutzerkonten und keinen Login. Es verwendet keine Analyse-, Werbe-, Zuordnungs- oder Absturzberichtsdienste, und es sind keine entsprechenden Drittanbieter-SDKs in die App eingebunden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica no tiene cuentas de usuario ni inicio de sesión. No utiliza servicios de análisis, publicidad, atribución ni informes de fallos, y no hay SDKs de terceros de este tipo vinculados a la app."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica har ingen brukerkontoer og ingen innlogging. Den bruker ikke analyse-, annonse-, attribusjons- eller krasjrapporteringstjenester, og ingen slike tredjeparts-SDK-er er koblet til appen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica heeft geen gebruikersaccounts en geen login. Het gebruikt geen analyse-, advertentie-, attributie- of crashrapportagediensten, en er zijn geen dergelijke SDK's van derden in de app gekoppeld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Politica não tem contas de usuário nem login. Ele não usa serviços de análise, publicidade, atribuição ou relatório de falhas, e nenhum SDK de terceiros desse tipo está vinculado ao aplicativo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica har inga användarkonton och ingen inloggning. Det använder inte analys-, annons-, attributions- eller kraschrapporteringstjänster, och inga sådana SDK:er från tredje part är kopplade till appen."
+          }
+        }
+      }
     },
     "Politica is not affiliated with, endorsed by, or certified by any of these providers." : {
       "comment" : "Footer disclaimer under the data-sources list on the Settings screen.",
@@ -8701,7 +11879,45 @@
     },
     "Politica+ is a one-time purchase processed entirely by Apple. Politica never sees your Apple ID or payment details — only whether the purchase is active on this device." : {
       "comment" : "A description of the data that is sent to the Apple Store when you purchase the Politica+ subscription.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ ist ein einmaliger Kauf, der vollständig von Apple abgewickelt wird. Politica sieht niemals deine Apple-ID oder Zahlungsdetails – nur, ob der Kauf auf diesem Gerät aktiv ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ es una compra única que Apple procesa por completo. Politica nunca ve tu ID de Apple ni tus datos de pago, solo si la compra está activa en este dispositivo."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ er et engangskjøp som behandles utelukkende av Apple. Politica ser aldri Apple-ID-en din eller betalingsopplysninger – bare om kjøpet er aktivt på denne enheten."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ is een eenmalige aankoop die volledig door Apple wordt verwerkt. Politica ziet nooit je Apple-ID of betalingsgegevens — alleen of de aankoop op dit apparaat actief is."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Politica+ é uma compra única processada inteiramente pela Apple. O Politica nunca vê seu Apple ID ou seus dados de pagamento — apenas se a compra está ativa neste dispositivo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ är ett engångsköp som hanteras helt av Apple. Politica ser aldrig ditt Apple-ID eller dina betalningsuppgifter – bara om köpet är aktivt på den här enheten."
+          }
+        }
+      }
     },
     "Population data isn't available in this build." : {
       "comment" : "Shown in a state map sheet in place of the population line when no Census API key is configured in this build, distinct from a line left blank because the state genuinely has no data.",
@@ -8800,7 +12016,45 @@
     },
     "Portfolio" : {
       "comment" : "A heading for a bill's portfolio.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ressort"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartera"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portefølje"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portefeuille"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasta"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portfölj"
+          }
+        }
+      }
     },
     "Present" : {
       "comment" : "Legend label for members who voted present without taking a position.\nShort badge label for a member who voted present without taking a position.",
@@ -8851,7 +12105,45 @@
     },
     "Presented" : {
       "comment" : "A label for the date a bill was presented.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorgelegt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presentado"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fremlagt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorgelegd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apresentado"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Framlagd"
+          }
+        }
+      }
     },
     "President" : {
       "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
@@ -9191,7 +12483,45 @@
     },
     "Privacy" : {
       "comment" : "A section of the settings view that deals with user privacy.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personvern"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Integritet"
+          }
+        }
+      }
     },
     "Privacy Policy" : {
       "comment" : "Link to the Privacy Policy on the Politica+ paywall.",
@@ -9242,7 +12572,45 @@
     },
     "Proposal %@" : {
       "comment" : "\"Proposal\" is the Portuguese term for a proposed legislation.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschlag %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Propuesta %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forslag %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorstel %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proposta %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förslag %@"
+          }
+        }
+      }
     },
     "Province or Territory" : {
       "comment" : "Info row label on a Canadian member detail screen: the province or territory the member represents.",
@@ -9293,11 +12661,87 @@
     },
     "Public bill and member identifiers for the legislature you are browsing. No data about you is included." : {
       "comment" : "A description of the data that is sent when a user browses a legislature's bills and members.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffentliche Gesetzentwurfs- und Mitglieds-Kennungen für die Legislative, die du gerade durchsuchst. Es werden keine Daten über dich einbezogen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identificadores públicos de proyectos de ley y miembros del órgano legislativo que estás consultando. No se incluye ningún dato sobre ti."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offentlige identifikatorer for lovforslag og medlemmer for lovgivende forsamling du ser gjennom. Ingen data om deg er inkludert."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Openbare identificatiegegevens van wetsvoorstellen en leden voor het parlement dat je bekijkt. Er worden geen gegevens over jou opgenomen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identificadores públicos de projetos de lei e de membros do órgão legislativo que você está navegando. Nenhum dado sobre você é incluído."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offentliga identifierare för lagförslag och ledamöter för den lagstiftande församling du bläddrar i. Inga uppgifter om dig ingår."
+          }
+        }
+      }
     },
     "Public bill, member, vote, and campaign-finance identifiers (e.g. a bill number, a member ID, a state and session) plus a shared API key. No data about you is included." : {
       "comment" : "A description of the data that is sent when a user accesses a website or app that is linked to a third-party SDK.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffentliche Kennungen für Gesetzentwürfe, Mitglieder, Abstimmungen und Wahlkampffinanzierung (z. B. eine Gesetzentwurfsnummer, eine Mitglieds-ID, ein Bundesstaat und eine Sitzungsperiode) sowie ein gemeinsam genutzter API-Schlüssel. Es werden keine Daten über dich einbezogen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identificadores públicos de proyectos de ley, miembros, votaciones y financiación de campañas (por ejemplo, un número de proyecto de ley, un ID de miembro, un estado y una sesión), además de una clave de API compartida. No se incluye ningún dato sobre ti."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offentlige identifikatorer for lovforslag, medlemmer, avstemninger og kampanjefinansiering (f.eks. et lovforslagsnummer, en medlems-ID, en delstat og en sesjon), pluss en delt API-nøkkel. Ingen data om deg er inkludert."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Openbare identificatiegegevens van wetsvoorstellen, leden, stemmingen en campagnefinanciering (bijv. een wetsvoorstelnummer, een lid-ID, een staat en een zittingsperiode), plus een gedeelde API-sleutel. Er worden geen gegevens over jou opgenomen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identificadores públicos de projetos de lei, membros, votações e financiamento de campanha (por exemplo, um número de projeto de lei, um ID de membro, um estado e uma sessão), além de uma chave de API compartilhada. Nenhum dado sobre você é incluído."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offentliga identifierare för lagförslag, ledamöter, omröstningar och kampanjfinansiering (t.ex. ett lagförslagsnummer, ett ledamots-ID, en delstat och en session), plus en delad API-nyckel. Inga uppgifter om dig ingår."
+          }
+        }
+      }
     },
     "Purchases" : {
       "comment" : "Settings screen section header for the Restore Purchases control.",
@@ -9540,7 +12984,45 @@
     },
     "Renews %@" : {
       "comment" : "A line that says \"Renews\" or \"Ends\" followed by a date.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlängert sich %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se renueva %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fornyes %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt verlengd %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renova em %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förnyas %@"
+          }
+        }
+      }
     },
     "Restore Purchases" : {
       "comment" : "A button that restores a previous purchase.",
@@ -9639,11 +13121,87 @@
     },
     "Sachgebiete" : {
       "comment" : "A label for the subject areas of a bill.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sachgebiete"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sachgebiete"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sachgebiete"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sachgebiete"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sachgebiete"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sachgebiete"
+          }
+        }
+      }
     },
     "Saved Bills" : {
       "comment" : "A button that opens a sheet of saved bills.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherte Gesetzentwürfe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyectos de ley guardados"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagrede lovforslag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opgeslagen wetsvoorstellen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos de lei salvos"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparade lagförslag"
+          }
+        }
+      }
     },
     "Seanad" : {
       "comment" : "Chamber picker label for Seanad Éireann on the Oireachtas roster (proper noun — leave as-is).",
@@ -9742,7 +13300,45 @@
     },
     "Search by name" : {
       "comment" : "A label for a search field.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Namen suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar por nombre"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk etter navn"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoeken op naam"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar por nome"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sök efter namn"
+          }
+        }
+      }
     },
     "Search title or description" : {
       "comment" : "A prompt for searching for bills by title or description.",
@@ -10125,7 +13721,44 @@
       }
     },
     "Show All Bills" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Gesetzentwürfe anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar todos los proyectos de ley"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis alle lovforslag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle wetsvoorstellen tonen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar todos os projetos de lei"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa alla lagförslag"
+          }
+        }
+      }
     },
     "Show fewer %@" : {
       "comment" : "A label that describes the effect of tapping the chevron button. The argument is a noun that describes the items that can be shown or hidden.",
@@ -10224,7 +13857,44 @@
       }
     },
     "Situation" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Situation"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Situación"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Situasjon"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Situatie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Situação"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Situation"
+          }
+        }
+      }
     },
     "Started in the %@" : {
       "comment" : "Caption on a UK bill row/detail: the house the bill was first introduced in. The argument is the house name (e.g. “House of Commons”).",
@@ -10322,7 +13992,45 @@
     },
     "State legislature representatives and bill feeds" : {
       "comment" : "A description of the benefits of the Politica+ paywall.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgeordnete und Gesetzentwurfs-Feeds der Landesparlamente"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representantes y feeds de proyectos de ley de las legislaturas estatales"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representanter og lovforslagsstrømmer fra delstatslovgivende forsamlinger"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertegenwoordigers en wetsvoorstel-feeds van deelstaatparlementen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representantes e feeds de projetos de lei das legislaturas estaduais"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representanter och lagförslagsflöden från delstatliga lagstiftande församlingar"
+          }
+        }
+      }
     },
     "State legislature roster and bill data provided by LegiScan (legiscan.com) under the LegiScan Public Data License. LegiScan is not affiliated with, and does not endorse, this application." : {
       "comment" : "Data Sources & Attributions row: attribution text for LegiScan.",
@@ -10373,7 +14081,45 @@
     },
     "State or Territory" : {
       "comment" : "A label for the state or territory of a member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundesstaat oder Territorium"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado o territorio"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstat eller territorium"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staat of territorium"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado ou território"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delstat eller territorium"
+          }
+        }
+      }
     },
     "State senators & representatives" : {
       "comment" : "A description of the state legislature.",
@@ -10519,11 +14265,87 @@
     },
     "Subscription" : {
       "comment" : "A section of the settings view that lets users manage their subscription.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscripción"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinatura"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prenumeration"
+          }
+        }
+      }
     },
     "Subscription options couldn’t be loaded." : {
       "comment" : "A message that appears when the app can't load",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo-Optionen konnten nicht geladen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron cargar las opciones de suscripción."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnementsalternativene kunne ikke lastes inn."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnementsopties konden niet worden geladen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar as opções de assinatura."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att läsa in prenumerationsalternativen."
+          }
+        }
+      }
     },
     "Sultan" : {
       "comment" : "Curated country-leader title (CountryLeaderDirectory), shown on the world-map country detail sheet and leader pin.",
@@ -10813,7 +14635,45 @@
     },
     "Tap the bookmark on any bill to follow it here." : {
       "comment" : "A description of the action to bookmark a bill.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe bei einem Gesetzentwurf auf das Lesezeichen, um ihn hier zu verfolgen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el marcador de cualquier proyecto de ley para seguirlo aquí."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk på bokmerket på et lovforslag for å følge det her."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op de bladwijzer bij een wetsvoorstel om het hier te volgen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no marcador de qualquer projeto de lei para acompanhá-lo aqui."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på bokmärket på ett lagförslag för att följa det här."
+          }
+        }
+      }
     },
     "Teachta Dála (TD)" : {
       "comment" : "Role label for a member of Dáil Éireann.",
@@ -10911,7 +14771,45 @@
     },
     "Third-Party Data Providers" : {
       "comment" : "A section of the privacy policy that describes the data providers that the app uses.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drittanbieter für Daten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proveedores de datos externos"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tredjeparts dataleverandører"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Externe gegevensleveranciers"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provedores de dados de terceiros"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datatjänster från tredje part"
+          }
+        }
+      }
     },
     "This bill's details couldn't be loaded." : {
       "comment" : "A description of a bill's unavailable detail.",
@@ -10963,11 +14861,87 @@
     },
     "This data is never uploaded to a Politica server — there is no Politica server. It is removed if you delete the app." : {
       "comment" : "A description of the data that is not stored on the device.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Daten werden niemals auf einen Politica-Server hochgeladen – es gibt keinen Politica-Server. Sie werden entfernt, wenn du die App löschst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estos datos nunca se suben a un servidor de Politica: no existe ningún servidor de Politica. Se eliminan si borras la app."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disse dataene lastes aldri opp til en Politica-server – det finnes ingen Politica-server. De fjernes hvis du sletter appen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze gegevens worden nooit geüpload naar een Politica-server — er bestaat geen Politica-server. Ze worden verwijderd als je de app verwijdert."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esses dados nunca são enviados a um servidor do Politica — não existe servidor do Politica. Eles são removidos se você excluir o aplicativo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dessa data laddas aldrig upp till en Politica-server – det finns ingen Politica-server. De tas bort om du raderar appen."
+          }
+        }
+      }
     },
     "This member's profile couldn't be loaded." : {
       "comment" : "A description of an unavailable member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Profil dieses Mitglieds konnte nicht geladen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cargar el perfil de este miembro."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilen til dette medlemmet kunne ikke lastes inn."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het profiel van dit lid kon niet worden geladen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o perfil deste membro."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilen för den här ledamoten kunde inte läsas in."
+          }
+        }
+      }
     },
     "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau." : {
       "comment" : "Data Sources & Attributions row: attribution text for the U.S. Census Bureau. MANDATED VERBATIM by the Census Bureau's API terms of service — do not translate or reword.",
@@ -11491,7 +15465,45 @@
     },
     "U.S. Census Bureau geocoder" : {
       "comment" : "A name of a data provider that is used to resolve congressional district coordinates.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau geocoder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau geocoder"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau geocoder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau geocoder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau geocoder"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau geocoder"
+          }
+        }
+      }
     },
     "U.S. federal bill, member, and roll-call vote data from the Congress.gov API, a service of the Library of Congress. Congress.gov data is a work of the U.S. Government and is in the public domain." : {
       "comment" : "Data Sources & Attributions row: attribution text for Congress.gov / Library of Congress.",
@@ -11873,7 +15885,45 @@
     },
     "UK Parliament, Parliament of Canada, Oireachtas, Australian Parliament APIs" : {
       "comment" : "A list of the public APIs used by the UK Parliament, Parliament of Canada, Oireachtas, and Australian Parliament.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIs des britischen Parlaments, des Parlaments von Kanada, des Oireachtas und des Parlaments von Australien"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API del Parlamento del Reino Unido, del Parlamento de Canadá, del Oireachtas y del Parlamento de Australia"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-er fra Storbritannias parlament, Canadas parlament, Oireachtas og Australias parlament"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API's van het Britse parlement, het parlement van Canada, de Oireachtas en het parlement van Australië"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIs do Parlamento do Reino Unido, do Parlamento do Canadá, do Oireachtas e do Parlamento da Austrália"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API:er från Storbritanniens parlament, Kanadas parlament, Oireachtas och Australiens parlament"
+          }
+        }
+      }
     },
     "United Kingdom" : {
       "comment" : "Section header for the United Kingdom's legislatures in the Other Legislatures hub.",
@@ -12116,11 +16166,87 @@
     },
     "View official profile" : {
       "comment" : "A label that reads \"View official profile\".",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offizielles Profil ansehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver perfil oficial"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis offisiell profil"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Officieel profiel bekijken"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver perfil oficial"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa officiell profil"
+          }
+        }
+      }
     },
     "Wahlkreis" : {
       "comment" : "A heading for the electoral district of a member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis"
+          }
+        }
+      }
     },
     "Wahlkreis %@ · %@" : {
       "comment" : "A title that includes the Wahlkreis ID and name of the constituency.",
@@ -12131,12 +16257,86 @@
             "state" : "new",
             "value" : "Wahlkreis %1$@ · %2$@"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis %1$@ · %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis %1$@ · %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis %1$@ · %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis %1$@ · %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis %1$@ · %2$@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis %1$@ · %2$@"
+          }
         }
       }
     },
     "Wahlperiode" : {
       "comment" : "A label for the electoral term of a member.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlperiode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlperiode"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlperiode"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlperiode"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlperiode"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlperiode"
+          }
+        }
+      }
     },
     "Website" : {
       "comment" : "Link label opening a data provider's website or terms page in the Settings attributions list.",
@@ -12329,11 +16529,87 @@
     },
     "What Each Request Sends" : {
       "comment" : "A heading for the data that is sent to third-party data providers.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was jede Anfrage sendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué envía cada solicitud"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hva hver forespørsel sender"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat elk verzoek verzendt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que cada solicitação envia"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vad varje begäran skickar"
+          }
+        }
+      }
     },
     "What Stays on Your Device" : {
       "comment" : "A heading for the data that stays on the user's device.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was auf deinem Gerät bleibt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué permanece en tu dispositivo"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hva som blir værende på enheten din"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat op je apparaat blijft"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que permanece no seu dispositivo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vad som stannar på din enhet"
+          }
+        }
+      }
     },
     "What's on the Ballot" : {
       "comment" : "A heading for the election's ballot information.",
@@ -12385,7 +16661,45 @@
     },
     "When you allow location access, or type a ZIP code, Politica uses it for one purpose: to work out which U.S. congressional district and state you are in so it can show your representatives." : {
       "comment" : "A description of how location data is used by the app.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du den Standortzugriff erlaubst oder eine Postleitzahl eingibst, verwendet Politica dies nur für einen Zweck: um herauszufinden, in welchem US-Kongresswahlbezirk und Bundesstaat du dich befindest, damit dir deine Abgeordneten angezeigt werden können."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando permites el acceso a la ubicación o escribes un código postal, Politica lo usa para un único fin: determinar en qué distrito del Congreso de EE. UU. y en qué estado te encuentras, para poder mostrarte a tus representantes."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du gir tilgang til posisjon, eller skriver inn et postnummer, bruker Politica det til ett formål: å finne ut hvilken amerikansk kongressvalgkrets og delstat du befinner deg i, slik at appen kan vise deg representantene dine."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wanneer je locatietoegang toestaat of een postcode invoert, gebruikt Politica dit voor één doel: bepalen in welk Amerikaans congresdistrict en welke staat je je bevindt, zodat het je vertegenwoordigers kan tonen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando você permite o acesso à localização ou digita um CEP, o Politica o usa para um único propósito: determinar em qual distrito do Congresso dos EUA e em qual estado você está, para exibir seus representantes."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När du tillåter platsåtkomst, eller skriver in ett postnummer, använder Politica det för ett enda syfte: att avgöra vilken amerikansk kongressvalkrets och delstat du befinner dig i, så att appen kan visa dina representanter."
+          }
+        }
+      }
     },
     "World country outlines and disputed-boundary lines from Natural Earth (naturalearthdata.com), a free, public-domain map dataset." : {
       "comment" : "Data Sources & Attributions row: attribution text for Natural Earth.",
@@ -12436,11 +16750,87 @@
     },
     "World map outlines and disputed-boundary lines are bundled with the app and require no network request." : {
       "comment" : "A description of the data that is not fetched from an external source.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weltkartenumrisse und Linien umstrittener Grenzen sind in der App enthalten und erfordern keine Netzwerkanfrage."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los contornos del mapa mundial y las líneas de fronteras en disputa se incluyen con la app y no requieren ninguna solicitud de red."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konturene på verdenskartet og linjene for omstridte grenser følger med appen og krever ingen nettverksforespørsel."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De omtrekken van de wereldkaart en de lijnen van betwiste grenzen zijn gebundeld met de app en vereisen geen netwerkverzoek."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os contornos do mapa-múndi e as linhas de fronteiras contestadas vêm incluídos no aplicativo e não exigem nenhuma solicitação de rede."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Världskartans konturer och linjerna för omtvistade gränser följer med appen och kräver ingen nätverksbegäran."
+          }
+        }
+      }
     },
     "World map: national leaders, legislatures, disputed borders, and country political-process profiles" : {
       "comment" : "A description of the benefits of the \"Politica+\" paywall.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weltkarte: Staatsoberhäupter, Parlamente, umstrittene Grenzen und politische Länderprofile"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa mundial: líderes nacionales, órganos legislativos, fronteras en disputa y perfiles del proceso político de cada país"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verdenskart: nasjonale ledere, nasjonalforsamlinger, omstridte grenser og landenes politiske profiler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wereldkaart: nationale leiders, parlementen, betwiste grenzen en politieke procesprofielen per land"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa-múndi: líderes nacionais, órgãos legislativos, fronteiras contestadas e perfis do processo político de cada país"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Världskarta: nationella ledare, lagstiftande församlingar, omtvistade gränser och ländernas politiska processprofiler"
+          }
+        }
+      }
     },
     "Yahoo Finance" : {
       "comment" : "Data Sources & Attributions row: provider name (proper noun — leave as-is).",
@@ -12538,7 +16928,45 @@
     },
     "Your bookmarked and saved bills, every downloaded cache (representatives, bills, district demographics, historical prices, map boundaries), your Politica+ purchase status, and your saved preferences (such as the home-feed topic filter) are stored only on this device, in the app's local storage." : {
       "comment" : "A description of the data that is stored on the user's device.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine mit Lesezeichen versehenen und gespeicherten Gesetzentwürfe, jeder heruntergeladene Zwischenspeicher (Abgeordnete, Gesetzentwürfe, Bezirksdemografie, historische Kurse, Kartengrenzen), dein Politica+-Kaufstatus und deine gespeicherten Einstellungen (etwa der Themenfilter im Home-Feed) werden ausschließlich auf diesem Gerät im lokalen Speicher der App gespeichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus proyectos de ley marcados y guardados, cada caché descargada (representantes, proyectos de ley, demografía del distrito, precios históricos, límites de mapas), el estado de tu compra de Politica+ y tus preferencias guardadas (como el filtro de tema del feed principal) se almacenan únicamente en este dispositivo, en el almacenamiento local de la app."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lovforslagene du har bokmerket og lagret, all nedlastet mellomlagring (representanter, lovforslag, distriktsdemografi, historiske priser, kartgrenser), Politica+-kjøpsstatusen din, og de lagrede innstillingene dine (som emnefilteret i hjem-strømmen) lagres kun på denne enheten, i appens lokale lagring."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je gemarkeerde en opgeslagen wetsvoorstellen, elke gedownloade cache (vertegenwoordigers, wetsvoorstellen, districtsdemografie, historische koersen, kaartgrenzen), je Politica+-aankoopstatus en je opgeslagen voorkeuren (zoals het onderwerpfilter van de startfeed) worden alleen op dit apparaat opgeslagen, in de lokale opslag van de app."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus projetos de lei marcados e salvos, todo cache baixado (representantes, projetos de lei, demografia do distrito, preços históricos, limites de mapas), o status da sua compra do Politica+ e suas preferências salvas (como o filtro de tópicos do feed inicial) são armazenados apenas neste dispositivo, no armazenamento local do aplicativo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina bokmärkta och sparade lagförslag, all nedladdad cache (representanter, lagförslag, distriktsdemografi, historiska priser, kartgränser), din Politica+-köpstatus och dina sparade inställningar (till exempel ämnesfiltret i hemmaflödet) lagras endast på den här enheten, i appens lokala lagring."
+          }
+        }
+      }
     },
     "Your Representatives" : {
       "localizations" : {
@@ -12636,7 +17064,45 @@
     },
     "Your request needs approval before Politica+ unlocks. You can close this — it’ll unlock automatically once approved." : {
       "comment" : "A message that appears when a purchase is pending.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Anfrage muss genehmigt werden, bevor Politica+ freigeschaltet wird. Du kannst dies hier schließen – es wird automatisch freigeschaltet, sobald die Genehmigung erfolgt ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu solicitud necesita aprobación antes de que Politica+ se desbloquee. Puedes cerrar esto: se desbloqueará automáticamente en cuanto se apruebe."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forespørselen din må godkjennes før Politica+ låses opp. Du kan lukke dette – det låses opp automatisk når det er godkjent."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je aanvraag moet worden goedgekeurd voordat Politica+ wordt ontgrendeld. Je kunt dit sluiten — het wordt automatisch ontgrendeld zodra het is goedgekeurd."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua solicitação precisa de aprovação antes que o Politica+ seja desbloqueado. Você pode fechar esta tela — ele será desbloqueado automaticamente assim que for aprovado."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din begäran behöver godkännas innan Politica+ låses upp. Du kan stänga det här – det låses upp automatiskt när det har godkänts."
+          }
+        }
+      }
     },
     "ZIP code" : {
       "comment" : "A label for a ZIP-code field.",

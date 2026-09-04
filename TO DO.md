@@ -285,11 +285,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       bullet + `docs/InternationalExpansion.md`'s status line + the "Next steps" list, then
       run the full `xcodebuild test -scheme EagleEye`, and flip the parent to `- [x]`.
 
-- [ ] Back-fill the String Catalog holes the per-country i18n passes inherited from each
-  other: 118 of 373 keys in `EagleEye/Localizable.xcstrings` carry no translation in any of
-  `de`/`es`/`nb`/`nl`/`pt-BR`/`sv` (the identical set in all six — Bundestag ×10, Australia
-  ×5, Câmara ×3, the privacy-policy body, and the Politica+ purchase strings). Translate
-  against the full key list, not against "keys that already have the other languages".
 - [ ] Canada shipped without French. Add `fr-CA` to `knownRegions` and to both String
   Catalogs (`docs/InternationalExpansion.md` scores Canada "bilingual EN/FR"), or fold it
   into the in-flight France `fr` pass if that lands first.
