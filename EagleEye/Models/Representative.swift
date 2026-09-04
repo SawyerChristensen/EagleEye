@@ -242,7 +242,8 @@ struct MarketPerformance: Codable, Hashable {
     let year: Int
     /// The member's estimated total portfolio return for the year, in percent.
     let returnPercent: Double
-    /// The S&P 500's total return for the same year, in percent.
+    /// The S&P 500's return for the same year, in percent, as published in the
+    /// source report (the figure the member's return is ranked against).
     let benchmarkPercent: Double
     /// Where the figure was published, for a "read the report" link.
     let sourceURL: URL?

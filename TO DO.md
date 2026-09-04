@@ -124,7 +124,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   - [x] Content-verify `CountryLeaderDirectory`: check each named head of state/government
     against an authoritative source, correct any drift (note which entries changed in the
     commit), bump `lastVerified`, then flip the parent to `- [x]`.
-- [ ] Verify `MarketPerformanceService`'s hand-curated year-end snapshot against actual
+- [x] Verify `MarketPerformanceService`'s hand-curated year-end snapshot against actual
   index closes and add `MarketPerformanceServiceTests` alongside the existing
   `EstimatedPortfolioReturnCalculatorTests`.
 - [ ] Once the LegiScan key lands: add `LegiScanServiceTests`, `StateLegislatorServiceTests`

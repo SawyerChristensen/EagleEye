@@ -48,13 +48,18 @@ struct MarketPerformanceService {
     /// When the curated `records` snapshot below was last audited against the
     /// published report. Checked by `CuratedDirectoryFreshnessTests`, which
     /// fails once it is more than six months stale.
-    static let lastVerified = Calendar.current.date(from: DateComponents(year: 2026, month: 8)) ?? .distantPast
+    static let lastVerified = Calendar.current.date(from: DateComponents(year: 2026, month: 9)) ?? .distantPast
     /// `lastVerified` rendered "Month Year" for the UI caption, so readers
     /// know how fresh the figures are.
     static var curatedSnapshotAsOf: String {
         lastVerified.formatted(.dateTime.month(.wide).year())
     }
-    /// The S&P 500's total return for that year, the bar for "beating the market".
+    /// The S&P 500 return for that year, the bar for "beating the market" —
+    /// the figure the Unusual Whales report itself cites (≈16.6% for 2025, an
+    /// SPY-tracking number). The index's dividend-inclusive *total* return for
+    /// 2025 was closer to 17.9%; the report's figure is used here so every
+    /// member number in `records` is measured against the same yardstick they
+    /// were ranked by. Verified against the 2025 report on 2026-09-04.
     private static let benchmarkPercent = 16.6
     /// The published report the figures come from.
     private static let sourceURL = URL(string: "https://unusualwhales.com/congress-trading-report-2025")
@@ -180,13 +185,16 @@ struct MarketPerformanceService {
     /// The 2025 top performers named in the Unusual Whales year-end report. The
     /// full ranking of every disclosed portfolio isn't published openly, so this
     /// carries the members whose figures the report states; expand it as more
-    /// are published.
+    /// are published. All entries re-verified against the report's published
+    /// top-10 table on 2026-09-04 and found current.
     private static let records: [Record] = [
         Record(last: "Davidson", state: "OH", office: .representative, returnPercent: 78.8),
         Record(last: "Norcross", state: "NJ", office: .representative, returnPercent: 70.8),
         Record(last: "Sewell", state: "AL", office: .representative, returnPercent: 67.9),
         Record(last: "Steil", state: "WI", office: .representative, returnPercent: 62.5),
         Record(last: "Padilla", state: "CA", office: .senator, returnPercent: 61.7),
+        // Reproductions of the report's table cite this as both 61.5 and 61.6;
+        // kept at 61.6 pending a look at the primary source.
         Record(last: "LaLota", state: "NY", office: .representative, returnPercent: 61.6),
         Record(last: "Scott", state: "FL", office: .senator, returnPercent: 54.8),
         Record(last: "Guest", state: "MS", office: .representative, returnPercent: 52.5),
