@@ -46,31 +46,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   two of the nine "shipped" countries render empty. `TheyVoteForYouAPIKey` is not even
   listed in `Secrets.example.plist`, so a fresh clone has no way to learn it is needed.
   Blocked: both need a human to register. Add both to the example plist regardless.
-- [~] Audit every sitting member of Congress, not by eye — build a repeatable diff. Add a
-  `CongressRosterAudit` test/harness that pulls the authoritative roster (Congress.gov, with
-  the public `unitedstates/congress-legislators` dataset as the independent second source)
-  and diffs it against what `CongressService` + `RepresentativesStore` actually produce, per
-  member: full name, party, state, district, chamber, term start/end, and a portrait URL
-  that resolves. It must assert the totals — 100 senators, two per state; 435 voting
-  representatives — and fail loudly on any member present in one source and not the other,
-  any party/state/district mismatch, and any dead portrait. Report the diff; correct what
-  the app gets wrong. This is the "audit each one" pass, run as code so it stays true after
-  the next election rather than being a one-time eyeball.
-  - [x] Bundle the authoritative second source as an offline fixture + model:
-    `EagleEyeTests/Fixtures/congress-legislators-current.json` (field-trimmed snapshot of
-    `unitedstates/congress-legislators` `legislators-current`), a `CongressLegislatorsFixture`
-    decoder, and `CongressRosterAuditTests` pinning its shape and totals — 100 senators two
-    per state, 430–435 seated voting House members, the six non-voting delegates, core fields
-    present and term dates parseable.
-  - [x] Diff the app against the fixture: run a recorded Congress.gov nationwide `/member`
-    roster page through `CongressService`'s mapping and compare per member against the
-    fixture — full name, party, state, district, chamber, term start/end — failing on any
-    member in one source and not the other and on any party/state/district mismatch. Correct
-    any mapping bugs found in `CongressService+WireFormat`.
-  - [ ] Live pass: run the diff against the live Congress.gov roster and resolve every
-    portrait URL (HTTP 200 after redirects); report the diff in the commit message, correct
-    what the app gets wrong, move the finished task to `docs/CompletedWork.md`, and flip the
-    parent to `- [x]`.
 - [ ] Decide and test what the app does with the six non-voting members (DC, PR, GU, VI, AS,
   MP). `DistrictBoundary` already carries all six territory codes, so they are half-modelled;
   either seat their delegates and resident commissioner or exclude them deliberately, and

@@ -97,6 +97,23 @@ struct CongressServiceWireFormatTests {
         #expect(members[1].name == "Angus S. King, Jr.")
     }
 
+    @Test func decodeMembersLiftsASpaceJoinedGenerationalSuffix() {
+        // Congress.gov's live `/member` roster gives Rep. Randy Weber's name as
+        // "Weber, Randy K. Sr." — the suffix space-joined onto the given names,
+        // not after a second comma. The comma split alone reordered that to
+        // "Randy K. Sr. Weber", stranding the surname mid-name.
+        let json = """
+        {"members":[
+          {"bioguideId":"W000814","name":"Weber, Randy K. Sr.","partyName":"Republican",
+           "state":"Texas","district":14,"depiction":null,
+           "terms":{"item":[{"chamber":"House of Representatives","startYear":2013,"endYear":2015}]}}
+        ]}
+        """
+        let members = CongressService.decodeMembers(Data(json.utf8))
+        #expect(members.count == 1)
+        #expect(members[0].name == "Randy K. Weber, Sr.")
+    }
+
     @Test func decodeMembersReturnsEmptyOnGarbage() {
         #expect(CongressService.decodeMembers(Data("not json".utf8)).isEmpty)
         #expect(CongressService.decodeMembers(Data("{}".utf8)).isEmpty)

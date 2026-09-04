@@ -45,6 +45,19 @@ struct MemberDTO: Decodable {
 }
 
 // MARK: - Mapping
+//
+// Live-audited 2026-09-04 against the Congress.gov `/member?currentMember=true`
+// roster (539 rows) and the `unitedstates/congress-legislators` second source:
+// membership, party, state and chamber matched member-for-member. Notes carried
+// forward from that pass —
+//   • `district` is `nil` for a member with no numbered seat: every senator, the
+//     six at-large states, and the six non-voting delegates (Congress.gov omits
+//     the field for them; it is not sent as 0).
+//   • `depiction.imageUrl` is absent for a just-seated member until their portrait
+//     is published; `portraitURL` is then `nil` and the UI shows a placeholder.
+//   • The list endpoint's `name` carries no generational suffix for most members
+//     (only "King, Angus S., Jr." and "Weber, Randy K. Sr." did), and uses the
+//     member's chosen short form ("Thom", "Mike Rogers") — both are source-level.
 
 extension Representative {
     init?(member: MemberDTO) {
@@ -81,19 +94,37 @@ extension Representative {
         )
     }
 
+    /// The generational suffixes Congress.gov trails a member name with, either
+    /// after a second comma ("Bishop, Sanford D., Jr.") or — less consistently —
+    /// space-joined onto the given names ("Weber, Randy K. Sr.").
+    private static let generationalSuffixes: Set<String> = ["Jr.", "Sr.", "II", "III", "IV", "V"]
+
     /// Reorders Congress.gov's "Last, First Middle" member name into
-    /// "First Middle Last". A generational suffix Congress.gov appends after a
-    /// second comma ("Bishop, Sanford D., Jr.") is kept trailing the reordered
+    /// "First Middle Last". A generational suffix is kept trailing the reordered
     /// name ("Sanford D. Bishop, Jr.") rather than being folded into the given
     /// names, which the old first-comma-only split did ("Sanford D., Jr. Bishop").
+    /// The suffix may arrive after a second comma ("Bishop, Sanford D., Jr.") or
+    /// space-joined onto the given-names segment ("Weber, Randy K. Sr."), which
+    /// the comma split alone would reorder to "Randy K. Sr. Weber".
     private static func displayName(fromInvertedOrder name: String) -> String {
         let parts = name
             .split(separator: ",")
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
         guard parts.count >= 2 else { return name }
-        let reordered = "\(parts[1]) \(parts[0])"
-        let suffixes = parts.dropFirst(2)
+
+        var givenNames = parts[1]
+        var suffixes = Array(parts.dropFirst(2))
+
+        if suffixes.isEmpty, let lastSpace = givenNames.lastIndex(of: " ") {
+            let trailing = String(givenNames[givenNames.index(after: lastSpace)...])
+            if generationalSuffixes.contains(trailing) {
+                suffixes = [trailing]
+                givenNames = String(givenNames[..<lastSpace])
+            }
+        }
+
+        let reordered = "\(givenNames) \(parts[0])"
         return suffixes.isEmpty ? reordered : "\(reordered), \(suffixes.joined(separator: ", "))"
     }
 }
