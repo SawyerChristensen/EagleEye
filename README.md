@@ -1,6 +1,6 @@
 <img align="right" width="128" height="128" alt="PoliticaAppIcon" src="https://github.com/user-attachments/assets/da45cd10-56a1-4a65-b4f6-281acd619029" style="background-color: transparent;" />
 
-**Politica** is an iOS app that brings transparency and accessibility to US politics. It helps users track Congress, monitor their local representatives, follow the money behind political campaigns, and explore an interactive map of every congressional district.
+**Politica** is an iOS app that brings transparency and accessibility to US politics. It helps users track Congress, monitor their local representatives, follow the money behind political campaigns, explore an interactive map of every congressional district, and — through the Politica+ tier — browse ten other national legislatures.
 
 ## Features
 
@@ -11,14 +11,15 @@
 * **Governor Profiles:** Your state's governor, with a "Laws Passed" section pulled live from LegiScan covering everything enacted in the current legislative session.
 * **Campaign Finance & Trading Transparency:** Top PAC and individual funders (via OpenFEC), plus a trading-activity indicator built from House Periodic Transaction Reports and the Senate eFD portal.
 * **Interactive Congressional Map:** Explore every U.S. congressional district as colored outlines across the country. The map opens centered on your district, and tapping any district reveals who represents it alongside demographic data — population, primary industries, average income, and local universities. Zooming out brings in a state tier: each state is tinted by its governor's party and carries a governor pin, and tapping a state opens that governor's profile.
+* **Other Legislatures (Politica+):** A hub covering ten national parliaments — the UK, Canada, Ireland, Australia, Germany, Brazil, the Netherlands, Sweden, Norway, and France — each with a full member roster and a bill / legislative-process feed pulled live from that country's official open-data API, plus a subdivision overlay on the map (single-member districts where they exist, electoral regions elsewhere). The legislature matching the device's region is free; the rest unlock with **Politica+**, a one-time, family-shareable in-app purchase.
 * **Home Screen Widget:** A widget that surfaces the top bill in Congress and deep-links straight into its detail screen when tapped.
 * **Offline Support:** Bills, bill details/roll-calls, the full representative delegation (committees, contact info, funders, trading activity, voting history), and map boundaries/demographics are cached on-device for offline viewing once loaded.
 * **Privacy First:** Location is resolved entirely on-device and never collected or transmitted — ZIP-code entry works without granting location access at all.
-* **Localization:** English and Spanish.
+* **Localization:** English, Spanish, German, Brazilian Portuguese, Dutch, Swedish, Norwegian Bokmål, and French (with a Canadian French variant).
 
 ## Tech Stack
 
-* **Platform:** iOS 17+
+* **Platform:** iOS 18+
 * **Language:** Swift
 * **Frameworks:** SwiftUI, MapKit, WidgetKit
 * **Data Sources:**
@@ -30,18 +31,20 @@
   * Apple's `CLGeocoder`/Census geocoding — representative lookup by location
   * [U.S. Census Bureau Data API](https://www.census.gov/data/developers/data-sets.html) — congressional-district demographics powering the interactive map (population, primary industries, and average income from the ACS 5-year estimates; requires a free API key), plus the keyless [Census geocoder](https://geocoding.geo.census.gov/), [TIGERweb](https://tigerweb.geo.census.gov/) place geometry, and Population Estimates Program city populations
   * Bundled Census Bureau cartographic boundary files (`cb_2022_us_cd118_5m`) — the congressional-district outlines drawn on the map
+  * National-parliament open-data APIs powering the "Other Legislatures" hub — [UK Parliament](https://developer.parliament.uk/) (`members-api` / `bills-api`), Canada's [LEGISinfo](https://www.parl.ca/legisinfo/) + ourcommons.ca, the [Houses of the Oireachtas API](https://api.oireachtas.ie/) (Ireland), [TheyVoteForYou](https://theyvoteforyou.org.au/api/) (Australia, free API key), the [Bundestag DIP API](https://dip.bundestag.de/%C3%BCber-dip/hilfe/api) (Germany, published key), Brazil's [Câmara dos Deputados Dados Abertos](https://dadosabertos.camara.leg.br/), the [Tweede Kamer open data](https://opendata.tweedekamer.nl/) (Netherlands), [data.riksdagen.se](https://data.riksdagen.se/) (Sweden), [data.stortinget.no](https://data.stortinget.no/) (Norway), and [nosdeputes.fr](https://www.nosdeputes.fr/api) (France)
+  * Bundled simplified electoral-boundary GeoJSON for each of those ten countries — the subdivision outlines drawn on the world-zoom map
 
 ## Getting Started
 
 ### Prerequisites
-* macOS running Xcode 16+
-* iOS 17.0+ deployment target
-* A free [Congress.gov API key](https://api.congress.gov/sign-up/); optionally a free [OpenFEC API key](https://api.data.gov/signup/) for the Top Funders section, a free [Census Bureau API key](https://api.census.gov/data/key_signup.html) for the map's district demographics, and a free [LegiScan API key](https://legiscan.com/legiscan) for governors' "Laws Passed" section
+* macOS running Xcode 26+
+* iOS 18.0+ deployment target
+* A free [Congress.gov API key](https://api.congress.gov/sign-up/); optionally a free [OpenFEC API key](https://api.data.gov/signup/) for the Top Funders section, a free [Census Bureau API key](https://api.census.gov/data/key_signup.html) for the map's district demographics, a free [LegiScan API key](https://legiscan.com/legiscan) for governors' "Laws Passed" section, and — for the Politica+ Germany and Australia screens — the Bundestag's [published DIP key](https://dip.bundestag.de/%C3%BCber-dip/hilfe/api) and a free [TheyVoteForYou key](https://theyvoteforyou.org.au/api/). The other seven "Other Legislatures" countries use keyless APIs.
 
 ### Installation
 1.  Clone the repository.
 2.  Open `EagleEye.xcodeproj` in Xcode.
-3.  Duplicate `EagleEye/Secrets.example.plist`, rename the copy to `Secrets.plist`, and add your Congress.gov API key (and OpenFEC, Census Bureau, and LegiScan keys, if you have them).
+3.  Duplicate `EagleEye/Secrets.example.plist`, rename the copy to `Secrets.plist`, and add your Congress.gov API key (and the OpenFEC, Census Bureau, LegiScan, and Bundestag DIP keys, if you have them).
 4.  Select your target simulator or device and hit **Build and Run** (`Cmd + R`).
 
 Without a `Secrets.plist` key, the app falls back to bundled sample data.

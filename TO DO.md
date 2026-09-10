@@ -298,12 +298,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
 
 ## Polish & tech debt
 
-- [ ] Refresh `README.md` for the shipped scope: the `## Features` list and the Tech Stack
-  "Data Sources" bullets don't mention the "Other Legislatures" hub, its nine parliament
-  APIs (UK / Canada / Ireland / Australia / Germany / Brazil / Netherlands / Sweden /
-  Norway), or the Politica+ tier; "Localization" still says "English and Spanish" (the app
-  now also ships `de` / `pt-BR` / `nl` / `sv` / `nb`); and "iOS 17+" / "iOS 17.0+
-  deployment target" / "Xcode 16+" are stale (the deployment target is 18.0).
+_(none open)_
 
 ## Standing (never checked off)
 
