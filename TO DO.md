@@ -298,10 +298,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
 
 ## Polish & tech debt
 
-- [ ] Add a `StringCatalogCoverageTests` that fails when any translatable key in
-  `EagleEye/Localizable.xcstrings` or `EagleEye/InfoPlist.xcstrings` lacks a `stringUnit`
-  for a shipped locale (`de`/`es`/`fr`/`fr-CA`/`nb`/`nl`/`pt-BR`/`sv`), skipping keys marked
-  `shouldTranslate: false`, so a future country pass can't silently regress locale coverage.
+_(none open)_
 
 ## Standing (never checked off)
 
