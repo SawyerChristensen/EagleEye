@@ -307,7 +307,23 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
 
 ## Polish & tech debt
 
-_(none open)_
+- [ ] Collapse the 10 near-verbatim `*MemberDetailView` files (`UK` / `Canada` / `Ireland` /
+  `Australia` / `Germany` / `Brazil` / `Netherlands` / `Sweden` / `Norway` / `France`, plus
+  `NetherlandsMemberDetailView`) into one shared `LegislatureMemberDetailView` generic driven
+  by a per-country config: header (name / initials / `roleDescription` / `partyColor`), an
+  ordered `[LegislatureInfoRow]` of `(title, systemImage, value?)`, an optional
+  `publicProfileURL`, and the `MemberShareLink` metadata. The `infoSection` /
+  `officialProfileSection` helpers and the private `String.nonEmptyValue` extension are
+  copy-pasted identically across every file today (diff `SwedenMemberDetailView` vs
+  `NorwayMemberDetailView` — only field names differ). Keep tiny per-country adapters that
+  build the row list; delete the bodies. Reference
+  `docs/InternationalLegislatureSharedComponents.md`.
+- [ ] Same for the 10 near-verbatim `*BillDetailView` files: a shared
+  `LegislatureBillDetailView` generic carrying the identical `shown`-vs-`row`
+  detail-refetch-on-`.task` pattern (via `LegislatureListStore.detail` / a `billDetail`
+  fetch closure) and an ordered info-row list, parameterized per country. Each file today
+  re-implements the same `ScrollView` + `infoRow` scaffold and `.task` refetch with only
+  field-name and `service` differences (diff `SwedenBillDetailView` vs `NorwayBillDetailView`).
 
 ## Standing (never checked off)
 
