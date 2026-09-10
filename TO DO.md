@@ -298,13 +298,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
 
 ## Polish & tech debt
 
-- [ ] Collapse `OtherLegislaturesView`'s 9 hand-copied `countrySection(...)` blocks + 18
-  near-identical `.navigationDestination` modifiers into a data-driven loop over one
-  `[country config]` array (display title, `HomeFeedLegislature` case, members/bills
-  destination values + row builders + destination views), mirroring the
-  `MapDataStore.subdivisionLoaders` / `LegislatureListStore` collapse in
-  `docs/InternationalLegislatureSharedComponents.md`, so adding a country is one array
-  entry instead of ~40 copied lines in this file.
 - [ ] Refresh `README.md` for the shipped scope: the `## Features` list and the Tech Stack
   "Data Sources" bullets don't mention the "Other Legislatures" hub, its nine parliament
   APIs (UK / Canada / Ireland / Australia / Germany / Brazil / Netherlands / Sweden /
