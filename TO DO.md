@@ -141,14 +141,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   deliberate divergence from `RepresentativesStore`/`StateBillsStore`, which retain their
   cache — pin it so a future change is a choice); `isLoading` clears via the `defer`; and
   `detail(_:)` returns `nil` on a throw.
-- [ ] Add `HomeFeedLegislatureTests` for `HomeFeedLegislature` (`Views/Bills/`) — the Home
-  feed's globe switcher enum has three hand-maintained parallel switches (`menuTitle`,
-  `countryID`, `freeForCurrentRegion`) and no test. Assert: every non-`.unitedStates` case
-  resolves a real flag emoji (not the `🏛️` fallback, which would mean a broken `countryID`);
-  every case has a non-empty `menuTitle`; `allCases` carries one entry per shipped
-  legislature; and `freeForCurrentRegion` maps each shipped country's region identifier to
-  the matching case, with `.unitedStates` for any unlisted region.
-
 ## International expansion
 
 - [-] Ship Politica for one more country at a time, each on its own branch, working down

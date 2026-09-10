@@ -74,7 +74,14 @@ enum HomeFeedLegislature: String, CaseIterable, Identifiable {
     /// Congress when the region isn't one Politica has shipped so the majority
     /// of users still land on a free feed.
     static var freeForCurrentRegion: HomeFeedLegislature {
-        switch Locale.current.region?.identifier {
+        freeLegislature(forRegion: Locale.current.region?.identifier)
+    }
+
+    /// Region-identifier → free legislature mapping, split out from
+    /// `freeForCurrentRegion` so it can be exercised without stubbing
+    /// `Locale.current`.
+    static func freeLegislature(forRegion regionIdentifier: String?) -> HomeFeedLegislature {
+        switch regionIdentifier {
         case "US": .unitedStates
         case "SE": .sweden
         case "GB": .unitedKingdom
