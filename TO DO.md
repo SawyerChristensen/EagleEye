@@ -298,13 +298,6 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
 
 ## Polish & tech debt
 
-- [ ] Back-fill the 59 untranslated keys in `EagleEye/Localizable.xcstrings`. The catalog
-  holds 460 keys but every non-English locale (`de`/`es`/`fr`/`fr-CA`/`nb`/`nl`/`pt-BR`/`sv`)
-  sits at 401, so strings added since commit e126fbb render verbatim English in all eight:
-  member labels (`Born`/`Profession`/`Session`/`Status`/`Residence`/`Committee`/…),
-  `Choose Legislature`, the Politica+ paywall copy, the Sweden/Norway/Netherlands/Brazil
-  legislature-hub accessibility labels, and the county/province tap-sheet blurbs. Restores
-  the `docs/InternationalExpansion.md` § "Definition of done for a region" baseline.
 - [ ] Add a `StringCatalogCoverageTests` that fails when any translatable key in
   `EagleEye/Localizable.xcstrings` or `EagleEye/InfoPlist.xcstrings` lacks a `stringUnit`
   for a shipped locale (`de`/`es`/`fr`/`fr-CA`/`nb`/`nl`/`pt-BR`/`sv`), skipping keys marked
