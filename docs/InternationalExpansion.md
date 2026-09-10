@@ -1,8 +1,8 @@
 # International Expansion — Candidate Country Research
 
 *Working doc for the standing "implement Politica for another country" task in `TO DO.md`.*
-*Written 2026-09-02. **Status (2026-09-03):** the UK, Canada, Ireland, Australia, Germany,
-Brazil, Netherlands, Sweden, and Norway builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
+*Written 2026-09-02. **Status (2026-09-10):** the UK, Canada, Ireland, Australia, Germany,
+Brazil, Netherlands, Sweden, Norway, and France builds have all shipped — full in-app member roster + bill feed UI, bundled constituency/
 riding/electorate/Wahlkreis/federal-unit/province boundary overlays with world-zoom tap-to-detail, all
 reachable through the `OtherLegislaturesView` hub behind `PoliticaPlusGate`. Australia's roster needs a
 free TheyVoteForYou API key (a human-only step) and has no keyless federal bills source, so
@@ -23,7 +23,10 @@ and an `sv` String Catalog translation; the Riksdag is unicameral, so no upper c
 is deferred. Norway's `StortingService` runs against the keyless Storting open-data API
 (`data.stortinget.no/eksport`) — no human step — with a bundled 19-valgdistrikt (pre-2020
 fylke) context overlay and an `nb` String Catalog translation; the Storting has been
-formally unicameral since 2009, so no upper chamber is deferred.*
+formally unicameral since 2009, so no upper chamber is deferred. France's
+`AssembleeNationaleService` runs against the keyless `nosdeputes.fr` REST wrapper — no human
+step — with a bundled 577-circonscription single-member overlay (world-zoom tap resolves the
+sitting député) and an `fr` String Catalog translation; the Sénat is deferred.*
 
 ## Definition of done for a region
 
@@ -186,4 +189,14 @@ bilingual EN/FR support is expected there rather than optional.
     (valgdistrikter) coinciding with the pre-2020 counties (fylker) — no single-member
     districts — so the map layer is the valgdistrikter, not constituencies; the Storting has
     been formally unicameral since 2009, so no upper chamber is deferred.
-12. Next pick — a candidate from the shortlist not yet built (see the ranked table above).
+12. ~~France~~ — shipped (shortlist #9). `AssembleeNationaleService` over the keyless
+    `nosdeputes.fr` REST wrapper (`/deputes/enmandat/json` for members,
+    `/{legislature}/dossiers/json` for legislative dossiers, `/{legislature}/scrutins/json` +
+    `/{legislature}/scrutin/{numero}/json` for scrutins), roster + bill feed UI,
+    577-circonscription single-member boundary overlay with a world-zoom tap resolving the
+    sitting député, `OtherLegislaturesView` hub block (and a `.france` case in
+    `HomeFeedLegislature` so a device in the `FR` region reads the Assemblée nationale feed
+    for free); full `fr` String Catalog i18n pass. Model-fit note: the 577 députés are
+    elected from single-member circonscriptions législatives by two-round majority vote, so
+    the map layer is real single-member districts; the Sénat is a deferred upper chamber.
+13. Next pick — a candidate from the shortlist not yet built (see the ranked table above).

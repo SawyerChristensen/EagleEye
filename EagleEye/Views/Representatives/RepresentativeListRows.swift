@@ -842,6 +842,79 @@ struct NorwayBillsRow: View {
     }
 }
 
+/// The unlocked "France" row, styled to match `NorwayMembersRow` — it links to
+/// the Assemblée nationale roster (France's lower house; the Sénat is a
+/// deferred upper chamber, so there is no house picker).
+struct FranceMembersRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "building.columns.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Assemblée nationale")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Members of the Assemblée nationale")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Assemblée nationale, Members of the Assemblée nationale")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The unlocked "France Bills" row, styled to match `NorwayBillsRow`; it links
+/// to the Assemblée nationale's national legislation feed.
+struct FranceBillsRow: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.accentColor.gradient)
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 80)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Assemblée nationale Bills")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Bills moving through the Assemblée nationale")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Assemblée nationale Bills, Bills moving through the Assemblée nationale")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The single always-visible row that opens the "Other Legislatures" hub
 /// (`OtherLegislaturesView`), styled to match the country rows it replaced at
 /// the bottom of the delegation list.

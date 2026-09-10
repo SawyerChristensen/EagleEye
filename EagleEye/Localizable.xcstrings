@@ -371,6 +371,12 @@
             "value" : "%1$@ gratis y luego %2$@ por %3$@. El pago se carga a tu cuenta de Apple. La suscripción se renueva automáticamente a menos que se cancele al menos 24 horas antes de que finalice el periodo actual. Adminístrala o cancélala en Ajustes."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gratuit, puis %@ par %@. Le paiement est débité sur ton compte Apple. L’abonnement se renouvelle automatiquement, sauf résiliation au moins 24 heures avant la fin de la période en cours. Gère-le ou résilie-le dans les Réglages."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -622,6 +628,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ por %2$@. El pago se carga a tu cuenta de Apple. La suscripción se renueva automáticamente a menos que se cancele al menos 24 horas antes de que finalice el periodo actual. Adminístrala o cancélala en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ par %@. Le paiement est débité sur ton compte Apple. L’abonnement se renouvelle automatiquement, sauf résiliation au moins 24 heures avant la fin de la période en cours. Gère-le ou résilie-le dans les Réglages."
           }
         },
         "nb" : {
@@ -1127,6 +1139,12 @@
             "value" : "Un símbolo bursátil y un rango de fechas, usados para calcular el rendimiento de las operaciones declaradas de un miembro. No se incluye ningún dato sobre ti."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un symbole boursier et une plage de dates, utilisés pour calculer la performance des transactions déclarées d’un membre. Aucune donnée te concernant n’est incluse."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1167,6 +1185,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un código postal introducido se convierte en una coordenada aproximada mediante el geocodificador de Apple. Esa coordenada se envía después al geocodificador de la Oficina del Censo de EE. UU. para buscar el distrito. Tu ubicación no se almacena después de esa consulta y no se vincula a ninguna identidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un code postal saisi est converti en coordonnée approximative par le géocodeur d’Apple. Cette coordonnée est ensuite envoyée au géocodeur du U.S. Census Bureau pour déterminer la circonscription. Ta position n’est pas conservée après cette recherche et n’est associée à aucune identité."
           }
         },
         "nb" : {
@@ -1257,6 +1281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actif"
           }
         },
         "nb" : {
@@ -1445,6 +1475,12 @@
             "value" : "¿Ya tienes una suscripción a Politica+? Restáurala aquí después de reinstalar o en un dispositivo nuevo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu es déjà abonné à Politica+ ? Restaure-le ici après une réinstallation ou sur un nouvel appareil."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1485,6 +1521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una latitud/longitud aproximada (o una coordenada derivada del código postal) para determinar un distrito del Congreso. No se envía ningún nombre ni identificador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une latitude/longitude approximative (ou une coordonnée dérivée du code postal) pour déterminer une circonscription du Congrès. Aucun nom ni identifiant n’est envoyé."
           }
         },
         "nb" : {
@@ -1622,6 +1664,12 @@
             "value" : "Anual"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuel"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1659,6 +1707,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple (StoreKit)"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple (StoreKit)"
@@ -1761,6 +1815,12 @@
             "value" : "Australia"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australie"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1849,6 +1909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Como no hay cuentas ni análisis, la app no tiene información personal que recopilar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme il n’y a ni comptes ni analyses, l’application n’a aucune information personnelle à recueillir."
           }
         },
         "nb" : {
@@ -2034,6 +2100,12 @@
             "value" : "Proyectos de ley en trámite en el Bundestag"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi en cours d’examen au Bundestag"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2172,6 +2244,12 @@
             "value" : "Proyectos de ley en trámite en el Parlamento"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi en cours d’examen au Parlement"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2279,6 +2357,12 @@
             "value" : "Unidad federativa brasileña"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unité fédérale brésilienne"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2316,6 +2400,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundesland"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bundesland"
@@ -2363,6 +2453,12 @@
             "value" : "Bundestag"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2405,6 +2501,12 @@
             "value" : "Legislación del Bundestag"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Législation du Bundestag"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2442,6 +2544,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestagswahlkreis"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bundestagswahlkreis"
@@ -2489,6 +2597,12 @@
             "value" : "Câmara dos Deputados"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara dos Deputados"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2529,6 +2643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley de la Câmara dos Deputados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi de la Câmara dos Deputados"
           }
         },
         "nb" : {
@@ -2575,6 +2695,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delegación de la Câmara dos Deputados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Délégation de la Câmara dos Deputados"
           }
         },
         "nb" : {
@@ -2956,6 +3082,12 @@
             "value" : "Cámara"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chambre"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3092,6 +3224,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privacidad de menores y cambios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité des enfants et modifications"
           }
         },
         "nb" : {
@@ -3242,6 +3380,12 @@
             "value" : "Circunscripción del Commonwealth"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription électorale du Commonwealth"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3326,6 +3470,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov, LegiScan, OpenFEC"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Congress.gov, LegiScan, OpenFEC"
@@ -3887,6 +4037,12 @@
             "value" : "No se pudo cargar el miembro de esta circunscripción."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le membre de cette circonscription."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3925,6 +4081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo cargar la delegación de esta unidad federativa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger la délégation de cette unité fédérale."
           }
         },
         "nb" : {
@@ -4016,6 +4178,12 @@
             "value" : "No se pudo cargar el miembro de este Wahlkreis."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le membre de ce Wahlkreis."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4062,6 +4230,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los detalles sobre el liderazgo y el proceso político son una instantánea curada, actualizada a %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les informations sur la direction et le processus politiques constituent un instantané organisé, à jour en %@."
           }
         },
         "nb" : {
@@ -4448,6 +4622,12 @@
             "value" : "Datum"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4632,6 +4812,12 @@
             "value" : "Resumen detallado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résumé détaillé"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4669,6 +4855,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deutscher Bundestag"
@@ -4716,6 +4908,12 @@
             "value" : "Proyectos de ley del Deutscher Bundestag"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Deutscher Bundestag"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4754,6 +4952,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley del Deutscher Bundestag, Proyectos de ley en trámite en el Bundestag"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Deutscher Bundestag, projets de loi en cours d’examen au Bundestag"
           }
         },
         "nb" : {
@@ -4796,6 +5000,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deutscher Bundestag, Miembros del Bundestag"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag, membres du Bundestag"
           }
         },
         "nb" : {
@@ -5186,6 +5396,12 @@
             "value" : "Correo electrónico"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5328,6 +5544,12 @@
             "value" : "Circunscripción"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5417,6 +5639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finaliza %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se termine le %@"
           }
         },
         "nb" : {
@@ -5554,6 +5782,12 @@
             "value" : "Estimado a partir de operaciones declaradas"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimé d’après les transactions déclarées"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5640,6 +5874,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todos los proveedores de datos externos de los que lee Politica, junto con la atribución requerida, aparecen en Ajustes › «Fuentes de datos y atribuciones». Las solicitudes a esos proveedores se realizan directamente desde tu dispositivo mediante HTTPS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque fournisseur de données externe consulté par Politica, ainsi que l’attribution requise, est indiqué dans Réglages › « Sources de données et attributions ». Les requêtes vers ces fournisseurs sont effectuées directement depuis ton appareil via HTTPS."
           }
         },
         "nb" : {
@@ -5923,6 +6163,12 @@
             "value" : "Unidad federativa"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unité fédérale"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6107,6 +6353,12 @@
             "value" : "Fraktion"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraktion"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6152,6 +6404,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Del informe de %1$@ de Unusual Whales (a fecha de %2$@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’après le rapport %@ d’Unusual Whales (au %@)"
           }
         },
         "nb" : {
@@ -6290,6 +6548,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alemania"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allemagne"
           }
         },
         "nb" : {
@@ -6714,6 +6978,12 @@
             "value" : "Si esta política cambia, el texto actualizado se incluirá en una actualización de la app y se reflejará en esta pantalla. Puedes enviar preguntas a schr5498@gmail.com."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cette politique change, le texte mis à jour sera fourni dans une mise à jour de l’application et figurera sur cet écran. Les questions peuvent être envoyées à schr5498@gmail.com."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7133,6 +7403,12 @@
             "value" : "Iniciativa"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiative"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7173,6 +7449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iniciativa: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiative : %@"
           }
         },
         "nb" : {
@@ -7218,6 +7500,12 @@
             "value" : "Órganos legislativos internacionales: miembros y proyectos de ley del Reino Unido, Canadá, Irlanda y Australia"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assemblées législatives internationales — membres et projets de loi du Royaume-Uni, du Canada, de l’Irlande et de l’Australie"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7258,6 +7546,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presentado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déposé"
           }
         },
         "nb" : {
@@ -7633,6 +7927,12 @@
             "value" : "Último paso"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière étape"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7812,6 +8112,12 @@
             "value" : "Legislatura"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7949,6 +8255,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cobertura electoral en vivo mientras la votación está en curso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couverture électorale en direct pendant le déroulement du vote"
           }
         },
         "nb" : {
@@ -8133,6 +8445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando delegación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement de la délégation"
           }
         },
         "nb" : {
@@ -8362,6 +8680,12 @@
             "value" : "Cargando miembro"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement du membre"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8449,6 +8773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando miembro…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement du membre…"
           }
         },
         "nb" : {
@@ -8825,6 +9155,12 @@
             "value" : "Ubicación y código postal"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localisation et code postal"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8913,6 +9249,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestionar suscripción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer l’abonnement"
           }
         },
         "nb" : {
@@ -9053,6 +9395,12 @@
             "value" : "Miembro"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membre"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9142,6 +9490,12 @@
             "value" : "Miembro de la Cámara de Representantes"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membre de la Chambre des représentants"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9184,6 +9538,12 @@
             "value" : "Miembro no disponible"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membre indisponible"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9224,6 +9584,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Miembros del Bundestag"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membres du Bundestag"
           }
         },
         "nb" : {
@@ -9366,6 +9732,12 @@
             "value" : "Miembros de la Cámara y el Senado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membres de la Chambre et du Sénat"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9466,6 +9838,12 @@
             "value" : "Mitglied des Bundestages (MdB)"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied des Bundestages (MdB)"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9507,6 +9885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mensual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensuel"
           }
         },
         "nb" : {
@@ -9884,6 +10268,12 @@
             "value" : "Sin proyectos de ley de %@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun projet de loi sur %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9924,6 +10314,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin cuentas, sin análisis: todo permanece en tu dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun compte, aucune analyse — tout reste sur ton appareil."
           }
         },
         "nb" : {
@@ -10104,6 +10500,12 @@
             "value" : "No hay deputados registrados para esta unidad federativa."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun deputado n’est enregistré pour cette unité fédérale."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10144,6 +10546,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no hay más detalles registrados para esta propuesta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun détail supplémentaire n’est encore enregistré pour cette proposition."
           }
         },
         "nb" : {
@@ -10559,6 +10967,12 @@
             "value" : "Aún no hay proyectos de ley guardados"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun projet de loi enregistré"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10694,6 +11108,12 @@
             "value" : "No hay ningún miembro en funciones registrado para esta circunscripción."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun membre en exercice n’est enregistré pour cette circonscription."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10732,6 +11152,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay ningún miembro en funciones registrado para este Wahlkreis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun membre en exercice n’est enregistré pour ce Wahlkreis."
           }
         },
         "nb" : {
@@ -10964,6 +11390,12 @@
             "value" : "Ninguno de los proyectos de ley cargados está etiquetado como %@."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun des projets de loi chargés n’est étiqueté %@."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11113,6 +11545,12 @@
             "value" : "Sin suscripción"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non abonné"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11153,6 +11591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada de lo que hagas en la app se perfila, y nada se usa para rastrearte en otras apps o sitios web."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien de ce que tu fais dans l’application n’est profilé, et rien n’est utilisé pour te suivre sur d’autres applications ou sites web."
           }
         },
         "nb" : {
@@ -11672,6 +12116,12 @@
             "value" : "Una suscripción desbloquea:"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul abonnement débloque :"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11809,6 +12259,12 @@
             "value" : "Se abre en tu navegador"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’ouvre dans ton navigateur"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11895,6 +12351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cámara de origen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chambre d’origine"
           }
         },
         "nb" : {
@@ -12033,6 +12495,12 @@
             "value" : "Resumen general"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vue d’ensemble"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12073,6 +12541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlamento de Australia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement d’Australie"
           }
         },
         "nb" : {
@@ -12117,6 +12591,12 @@
             "value" : "Proyectos de ley del Parlamento de Australia"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Parlement d’Australie"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12159,6 +12639,12 @@
             "value" : "Proyectos de ley del Parlamento de Australia, Proyectos de ley en trámite en el Parlamento"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Parlement d’Australie, projets de loi en cours d’examen au Parlement"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12199,6 +12685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlamento de Australia, Miembros de la Cámara de Representantes y el Senado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement d’Australie, membres de la Chambre des représentants et du Sénat"
           }
         },
         "nb" : {
@@ -12629,6 +13121,12 @@
             "value" : "Politica no recopila a sabiendas ninguna información personal de nadie, incluidos los menores de 13 años."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica ne recueille sciemment aucune information personnelle de qui que ce soit, y compris des enfants de moins de 13 ans."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12669,6 +13167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica no tiene cuentas de usuario ni inicio de sesión. No utiliza servicios de análisis, publicidad, atribución ni informes de fallos, y no hay SDKs de terceros de este tipo vinculados a la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica n’a ni comptes d’utilisateur ni connexion. L’application n’utilise aucun service d’analyse, de publicité, d’attribution ou de rapport de plantage, et aucun SDK tiers de ce type n’est intégré à l’application."
           }
         },
         "nb" : {
@@ -12903,6 +13407,12 @@
             "value" : "Politica+ es una compra única que Apple procesa por completo. Politica nunca ve tu ID de Apple ni tus datos de pago, solo si la compra está activa en este dispositivo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ est un achat unique entièrement traité par Apple. Politica ne voit jamais ton identifiant Apple ni tes informations de paiement — uniquement si l’achat est actif sur cet appareil."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13040,6 +13550,12 @@
             "value" : "Cartera"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portefeuille"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13127,6 +13643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Presentado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Présenté"
           }
         },
         "nb" : {
@@ -13507,6 +14029,12 @@
             "value" : "Privacidad"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13600,6 +14128,12 @@
             "value" : "Propuesta %@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proposition %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13689,6 +14223,12 @@
             "value" : "Identificadores públicos de proyectos de ley y miembros del órgano legislativo que estás consultando. No se incluye ningún dato sobre ti."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifiants publics de projets de loi et de membres de l’assemblée que tu consultes. Aucune donnée te concernant n’est incluse."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13729,6 +14269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Identificadores públicos de proyectos de ley, miembros, votaciones y financiación de campañas (por ejemplo, un número de proyecto de ley, un ID de miembro, un estado y una sesión), además de una clave de API compartida. No se incluye ningún dato sobre ti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifiants publics de projets de loi, de membres, de votes et de financement électoral (par exemple un numéro de projet de loi, un identifiant de membre, un État et une session), ainsi qu’une clé API partagée. Aucune donnée te concernant n’est incluse."
           }
         },
         "nb" : {
@@ -14021,6 +14567,12 @@
             "value" : "Se renueva %@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se renouvelle le %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14179,6 +14731,12 @@
             "value" : "Sachgebiete"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sachgebiete"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14219,6 +14777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proyectos de ley guardados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi enregistrés"
           }
         },
         "nb" : {
@@ -14356,6 +14920,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar por nombre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher par nom"
           }
         },
         "nb" : {
@@ -14782,6 +15352,12 @@
             "value" : "Mostrar todos los proyectos de ley"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher tous les projets de loi"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14962,6 +15538,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Situación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Situation"
           }
         },
         "nb" : {
@@ -15197,6 +15779,12 @@
             "value" : "Representantes y feeds de proyectos de ley de las legislaturas estatales"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Représentants des législatures des États et fils de projets de loi"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15284,6 +15872,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estado o territorio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État ou territoire"
           }
         },
         "nb" : {
@@ -15493,6 +16087,12 @@
             "value" : "Suscripción"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15534,6 +16134,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron cargar las opciones de suscripción."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger les options d’abonnement."
           }
         },
         "nb" : {
@@ -15879,6 +16485,12 @@
             "value" : "Toca el marcador de cualquier proyecto de ley para seguirlo aquí."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touche le signet d’un projet de loi pour le suivre ici."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16019,6 +16631,12 @@
             "value" : "Proveedores de datos externos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fournisseurs de données tiers"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16107,6 +16725,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estos datos nunca se suben a un servidor de Politica: no existe ningún servidor de Politica. Se eliminan si borras la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces données ne sont jamais téléversées vers un serveur Politica — il n’existe aucun serveur Politica. Elles sont supprimées si tu supprimes l’application."
           }
         },
         "nb" : {
@@ -16241,6 +16865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo cargar el perfil de este miembro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le profil de ce membre."
           }
         },
         "nb" : {
@@ -16824,6 +17454,12 @@
             "value" : "U.S. Census Bureau geocoder"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau geocoder"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17252,6 +17888,12 @@
             "value" : "API del Parlamento del Reino Unido, del Parlamento de Canadá, del Oireachtas y del Parlamento de Australia"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API du Parlement britannique, du Parlement du Canada, de l’Oireachtas et du Parlement australien"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17678,6 +18320,12 @@
             "value" : "Ver perfil oficial"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir le profil officiel"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17715,6 +18363,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wahlkreis"
@@ -17768,6 +18422,12 @@
             "value" : "Wahlkreis %1$@ · %2$@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis %1$@ · %2$@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17805,6 +18465,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlperiode"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wahlperiode"
@@ -18041,6 +18707,12 @@
             "value" : "Qué envía cada solicitud"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que chaque requête envoie"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18081,6 +18753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Qué permanece en tu dispositivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui reste sur ton appareil"
           }
         },
         "nb" : {
@@ -18173,6 +18851,12 @@
             "value" : "Cuando permites el acceso a la ubicación o escribes un código postal, Politica lo usa para un único fin: determinar en qué distrito del Congreso de EE. UU. y en qué estado te encuentras, para poder mostrarte a tus representantes."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque tu autorises l’accès à la localisation ou que tu saisis un code postal, Politica l’utilise dans un seul but : déterminer dans quelle circonscription du Congrès des États-Unis et dans quel État tu te trouves afin de pouvoir afficher tes représentants."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18262,6 +18946,12 @@
             "value" : "Los contornos del mapa mundial y las líneas de fronteras en disputa se incluyen con la app y no requieren ninguna solicitud de red."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les contours de la carte du monde et les lignes de frontières contestées sont fournis avec l’application et ne nécessitent aucune requête réseau."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18302,6 +18992,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapa mundial: líderes nacionales, órganos legislativos, fronteras en disputa y perfiles del proceso político de cada país"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carte du monde : dirigeants nationaux, assemblées législatives, frontières contestées et profils du processus politique des pays"
           }
         },
         "nb" : {
@@ -18438,6 +19134,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus proyectos de ley marcados y guardados, cada caché descargada (representantes, proyectos de ley, demografía del distrito, precios históricos, límites de mapas), el estado de tu compra de Politica+ y tus preferencias guardadas (como el filtro de tema del feed principal) se almacenan únicamente en este dispositivo, en el almacenamiento local de la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes projets de loi mis en signet et enregistrés, chaque cache téléchargé (représentants, projets de loi, données démographiques de circonscription, cours historiques, limites cartographiques), l’état de ton achat Politica+ et tes préférences enregistrées (comme le filtre par thème du fil d’accueil) sont stockés uniquement sur cet appareil, dans le stockage local de l’application."
           }
         },
         "nb" : {
@@ -18578,6 +19280,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu solicitud necesita aprobación antes de que Politica+ se desbloquee. Puedes cerrar esto: se desbloqueará automáticamente en cuanto se apruebe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta demande doit être approuvée avant le déverrouillage de Politica+. Tu peux fermer cette fenêtre — le déverrouillage se fera automatiquement après approbation."
           }
         },
         "nb" : {

@@ -23,6 +23,7 @@ enum HomeFeedLegislature: String, CaseIterable, Identifiable {
     case netherlands
     case sweden
     case norway
+    case france
 
     var id: String { rawValue }
 
@@ -40,6 +41,7 @@ enum HomeFeedLegislature: String, CaseIterable, Identifiable {
         case .netherlands: "Tweede Kamer"
         case .sweden: "Riksdag"
         case .norway: "Storting"
+        case .france: "Assemblée nationale"
         }
     }
 
@@ -56,6 +58,7 @@ enum HomeFeedLegislature: String, CaseIterable, Identifiable {
         case .netherlands: "NLD"
         case .sweden: "SWE"
         case .norway: "NOR"
+        case .france: "FRA"
         }
     }
 
@@ -82,6 +85,7 @@ enum HomeFeedLegislature: String, CaseIterable, Identifiable {
         case "BR": .brazil
         case "NL": .netherlands
         case "NO": .norway
+        case "FR": .france
         default: .unitedStates
         }
     }

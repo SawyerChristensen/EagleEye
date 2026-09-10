@@ -213,6 +213,7 @@ struct HomeFeedView: View {
         case .netherlands: NetherlandsBillsFeedView()
         case .sweden: SwedenBillsFeedView()
         case .norway: NorwayBillsFeedView()
+        case .france: FranceBillsFeedView()
         }
     }
 

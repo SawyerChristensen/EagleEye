@@ -201,7 +201,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       blocks are wired there. Update the "International legislatures" Feature Summary bullet +
       `docs/InternationalExpansion.md`'s status line + the "Next steps" list, then run the
       full `xcodebuild test -scheme EagleEye`, and flip the parent to `- [x]`.
-  - [~] Next country: France — the doc's #9 pick (the entry after "Sweden / Norway" #8).
+  - [x] Next country: France — the doc's #9 pick (the entry after "Sweden / Norway" #8).
     Data: the Assemblée nationale open-data dumps (`data.assemblee-nationale.fr` — bulk
     JSON/XML of députés, dossiers législatifs, scrutins/votes) plus the cleaner
     `nosdeputes.fr` REST wrapper (Regards Citoyens) for députés + votes; the Sénat is a
@@ -277,7 +277,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       via the shared `SubdivisionBoundary` / `SubdivisionLayerKind` machinery (a
       `.franceConstituencyOutline` overlay role, `MapDataStore.subdivisionLoaders` entry,
       `DistrictMapView` subdivision-layer entry with the tap/detail-sheet callback).
-    - [ ] Add a "France" block to the `OtherLegislaturesView` hub (a `SectionSubheader` +
+    - [x] Add a "France" block to the `OtherLegislaturesView` hub (a `SectionSubheader` +
       two `PoliticaPlusGate`-wrapped `NavigationLink`s pushing `FranceMembersDestination` /
       `FranceBillsDestination`, plus the two `.navigationDestination` modifiers), mirroring
       how the UK / Canada / Ireland / Australia / Germany / Brazil / Netherlands / Sweden /
@@ -285,9 +285,16 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       bullet + `docs/InternationalExpansion.md`'s status line + the "Next steps" list, then
       run the full `xcodebuild test -scheme EagleEye`, and flip the parent to `- [x]`.
 
-- [ ] Canada shipped without French. Add `fr-CA` to `knownRegions` and to both String
+- [~] Canada shipped without French. Add `fr-CA` to `knownRegions` and to both String
   Catalogs (`docs/InternationalExpansion.md` scores Canada "bilingual EN/FR"), or fold it
   into the in-flight France `fr` pass if that lands first.
+  - [x] Back-fill the 118 untranslated `fr` keys in `EagleEye/Localizable.xcstrings` so `fr`
+    reaches the de/es/nb/nl/pt-BR/sv 401-key coverage baseline (commit e126fbb back-filled
+    those six languages but skipped `fr`).
+  - [ ] Add `fr-CA` to `knownRegions` in `project.pbxproj` and an `fr-CA` `stringUnit`
+    mirroring `fr` for every key in `EagleEye/Localizable.xcstrings` +
+    `EagleEye/InfoPlist.xcstrings` that carries `fr`, with Canadian-French usage adjustments
+    (e.g. « courriel »). Flip the parent to `- [x]`.
 
 ## Polish & tech debt
 
