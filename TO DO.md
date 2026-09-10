@@ -271,7 +271,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       loader (bundle → Douglas-Peucker simplify → disk cache; source from data.gouv.fr /
       IGN published geometry). Real single-member districts (see the model-fit note on the
       parent). Add `EagleEyeTests/FranceConstituencyBoundaryLoaderTests.swift`.
-    - [ ] Render the bundled boundaries on the map and wire a world-zoom tap on a
+    - [x] Render the bundled boundaries on the map and wire a world-zoom tap on a
       circonscription to resolve the sitting député (a minimal `FranceConstituencyDetailSheet`
       / member lookup), mirroring the UK / Canada / Ireland single-member overlay/tap work
       via the shared `SubdivisionBoundary` / `SubdivisionLayerKind` machinery (a

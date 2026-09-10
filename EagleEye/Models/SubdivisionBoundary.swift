@@ -82,4 +82,10 @@ enum SubdivisionLayerKind: CaseIterable {
     /// purely as a context overlay, and a tap surfaces a note that members are
     /// elected by multi-member PR rather than any sitting member.
     case norwayCounty
+    /// France elects its 577 Assemblée nationale députés from single-member
+    /// circonscriptions législatives by two-round majority vote — like the UK
+    /// / Canada / Ireland / Australia / Germany, not the PR-list countries
+    /// above — so this layer's boundaries (`FranceConstituencyBoundary`) are
+    /// real single-member districts and a tap resolves the sitting député.
+    case franceConstituency
 }

@@ -205,6 +205,9 @@ struct DistrictMapView: View {
             layer(.norwayCounty, as: NorwayCountyBoundary.self) {
                 AnyView(NorwayCountyDetailSheet(boundary: $0))
             },
+            layer(.franceConstituency, as: FranceConstituencyBoundary.self) {
+                AnyView(SubdivisionDetailSheet(boundary: $0, config: .franceConstituency))
+            },
         ]
     }
 

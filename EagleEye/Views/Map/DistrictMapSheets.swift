@@ -636,7 +636,8 @@ struct SubdivisionDetailConfig<Boundary: SubdivisionBoundary, Member> {
 
 /// Shown when a Politica+ user taps an electoral subdivision on the world-zoom
 /// map — a UK constituency, Canadian riding, Dáil constituency, Australian
-/// electorate, or German Wahlkreis. Mirrors `CountryDetailSheet`'s layout: a
+/// electorate, German Wahlkreis, or French circonscription. Mirrors
+/// `CountryDetailSheet`'s layout: a
 /// title header plus one short section naming the sitting member, looked up live
 /// from that country's roster. The per-country wording and lookup come from
 /// `SubdivisionDetailConfig`.
@@ -799,6 +800,23 @@ extension SubdivisionDetailConfig where Boundary == GermanyWahlkreisBoundary, Me
             memberDetail: \.fraktion,
             noMemberText: "No sitting member is on record for this Wahlkreis.",
             loadFailedText: "Couldn’t load this Wahlkreis’s member."
+        )
+    }
+}
+
+extension SubdivisionDetailConfig where Boundary == FranceConstituencyBoundary, Member == FranceMember {
+    /// Circonscription législative → its sitting député, from the
+    /// `nosdeputes.fr` roster.
+    static var franceConstituency: Self {
+        .init(
+            subtitle: "Assemblée nationale constituency",
+            memberRoleTitle: "Député (Assemblée nationale)",
+            loadingLabel: "Loading député",
+            lookup: { try await AssembleeNationaleService().member(forConstituency: $0) },
+            memberName: \.name,
+            memberDetail: \.party,
+            noMemberText: "No sitting député is on record for this constituency.",
+            loadFailedText: "Couldn’t load this constituency’s député."
         )
     }
 }

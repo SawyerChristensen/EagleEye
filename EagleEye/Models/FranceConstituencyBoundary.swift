@@ -20,9 +20,9 @@
 //  rather than duplicating that algorithm. Unlike the Sweden/Norway/
 //  Netherlands/Brazil context-layer boundaries, a circonscription is a real
 //  single-member district (see the model-fit note in
-//  `docs/InternationalExpansion.md`), so this type is meant to eventually
-//  resolve a sitting député on tap — that wiring, and the
-//  `SubdivisionLayerKind` case, are a follow-up.
+//  `docs/InternationalExpansion.md`), so this type resolves a sitting député
+//  on tap via `SubdivisionLayerKind.franceConstituency` and
+//  `AssembleeNationaleService.member(forConstituency:)`.
 //
 
 import Foundation

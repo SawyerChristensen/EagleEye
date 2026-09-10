@@ -345,6 +345,33 @@ final class AssembleeNationaleServiceTests: XCTestCase {
         XCTAssertNil(ANDate.parse("pas une date"))
     }
 
+    // MARK: - member(forConstituency:) label parsing
+
+    func testParseConstituencyLabelHandlesBundleAndAPIPunctuation() {
+        // The map bundle's "Ain – 4ème circonscription" vs. the API's
+        // "Ain (4e circonscription)" — different punctuation and ordinal
+        // spelling around the same département + number.
+        let fromBundle = AssembleeNationaleService.parseConstituencyLabel("Ain – 4ème circonscription")
+        XCTAssertEqual(fromBundle?.department, "Ain")
+        XCTAssertEqual(fromBundle?.number, 4)
+
+        let fromAPI = AssembleeNationaleService.parseConstituencyLabel("Ain (4e circonscription)")
+        XCTAssertEqual(fromAPI?.department, "Ain")
+        XCTAssertEqual(fromAPI?.number, 4)
+    }
+
+    func testParseConstituencyLabelHandlesHyphenatedDepartmentAndFirstOrdinal() {
+        let label = AssembleeNationaleService.parseConstituencyLabel("Corse-du-Sud – 1ère circonscription")
+        XCTAssertEqual(label?.department, "Corse-du-Sud")
+        XCTAssertEqual(label?.number, 1)
+    }
+
+    func testParseConstituencyLabelReturnsNilWithoutANumber() {
+        // The one bundle entry with no circonscription number in its label.
+        XCTAssertNil(AssembleeNationaleService.parseConstituencyLabel("Saint-Pierre-et-Miquelon – Saint-Pierre-et-Miquelon"))
+        XCTAssertNil(AssembleeNationaleService.parseConstituencyLabel(""))
+    }
+
     // MARK: - Errors
 
     func testServiceErrorsAreUserFacing() {

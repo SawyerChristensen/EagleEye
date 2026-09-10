@@ -117,8 +117,10 @@
 //  future schema surprise degrades to an empty page rather than a decode
 //  failure.
 //
-//  Scaffolding for the "implement Politica for France" expansion; nothing wires
-//  these methods into the UI yet.
+//  Scaffolding for the "implement Politica for France" expansion. The members
+//  + bill feed UI (`FranceMembersView` / `FranceBillsFeedView`) and the
+//  world-map circonscription tap sheet (`member(forConstituency:)`) both
+//  consume this service now.
 //
 
 import Foundation
@@ -182,6 +184,51 @@ struct AssembleeNationaleService {
             throw ServiceError.decodeFailed
         }
         return member
+    }
+
+    /// The sitting député for a circonscription, identified by the bundled
+    /// boundary's display name (e.g. "Ain – 4ème circonscription" —
+    /// `FranceConstituencyBoundary.name`). nosdeputes.fr has no
+    /// numeric-circonscription-code endpoint, so — like
+    /// `CanadaParliamentService.member(forRiding:)` — this parses the
+    /// département name and circonscription number out of both the boundary's
+    /// label and each member's `constituency` string and compares those,
+    /// rather than the raw text (which differ in punctuation and ordinal
+    /// spelling: "4ème" on the map bundle vs. "4e" from the API).
+    func member(forConstituency name: String) async throws -> FranceMember? {
+        guard let target = Self.parseConstituencyLabel(name) else { return nil }
+        return try await currentMembers().first {
+            guard let candidate = $0.constituency.flatMap(Self.parseConstituencyLabel) else { return false }
+            return candidate.number == target.number
+                && Self.normalizedDepartment(candidate.department) == Self.normalizedDepartment(target.department)
+        }
+    }
+
+    /// Pulls a `(département name, circonscription number)` pair out of a
+    /// constituency label, regardless of whether it's shaped like the map
+    /// bundle's "Ain – 4ème circonscription" or the API's "Ain (4e
+    /// circonscription)" — both carry a leading département name followed by
+    /// a number immediately before the word "circonscription". Returns `nil`
+    /// for the one label with no such number (the single Saint-Pierre-et-
+    /// Miquelon circonscription, named "Saint-Pierre-et-Miquelon –
+    /// Saint-Pierre-et-Miquelon" in the bundle).
+    static func parseConstituencyLabel(_ raw: String) -> (department: String, number: Int)? {
+        guard let match = raw.range(of: #"(\d+)\S*\s*circonscription"#, options: .regularExpression) else {
+            return nil
+        }
+        let numberDigits = raw[match].prefix { $0.isNumber }
+        guard let number = Int(numberDigits) else { return nil }
+
+        let department = raw[raw.startIndex..<match.lowerBound]
+            .trimmingCharacters(in: CharacterSet(charactersIn: "–—-() ").union(.whitespaces))
+        guard !department.isEmpty else { return nil }
+        return (department, number)
+    }
+
+    /// Case- and diacritic-folds a département name for comparison, mirroring
+    /// `CanadaParliamentService.normalizedRiding(_:)`.
+    private static func normalizedDepartment(_ name: String) -> String {
+        name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
     }
 
     // MARK: - Bills (dossiers législatifs)
