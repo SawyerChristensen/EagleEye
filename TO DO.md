@@ -131,6 +131,23 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   and `StateBillsStoreTests` against recorded fixtures, then spot-check a handful of states
   (start with OR, the reported one) that the roster and the "Laws Passed" list match the
   legislature's own site.
+- [ ] Add `LegislatureListStoreTests` for the shared generic `LegislatureListStore<Item>`
+  (`Services/Common/`) — the load holder behind every international members roster and bill
+  feed, currently with zero direct coverage. Inject a fake fetch closure + a fake
+  `LegislatureLoadDiagnosable` error and pin every `load(_:)` outcome: success populates
+  `items` and leaves `loadFailure`/`statusMessage` nil; `isMissingAPIKey` → `.notConfigured`;
+  `isSourcePermanentlyUnavailable` → `.sourceUnavailable`; any other throw → `.requestFailed`
+  with `statusMessage == error.localizedDescription`; a failed refresh empties `items` (the
+  deliberate divergence from `RepresentativesStore`/`StateBillsStore`, which retain their
+  cache — pin it so a future change is a choice); `isLoading` clears via the `defer`; and
+  `detail(_:)` returns `nil` on a throw.
+- [ ] Add `HomeFeedLegislatureTests` for `HomeFeedLegislature` (`Views/Bills/`) — the Home
+  feed's globe switcher enum has three hand-maintained parallel switches (`menuTitle`,
+  `countryID`, `freeForCurrentRegion`) and no test. Assert: every non-`.unitedStates` case
+  resolves a real flag emoji (not the `🏛️` fallback, which would mean a broken `countryID`);
+  every case has a non-empty `menuTitle`; `allCases` carries one entry per shipped
+  legislature; and `freeForCurrentRegion` maps each shipped country's region identifier to
+  the matching case, with `.unitedStates` for any unlisted region.
 
 ## International expansion
 
