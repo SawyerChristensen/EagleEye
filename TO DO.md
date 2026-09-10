@@ -131,7 +131,7 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
   and `StateBillsStoreTests` against recorded fixtures, then spot-check a handful of states
   (start with OR, the reported one) that the roster and the "Laws Passed" list match the
   legislature's own site.
-- [ ] Add `LegislatureListStoreTests` for the shared generic `LegislatureListStore<Item>`
+- [x] Add `LegislatureListStoreTests` for the shared generic `LegislatureListStore<Item>`
   (`Services/Common/`) — the load holder behind every international members roster and bill
   feed, currently with zero direct coverage. Inject a fake fetch closure + a fake
   `LegislatureLoadDiagnosable` error and pin every `load(_:)` outcome: success populates
