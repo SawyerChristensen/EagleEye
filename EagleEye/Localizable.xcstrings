@@ -23,6 +23,12 @@
             "value" : "\t%@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\t%@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -71,6 +77,12 @@
             "value" : " "
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " "
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -113,6 +125,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "·"
@@ -172,6 +190,12 @@
             "value" : "(%1$@-%2$@)"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(%1$@-%2$@)"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -226,6 +250,12 @@
             "value" : "%1$@ (%2$lld)"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$lld)"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -274,6 +304,12 @@
             "value" : "Projet de loi de %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projet de loi de %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -317,6 +353,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi de %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi de %@"
@@ -372,6 +414,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gratuit, puis %@ par %@. Le paiement est débité sur ton compte Apple. L’abonnement se renouvelle automatiquement, sauf résiliation au moins 24 heures avant la fin de la période en cours. Gère-le ou résilie-le dans les Réglages."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ gratuit, puis %@ par %@. Le paiement est débité sur ton compte Apple. L’abonnement se renouvelle automatiquement, sauf résiliation au moins 24 heures avant la fin de la période en cours. Gère-le ou résilie-le dans les Réglages."
@@ -437,6 +485,12 @@
             "value" : "Législature de %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Législature de %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -480,6 +534,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi de la législature de %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi de la législature de %@"
@@ -533,6 +593,12 @@
             "value" : "Projets de loi de la législature de %@, Projets de loi en cours d’examen à la législature"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi de la législature de %@, Projets de loi en cours d’examen à la législature"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -576,6 +642,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Législature de %@, Sénateurs et représentants de l’État"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Législature de %@, Sénateurs et représentants de l’État"
@@ -636,6 +708,12 @@
             "value" : "%@ par %@. Le paiement est débité sur ton compte Apple. L’abonnement se renouvelle automatiquement, sauf résiliation au moins 24 heures avant la fin de la période en cours. Gère-le ou résilie-le dans les Réglages."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ par %@. Le paiement est débité sur ton compte Apple. L’abonnement se renouvelle automatiquement, sauf résiliation au moins 24 heures avant la fin de la période en cours. Gère-le ou résilie-le dans les Réglages."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -690,6 +768,12 @@
             "value" : "%1$@ pts par rapport au S&P 500, qui a rapporté %2$@ en %3$@."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pts par rapport au S&P 500, qui a rapporté %2$@ en %3$@."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -733,6 +817,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vote de %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vote de %@"
@@ -792,6 +882,12 @@
             "value" : "%1$@, %2$@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -841,6 +937,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, district %3$@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@, district %3$@"
@@ -900,6 +1002,12 @@
             "value" : "%1$@, %2$@. Voir les détails de l’élection."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@. Voir les détails de l’élection."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -942,6 +1050,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, débité une seule fois sur ton compte Apple. Politica+ ne se renouvelle jamais et est partagé avec ton groupe de partage familial. Tu peux le restaurer sur tes autres appareils à tout moment."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, débité une seule fois sur ton compte Apple. Politica+ ne se renouvelle jamais et est partagé avec ton groupe de partage familial. Tu peux le restaurer sur tes autres appareils à tout moment."
@@ -990,6 +1104,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld"
@@ -1049,6 +1169,12 @@
             "value" : "%1$lld %2$@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld %2$@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1092,6 +1218,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "• %@"
@@ -1145,6 +1277,12 @@
             "value" : "Un symbole boursier et une plage de dates, utilisés pour calculer la performance des transactions déclarées d’un membre. Aucune donnée te concernant n’est incluse."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un symbole boursier et une plage de dates, utilisés pour calculer la performance des transactions déclarées d’un membre. Aucune donnée te concernant n’est incluse."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1193,6 +1331,12 @@
             "value" : "Un code postal saisi est converti en coordonnée approximative par le géocodeur d’Apple. Cette coordonnée est ensuite envoyée au géocodeur du U.S. Census Bureau pour déterminer la circonscription. Ta position n’est pas conservée après cette recherche et n’est associée à aucune identité."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un code postal saisi est converti en coordonnée approximative par le géocodeur d’Apple. Cette coordonnée est ensuite envoyée au géocodeur du U.S. Census Bureau pour déterminer la circonscription. Ta position n’est pas conservée après cette recherche et n’est associée à aucune identité."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1235,6 +1379,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "À propos"
@@ -1289,6 +1439,12 @@
             "value" : "Actif"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actif"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1332,6 +1488,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute une clé API OpenFEC pour charger les principaux donateurs individuels."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajoute une clé API OpenFEC pour charger les principaux donateurs individuels."
@@ -1385,6 +1547,12 @@
             "value" : "Ajoute une clé API OpenFEC pour charger les principaux PAC donateurs."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute une clé API OpenFEC pour charger les principaux PAC donateurs."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1427,6 +1595,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu as déjà acheté Politica+ ? Restaure-le ici après une réinstallation ou sur un nouvel appareil."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu as déjà acheté Politica+ ? Restaure-le ici après une réinstallation ou sur un nouvel appareil."
@@ -1481,6 +1655,12 @@
             "value" : "Tu es déjà abonné à Politica+ ? Restaure-le ici après une réinstallation ou sur un nouvel appareil."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu es déjà abonné à Politica+ ? Restaure-le ici après une réinstallation ou sur un nouvel appareil."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1524,6 +1704,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une latitude/longitude approximative (ou une coordonnée dérivée du code postal) pour déterminer une circonscription du Congrès. Aucun nom ni identifiant n’est envoyé."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une latitude/longitude approximative (ou une coordonnée dérivée du code postal) pour déterminer une circonscription du Congrès. Aucun nom ni identifiant n’est envoyé."
@@ -1575,6 +1761,12 @@
             "value" : "Une élection est en cours"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une élection est en cours"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1616,6 +1808,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une élection est en cours. Débloque les détails de l’élection avec Politica+."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une élection est en cours. Débloque les détails de l’élection avec Politica+."
@@ -1670,6 +1868,12 @@
             "value" : "Annuel"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuel"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1713,6 +1917,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple (StoreKit)"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple (StoreKit)"
@@ -1773,6 +1983,12 @@
             "value" : "Circonscription de l’Assemblée nationale"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription de l’Assemblée nationale"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1816,6 +2032,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Australie"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Australie"
@@ -1869,6 +2091,12 @@
             "value" : "A battu le marché"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A battu le marché"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1912,6 +2140,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme il n’y a ni comptes ni analyses, l’application n’a aucune information personnelle à recueillir."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comme il n’y a ni comptes ni analyses, l’application n’a aucune information personnelle à recueillir."
@@ -1965,6 +2199,12 @@
             "value" : "Projet de loi"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projet de loi"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2008,6 +2248,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projet de loi indisponible"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projet de loi indisponible"
@@ -2060,6 +2306,12 @@
             "value" : "Projets de loi en cours d’examen au Parlement"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi en cours d’examen au Parlement"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2101,6 +2353,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi en cours d’examen au Bundestag"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi en cours d’examen au Bundestag"
@@ -2155,6 +2413,12 @@
             "value" : "Projets de loi en cours d’examen à la législature"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi en cours d’examen à la législature"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2197,6 +2461,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi en cours d’examen à l’Oireachtas"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi en cours d’examen à l’Oireachtas"
@@ -2245,6 +2515,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi en cours d’examen au Parlement"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi en cours d’examen au Parlement"
@@ -2308,6 +2584,12 @@
             "value" : "Mettre en favori"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre en favori"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2363,6 +2645,12 @@
             "value" : "Unité fédérale brésilienne"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unité fédérale brésilienne"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2406,6 +2694,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundesland"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bundesland"
@@ -2459,6 +2753,12 @@
             "value" : "Bundestag"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestag"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2502,6 +2802,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Législation du Bundestag"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Législation du Bundestag"
@@ -2555,6 +2861,12 @@
             "value" : "Bundestagswahlkreis"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundestagswahlkreis"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2603,6 +2915,12 @@
             "value" : "Câmara dos Deputados"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara dos Deputados"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2646,6 +2964,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi de la Câmara dos Deputados"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi de la Câmara dos Deputados"
@@ -2703,6 +3027,12 @@
             "value" : "Délégation de la Câmara dos Deputados"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Délégation de la Câmara dos Deputados"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2749,6 +3079,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données de financement électoral issues de l’API OpenFEC, fournies par la Federal Election Commission des États-Unis. Les données de la FEC relèvent du domaine public ; la FEC n’approuve ni ne certifie cette application."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données de financement électoral issues de l’API OpenFEC, fournies par la Federal Election Commission des États-Unis. Les données de la FEC relèvent du domaine public ; la FEC n’approuve ni ne certifie cette application."
@@ -2801,6 +3137,12 @@
             "value" : "Canada"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canada"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2843,6 +3185,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence – Canada."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Canadian federal bill, member, and vote data from LEGISinfo and the House of Commons (parl.ca, ourcommons.ca), reproduced under the Open Government Licence – Canada."
@@ -2896,6 +3244,12 @@
             "value" : "Centrer sur mon district"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centrer sur mon district"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2939,6 +3293,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Président du Conseil des ministres"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Président du Conseil des ministres"
@@ -2992,6 +3352,12 @@
             "value" : "Président du Conseil de direction présidentiel"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Président du Conseil de direction présidentiel"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3035,6 +3401,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Président du Conseil de souveraineté"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Président du Conseil de souveraineté"
@@ -3088,6 +3460,12 @@
             "value" : "Chambre"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chambre"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3131,6 +3509,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chancelier"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chancelier"
@@ -3184,6 +3568,12 @@
             "value" : "Conseiller principal"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conseiller principal"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3227,6 +3617,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité des enfants et modifications"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confidentialité des enfants et modifications"
@@ -3287,6 +3683,12 @@
             "value" : "Effacer la recherche"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer la recherche"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3333,6 +3735,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communes"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Communes"
@@ -3386,6 +3794,12 @@
             "value" : "Circonscription électorale du Commonwealth"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription électorale du Commonwealth"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3428,6 +3842,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov / Library of Congress"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Congress.gov / Library of Congress"
@@ -3481,6 +3901,12 @@
             "value" : "Congress.gov, LegiScan, OpenFEC"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congress.gov, LegiScan, OpenFEC"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3523,6 +3949,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Circonscription"
@@ -3575,6 +4007,12 @@
             "value" : "Les coordonnées ne sont pas disponibles dans cette version."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les coordonnées ne sont pas disponibles dans cette version."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3617,6 +4055,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacter l’assistance"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contacter l’assistance"
@@ -3669,6 +4113,12 @@
             "value" : "Contains Parliamentary information licensed under the Open Parliament Licence v3.0."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains Parliamentary information licensed under the Open Parliament Licence v3.0."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3710,6 +4160,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger les projets de loi. Vérifie ta connexion et réessaie."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger les projets de loi. Vérifie ta connexion et réessaie."
@@ -3762,6 +4218,12 @@
             "value" : "Impossible de charger les coordonnées. Vérifie ta connexion et réessaie."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger les coordonnées. Vérifie ta connexion et réessaie."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3808,6 +4270,12 @@
             "value" : "Impossible de charger les lois promulguées. Vérifie ta connexion et réessaie."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger les lois promulguées. Vérifie ta connexion et réessaie."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3849,6 +4317,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger la législature. Vérifie ta connexion et réessaie."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger la législature. Vérifie ta connexion et réessaie."
@@ -3901,6 +4375,12 @@
             "value" : "Impossible de charger le député de cette circonscription."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le député de cette circonscription."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3948,6 +4428,12 @@
             "value" : "Impossible de charger le député de cette circonscription."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le député de cette circonscription."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3990,6 +4476,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le TD de cette circonscription."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger le TD de cette circonscription."
@@ -4043,6 +4535,12 @@
             "value" : "Impossible de charger le membre de cette circonscription."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le membre de cette circonscription."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4084,6 +4582,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger la délégation de cette unité fédérale."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger la délégation de cette unité fédérale."
@@ -4136,6 +4640,12 @@
             "value" : "Impossible de charger le député de cette circonscription."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le député de cette circonscription."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4179,6 +4689,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le membre de ce Wahlkreis."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger le membre de ce Wahlkreis."
@@ -4238,6 +4754,12 @@
             "value" : "Les informations sur la direction et le processus politiques constituent un instantané organisé, à jour en %@."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les informations sur la direction et le processus politiques constituent un instantané organisé, à jour en %@."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4286,6 +4808,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les résumés du processus politique sont disponibles uniquement en anglais."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les résumés du processus politique sont disponibles uniquement en anglais."
@@ -4344,6 +4872,12 @@
             "value" : "%1$@ : %2$@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ : %2$@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4387,6 +4921,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prince héritier et Premier ministre"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prince héritier et Premier ministre"
@@ -4439,6 +4979,12 @@
             "value" : "Dáil"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáil"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4481,6 +5027,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáil constituency boundaries © Tailte Éireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dáil constituency boundaries © Tailte Éireann, published via data.gov.ie under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
@@ -4533,6 +5085,12 @@
             "value" : "Circonscription du Dáil Éireann"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription du Dáil Éireann"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4575,6 +5133,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources de données et attributions"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sources de données et attributions"
@@ -4628,6 +5192,12 @@
             "value" : "Datum"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4670,6 +5240,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données démographiques ne sont pas disponibles dans cette version."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les données démographiques ne sont pas disponibles dans cette version."
@@ -4723,6 +5299,12 @@
             "value" : "Démographie"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démographie"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4765,6 +5347,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Député (Assemblée nationale)"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Député (Assemblée nationale)"
@@ -4818,6 +5406,12 @@
             "value" : "Résumé détaillé"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résumé détaillé"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4861,6 +5455,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deutscher Bundestag"
@@ -4914,6 +5514,12 @@
             "value" : "Projets de loi du Deutscher Bundestag"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Deutscher Bundestag"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4955,6 +5561,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Deutscher Bundestag, projets de loi en cours d’examen au Bundestag"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi du Deutscher Bundestag, projets de loi en cours d’examen au Bundestag"
@@ -5008,6 +5620,12 @@
             "value" : "Deutscher Bundestag, membres du Bundestag"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutscher Bundestag, membres du Bundestag"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5051,6 +5669,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contributions directes du comité d’action politique (PAC) de chaque organisation."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contributions directes du comité d’action politique (PAC) de chaque organisation."
@@ -5104,6 +5728,12 @@
             "value" : "Contributions directes du comité d’action politique (PAC) de chaque organisation. La loi fédérale interdit aux entreprises et aux syndicats de faire des dons directement aux candidats."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contributions directes du comité d’action politique (PAC) de chaque organisation. La loi fédérale interdit aux entreprises et aux syndicats de faire des dons directement aux candidats."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5147,6 +5777,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "District"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "District"
@@ -5206,6 +5842,12 @@
             "value" : "District %1$@ · %2$@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "District %1$@ · %2$@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5249,6 +5891,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carte du district"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carte du district"
@@ -5302,6 +5950,12 @@
             "value" : "N’échange pas d’actions individuelles"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’échange pas d’actions individuelles"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5345,6 +5999,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminé"
@@ -5402,6 +6062,12 @@
             "value" : "E-mail"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Courriel"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5455,6 +6121,12 @@
             "value" : "Les résumés des élections sont disponibles uniquement en anglais."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les résumés des élections sont disponibles uniquement en anglais."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5497,6 +6169,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elections Canada"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elections Canada"
@@ -5550,6 +6228,12 @@
             "value" : "Circonscription"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5593,6 +6277,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Émir"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Émir"
@@ -5647,6 +6337,12 @@
             "value" : "Se termine le %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se termine le %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5688,6 +6384,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreur lors de la récupération des informations sur le projet de loi"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erreur lors de la récupération des informations sur le projet de loi"
@@ -5741,6 +6443,12 @@
             "value" : "Erreur lors de la récupération des informations récentes sur les projets de loi"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreur lors de la récupération des informations récentes sur les projets de loi"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5783,6 +6491,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimé d’après les transactions déclarées"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimé d’après les transactions déclarées"
@@ -5834,6 +6548,12 @@
             "value" : "Estimé à partir des transactions boursières déclarées par l’élu, dont les montants sont indiqués sous forme de fourchettes — ce chiffre est donc approximatif."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimé à partir des transactions boursières déclarées par l’élu, dont les montants sont indiqués sous forme de fourchettes — ce chiffre est donc approximatif."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5877,6 +6597,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque fournisseur de données externe consulté par Politica, ainsi que l’attribution requise, est indiqué dans Réglages › « Sources de données et attributions ». Les requêtes vers ces fournisseurs sont effectuées directement depuis ton appareil via HTTPS."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chaque fournisseur de données externe consulté par Politica, ainsi que l’attribution requise, est indiqué dans Réglages › « Sources de données et attributions ». Les requêtes vers ces fournisseurs sont effectuées directement depuis ton appareil via HTTPS."
@@ -5933,6 +6659,12 @@
             "value" : "Pouvoir exécutif"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouvoir exécutif"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5975,6 +6707,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejeté à %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rejeté à %@"
@@ -6027,6 +6765,12 @@
             "value" : "Federal Election Commission (OpenFEC)"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Federal Election Commission (OpenFEC)"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6074,6 +6818,12 @@
             "value" : "Circonscription électorale fédérale"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription électorale fédérale"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6116,6 +6866,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limites des circonscriptions électorales fédérales © Elections Canada, utilisées conformément aux conditions d’utilisation des données ouvertes d’Elections Canada. Elections Canada n’approuve pas cette application."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limites des circonscriptions électorales fédérales © Elections Canada, utilisées conformément aux conditions d’utilisation des données ouvertes d’Elections Canada. Elections Canada n’approuve pas cette application."
@@ -6169,6 +6925,12 @@
             "value" : "Unité fédérale"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unité fédérale"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6212,6 +6974,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher"
@@ -6265,6 +7033,12 @@
             "value" : "Trouve tes représentants"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouve tes représentants"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6306,6 +7080,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche de tes représentants…"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recherche de tes représentants…"
@@ -6354,6 +7134,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraktion"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fraktion"
@@ -6412,6 +7198,12 @@
             "value" : "D’après le rapport %@ d’Unusual Whales (au %@)"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’après le rapport %@ d’Unusual Whales (au %@)"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6455,6 +7247,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données de financement indisponibles."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données de financement indisponibles."
@@ -6508,6 +7306,12 @@
             "value" : "Secrétaire général"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secrétaire général"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6551,6 +7355,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allemagne"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allemagne"
@@ -6604,6 +7414,12 @@
             "value" : "Commencer"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6646,6 +7462,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type de gouvernement"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Type de gouvernement"
@@ -6699,6 +7521,12 @@
             "value" : "Masquer le détail du vote"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer le détail du vote"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6742,6 +7570,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer les repères des représentants"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Masquer les repères des représentants"
@@ -6794,6 +7628,12 @@
             "value" : "Cours de clôture historiques des actions provenant de Yahoo Finance. « Yahoo » et « Yahoo Finance » sont des marques de Yahoo Inc. ; cette application n’est pas affiliée à Yahoo ni approuvée par Yahoo."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cours de clôture historiques des actions provenant de Yahoo Finance. « Yahoo » et « Yahoo Finance » sont des marques de Yahoo Inc. ; cette application n’est pas affiliée à Yahoo ni approuvée par Yahoo."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6836,6 +7676,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chambre des représentants"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chambre des représentants"
@@ -6889,6 +7735,12 @@
             "value" : "Délégation à la Chambre"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Délégation à la Chambre"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6931,6 +7783,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houses of the Oireachtas"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Houses of the Oireachtas"
@@ -6984,6 +7842,12 @@
             "value" : "Si cette politique change, le texte mis à jour sera fourni dans une mise à jour de l’application et figurera sur cet écran. Les questions peuvent être envoyées à schr5498@gmail.com."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cette politique change, le texte mis à jour sera fourni dans une mise à jour de l’application et figurera sur cet écran. Les questions peuvent être envoyées à schr5498@gmail.com."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7026,6 +7890,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "À %@"
@@ -7078,6 +7948,12 @@
             "value" : "À %@ depuis"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À %@ depuis"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7120,6 +7996,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au Congrès"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Au Congrès"
@@ -7172,6 +8054,12 @@
             "value" : "À %@ depuis"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À %@ depuis"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7213,6 +8101,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données sur les donateurs individuels indisponibles."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données sur les donateurs individuels indisponibles."
@@ -7266,6 +8160,12 @@
             "value" : "Dons individuels totalisés selon l’employeur ou la profession déclarés par chaque donateur."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dons individuels totalisés selon l’employeur ou la profession déclarés par chaque donateur."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7314,6 +8214,12 @@
             "value" : "Dons individuels totalisés selon l’employeur ou la profession déclarés par chaque donateur. « Employés » signifie que le personnel de cette organisation a donné à titre personnel — l’organisation elle-même n’en a pas le droit."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dons individuels totalisés selon l’employeur ou la profession déclarés par chaque donateur. « Employés » signifie que le personnel de cette organisation a donné à titre personnel — l’organisation elle-même n’en a pas le droit."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7356,6 +8262,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données sur les secteurs d’activité ne sont pas disponibles dans cette version."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les données sur les secteurs d’activité ne sont pas disponibles dans cette version."
@@ -7409,6 +8321,12 @@
             "value" : "Initiative"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiative"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7452,6 +8370,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiative : %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Initiative : %@"
@@ -7506,6 +8430,12 @@
             "value" : "Assemblées législatives internationales — membres et projets de loi du Royaume-Uni, du Canada, de l’Irlande et de l’Australie"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assemblées législatives internationales — membres et projets de loi du Royaume-Uni, du Canada, de l’Irlande et de l’Australie"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7549,6 +8479,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déposé"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déposé"
@@ -7601,6 +8537,12 @@
             "value" : "Déposé à %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déposé à %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7643,6 +8585,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déposé à %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déposé à %@"
@@ -7695,6 +8643,12 @@
             "value" : "Irlande"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irlande"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7742,6 +8696,12 @@
             "value" : "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irish member, bill, and division data from the Oireachtas Open Data API (api.oireachtas.ie), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7784,6 +8744,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouvoir judiciaire"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pouvoir judiciaire"
@@ -7837,6 +8803,12 @@
             "value" : "Roi"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roi"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7880,6 +8852,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière action le %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière action le %@"
@@ -7933,6 +8911,12 @@
             "value" : "Dernière étape"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière étape"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7974,6 +8958,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lois adoptées"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lois adoptées"
@@ -8026,6 +9016,12 @@
             "value" : "LegiScan"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LegiScan"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8067,6 +9063,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LegiScan n’a aucune session législative enregistrée pour cet État."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "LegiScan n’a aucune session législative enregistrée pour cet État."
@@ -8118,6 +9120,12 @@
             "value" : "Legislatura"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legislatura"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8160,6 +9168,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouvoir législatif"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pouvoir législatif"
@@ -8215,6 +9229,12 @@
             "value" : "Les données en direct nécessitent une clé API"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données en direct nécessitent une clé API"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8258,6 +9278,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couverture électorale en direct pendant le déroulement du vote"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couverture électorale en direct pendant le déroulement du vote"
@@ -8311,6 +9337,12 @@
             "value" : "Chargement du projet de loi…"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement du projet de loi…"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8359,6 +9391,12 @@
             "value" : "Chargement des projets de loi…"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des projets de loi…"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8400,6 +9438,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des villes…"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chargement des villes…"
@@ -8453,6 +9497,12 @@
             "value" : "Chargement de la délégation"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement de la délégation"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8494,6 +9544,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des données démographiques…"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chargement des données démographiques…"
@@ -8546,6 +9602,12 @@
             "value" : "Chargement du député"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement du député"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8592,6 +9654,12 @@
             "value" : "Chargement des secteurs d’activité…"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des secteurs d’activité…"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8633,6 +9701,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement de la législature…"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chargement de la législature…"
@@ -8686,6 +9760,12 @@
             "value" : "Chargement du membre"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement du membre"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8728,6 +9808,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement du député"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chargement du député"
@@ -8781,6 +9867,12 @@
             "value" : "Chargement du membre…"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement du membre…"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8823,6 +9915,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des membres…"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chargement des membres…"
@@ -8876,6 +9974,12 @@
             "value" : "Chargement d’autres projets de loi"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement d’autres projets de loi"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8923,6 +10027,12 @@
             "value" : "Chargement du Teachta Dála"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement du Teachta Dála"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8964,6 +10074,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des universités…"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chargement des universités…"
@@ -9017,6 +10133,12 @@
             "value" : "Chargement du vote…"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement du vote…"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9060,6 +10182,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement…"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chargement…"
@@ -9113,6 +10241,12 @@
             "value" : "Localisation…"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localisation…"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9161,6 +10295,12 @@
             "value" : "Localisation et code postal"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localisation et code postal"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9203,6 +10343,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lords"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lords"
@@ -9257,6 +10403,12 @@
             "value" : "Gérer l’abonnement"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer l’abonnement"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9300,6 +10452,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carte"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carte"
@@ -9353,6 +10511,12 @@
             "value" : "Fais connaissance avec tes représentants"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fais connaissance avec tes représentants"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9401,6 +10565,12 @@
             "value" : "Membre"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membre"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9443,6 +10613,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Député"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Député"
@@ -9496,6 +10672,12 @@
             "value" : "Membre de la Chambre des représentants"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membre de la Chambre des représentants"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9544,6 +10726,12 @@
             "value" : "Membre indisponible"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membre indisponible"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9587,6 +10775,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membres du Bundestag"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Membres du Bundestag"
@@ -9643,6 +10837,12 @@
             "value" : "Membres des Communes et des Lords"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membres des Communes et des Lords"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9685,6 +10885,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membres du Dáil et du Seanad"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Membres du Dáil et du Seanad"
@@ -9738,6 +10944,12 @@
             "value" : "Membres de la Chambre et du Sénat"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membres de la Chambre et du Sénat"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9780,6 +10992,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membres de la Chambre des communes"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Membres de la Chambre des communes"
@@ -9844,6 +11062,12 @@
             "value" : "Mitglied des Bundestages (MdB)"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitglied des Bundestages (MdB)"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9888,6 +11112,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensuel"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mensuel"
@@ -9941,6 +11171,12 @@
             "value" : "Plus récent : %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus récent : %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9983,6 +11219,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N/V"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "N/V"
@@ -10035,6 +11277,12 @@
             "value" : "Nom"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10077,6 +11325,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assemblées législatives nationales du monde entier"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Assemblées législatives nationales du monde entier"
@@ -10129,6 +11383,12 @@
             "value" : "Natural Earth"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural Earth"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10171,6 +11431,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contre"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contre"
@@ -10226,6 +11492,12 @@
             "value" : "Nouvelle loi"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle loi"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10269,6 +11541,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun projet de loi sur %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun projet de loi sur %@"
@@ -10322,6 +11600,12 @@
             "value" : "Aucun compte, aucune analyse — tout reste sur ton appareil."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun compte, aucune analyse — tout reste sur ton appareil."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10363,6 +11647,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun fil de projets de loi disponible"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun fil de projets de loi disponible"
@@ -10414,6 +11704,12 @@
             "value" : "Aucun projet de loi n’est encore enregistré pour cette session législative."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun projet de loi n’est encore enregistré pour cette session législative."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10460,6 +11756,12 @@
             "value" : "Aucun projet de loi à afficher"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun projet de loi à afficher"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10501,6 +11803,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun deputado n’est enregistré pour cette unité fédérale."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun deputado n’est enregistré pour cette unité fédérale."
@@ -10554,6 +11862,12 @@
             "value" : "Aucun détail supplémentaire n’est encore enregistré pour cette proposition."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun détail supplémentaire n’est encore enregistré pour cette proposition."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10600,6 +11914,12 @@
             "value" : "Aucun élu n’est encore répertorié pour cet État."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun élu n’est encore répertorié pour cet État."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10641,6 +11961,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun élu répertorié"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun élu répertorié"
@@ -10694,6 +12020,12 @@
             "value" : "Aucune information sur la législature"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune information sur la législature"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10735,6 +12067,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’existe aucune source lisible par machine des projets de loi pour cette assemblée."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il n’existe aucune source lisible par machine des projets de loi pour cette assemblée."
@@ -10787,6 +12125,12 @@
             "value" : "Aucun membre trouvé"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun membre trouvé"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10828,6 +12172,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun résumé du processus politique n’est encore disponible pour ce pays."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun résumé du processus politique n’est encore disponible pour ce pays."
@@ -10879,6 +12229,12 @@
             "value" : "Aucun représentant actuellement enregistré pour ce district."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun représentant actuellement enregistré pour ce district."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10920,6 +12276,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun représentant trouvé"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun représentant trouvé"
@@ -10973,6 +12335,12 @@
             "value" : "Aucun projet de loi enregistré"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun projet de loi enregistré"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11014,6 +12382,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune loi promulguée enregistrée."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune loi promulguée enregistrée."
@@ -11061,6 +12435,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun député en exercice n’est enregistré pour cette circonscription."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun député en exercice n’est enregistré pour cette circonscription."
@@ -11114,6 +12494,12 @@
             "value" : "Aucun membre en exercice n’est enregistré pour cette circonscription."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun membre en exercice n’est enregistré pour cette circonscription."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11155,6 +12541,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun membre en exercice n’est enregistré pour ce Wahlkreis."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun membre en exercice n’est enregistré pour ce Wahlkreis."
@@ -11207,6 +12599,12 @@
             "value" : "Aucun député en exercice n’est enregistré pour cette circonscription."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun député en exercice n’est enregistré pour cette circonscription."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11249,6 +12647,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun député en exercice n’est enregistré pour cette circonscription."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun député en exercice n’est enregistré pour cette circonscription."
@@ -11301,6 +12705,12 @@
             "value" : "Aucun TD en exercice n’est enregistré pour cette circonscription."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun TD en exercice n’est enregistré pour cette circonscription."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11343,6 +12753,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun résumé n’est encore disponible pour ce projet de loi."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun résumé n’est encore disponible pour ce projet de loi."
@@ -11391,6 +12807,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun des projets de loi chargés n’est étiqueté %@."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun des projets de loi chargés n’est étiqueté %@."
@@ -11455,6 +12877,12 @@
             "value" : "Plus tard"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11497,6 +12925,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non acheté"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non acheté"
@@ -11551,6 +12985,12 @@
             "value" : "Non abonné"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non abonné"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11594,6 +13034,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien de ce que tu fais dans l’application n’est profilé, et rien n’est utilisé pour te suivre sur d’autres applications ou sites web."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rien de ce que tu fais dans l’application n’est profilé, et rien n’est utilisé pour te suivre sur d’autres applications ou sites web."
@@ -11646,6 +13092,12 @@
             "value" : "Office for National Statistics"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Office for National Statistics"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11688,6 +13140,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oireachtas"
@@ -11740,6 +13198,12 @@
             "value" : "Projet de loi de l’Oireachtas"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projet de loi de l’Oireachtas"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11782,6 +13246,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi de l’Oireachtas"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi de l’Oireachtas"
@@ -11834,6 +13304,12 @@
             "value" : "Oireachtas Éireann"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas Éireann"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11876,6 +13352,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi de l’Oireachtas Éireann"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi de l’Oireachtas Éireann"
@@ -11928,6 +13410,12 @@
             "value" : "Projets de loi de l’Oireachtas Éireann, Projets de loi en cours d’examen à l’Oireachtas"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi de l’Oireachtas Éireann, Projets de loi en cours d’examen à l’Oireachtas"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11970,6 +13458,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oireachtas Éireann, Membres du Dáil et du Seanad"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oireachtas Éireann, Membres du Dáil et du Seanad"
@@ -12021,6 +13515,12 @@
             "value" : "En vacances ? Saisis le code postal de ton domicile pour trouver tes représentants :"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En vacances ? Saisis le code postal de ton domicile pour trouver tes représentants :"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12064,6 +13564,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul achat débloque :"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un seul achat débloque :"
@@ -12122,6 +13628,12 @@
             "value" : "Un seul abonnement débloque :"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul abonnement débloque :"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12164,6 +13676,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achat unique — pas d’abonnement, jamais de renouvellement"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Achat unique — pas d’abonnement, jamais de renouvellement"
@@ -12217,6 +13735,12 @@
             "value" : "Ouvrir Réglages"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Réglages"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12265,6 +13789,12 @@
             "value" : "S’ouvre dans ton navigateur"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’ouvre dans ton navigateur"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12306,6 +13836,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ou saisis ton code postal"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ou saisis ton code postal"
@@ -12359,6 +13895,12 @@
             "value" : "Chambre d’origine"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chambre d’origine"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12406,6 +13948,12 @@
             "value" : "Autres assemblées législatives"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres assemblées législatives"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12448,6 +13996,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres assemblées législatives, Assemblées législatives nationales du monde entier"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autres assemblées législatives, Assemblées législatives nationales du monde entier"
@@ -12501,6 +14055,12 @@
             "value" : "Vue d’ensemble"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vue d’ensemble"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12544,6 +14104,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement d’Australie"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlement d’Australie"
@@ -12597,6 +14163,12 @@
             "value" : "Projets de loi du Parlement d’Australie"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Parlement d’Australie"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12640,6 +14212,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Parlement d’Australie, projets de loi en cours d’examen au Parlement"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi du Parlement d’Australie, projets de loi en cours d’examen au Parlement"
@@ -12693,6 +14271,12 @@
             "value" : "Parlement d’Australie, membres de la Chambre des représentants et du Sénat"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement d’Australie, membres de la Chambre des représentants et du Sénat"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12735,6 +14319,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement du Canada"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlement du Canada"
@@ -12787,6 +14377,12 @@
             "value" : "Projet de loi du Parlement du Canada"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projet de loi du Parlement du Canada"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12829,6 +14425,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Parlement du Canada"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi du Parlement du Canada"
@@ -12881,6 +14483,12 @@
             "value" : "Projets de loi du Parlement du Canada, Projets de loi en cours d’examen au Parlement"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Parlement du Canada, Projets de loi en cours d’examen au Parlement"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12923,6 +14531,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement du Canada, Membres de la Chambre des communes"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlement du Canada, Membres de la Chambre des communes"
@@ -12979,6 +14593,12 @@
             "value" : "Parti"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parti"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13022,6 +14642,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapports périodiques de transactions divulgués en vertu du STOCK Act."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rapports périodiques de transactions divulgués en vertu du STOCK Act."
@@ -13079,6 +14705,12 @@
             "value" : "Politica"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13122,6 +14754,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica ne recueille sciemment aucune information personnelle de qui que ce soit, y compris des enfants de moins de 13 ans."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica ne recueille sciemment aucune information personnelle de qui que ce soit, y compris des enfants de moins de 13 ans."
@@ -13175,6 +14813,12 @@
             "value" : "Politica n’a ni comptes d’utilisateur ni connexion. L’application n’utilise aucun service d’analyse, de publicité, d’attribution ou de rapport de plantage, et aucun SDK tiers de ce type n’est intégré à l’application."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica n’a ni comptes d’utilisateur ni connexion. L’application n’utilise aucun service d’analyse, de publicité, d’attribution ou de rapport de plantage, et aucun SDK tiers de ce type n’est intégré à l’application."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13217,6 +14861,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica n’est ni affiliée, ni approuvée, ni certifiée par aucun de ces fournisseurs."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica n’est ni affiliée, ni approuvée, ni certifiée par aucun de ces fournisseurs."
@@ -13270,6 +14920,12 @@
             "value" : "Politica utilise ta position pour trouver tes deux sénateurs et le représentant de ton district à la Chambre des représentants."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica utilise ta position pour trouver tes deux sénateurs et le représentant de ton district à la Chambre des représentants."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13318,6 +14974,12 @@
             "value" : "Politica+"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13360,6 +15022,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger Politica+."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger Politica+."
@@ -13413,6 +15081,12 @@
             "value" : "Politica+ est un achat unique entièrement traité par Apple. Politica ne voit jamais ton identifiant Apple ni tes informations de paiement — uniquement si l’achat est actif sur cet appareil."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica+ est un achat unique entièrement traité par Apple. Politica ne voit jamais ton identifiant Apple ni tes informations de paiement — uniquement si l’achat est actif sur cet appareil."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13455,6 +15129,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données de population ne sont pas disponibles dans cette version."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les données de population ne sont pas disponibles dans cette version."
@@ -13508,6 +15188,12 @@
             "value" : "Population : %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Population : %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13556,6 +15242,12 @@
             "value" : "Portefeuille"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portefeuille"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13598,6 +15290,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Présent"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Présent"
@@ -13651,6 +15349,12 @@
             "value" : "Présenté"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Présenté"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13694,6 +15398,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Président"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Président"
@@ -13747,6 +15457,12 @@
             "value" : "Président (par intérim)"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Président (par intérim)"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13790,6 +15506,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Président de la Confédération"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Président de la Confédération"
@@ -13843,6 +15565,12 @@
             "value" : "Président du Conseil des ministres"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Président du Conseil des ministres"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13886,6 +15614,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Président du Conseil présidentiel de transition"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Président du Conseil présidentiel de transition"
@@ -13939,6 +15673,12 @@
             "value" : "Auparavant : %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auparavant : %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13982,6 +15722,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premier ministre"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Premier ministre"
@@ -14035,6 +15781,12 @@
             "value" : "Confidentialité"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14077,6 +15829,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politique de confidentialité"
@@ -14134,6 +15892,12 @@
             "value" : "Proposition %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proposition %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14176,6 +15940,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Province ou territoire"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Province ou territoire"
@@ -14229,6 +15999,12 @@
             "value" : "Identifiants publics de projets de loi et de membres de l’assemblée que tu consultes. Aucune donnée te concernant n’est incluse."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifiants publics de projets de loi et de membres de l’assemblée que tu consultes. Aucune donnée te concernant n’est incluse."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14272,6 +16048,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifiants publics de projets de loi, de membres, de votes et de financement électoral (par exemple un numéro de projet de loi, un identifiant de membre, un État et une session), ainsi qu’une clé API partagée. Aucune donnée te concernant n’est incluse."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Identifiants publics de projets de loi, de membres, de votes et de financement électoral (par exemple un numéro de projet de loi, un identifiant de membre, un État et une session), ainsi qu’une clé API partagée. Aucune donnée te concernant n’est incluse."
@@ -14329,6 +16111,12 @@
             "value" : "Achats"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achats"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14372,6 +16160,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En savoir plus"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "En savoir plus"
@@ -14425,6 +16219,12 @@
             "value" : "Récents"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Récents"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14468,6 +16268,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi récents"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projets de loi récents"
@@ -14524,6 +16330,12 @@
             "value" : "Retirer des favoris"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer des favoris"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14568,6 +16380,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se renouvelle le %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se renouvelle le %@"
@@ -14629,6 +16447,12 @@
             "value" : "Restaurer les achats"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer les achats"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14671,6 +16495,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Circonscription"
@@ -14737,6 +16567,12 @@
             "value" : "Sachgebiete"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sachgebiete"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14785,6 +16621,12 @@
             "value" : "Projets de loi enregistrés"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi enregistrés"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14827,6 +16669,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seanad"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seanad"
@@ -14880,6 +16728,12 @@
             "value" : "Rechercher des projets de loi"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des projets de loi"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14923,6 +16777,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher par nom"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher par nom"
@@ -14976,6 +16836,12 @@
             "value" : "Rechercher dans le titre ou la description"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans le titre ou la description"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15017,6 +16883,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Section"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Section"
@@ -15070,6 +16942,12 @@
             "value" : "Découvre comment ils votent"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Découvre comment ils votent"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15112,6 +16990,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sénat"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sénat"
@@ -15168,6 +17052,12 @@
             "value" : "Réglages"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15211,6 +17101,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager ma position"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partager ma position"
@@ -15264,6 +17160,12 @@
             "value" : "Afficher tous les %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher tous les %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15312,6 +17214,12 @@
             "value" : "Afficher les %lld votes"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les %lld votes"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15353,6 +17261,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher tous les projets de loi"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher tous les projets de loi"
@@ -15406,6 +17320,12 @@
             "value" : "Afficher moins de %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher moins de %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15449,6 +17369,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les repères des représentants"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher les repères des représentants"
@@ -15500,6 +17426,12 @@
             "value" : "Les données sur les lois promulguées ne sont pas disponibles dans cette version."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données sur les lois promulguées ne sont pas disponibles dans cette version."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15541,6 +17473,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Situation"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Situation"
@@ -15597,6 +17535,12 @@
             "value" : "Déposé à %@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déposé à %@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15638,6 +17582,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données sur les projets de loi des États ne sont pas disponibles dans cette version."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les données sur les projets de loi des États ne sont pas disponibles dans cette version."
@@ -15690,6 +17640,12 @@
             "value" : "Législature de l’État"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Législature de l’État"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15731,6 +17687,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données de la législature de l’État ne sont pas disponibles dans cette version."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les données de la législature de l’État ne sont pas disponibles dans cette version."
@@ -15785,6 +17747,12 @@
             "value" : "Représentants des législatures des États et fils de projets de loi"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Représentants des législatures des États et fils de projets de loi"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15827,6 +17795,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données sur les membres et les projets de loi des législatures d’État fournies par LegiScan (legiscan.com) sous la LegiScan Public Data License. LegiScan n’est pas affiliée à cette application et ne l’approuve pas."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données sur les membres et les projets de loi des législatures d’État fournies par LegiScan (legiscan.com) sous la LegiScan Public Data License. LegiScan n’est pas affiliée à cette application et ne l’approuve pas."
@@ -15880,6 +17854,12 @@
             "value" : "État ou territoire"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État ou territoire"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15923,6 +17903,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sénateurs et représentants de l’État"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sénateurs et représentants de l’État"
@@ -15979,6 +17965,12 @@
             "value" : "déclaration de transaction boursière au cours de l’année écoulée"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "déclaration de transaction boursière au cours de l’année écoulée"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16021,6 +18013,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "déclarations de transactions boursières au cours de l’année écoulée"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "déclarations de transactions boursières au cours de l’année écoulée"
@@ -16093,6 +18091,12 @@
             "value" : "Abonnement"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16137,6 +18141,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger les options d’abonnement."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger les options d’abonnement."
@@ -16194,6 +18204,12 @@
             "value" : "Sultan"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sultan"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16237,6 +18253,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résumé"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Résumé"
@@ -16289,6 +18311,12 @@
             "value" : "Assistance"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistance"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16332,6 +18360,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guide suprême"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guide suprême"
@@ -16395,6 +18429,12 @@
             "value" : "Tailte Éireann"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tailte Éireann"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16438,6 +18478,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taoiseach"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taoiseach"
@@ -16491,6 +18537,12 @@
             "value" : "Touche le signet d’un projet de loi pour le suivre ici."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touche le signet d’un projet de loi pour le suivre ici."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16538,6 +18590,12 @@
             "value" : "Teachta Dála (TD)"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teachta Dála (TD)"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16580,6 +18638,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d’utilisation"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conditions d’utilisation"
@@ -16637,6 +18701,12 @@
             "value" : "Fournisseurs de données tiers"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fournisseurs de données tiers"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16680,6 +18750,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger les détails de ce projet de loi."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger les détails de ce projet de loi."
@@ -16733,6 +18809,12 @@
             "value" : "Ces données ne sont jamais téléversées vers un serveur Politica — il n’existe aucun serveur Politica. Elles sont supprimées si tu supprimes l’application."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces données ne sont jamais téléversées vers un serveur Politica — il n’existe aucun serveur Politica. Elles sont supprimées si tu supprimes l’application."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16779,6 +18861,12 @@
             "value" : "Le fil des projets de loi de cette assemblée n’est pas disponible dans cette version."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fil des projets de loi de cette assemblée n’est pas disponible dans cette version."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16820,6 +18908,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La liste des membres de cette assemblée n’est pas disponible dans cette version."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "La liste des membres de cette assemblée n’est pas disponible dans cette version."
@@ -16873,6 +18967,12 @@
             "value" : "Impossible de charger le profil de ce membre."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le profil de ce membre."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16915,6 +19015,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
@@ -16968,6 +19074,12 @@
             "value" : "Principales villes"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principales villes"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17009,6 +19121,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principaux donateurs individuels"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principaux donateurs individuels"
@@ -17062,6 +19180,12 @@
             "value" : "Principaux secteurs d’activité"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principaux secteurs d’activité"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17103,6 +19227,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principaux PAC donateurs"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principaux PAC donateurs"
@@ -17156,6 +19286,12 @@
             "value" : "Principales universités"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principales universités"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17199,6 +19335,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujet :"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sujet :"
@@ -17252,6 +19394,12 @@
             "value" : "Suis des projets de loi en particulier"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suis des projets de loi en particulier"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17293,6 +19441,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En retard sur le marché"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "En retard sur le marché"
@@ -17341,6 +19495,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
@@ -17412,6 +19572,12 @@
             "value" : "U.S. Census Bureau"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17455,6 +19621,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U.S. Census Bureau geocoder"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "U.S. Census Bureau geocoder"
@@ -17511,6 +19683,12 @@
             "value" : "Données fédérales américaines sur les projets de loi, les membres et les votes nominaux issues de l’API Congress.gov, un service de la Library of Congress. Les données de Congress.gov sont une œuvre du gouvernement des États-Unis et relèvent du domaine public."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données fédérales américaines sur les projets de loi, les membres et les votes nominaux issues de l’API Congress.gov, un service de la Library of Congress. Les données de Congress.gov sont une œuvre du gouvernement des États-Unis et relèvent du domaine public."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17559,6 +19737,12 @@
             "value" : "Élections générales de mi-mandat aux États-Unis"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Élections générales de mi-mandat aux États-Unis"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17602,6 +19786,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Élection présidentielle aux États-Unis"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Élection présidentielle aux États-Unis"
@@ -17658,6 +19848,12 @@
             "value" : "Parlement britannique"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement britannique"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17700,6 +19896,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projet de loi du Parlement britannique"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projet de loi du Parlement britannique"
@@ -17752,6 +19954,12 @@
             "value" : "Projets de loi du Parlement britannique"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Parlement britannique"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17799,6 +20007,12 @@
             "value" : "Projets de loi du Parlement britannique, Projets de loi en cours d’examen au Parlement"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projets de loi du Parlement britannique, Projets de loi en cours d’examen au Parlement"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17841,6 +20055,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parlement britannique, Membres des Communes et des Lords"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parlement britannique, Membres des Communes et des Lords"
@@ -17894,6 +20114,12 @@
             "value" : "API du Parlement britannique, du Parlement du Canada, de l’Oireachtas et du Parlement australien"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API du Parlement britannique, du Parlement du Canada, de l’Oireachtas et du Parlement australien"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17936,6 +20162,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Royaume-Uni"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Royaume-Uni"
@@ -17988,6 +20220,12 @@
             "value" : "Débloquer Politica+"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer Politica+"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18030,6 +20268,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer Politica+ — %@"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Débloquer Politica+ — %@"
@@ -18084,6 +20328,12 @@
             "value" : "Débloque les représentants et les projets de loi des législatures d’État, les dirigeants et les parlements du monde, et la couverture des élections en direct."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloque les représentants et les projets de loi des législatures d’État, les dirigeants et les parlements du monde, et la couverture des élections en direct."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18132,6 +20382,12 @@
             "value" : "Débloquer avec Politica+"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer avec Politica+"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18174,6 +20430,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloqué"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Débloqué"
@@ -18230,6 +20492,12 @@
             "value" : "Version"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18273,6 +20541,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir le texte du projet de loi"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voir le texte du projet de loi"
@@ -18326,6 +20600,12 @@
             "value" : "Voir le profil officiel"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir le profil officiel"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18369,6 +20649,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wahlkreis"
@@ -18428,6 +20714,12 @@
             "value" : "Wahlkreis %1$@ · %2$@"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlkreis %1$@ · %2$@"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18476,6 +20768,12 @@
             "value" : "Wahlperiode"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wahlperiode"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18518,6 +20816,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site web"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Site web"
@@ -18571,6 +20875,12 @@
             "value" : "Bienvenue sur Politica"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenue sur Politica"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18618,6 +20928,12 @@
             "value" : "Circonscription parlementaire de Westminster"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circonscription parlementaire de Westminster"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18660,6 +20976,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Westminster parliamentary constituency boundaries contain National Statistics data © Crown copyright and database right 2024 and Ordnance Survey data © Crown copyright and database right 2024, licensed under the Open Government Licence v3.0."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Westminster parliamentary constituency boundaries contain National Statistics data © Crown copyright and database right 2024 and Ordnance Survey data © Crown copyright and database right 2024, licensed under the Open Government Licence v3.0."
@@ -18713,6 +21035,12 @@
             "value" : "Ce que chaque requête envoie"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que chaque requête envoie"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18756,6 +21084,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui reste sur ton appareil"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce qui reste sur ton appareil"
@@ -18809,6 +21143,12 @@
             "value" : "Ce qui est soumis au vote"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui est soumis au vote"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18857,6 +21197,12 @@
             "value" : "Lorsque tu autorises l’accès à la localisation ou que tu saisis un code postal, Politica l’utilise dans un seul but : déterminer dans quelle circonscription du Congrès des États-Unis et dans quel État tu te trouves afin de pouvoir afficher tes représentants."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque tu autorises l’accès à la localisation ou que tu saisis un code postal, Politica l’utilise dans un seul but : déterminer dans quelle circonscription du Congrès des États-Unis et dans quel État tu te trouves afin de pouvoir afficher tes représentants."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18899,6 +21245,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contours des pays du monde et lignes de frontières contestées issus de Natural Earth (naturalearthdata.com), un jeu de données cartographiques gratuit et du domaine public."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contours des pays du monde et lignes de frontières contestées issus de Natural Earth (naturalearthdata.com), un jeu de données cartographiques gratuit et du domaine public."
@@ -18952,6 +21304,12 @@
             "value" : "Les contours de la carte du monde et les lignes de frontières contestées sont fournis avec l’application et ne nécessitent aucune requête réseau."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les contours de la carte du monde et les lignes de frontières contestées sont fournis avec l’application et ne nécessitent aucune requête réseau."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18995,6 +21353,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carte du monde : dirigeants nationaux, assemblées législatives, frontières contestées et profils du processus politique des pays"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carte du monde : dirigeants nationaux, assemblées législatives, frontières contestées et profils du processus politique des pays"
@@ -19047,6 +21411,12 @@
             "value" : "Yahoo Finance"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yahoo Finance"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19089,6 +21459,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pour"
@@ -19137,6 +21513,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes projets de loi mis en signet et enregistrés, chaque cache téléchargé (représentants, projets de loi, données démographiques de circonscription, cours historiques, limites cartographiques), l’état de ton achat Politica+ et tes préférences enregistrées (comme le filtre par thème du fil d’accueil) sont stockés uniquement sur cet appareil, dans le stockage local de l’application."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tes projets de loi mis en signet et enregistrés, chaque cache téléchargé (représentants, projets de loi, données démographiques de circonscription, cours historiques, limites cartographiques), l’état de ton achat Politica+ et tes préférences enregistrées (comme le filtre par thème du fil d’accueil) sont stockés uniquement sur cet appareil, dans le stockage local de l’application."
@@ -19192,6 +21574,12 @@
             "value" : "Tes représentants"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes représentants"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19235,6 +21623,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Représentants"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Représentants"
@@ -19288,6 +21682,12 @@
             "value" : "Ta demande doit être approuvée avant le déverrouillage de Politica+. Tu peux fermer cette fenêtre — le déverrouillage se fera automatiquement après approbation."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta demande doit être approuvée avant le déverrouillage de Politica+. Tu peux fermer cette fenêtre — le déverrouillage se fera automatiquement après approbation."
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19331,6 +21731,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code postal"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code postal"

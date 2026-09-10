@@ -285,13 +285,13 @@ Catalogs, not just the keys the previous pass happened to cover. Full rule in
       bullet + `docs/InternationalExpansion.md`'s status line + the "Next steps" list, then
       run the full `xcodebuild test -scheme EagleEye`, and flip the parent to `- [x]`.
 
-- [~] Canada shipped without French. Add `fr-CA` to `knownRegions` and to both String
+- [x] Canada shipped without French. Add `fr-CA` to `knownRegions` and to both String
   Catalogs (`docs/InternationalExpansion.md` scores Canada "bilingual EN/FR"), or fold it
   into the in-flight France `fr` pass if that lands first.
   - [x] Back-fill the 118 untranslated `fr` keys in `EagleEye/Localizable.xcstrings` so `fr`
     reaches the de/es/nb/nl/pt-BR/sv 401-key coverage baseline (commit e126fbb back-filled
     those six languages but skipped `fr`).
-  - [ ] Add `fr-CA` to `knownRegions` in `project.pbxproj` and an `fr-CA` `stringUnit`
+  - [x] Add `fr-CA` to `knownRegions` in `project.pbxproj` and an `fr-CA` `stringUnit`
     mirroring `fr` for every key in `EagleEye/Localizable.xcstrings` +
     `EagleEye/InfoPlist.xcstrings` that carries `fr`, with Canadian-French usage adjustments
     (e.g. « courriel »). Flip the parent to `- [x]`.

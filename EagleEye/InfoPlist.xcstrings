@@ -11,6 +11,12 @@
             "value" : "Politica"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,6 +65,12 @@
       "comment" : "Bundle name",
       "localizations" : {
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica"
@@ -113,6 +125,12 @@
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica utilise ta position pour trouver tes sénateurs d’État et le représentant de ton district à la Chambre des représentants."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica utilise ta position pour trouver tes sénateurs d’État et le représentant de ton district à la Chambre des représentants."
