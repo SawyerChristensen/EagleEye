@@ -142,7 +142,8 @@ struct ContentView: View {
                     onSubmitZIP: store.loadDelegation(forZIP:),
                     onRefresh: store.refreshUsingCachedLocation,
                     politicaPlusStore: politicaPlusStore,
-                    deepLinkedRepresentativeID: $deepLinkedRepresentativeID
+                    deepLinkedRepresentativeID: $deepLinkedRepresentativeID,
+                    mapData: mapData
                 )
             }
 
@@ -232,7 +233,7 @@ struct ContentView: View {
                                     .font(.title2)
                                     .frame(width: 32)
                                     .accessibilityHidden(true)
-                                Text("See how they vote")
+                                Text("See if they vote your way")
                                     .font(.title3)
                                     .fontWeight(.medium)
                             }

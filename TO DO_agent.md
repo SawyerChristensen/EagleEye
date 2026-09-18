@@ -144,6 +144,12 @@ Notes:
 - Congress.gov reports most events twice: the chamber's procedural entry and the Library of Congress's one-line summary (`sourceSystem.name == "Library of Congress"`). The LoC entries are the milestones; everything else shows only under "Show All N Actions".
 - `BillDetailCache` now memoizes its decoded dictionaries in memory. The vote store holds a full roster per bill, and alignment scoring reads it several times per render.
 
+## Find a Member: search all of Congress by name, state or party
+- [x] `MemberSearch` (pure, tested) + `MemberSearchView`, reached from the magnifying glass on Your Reps
+Notes:
+- Runs over `MapDataStore`'s `NationalHouseDirectory` / `NationalSenateDirectory`, which the launch prefetch already warms and caches — no requests of its own. A result opens the normal `RepresentativeDetailView`, which enriches sparse roster members on demand, so alignment scores work for any member.
+- The rosters carry `state` as a code for some members and a full name for others; `MemberSearch.searchText` indexes both.
+
 ## Stances + scores for state legislators
 Notes:
 - Not started. `StateBillDetailView` has no stance card and LegiScan roll calls aren't wired into `AlignmentCalculator`. Would need a state-bill key scheme in `StanceRecord` and a LegiScan roll-call fetch.

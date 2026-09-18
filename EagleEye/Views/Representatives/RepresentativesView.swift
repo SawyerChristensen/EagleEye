@@ -30,6 +30,9 @@ struct RepresentativesView: View {
     /// this tab's navigation stack. Consumed (set back to `nil`) once pushed, so
     /// re-opening the same link navigates again.
     var deepLinkedRepresentativeID: Binding<String?> = .constant(nil)
+    /// The nationwide rosters (shared with the map), for "Find a Member".
+    /// `nil` in previews, which hides the search button.
+    var mapData: MapDataStore? = nil
 
     @State private var path = NavigationPath()
     @State private var isSettingsPresented = false
@@ -210,6 +213,14 @@ struct RepresentativesView: View {
             .navigationTitle("Your Representatives")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                if mapData != nil {
+                    ToolbarItem(placement: .navigationBarLeading) {
+                        NavigationLink(value: MemberSearchDestination()) {
+                            Image(systemName: "magnifyingglass")
+                        }
+                        .accessibilityLabel("Find a Member")
+                    }
+                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         isSettingsPresented = true
@@ -217,6 +228,14 @@ struct RepresentativesView: View {
                         Image(systemName: "gearshape")
                     }
                     .accessibilityLabel("Settings")
+                }
+            }
+            .navigationDestination(for: MemberSearchDestination.self) { _ in
+                if let mapData {
+                    MemberSearchView(
+                        houseDirectory: mapData.nationalHouseDirectory,
+                        senateDirectory: mapData.nationalSenateDirectory
+                    )
                 }
             }
             .sheet(isPresented: $isSettingsPresented) {

@@ -1,0 +1,52 @@
+{
+ "Find a Member": {
+  "de": "Mitglied suchen",
+  "es": "Buscar un miembro",
+  "fr": "Trouver un membre",
+  "fr-CA": "Trouver un membre",
+  "nb": "Finn et medlem",
+  "nl": "Zoek een lid",
+  "pt-BR": "Buscar um membro",
+  "sv": "Hitta en ledamot"
+ },
+ "Members Unavailable": {
+  "de": "Mitglieder nicht verfügbar",
+  "es": "Miembros no disponibles",
+  "fr": "Membres indisponibles",
+  "fr-CA": "Membres indisponibles",
+  "nb": "Medlemmer utilgjengelige",
+  "nl": "Leden niet beschikbaar",
+  "pt-BR": "Membros indisponíveis",
+  "sv": "Ledamöter inte tillgängliga"
+ },
+ "Name, state, or party": {
+  "de": "Name, Bundesstaat oder Partei",
+  "es": "Nombre, estado o partido",
+  "fr": "Nom, État ou parti",
+  "fr-CA": "Nom, État ou parti",
+  "nb": "Navn, delstat eller parti",
+  "nl": "Naam, staat of partij",
+  "pt-BR": "Nome, estado ou partido",
+  "sv": "Namn, delstat eller parti"
+ },
+ "See if they vote your way": {
+  "de": "Sehen, ob sie in Ihrem Sinne abstimmen",
+  "es": "Descubre si votan como tú",
+  "fr": "Voyez s’ils votent comme vous",
+  "fr-CA": "Voyez s’ils votent comme vous",
+  "nb": "Se om de stemmer som deg",
+  "nl": "Bekijk of ze stemmen zoals jij",
+  "pt-BR": "Veja se eles votam como você",
+  "sv": "Se om de röstar som du"
+ },
+ "The list of members of Congress couldn't be loaded. Check your connection and try again.": {
+  "de": "Die Liste der Kongressmitglieder konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+  "es": "No se pudo cargar la lista de miembros del Congreso. Revisa tu conexión e inténtalo de nuevo.",
+  "fr": "Impossible de charger la liste des membres du Congrès. Vérifiez votre connexion et réessayez.",
+  "fr-CA": "Impossible de charger la liste des membres du Congrès. Vérifiez votre connexion et réessayez.",
+  "nb": "Listen over kongressmedlemmer kunne ikke lastes inn. Sjekk tilkoblingen og prøv igjen.",
+  "nl": "De lijst met Congresleden kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+  "pt-BR": "Não foi possível carregar a lista de membros do Congresso. Verifique sua conexão e tente novamente.",
+  "sv": "Listan över kongressledamöter kunde inte läsas in. Kontrollera anslutningen och försök igen."
+ }
+}

@@ -40,6 +40,7 @@ Older finished work is logged in `docs/CompletedWork.md`.
 - [x] Localize the widget extension
 - [x] Compare two members side by side
 - [x] Bill History timeline (milestones + full action record)
+- [x] Find a Member: search all of Congress by name, state or party
 - [ ] Stances + scores for state legislators
 
 ## 🧹 Polish & tech debt
