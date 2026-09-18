@@ -222,6 +222,14 @@ enum CongressCalendarDirectory {
     private static func liveHouseStatus(on day: CalendarDay, live: CongressCalendarLive?) -> Status {
         guard let live, let from = live.houseCoveredFrom, let through = live.houseCoveredThrough,
               day >= from, day <= through else { return .unknown }
+        // house.gov marks weekdays only, so a Saturday inside a two-week recess
+        // isn't in the set. Judge a weekend by the weekday that follows it.
+        if day.isWeekend, !live.houseAwayDays.contains(day) {
+            var next = day.adding(days: 1)
+            while next.isWeekend, next <= through { next = next.adding(days: 1) }
+            guard next <= through, live.houseAwayDays.contains(next) else { return .legislativePeriod }
+            return liveHouseStatus(on: next, live: live)
+        }
         guard live.houseAwayDays.contains(day) else { return .legislativePeriod }
 
         // Extend across consecutive away days and the weekends between them.

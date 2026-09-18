@@ -15,25 +15,32 @@ import SwiftUI
 /// Navigation value for pushing the comparison. `leadingID` preselects the
 /// left-hand member (e.g. the profile it was opened from).
 struct CompareDestination: Hashable {
-    var leadingID: UUID?
+    var leadingKey: String?
+}
+
+extension Representative {
+    /// An identity that survives a delegation refresh. `id` doesn't: it's a
+    /// fresh UUID every time the delegation is rebuilt from the API, which
+    /// happens silently seconds after launch.
+    var comparisonKey: String { bioguideID ?? "\(state)|\(name)" }
 }
 
 struct CompareMembersView: View {
     let representatives: [Representative]
 
     @Environment(StancesStore.self) private var stancesStore
-    @State private var firstID: UUID?
-    @State private var secondID: UUID?
+    @State private var firstID: String?
+    @State private var secondID: String?
 
-    init(representatives: [Representative], leadingID: UUID? = nil) {
+    init(representatives: [Representative], leadingKey: String? = nil) {
         self.representatives = representatives
-        let first = representatives.first { $0.id == leadingID } ?? representatives.first
-        _firstID = State(initialValue: first?.id)
-        _secondID = State(initialValue: representatives.first { $0.id != first?.id }?.id)
+        let first = representatives.first { $0.comparisonKey == leadingKey } ?? representatives.first
+        _firstID = State(initialValue: first?.comparisonKey)
+        _secondID = State(initialValue: representatives.first { $0.comparisonKey != first?.comparisonKey }?.comparisonKey)
     }
 
-    private var first: Representative? { representatives.first { $0.id == firstID } }
-    private var second: Representative? { representatives.first { $0.id == secondID } }
+    private var first: Representative? { representatives.first { $0.comparisonKey == firstID } }
+    private var second: Representative? { representatives.first { $0.comparisonKey == secondID } }
 
     var body: some View {
         ScrollView {
@@ -64,17 +71,17 @@ struct CompareMembersView: View {
 
     // MARK: - Header
 
-    private func memberHeader(_ member: Representative, selection: Binding<UUID?>, excluding other: UUID?) -> some View {
+    private func memberHeader(_ member: Representative, selection: Binding<String?>, excluding other: String?) -> some View {
         VStack(spacing: 8) {
             RepresentativePortrait(representative: member, size: 84, style: .shadow)
 
             // Only worth a picker when there's someone else to switch to.
-            let choices = representatives.filter { $0.id != other }
+            let choices = representatives.filter { $0.comparisonKey != other }
             if choices.count > 1 {
                 Menu {
                     Picker("Member", selection: selection) {
                         ForEach(choices) { choice in
-                            Text(choice.name).tag(Optional(choice.id))
+                            Text(choice.name).tag(Optional(choice.comparisonKey))
                         }
                     }
                 } label: {

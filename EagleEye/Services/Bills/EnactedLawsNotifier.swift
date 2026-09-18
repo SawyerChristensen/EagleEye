@@ -30,11 +30,16 @@ final class EnactedLawsNotifier {
     /// notifies about any that transitioned to "Enacted" since the previous
     /// refresh. Awaits each notification so a background refresh doesn't return
     /// (and let the app suspend) before the alerts are actually scheduled.
-    func checkForNewlyEnacted(in bills: [Bill]) async {
+    /// - Parameter coveredElsewhere: bookmarked bills, whose enactment
+    ///   `BookmarksStore` announces itself.
+    func checkForNewlyEnacted(in bills: [Bill], coveredElsewhere: Set<String> = []) async {
+        // Re-read from disk so a background pass in this process isn't replayed.
+        lastKnownStatuses = Self.loadStatuses()
         var newlyEnacted: [Bill] = []
         for bill in bills {
             guard let key = bill.stableKey else { continue }
-            if let previous = lastKnownStatuses[key], previous != .enacted, bill.status == .enacted {
+            if let previous = lastKnownStatuses[key], previous != .enacted, bill.status == .enacted,
+               !coveredElsewhere.contains(key) {
                 newlyEnacted.append(bill)
             }
             lastKnownStatuses[key] = bill.status

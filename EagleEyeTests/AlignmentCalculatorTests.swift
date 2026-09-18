@@ -141,6 +141,24 @@ struct AlignmentCalculatorTests {
         #expect(AlignmentCalculator.position(of: houseMember(), in: .unavailable) == nil)
     }
 
+    /// The cached tally is the chamber's latest roll call, which can be a motion
+    /// to table — where a Yea means the opposite of supporting the measure.
+    @Test func proceduralTalliesAreNeverScored() {
+        let tabling = BillVoteTally(chamber: .house, question: "On Motion to Table", date: Date(), result: "Passed", memberVotes: [
+            MemberVote(id: "B001278", name: "Match", party: .democrat, state: "OR", position: .yea),
+        ])
+        #expect(AlignmentCalculator.position(of: houseMember(), in: .recorded([tabling])) == nil)
+
+        let cloture = BillVoteTally(chamber: .senate, question: "On the Cloture Motion", date: Date(), result: "Agreed to", memberVotes: [
+            MemberVote(id: MemberVote.matchKey(state: "Oregon", lastName: "Wyden"), name: "Match", party: .democrat, state: "OR", position: .yea),
+        ])
+        #expect(AlignmentCalculator.position(of: senator(), in: .recorded([cloture])) == nil)
+
+        // …while the Senate's own passage wording is.
+        let passage = BillVoteTally(chamber: .senate, question: "On the Joint Resolution (S.J.Res. 12)", date: Date(), result: "Passed", memberVotes: cloture.memberVotes)
+        #expect(AlignmentCalculator.position(of: senator(), in: .recorded([passage])) == .yea)
+    }
+
     @Test func keyVotesWinOverTheCachedTally() {
         let member = houseMember(votes: [vote("5", .yea)])
         let outcome = BillVoteOutcome.recorded([tally(.house, id: "B001278", .nay)])

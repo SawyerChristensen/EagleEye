@@ -45,23 +45,44 @@ enum MemberSearch {
             }
             .filter { member in
                 guard !terms.isEmpty else { return true }
-                let haystack = searchText(for: member)
+                let words = searchWords(for: member)
+                let stateCode = fold(postalCode(for: member))
                 return terms.allSatisfy { term in
-                    // A lone letter means party ("d", "r", "i"), not "any name
-                    // containing that letter".
-                    term.count == 1
-                        ? fold(member.party.abbreviation) == term
-                        : haystack.contains(term)
+                    // A lone letter means party ("d", "r", "i").
+                    if term.count == 1 { return fold(member.party.abbreviation) == term }
+                    // A state's postal code means that state and nothing else:
+                    // as a substring, "ca" is inside "republican" and "or"
+                    // inside "senator".
+                    if allStateCodes.contains(term) { return stateCode == term }
+                    // Otherwise match the start of any word, so "bon" finds
+                    // Bonamici but "or" no longer finds every senator.
+                    return words.contains { $0.hasPrefix(term) }
                 }
             }
             .sorted(by: ordering)
     }
 
-    static func searchText(for member: Representative) -> String {
-        let code = Representative.jurisdictionCode(for: member.state)
-        let fullName = MapBoundary.stateName(for: code)
-        return fold([member.name, member.state, code, fullName, member.party.rawValue, member.officeTitle].joined(separator: " "))
+    /// The folded words a multi-letter term may prefix-match: the member's
+    /// name, their state's full name, party, and title.
+    /// The member's two-letter code. The rosters carry `state` as a code for
+    /// some members and a full name ("Oregon") for others.
+    static func postalCode(for member: Representative) -> String {
+        SenateService.stateCode(for: member.state) ?? Representative.jurisdictionCode(for: member.state)
     }
+
+    static func searchWords(for member: Representative) -> [String] {
+        let code = postalCode(for: member)
+        let fullName = MapBoundary.stateName(for: code)
+        return fold([member.name, fullName, member.party.rawValue, member.officeTitle].joined(separator: " "))
+            .split(whereSeparator: { !$0.isLetter && !$0.isNumber })
+            .map(String.init)
+    }
+
+    /// Every two-letter code the rosters use, folded for comparison.
+    private static let allStateCodes: Set<String> = {
+        let states = ["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"]
+        return Set((states + Array(Representative.nonVotingDelegateJurisdictionCodes)).map { $0.lowercased() })
+    }()
 
     private static func fold(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US"))
@@ -69,8 +90,8 @@ enum MemberSearch {
 
     private static func ordering(_ lhs: Representative, _ rhs: Representative) -> Bool {
         if lhs.office != rhs.office { return lhs.office == .senator }
-        let lhsState = MapBoundary.stateName(for: Representative.jurisdictionCode(for: lhs.state))
-        let rhsState = MapBoundary.stateName(for: Representative.jurisdictionCode(for: rhs.state))
+        let lhsState = MapBoundary.stateName(for: postalCode(for: lhs))
+        let rhsState = MapBoundary.stateName(for: postalCode(for: rhs))
         if lhsState != rhsState { return lhsState < rhsState }
         if lhs.district != rhs.district { return (lhs.district ?? 0) < (rhs.district ?? 0) }
         return lhs.name < rhs.name

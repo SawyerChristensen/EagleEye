@@ -156,6 +156,8 @@ struct SettingsView: View {
                                 notificationToggles[category] = enabled
                                 category.setEnabled(enabled)
                                 if enabled { Task { await LocalNotifications.ensureAuthorized() } }
+                                // Start from now, not from whenever it was switched off.
+                                if category == .representativeVotes, enabled { RepVoteNotifier.resetBaseline() }
                                 // Switching the recap off should cancel the one
                                 // already queued, not just future ones.
                                 if category == .weeklyRecap, !enabled {

@@ -431,8 +431,15 @@ struct ContentView: View {
         // Also re-fetches bookmarked bills that have dropped out of the feed, so
         // their tracking stays current even when they're no longer recent.
         await bookmarksStore.refresh(feedBills: billsStore.bills)
-        await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
-        await topicAlertNotifier.checkForMilestones(in: billsStore.bills, followedTopics: followedTopicsStore.topics)
+        // A bookmarked bill's changes are announced by the bookmarks store, so
+        // the other two stand down for it rather than saying it again.
+        let bookmarked = bookmarksStore.bookmarkedKeys
+        await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills, coveredElsewhere: bookmarked)
+        await topicAlertNotifier.checkForMilestones(
+            in: billsStore.bills,
+            followedTopics: followedTopicsStore.topics,
+            coveredElsewhere: bookmarked
+        )
         await checkFloorSchedule()
     }
 
@@ -448,6 +455,7 @@ struct ContentView: View {
         await floorAlertNotifier.check(
             schedule: await HouseFloorService().schedule(),
             trackedKeys: tracked,
+            alreadyActedOn: Bill.keysTheHouseHasActedOn(in: billsStore.bills + bookmarksStore.bookmarkedBills),
             isHouseAway: isHouseAway
         )
     }

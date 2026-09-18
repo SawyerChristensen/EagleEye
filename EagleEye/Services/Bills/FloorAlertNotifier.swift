@@ -41,8 +41,16 @@ final class FloorAlertNotifier {
     ///     taken a stance on. Compared case-insensitively on the measure type.
     ///   - isHouseAway: once the House has left for the week the votes are
     ///     behind it, so there's nothing left to be early about.
-    func check(schedule: HouseFloorSchedule?, trackedKeys: Set<String>, isHouseAway: Bool) async {
+    ///   - alreadyActedOn: tracked bills the House has already voted on (it
+    ///     passed them, or they've moved past it). The Clerk's weekly file
+    ///     keeps listing a bill after its vote, so without this a bill that
+    ///     passed on Tuesday would be announced as "coming to a vote" when the
+    ///     user bookmarks it on Wednesday.
+    func check(schedule: HouseFloorSchedule?, trackedKeys: Set<String>, alreadyActedOn: Set<String> = [], isHouseAway: Bool) async {
         guard let schedule, !isHouseAway, !trackedKeys.isEmpty else { return }
+        // Pick up anything a background pass in this process already announced.
+        alerted = Set(defaults.stringArray(forKey: Self.storageKey) ?? [])
+        let done = Set(alreadyActedOn.map { $0.uppercased() })
         let tracked = Set(trackedKeys.map { $0.uppercased() })
         let week = Int(schedule.weekOf.timeIntervalSince1970 / 86_400)
 
@@ -51,7 +59,7 @@ final class FloorAlertNotifier {
         for item in schedule.categories.flatMap(\.items) {
             guard let reference = item.reference,
                   let key = AlignmentCalculator.normalizedKey(congress: reference.congress, type: reference.type, number: reference.number),
-                  tracked.contains(key) else { continue }
+                  tracked.contains(key), !done.contains(key) else { continue }
             let marker = "\(week)|\(key)"
             // The same measure can be listed twice in a week (e.g. a rule and
             // the bill itself); one alert covers it.
@@ -73,5 +81,31 @@ final class FloorAlertNotifier {
                 item.title.isEmpty ? item.label : "\(item.label): \(item.title)"
             )
         }
+    }
+}
+
+// MARK: - House floor status
+//
+// Here rather than in Bill.swift: that file is also compiled into the widget
+// target, which has no `AlignmentCalculator`.
+
+extension Bill {
+    /// Whether the House has already held its vote on this bill, as far as its
+    /// status shows: it passed the House (and is waiting on the Senate), has
+    /// cleared both chambers, or was defeated. A bill that has only passed the
+    /// *Senate* still has its House vote ahead, as does anything earlier.
+    var houseHasActed: Bool {
+        if failed { return true }
+        switch status {
+        case .passedHouse, .toPresident, .enacted: return true
+        case .introduced, .inCommittee, .passedSenate: return false
+        }
+    }
+
+    /// Normalized keys of the bills in `bills` the House has already acted on.
+    static func keysTheHouseHasActedOn(in bills: [Bill]) -> Set<String> {
+        Set(bills.filter(\.houseHasActed).compactMap {
+            AlignmentCalculator.normalizedKey(congress: $0.congress, type: $0.billType, number: $0.billNumber)
+        })
     }
 }

@@ -48,9 +48,12 @@ struct BillSponsorship: Hashable, Codable {
         cosponsors.filter { $0.party == party }.count
     }
 
-    /// Whether members of more than one party have signed on (sponsor included).
+    /// Whether both major parties are behind the bill (sponsor included). An
+    /// independent alongside one party doesn't count: a Democratic bill that
+    /// Sanders or King cosponsors isn't what "bipartisan" means.
     var isBipartisan: Bool {
-        Set((sponsors + cosponsors).map(\.party)).count > 1
+        let parties = Set((sponsors + cosponsors).map(\.party))
+        return parties.contains(.democrat) && parties.contains(.republican)
     }
 
     /// How `bioguideID` relates to the bill, for calling out the user's own

@@ -28,7 +28,7 @@ struct HomeFeedView: View {
     /// This week's House floor schedule; nil when none is published (recess).
     @State private var floorSchedule: HouseFloorSchedule?
     /// The recess calendar's live overlay, refreshed at most daily.
-    @State private var liveCalendar: CongressCalendarLive? = CongressCalendarLiveStore.cached()
+    @State private var liveCalendar: CongressCalendarLive?
 
     /// Bills on this week's House schedule with their vote still ahead, for
     /// the flag on the bill screen. Empty once the House has left for the week.
@@ -191,6 +191,9 @@ struct HomeFeedView: View {
                 HouseFloorView(schedule: destination.schedule)
             }
             .task {
+                // The cached copy first (cheap, in-memory after the first read),
+                // then whatever a refresh brings.
+                liveCalendar = CongressCalendarLiveStore.cached()
                 async let floor = HouseFloorService().schedule()
                 async let calendar = CongressCalendarLiveStore.refreshIfNeeded()
                 floorSchedule = await floor
@@ -204,7 +207,6 @@ struct HomeFeedView: View {
                 MemberProfileDeepLinkView(bioguideID: reference.bioguideID)
             }
         }
-        .environment(\.houseFloorBillKeys, upcomingFloorKeys)
         .onChange(of: deepLinkedBill, initial: true) { _, newValue in
             guard let newValue else { return }
             // Widget / share deep links are always U.S. bills — make sure that
@@ -229,6 +231,9 @@ struct HomeFeedView: View {
         .sheet(isPresented: $isPaywallPresented) {
             PoliticaPlusPaywallView(store: politicaPlusStore)
         }
+        // After the sheets, so Saved Bills and Search inherit it too; applied
+        // inside them it reached only the feed's own stack.
+        .environment(\.houseFloorBillKeys, upcomingFloorKeys)
     }
 
     /// Shown in place of the feed when a Politica+-gated legislature is

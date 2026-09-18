@@ -26,23 +26,52 @@ struct HomeBriefingTests {
         return calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour))!
     }
 
+    private var utcCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        return calendar
+    }
+
+    private var pacificCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Los_Angeles")!
+        return calendar
+    }
+
     // MARK: - Election countdown
 
+    /// The countdown follows the viewer's calendar day. 9 pm Pacific on Sep 17
+    /// is already Sep 18 in UTC; counting from the UTC day read 46, a day early.
+    @Test func countdownUsesTheViewersDayNotUTCs() throws {
+        let evening = try #require(pacificCalendar.date(from: DateComponents(year: 2026, month: 9, day: 17, hour: 21)))
+        let election = try #require(ElectionDirectory.nextElection(forCountryID: "USA", on: evening, calendar: pacificCalendar))
+        #expect(ElectionDirectory.daysUntil(election, from: evening, calendar: pacificCalendar) == 47)
+    }
+
+    /// 7 pm Pacific on Election Day is Nov 4 in UTC — the polls are still open
+    /// and the election must still be "today", not gone.
+    @Test func electionDayEveningIsStillElectionDay() throws {
+        let evening = try #require(pacificCalendar.date(from: DateComponents(year: 2026, month: 11, day: 3, hour: 19)))
+        let election = try #require(ElectionDirectory.nextElection(forCountryID: "USA", on: evening, calendar: pacificCalendar))
+        #expect(election.office == "U.S. Midterm General Election")
+        #expect(ElectionDirectory.daysUntil(election, from: evening, calendar: pacificCalendar) == 0)
+    }
+
     @Test func nextElectionIsTheMidtermUntilItPasses() throws {
-        let before = try #require(ElectionDirectory.nextElection(forCountryID: "USA", on: utc(2026, 9, 18)))
+        let before = try #require(ElectionDirectory.nextElection(forCountryID: "USA", on: utc(2026, 9, 18), calendar: utcCalendar))
         #expect(before.office == "U.S. Midterm General Election")
-        #expect(ElectionDirectory.daysUntil(before, from: utc(2026, 9, 18)) == 46)
+        #expect(ElectionDirectory.daysUntil(before, from: utc(2026, 9, 18), calendar: utcCalendar) == 46)
     }
 
     @Test func electionDayItselfCountsAsZeroDaysAllDay() throws {
         let evening = utc(2026, 11, 3, hour: 23)
-        let election = try #require(ElectionDirectory.nextElection(forCountryID: "USA", on: evening))
+        let election = try #require(ElectionDirectory.nextElection(forCountryID: "USA", on: evening, calendar: utcCalendar))
         #expect(election.office == "U.S. Midterm General Election")
-        #expect(ElectionDirectory.daysUntil(election, from: evening) == 0)
+        #expect(ElectionDirectory.daysUntil(election, from: evening, calendar: utcCalendar) == 0)
     }
 
     @Test func dayAfterRollsOverToTheFollowingElection() throws {
-        let next = try #require(ElectionDirectory.nextElection(forCountryID: "USA", on: utc(2026, 11, 4)))
+        let next = try #require(ElectionDirectory.nextElection(forCountryID: "USA", on: utc(2026, 11, 4), calendar: utcCalendar))
         #expect(next.office == "U.S. Presidential General Election")
     }
 

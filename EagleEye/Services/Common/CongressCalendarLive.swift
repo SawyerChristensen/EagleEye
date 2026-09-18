@@ -122,9 +122,33 @@ enum CongressCalendarLiveStore {
     private static let refreshedAtKey = "congressCalendar.live.refreshedAt"
     static let refreshInterval: TimeInterval = 24 * 60 * 60
 
+    /// The decoded overlay, kept after its first read: `cached()` is a default
+    /// argument on hot paths (view inits, status lookups), and decoding JSON on
+    /// each was wasteful. Only used for `.standard`; tests pass their own suite.
+    private static let memo = Memo()
+
+    private final class Memo: @unchecked Sendable {
+        private let lock = NSLock()
+        private var value: CongressCalendarLive?
+        private var isLoaded = false
+
+        func get(_ load: () -> CongressCalendarLive?) -> CongressCalendarLive? {
+            lock.lock(); defer { lock.unlock() }
+            if !isLoaded { value = load(); isLoaded = true }
+            return value
+        }
+
+        func set(_ newValue: CongressCalendarLive?) {
+            lock.lock(); defer { lock.unlock() }
+            value = newValue; isLoaded = true
+        }
+    }
+
     static func cached(in defaults: UserDefaults = .standard) -> CongressCalendarLive? {
-        guard let data = defaults.data(forKey: storageKey) else { return nil }
-        return try? JSONDecoder().decode(CongressCalendarLive.self, from: data)
+        let load: () -> CongressCalendarLive? = {
+            defaults.data(forKey: storageKey).flatMap { try? JSONDecoder().decode(CongressCalendarLive.self, from: $0) }
+        }
+        return defaults === UserDefaults.standard ? memo.get(load) : load()
     }
 
     /// Refreshes both sources if the cache is older than a day, and returns
@@ -161,6 +185,7 @@ enum CongressCalendarLiveStore {
         if let data = try? JSONEncoder().encode(live) {
             defaults.set(data, forKey: storageKey)
             defaults.set(now.timeIntervalSince1970, forKey: refreshedAtKey)
+            if defaults === UserDefaults.standard { memo.set(live) }
         }
         return live
     }

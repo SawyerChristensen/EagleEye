@@ -312,6 +312,13 @@ struct DistrictDetailSheet: View {
             .navigationDestination(for: Representative.self) { rep in
                 RepresentativeDetailView(representative: rep)
             }
+            // The profile's vote, alignment and bill rows push these.
+            .navigationDestination(for: LegislationRef.self) { reference in
+                MemberBillDetailView(reference: reference)
+            }
+            .navigationDestination(for: RepresentativeRef.self) { reference in
+                MemberProfileDeepLinkView(bioguideID: reference.bioguideID)
+            }
         }
     }
 
@@ -503,6 +510,13 @@ struct StateDetailSheet: View {
             }
             .navigationDestination(for: Representative.self) { rep in
                 RepresentativeDetailView(representative: rep)
+            }
+            // The profile's vote, alignment and bill rows push these.
+            .navigationDestination(for: LegislationRef.self) { reference in
+                MemberBillDetailView(reference: reference)
+            }
+            .navigationDestination(for: RepresentativeRef.self) { reference in
+                MemberProfileDeepLinkView(bioguideID: reference.bioguideID)
             }
         }
     }

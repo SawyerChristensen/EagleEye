@@ -28,7 +28,7 @@ struct BillDetailView: View {
     @Environment(\.houseFloorBillKeys) private var houseFloorBillKeys
 
     private var isOnHouseFloorThisWeek: Bool {
-        guard !bill.failed,
+        guard !bill.houseHasActed,
               let key = AlignmentCalculator.normalizedKey(congress: bill.congress, type: bill.billType, number: bill.billNumber)
         else { return false }
         return houseFloorBillKeys.contains(key)
@@ -74,7 +74,8 @@ struct BillDetailView: View {
     /// loaded, for the stance card's "voted your way" line.
     private var loadedUserVotes: [MemberVote] {
         if case .recorded(let tallies) = voteLoad {
-            return combinedUserVotes(in: tallies)
+            // Passage questions only: on a motion to table, a Yea isn't support.
+            return combinedUserVotes(in: tallies.filter { CongressService.isSignificant(question: $0.question) })
         }
         return []
     }

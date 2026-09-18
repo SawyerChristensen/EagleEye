@@ -78,6 +78,14 @@ struct BillSponsorshipTests {
             cosponsorCount: 1, introducedDate: nil, congressGovURL: nil, costEstimateURL: nil
         )
         #expect(!oneParty.isBipartisan)
+
+        // A Democrat plus an independent is not both major parties.
+        let withIndependent = BillSponsorship(
+            sponsors: sponsorship.sponsors,
+            cosponsors: sponsorship.cosponsors.filter { $0.party != .republican },
+            cosponsorCount: 2, introducedDate: nil, congressGovURL: nil, costEstimateURL: nil
+        )
+        #expect(!withIndependent.isBipartisan)
     }
 
     @Test func roleLookupDistinguishesSponsorFromCosponsor() throws {

@@ -41,19 +41,14 @@ struct ElectionCountdownProvider: TimelineProvider {
         completion(Timeline(entries: entries, policy: .atEnd))
     }
 
-    /// The directory stores election days as midnight UTC, while "today" for
-    /// the person looking at the widget is their local calendar day — so the
-    /// local day is re-expressed as a UTC date before asking the directory.
+    /// `ElectionDirectory` counts from the viewer's local calendar day, so the
+    /// entry's own fire date is all it needs.
     static func entry(for date: Date) -> ElectionCountdownEntry {
-        let local = Calendar.current.dateComponents([.year, .month, .day], from: date)
-        var utc = Calendar(identifier: .gregorian)
-        utc.timeZone = TimeZone(identifier: "UTC")!
-        let anchored = utc.date(from: local) ?? date
-        let election = ElectionDirectory.nextElection(forCountryID: "USA", on: anchored)
+        let election = ElectionDirectory.nextElection(forCountryID: "USA", on: date)
         return ElectionCountdownEntry(
             date: date,
             election: election,
-            daysRemaining: election.map { ElectionDirectory.daysUntil($0, from: anchored) }
+            daysRemaining: election.map { ElectionDirectory.daysUntil($0, from: date) }
         )
     }
 }

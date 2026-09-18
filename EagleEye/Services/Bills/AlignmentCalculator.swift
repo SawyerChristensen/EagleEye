@@ -6,10 +6,11 @@
 //  by pairing the user's stances (`StancesStore`) with that member's recorded
 //  positions on the same bills.
 //
-//  Only passage-level votes are ever compared: a member's `keyVotes` are already
-//  filtered to significant questions (see `CongressService.isSignificant`), and
-//  a bill's cached tally is its passage roll call. Procedural votes — where a
-//  "Yea" can mean the opposite of supporting the bill — never reach this file.
+//  Only passage-level votes are ever compared. A member's `keyVotes` are already
+//  filtered to significant questions (see `CongressService.isSignificant`); a
+//  bill's cached tally is merely the chamber's *latest* roll call, so
+//  `position(of:in:)` applies the same filter to it. Procedural votes — where a
+//  "Yea" can mean the opposite of supporting the bill — are never scored.
 //
 
 import Foundation
@@ -116,7 +117,9 @@ enum AlignmentCalculator {
             state: representative.state,
             lastName: MemberVote.lastName(fromDisplayName: representative.name)
         )
-        for tally in tallies where tally.chamber == chamber {
+        // Passage questions only. The cached tally is the chamber's *latest*
+        // roll call, which may be procedural (a motion to table, cloture).
+        for tally in tallies where tally.chamber == chamber && CongressService.isSignificant(question: tally.question) {
             let match = tally.memberVotes.first { vote in
                 if chamber == .house, let bioguideID = representative.bioguideID {
                     return vote.id == bioguideID

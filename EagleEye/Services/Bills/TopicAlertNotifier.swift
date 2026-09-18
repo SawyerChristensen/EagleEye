@@ -43,14 +43,25 @@ final class TopicAlertNotifier {
         }
     }
 
-    func checkForMilestones(in bills: [Bill], followedTopics: Set<String>) async {
+    /// - Parameter coveredElsewhere: bills another notifier already announces
+    ///   (bookmarked ones), so one event doesn't arrive as two or three alerts.
+    func checkForMilestones(in bills: [Bill], followedTopics: Set<String>, coveredElsewhere: Set<String> = []) async {
+        // Re-read what's on disk first. The background refresh runs with its own
+        // throwaway instance in this same process; a long-lived foreground
+        // instance that trusted its launch-time copy would announce everything
+        // the background pass already had.
+        lastKnownStages = (defaults.dictionary(forKey: Self.storageKey) as? [String: String]) ?? [:]
         var advanced: [Bill] = []
         for bill in bills {
             guard let key = bill.stableKey else { continue }
             let stage = bill.status.rawValue
             let isFollowed = bill.topics.contains { followedTopics.contains(FollowedTopicsStore.canonical($0)) }
             if isFollowed, !bill.failed, Self.isMilestone(bill.status),
-               let previous = lastKnownStages[key], previous != stage {
+               let previous = lastKnownStages[key], previous != stage,
+               !coveredElsewhere.contains(key),
+               // "New Law" already goes out for every enactment when that
+               // category is on; don't say it twice.
+               !(bill.status == .enacted && NotificationCategory.newLaws.isEnabled(in: defaults)) {
                 advanced.append(bill)
             }
             // Every bill is recorded, followed or not, so that following a

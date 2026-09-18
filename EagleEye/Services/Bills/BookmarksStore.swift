@@ -107,6 +107,9 @@ final class BookmarksStore {
     /// the outcome, since there's no further progress left to track.
     func checkForUpdates(in bills: [Bill]) async {
         guard !bookmarkedKeys.isEmpty else { return }
+        // Re-read from disk so a change a background pass already announced
+        // isn't announced again by this longer-lived instance.
+        lastKnownSnapshots = Self.loadSnapshots().merging(lastKnownSnapshots) { persisted, _ in persisted }
         var terminalKeys: [String] = []
         for bill in bills {
             guard let key = bill.stableKey, bookmarkedKeys.contains(key) else { continue }

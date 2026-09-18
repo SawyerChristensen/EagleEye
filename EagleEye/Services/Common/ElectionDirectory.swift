@@ -72,25 +72,35 @@ enum ElectionDirectory {
         ongoingElection(forCountryID: countryID, on: date) != nil
     }
 
-    /// The soonest election on or after `date` for the given country, for a
-    /// countdown. Compared by calendar day in UTC (how the dates above are
-    /// stored), so election day itself still counts as upcoming all day.
-    static func nextElection(forCountryID countryID: String, on date: Date = Date()) -> Election? {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "UTC")!
-        let today = calendar.startOfDay(for: date)
+    /// `date`'s calendar day *as the viewer sees it*, re-expressed as midnight
+    /// UTC — the form election days are stored in. Taking the UTC day of the
+    /// raw instant instead ran a day ahead every U.S. evening: from 8 pm Eastern
+    /// the countdown dropped early, and on Election Day itself the election
+    /// vanished while the polls were still open.
+    static func utcDay(for date: Date, in calendar: Calendar = .current) -> Date {
+        let local = calendar.dateComponents([.year, .month, .day], from: date)
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        return utc.date(from: local) ?? date
+    }
+
+    /// The soonest election on or after `date`'s local calendar day, for a
+    /// countdown. Election day itself counts as upcoming all day.
+    static func nextElection(forCountryID countryID: String, on date: Date = Date(), calendar: Calendar = .current) -> Election? {
+        let today = utcDay(for: date, in: calendar)
         return electionsByCountryID[countryID]?
             .filter { $0.date >= today }
             .min { $0.date < $1.date }
     }
 
-    /// Whole days from `date` until the election's day, 0 on the day itself.
-    static func daysUntil(_ election: Election, from date: Date = Date()) -> Int {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "UTC")!
-        let start = calendar.startOfDay(for: date)
-        let end = calendar.startOfDay(for: election.date)
-        return max(0, calendar.dateComponents([.day], from: start, to: end).day ?? 0)
+    /// Whole days from `date`'s local calendar day until the election's day,
+    /// 0 on the day itself.
+    static func daysUntil(_ election: Election, from date: Date = Date(), calendar: Calendar = .current) -> Int {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let start = utcDay(for: date, in: calendar)
+        let end = utc.startOfDay(for: election.date)
+        return max(0, utc.dateComponents([.day], from: start, to: end).day ?? 0)
     }
 
     private static func makeUTCDate(year: Int, month: Int, day: Int) -> Date {

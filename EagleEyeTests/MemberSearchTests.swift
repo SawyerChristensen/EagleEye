@@ -49,6 +49,21 @@ struct MemberSearchTests {
         #expect(names("texas") == ["Ted Cruz"])
     }
 
+    /// As substrings, "ca" is inside "republican" and "or" inside "senator".
+    @Test func stateCodesMatchOnlyThatState() {
+        #expect(names("or") == ["Ron Wyden", "Suzanne Bonamici", "Cliff Bentz"])
+        #expect(names("tx") == ["Ted Cruz"])
+        #expect(names("me") == ["Angus King"])
+        #expect(names("ca").isEmpty)                 // no Californians here — and no Republicans
+        #expect(names("in").isEmpty)                 // not "independent"
+    }
+
+    @Test func termsMatchWordPrefixesNotSubstrings() {
+        #expect(names("bon") == ["Suzanne Bonamici"])
+        #expect(names("ami").isEmpty)                // mid-word
+        #expect(names("dem") == ["Ron Wyden", "Nydia Velázquez", "Suzanne Bonamici"])
+    }
+
     @Test func everyTermMustMatch() {
         #expect(names("oregon bentz") == ["Cliff Bentz"])
         #expect(names("texas wyden").isEmpty)

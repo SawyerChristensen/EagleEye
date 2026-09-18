@@ -176,6 +176,23 @@ struct CongressCalendarTests {
         #expect(CongressCalendarDirectory.status(of: .house, on: Day(2027, 4, 1), live: live) == .unknown)
     }
 
+    /// house.gov marks weekdays only; the Saturday between two district-work
+    /// weeks is still recess, and the weekend before an ordinary week isn't.
+    @Test func weekendsInsideALiveHouseRecessAreRecess() throws {
+        let html = houseHTML(month: "February", year: 2027, days: 1...28, away: Set(15...19).union(22...26))
+        let parsed = try #require(HouseCalendarHTML.parse(html))
+        var live = CongressCalendarLive()
+        live.houseAwayDays = parsed.away.filter { !$0.isWeekend }
+        live.houseCoveredFrom = parsed.from
+        live.houseCoveredThrough = parsed.through
+
+        // Saturday Feb 20 sits between the two weeks; the House is out through Feb 26.
+        #expect(CongressCalendarDirectory.status(of: .house, on: Day(2027, 2, 20), live: live)
+                == .recess(through: Day(2027, 2, 26), returns: nil))
+        // Saturday Feb 6 precedes a normal week.
+        #expect(CongressCalendarDirectory.status(of: .house, on: Day(2027, 2, 6), live: live) == .legislativePeriod)
+    }
+
     @Test func houseRecessRunningOffThePageHasNoReturnDate() throws {
         let html = houseHTML(month: "March", year: 2027, days: 1...31, away: Set(22...31))
         let parsed = try #require(HouseCalendarHTML.parse(html))

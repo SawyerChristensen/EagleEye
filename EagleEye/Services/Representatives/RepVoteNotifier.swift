@@ -22,7 +22,7 @@ final class RepVoteNotifier {
     /// Injected so tests can capture notifications instead of posting them.
     private let post: (_ title: String, _ body: String) async -> Void
 
-    private static let storageKey = "repVoteNotifier.seenVoteKeys.v1"
+    nonisolated private static let storageKey = "repVoteNotifier.seenVoteKeys.v1"
     /// Per-member history kept for de-duplication; older keys fall off the end.
     private static let historyLimit = 120
     /// More new votes than this in one pass are rolled into a single summary.
@@ -42,6 +42,9 @@ final class RepVoteNotifier {
     /// Records the delegation's current votes and notifies about any that are
     /// new since the last pass.
     func checkForNewVotes(in representatives: [Representative]) async {
+        // Re-read from disk: a background pass in this same process may have
+        // recorded (and announced) votes since this instance was created.
+        seenVoteKeys = (defaults.dictionary(forKey: Self.storageKey) as? [String: [String]]) ?? [:]
         var fresh: [(representative: Representative, vote: VoteRecord)] = []
 
         for representative in representatives {
@@ -83,6 +86,14 @@ final class RepVoteNotifier {
                 Self.billName(for: item.vote)
             )
         }
+    }
+
+    /// Forgets what has been seen, so the next pass records a fresh baseline
+    /// instead of alerting. Called when the category is switched back on: the
+    /// background refresh skips members entirely while it's off, and without
+    /// this every vote cast in the meantime would arrive as one burst.
+    nonisolated static func resetBaseline(in defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: storageKey)
     }
 
     // MARK: - Keys

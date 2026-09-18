@@ -92,6 +92,30 @@ struct FloorAlertNotifierTests {
         #expect(outbox.posts.isEmpty)
     }
 
+    /// The Clerk's file keeps listing a bill after its vote.
+    @Test func billsTheHouseAlreadyActedOnAreNotAnnounced() async {
+        let outbox = Outbox()
+        let week = schedule([item("H.R. 1", "Passed Tuesday Act"), item("H.R. 2", "Still Ahead Act")])
+        await notifier(freshDefaults(), outbox).check(
+            schedule: week, trackedKeys: ["119-HR-1", "119-HR-2"], alreadyActedOn: ["119-hr-1"], isHouseAway: false
+        )
+        #expect(outbox.posts.map(\.body) == ["H.R. 2: Still Ahead Act"])
+    }
+
+    @Test func houseHasActedFollowsTheBillsStage() {
+        func bill(_ status: BillStatus, failed: Chamber? = nil) -> Bill {
+            Bill(title: "T", summary: "", chamber: .house, status: status, latestActionDate: Date(), failedChamber: failed, congress: 119, billType: "HR", billNumber: "1")
+        }
+        #expect(!bill(.introduced).houseHasActed)
+        #expect(!bill(.inCommittee).houseHasActed)
+        #expect(!bill(.passedSenate).houseHasActed)        // the House vote is still ahead
+        #expect(bill(.passedHouse).houseHasActed)
+        #expect(bill(.toPresident).houseHasActed)
+        #expect(bill(.enacted).houseHasActed)
+        #expect(bill(.inCommittee, failed: .house).houseHasActed)
+        #expect(Bill.keysTheHouseHasActedOn(in: [bill(.passedHouse), bill(.introduced)]) == ["119-HR-1"])
+    }
+
     @Test func itemsWithNoResolvableMeasureAreIgnored() async {
         let outbox = Outbox()
         let week = schedule([item("Motion to go to conference", "")])

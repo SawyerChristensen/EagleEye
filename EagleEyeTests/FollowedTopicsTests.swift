@@ -99,9 +99,46 @@ struct FollowedTopicsTests {
         // …so following it now finds nothing new.
         await subject.checkForMilestones(in: [bill("9", .passedHouse, topic: "Taxation")], followedTopics: ["Taxation"])
         #expect(outbox.posts.isEmpty)
-        // A later milestone does alert.
-        await subject.checkForMilestones(in: [bill("9", .enacted, topic: "Taxation")], followedTopics: ["Taxation"])
-        #expect(outbox.posts.map(\.title) == ["Taxation: Enacted"])
+        // A later milestone does alert. (Not "Enacted": with "New laws" on,
+        // that one is left to the New Law alert — see the stand-down test.)
+        await subject.checkForMilestones(in: [bill("9", .toPresident, topic: "Taxation")], followedTopics: ["Taxation"])
+        #expect(outbox.posts.map(\.title) == ["Taxation: To President"])
+    }
+
+    /// The background refresh uses its own throwaway instance in the same
+    /// process; the long-lived foreground one must not announce it again.
+    @Test func aLongLivedInstanceDoesNotReplayWhatAnotherAnnounced() async {
+        let defaults = freshDefaults()
+        let outbox = Outbox()
+        let foreground = notifier(defaults, outbox)
+        await foreground.checkForMilestones(in: [bill("1", .inCommittee)], followedTopics: ["Health"])
+
+        await notifier(defaults, outbox).checkForMilestones(in: [bill("1", .passedHouse)], followedTopics: ["Health"])
+        #expect(outbox.posts.count == 1)
+
+        await foreground.checkForMilestones(in: [bill("1", .passedHouse)], followedTopics: ["Health"])
+        #expect(outbox.posts.count == 1)
+    }
+
+    /// One event, one alert: bookmarked bills are the bookmark store's to
+    /// announce, and enactments are "New Law"'s while that category is on.
+    @Test func standsDownForBillsAnotherNotifierCovers() async {
+        let defaults = freshDefaults()
+        let outbox = Outbox()
+        let subject = notifier(defaults, outbox)
+        await subject.checkForMilestones(in: [bill("1", .inCommittee), bill("2", .toPresident)], followedTopics: ["Health"])
+        await subject.checkForMilestones(
+            in: [bill("1", .passedHouse), bill("2", .enacted)],
+            followedTopics: ["Health"],
+            coveredElsewhere: ["119-HR-1"]
+        )
+        #expect(outbox.posts.isEmpty)
+
+        // With "New laws" off, the topic alert is the only one left to say it.
+        NotificationCategory.newLaws.setEnabled(false, in: defaults)
+        await subject.checkForMilestones(in: [bill("3", .toPresident)], followedTopics: ["Health"])
+        await subject.checkForMilestones(in: [bill("3", .enacted)], followedTopics: ["Health"])
+        #expect(outbox.posts.map(\.title) == ["Health: Enacted"])
     }
 
     @Test func burstsCollapseIntoOneSummary() async {

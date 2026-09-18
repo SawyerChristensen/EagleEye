@@ -253,7 +253,7 @@ struct RepresentativesView: View {
             }
             .navigationDestination(for: CompareDestination.self) { destination in
                 PremiumGate(feature: .compareMembers) {
-                    CompareMembersView(representatives: orderedRepresentatives, leadingID: destination.leadingID)
+                    CompareMembersView(representatives: orderedRepresentatives, leadingKey: destination.leadingKey)
                 }
             }
             .navigationDestination(for: Governor.self) { governor in

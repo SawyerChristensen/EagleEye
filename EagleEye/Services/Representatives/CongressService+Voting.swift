@@ -217,10 +217,20 @@ extension CongressService {
     /// — final passage, agreeing to a resolution or conference report, or
     /// concurring in a Senate amendment — rather than a procedural step (the
     /// previous question, a motion to recommit, an amendment, a motion to table).
-    private static func isSignificant(question: String?) -> Bool {
+    ///
+    /// Internal: `AlignmentCalculator` and the bill screen's stance verdict use
+    /// it too. A bill's "latest roll call" is whatever was voted on last, which
+    /// can be a motion to table or a cloture vote — where a Yea can mean the
+    /// opposite of supporting the bill.
+    static func isSignificant(question: String?) -> Bool {
         guard let question = question?.lowercased() else { return false }
         let passageMarkers = [
             "on passage",
+            // The Senate's passage questions for resolutions and conference reports.
+            "on the joint resolution",
+            "on the concurrent resolution",
+            "on the resolution",
+            "on the conference report",
             "suspend the rules and pass",
             "suspend the rules and agree",
             "agreeing to the resolution",

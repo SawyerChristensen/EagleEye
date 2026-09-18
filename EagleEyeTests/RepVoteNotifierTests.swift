@@ -118,6 +118,35 @@ struct RepVoteNotifierTests {
         #expect(outbox.posts.count == 1)
     }
 
+    @Test func aLongLivedInstanceDoesNotReplayWhatAnotherAnnounced() async {
+        let defaults = freshDefaults()
+        let outbox = Outbox()
+        let foreground = notifier(defaults, outbox)
+        await foreground.checkForNewVotes(in: [member([vote("1")])])
+
+        let updated = [member([vote("2", daysAgo: 0), vote("1")])]
+        await notifier(defaults, outbox).checkForNewVotes(in: updated)   // the background pass
+        #expect(outbox.posts.count == 1)
+        await foreground.checkForNewVotes(in: updated)
+        #expect(outbox.posts.count == 1)
+    }
+
+    /// Switched back on after weeks off (during which the background pass skips
+    /// members entirely): start from now rather than dumping the backlog.
+    @Test func resettingTheBaselineSuppressesTheBacklog() async {
+        let defaults = freshDefaults()
+        let outbox = Outbox()
+        let subject = notifier(defaults, outbox)
+        await subject.checkForNewVotes(in: [member([vote("1")])])
+
+        RepVoteNotifier.resetBaseline(in: defaults)
+        await subject.checkForNewVotes(in: [member([vote("3", daysAgo: 0), vote("2", daysAgo: 0), vote("1")])])
+        #expect(outbox.posts.isEmpty)
+
+        await subject.checkForNewVotes(in: [member([vote("4", daysAgo: 0), vote("3", daysAgo: 0), vote("2", daysAgo: 0), vote("1")])])
+        #expect(outbox.posts.count == 1)
+    }
+
     @Test func categoriesDefaultToOn() {
         let defaults = freshDefaults()
         for category in NotificationCategory.allCases {

@@ -91,6 +91,14 @@ struct BillSearchView: View {
             .navigationDestination(for: Bill.self) { bill in
                 BillDetailView(bill: bill)
             }
+            // A bill's sponsors and cosponsors link to their profiles, and a
+            // profile's votes link back to bills.
+            .navigationDestination(for: RepresentativeRef.self) { reference in
+                MemberProfileDeepLinkView(bioguideID: reference.bioguideID)
+            }
+            .navigationDestination(for: LegislationRef.self) { reference in
+                MemberBillDetailView(reference: reference)
+            }
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Done") { dismiss() }
