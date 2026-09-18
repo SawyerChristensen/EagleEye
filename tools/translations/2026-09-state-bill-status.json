@@ -1,0 +1,42 @@
+{
+ "Engrossed": {
+  "de": "In einer Kammer verabschiedet",
+  "es": "Aprobada en una cámara",
+  "fr": "Adoptée par une chambre",
+  "fr-CA": "Adoptée par une chambre",
+  "nb": "Vedtatt i ett kammer",
+  "nl": "Door één kamer aangenomen",
+  "pt-BR": "Aprovada em uma casa",
+  "sv": "Antagen av en kammare"
+ },
+ "Enrolled": {
+  "de": "Von beiden Kammern verabschiedet",
+  "es": "Aprobada por ambas cámaras",
+  "fr": "Adoptée par les deux chambres",
+  "fr-CA": "Adoptée par les deux chambres",
+  "nb": "Vedtatt i begge kamre",
+  "nl": "Door beide kamers aangenomen",
+  "pt-BR": "Aprovada nas duas casas",
+  "sv": "Antagen av båda kamrarna"
+ },
+ "Passed": {
+  "de": "In Kraft",
+  "es": "Promulgada",
+  "fr": "Promulguée",
+  "fr-CA": "Promulguée",
+  "nb": "Vedtatt som lov",
+  "nl": "Aangenomen als wet",
+  "pt-BR": "Sancionada",
+  "sv": "Stiftad som lag"
+ },
+ "Vetoed": {
+  "de": "Veto eingelegt",
+  "es": "Vetada",
+  "fr": "Veto opposé",
+  "fr-CA": "Veto opposé",
+  "nb": "Nedlagt veto",
+  "nl": "Veto uitgesproken",
+  "pt-BR": "Vetada",
+  "sv": "Veto inlagt"
+ }
+}

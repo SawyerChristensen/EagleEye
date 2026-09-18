@@ -15,7 +15,7 @@ Older finished work is logged in `docs/CompletedWork.md`.
 - [x] RepresentativesStore tests (ZIP → district → member)
 - [x] Curated map directory tests + leader verification
 - [x] Market performance snapshot verification + tests
-- [ ] LegiScan service tests + state spot-checks
+- [x] LegiScan service tests + state spot-checks
 - [x] LegislatureListStore tests
 
 ## 🌍 International expansion

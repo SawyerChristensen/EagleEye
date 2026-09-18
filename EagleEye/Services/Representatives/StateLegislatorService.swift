@@ -73,9 +73,18 @@ struct StateLegislatorService {
         ]
         let payload = try await fetch(SessionListResponse.self, url: components.url)
 
+        // `session_id` is the final tie-break: several sessions routinely share
+        // a start year and adjournment state (Texas's 2025 regular session and
+        // both of its special sessions), and without it the pick depended on
+        // sort stability. IDs rise over time, so the highest is the newest —
+        // and the newest roster is the most current one, since a regular
+        // session's roster keeps members who have since left office.
         return payload.sessions
-            .sorted { ($0.year_start ?? 0, $0.sine_die == 0 ? 1 : 0) > ($1.year_start ?? 0, $1.sine_die == 0 ? 1 : 0) }
-            .first?.session_id
+            .max { lhs, rhs in
+                (lhs.year_start ?? 0, lhs.sine_die == 0 ? 1 : 0, lhs.session_id)
+                    < (rhs.year_start ?? 0, rhs.sine_die == 0 ? 1 : 0, rhs.session_id)
+            }?
+            .session_id
     }
 
     private func fetch<T: Decodable>(_ type: T.Type, url: URL?) async throws -> T {
@@ -139,11 +148,26 @@ private extension StateLegislator {
         self.init(
             name: name,
             party: Self.party(fromLegiScanCode: dto.party),
-            chamber: dto.role_id == 2 ? .upper : .lower,
+            chamber: Self.chamber(district: district, roleID: dto.role_id),
             state: state,
             district: district,
             legiscanPeopleID: dto.people_id
         )
+    }
+
+    /// The chamber a roster entry sits in. LegiScan normalizes district codes
+    /// to "HD-###" / "SD-###" in every state, and that code is kept current;
+    /// `role_id` is not — a member who moves from the lower chamber to the
+    /// upper keeps `role_id` 1 ("Rep") against their new "SD-" district. Trusting
+    /// `role_id` filed 8 of Oregon's 30 senators and 31 of New Jersey's 40 under
+    /// the lower chamber (verified against live rosters, 2026-09). So the
+    /// district prefix decides, and `role_id` only breaks the tie for a code
+    /// with neither prefix.
+    static func chamber(district: String, roleID: Int?) -> StateLegislativeChamber {
+        let code = district.uppercased()
+        if code.hasPrefix("SD") { return .upper }
+        if code.hasPrefix("HD") { return .lower }
+        return roleID == 2 ? .upper : .lower
     }
 
     /// Maps LegiScan's party field onto the app's party model. LegiScan uses

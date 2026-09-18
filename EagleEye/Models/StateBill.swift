@@ -23,14 +23,16 @@ enum StateBillStatus: Int, Codable, Hashable {
     case vetoed = 5
     case failed = 6
 
+    /// Localized. The literals are spelled out (not looked up from a raw value)
+    /// so the compiler extracts them into the String Catalog.
     var displayLabel: String {
         switch self {
-        case .introduced: "Introduced"
-        case .engrossed: "Engrossed"
-        case .enrolled: "Enrolled"
-        case .passed: "Passed"
-        case .vetoed: "Vetoed"
-        case .failed: "Failed"
+        case .introduced: String(localized: "Introduced", comment: "State bill status.")
+        case .engrossed: String(localized: "Engrossed", comment: "State bill status: passed one chamber in its amended form.")
+        case .enrolled: String(localized: "Enrolled", comment: "State bill status: passed both chambers, awaiting the governor.")
+        case .passed: String(localized: "Passed", comment: "State bill status: became law.")
+        case .vetoed: String(localized: "Vetoed", comment: "State bill status.")
+        case .failed: String(localized: "Failed", comment: "State bill status.")
         }
     }
 

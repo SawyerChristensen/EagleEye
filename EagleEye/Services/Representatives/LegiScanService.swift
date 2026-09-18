@@ -50,6 +50,8 @@ struct LegiScanService {
     enum ServiceError: LocalizedError {
         case missingAPIKey
         case badResponse(Int)
+        /// LegiScan answered HTTP 200 but with `"status": "ERROR"`.
+        case apiError(String)
 
         var errorDescription: String? {
             switch self {
@@ -57,6 +59,8 @@ struct LegiScanService {
                 "No LegiScan API key configured."
             case .badResponse(let code):
                 "LegiScan returned HTTP \(code)."
+            case .apiError(let message):
+                "LegiScan reported an error: \(message)"
             }
         }
     }
@@ -65,41 +69,29 @@ struct LegiScanService {
     /// for the given two-letter state code, most recently enacted first.
     /// `GovernorDetailView` shows the newest handful of these as "Laws Passed".
     func signedLaws(forState state: String, limit: Int = 15) async throws -> [StateLaw] {
-        guard !apiKey.isEmpty, apiKey != Self.apiKeyPlaceholder else {
-            throw ServiceError.missingAPIKey
-        }
-
-        var components = URLComponents(string: "https://api.legiscan.com/")!
-        components.queryItems = [
-            URLQueryItem(name: "key", value: apiKey),
-            URLQueryItem(name: "op", value: "getMasterList"),
-            URLQueryItem(name: "state", value: state),
-        ]
-        guard let url = components.url else { throw URLError(.badURL) }
-
-        let (data, response) = try await session.data(from: url)
-
-        guard let http = response as? HTTPURLResponse else {
-            throw ServiceError.badResponse(-1)
-        }
-        guard 200..<300 ~= http.statusCode else {
-            throw ServiceError.badResponse(http.statusCode)
-        }
-
-        let payload = try JSONDecoder().decode(MasterListResponse.self, from: data)
-
-        return (payload.masterlist ?? [:]).values
+        // Map before capping: a row that can't be shown (malformed date, no
+        // title) must not take up one of the `limit` slots and then vanish.
+        try await fetchMasterList(forState: state)
             .filter { $0.bill_id != nil && $0.statusCode == 4 }
-            .sorted { ($0.status_date ?? "") > ($1.status_date ?? "") }
-            .prefix(limit)
             .compactMap { StateLaw(masterListEntry: $0, state: state) }
             .sorted { $0.dateSigned > $1.dateSigned }
+            .prefix(limit)
+            .map { $0 }
     }
 
     /// Every bill on the state's current session master list, at whatever
     /// stage it's currently at — unlike `signedLaws`, which filters to
     /// passed-only. Powers `StateBillsFeedView`.
     func masterList(forState state: String, limit: Int = 150) async throws -> [StateBill] {
+        try await fetchMasterList(forState: state)
+            .compactMap { StateBill(masterListEntry: $0, state: state) }
+            .sorted { $0.statusDate > $1.statusDate }
+            .prefix(limit)
+            .map { $0 }
+    }
+
+    /// The raw `getMasterList` entries for a state's current session.
+    private func fetchMasterList(forState state: String) async throws -> [MasterListBillDTO] {
         guard !apiKey.isEmpty, apiKey != Self.apiKeyPlaceholder else {
             throw ServiceError.missingAPIKey
         }
@@ -123,11 +115,24 @@ struct LegiScanService {
 
         let payload = try JSONDecoder().decode(MasterListResponse.self, from: data)
 
-        return (payload.masterlist ?? [:]).values
-            .compactMap { StateBill(masterListEntry: $0, state: state) }
-            .sorted { $0.statusDate > $1.statusDate }
-            .prefix(limit)
-            .map { $0 }
+        // LegiScan reports failures — a bad or exhausted key, an unknown state —
+        // as HTTP 200 with `"status": "ERROR"` and no master list. Treated as
+        // success, that reads as "this state passed no laws", which is a false
+        // statement rather than an empty one.
+        guard payload.status.uppercased() == "OK" else {
+            throw ServiceError.apiError(Self.sanitized(payload.alert?.message))
+        }
+
+        return Array((payload.masterlist ?? [:]).values)
+    }
+
+    /// LegiScan's alert text echoes the request back — caller IP and the full
+    /// query string, API key included ("Invalid API key format -- 1.2.3.4 --
+    /// /?key=…"). Only the leading description is safe to log or show.
+    static func sanitized(_ message: String?) -> String {
+        let lead = (message ?? "").components(separatedBy: " -- ").first ?? ""
+        let trimmed = lead.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? "Unknown error" : trimmed
     }
 
     /// Resolves the API key the same way `CongressService.configuredAPIKey`
@@ -152,6 +157,11 @@ struct LegiScanService {
 private struct MasterListResponse: Decodable {
     let status: String
     let masterlist: [String: MasterListBillDTO]?
+    let alert: Alert?
+
+    struct Alert: Decodable {
+        let message: String?
+    }
 }
 
 /// A single master-list entry. LegiScan mixes a non-bill `session` object into

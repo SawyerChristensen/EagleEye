@@ -45,10 +45,14 @@ Notes:
 - [x] Snapshot verified against index closes; `MarketPerformanceServiceTests`
 
 ## LegiScan service tests + state spot-checks
+- [x] `LegiScanServicesTests` (12 cases) drives `LegiScanService`, `StateLegislatorService` and `StateBillsStore` end-to-end from fixtures shaped like the live API, over its own `URLProtocol` stub
+- [x] Live spot-checks (2026-09-18) of OR, TX, NJ, NY, CA rosters and OR's master list, which found and fixed three defects (below)
 Notes:
-- Not started; unblocked now that the LegiScan key is configured.
-- Add `LegiScanServiceTests`, `StateLegislatorServiceTests` and `StateBillsStoreTests` against recorded fixtures (the test target already has a `URLProtocol` stub from the RepresentativesStore work).
-- Then spot-check a handful of states that the roster and the governor's "Laws Passed" list match the legislature's own site. Start with OR (the originally reported "nothing loads for Tina Kotek").
+- **Chamber comes from the district code, not `role_id`.** LegiScan keeps "HD-###"/"SD-###" current but leaves `role_id` stale when a member changes chambers: it filed 8 of Oregon's 30 senators and 31 of New Jersey's 40 under the lower chamber. After the fix OR reads 60/30, NJ 80/40, TX 150/30 (one vacancy) — all matching the chambers' real sizes.
+- **HTTP 200 + `"status":"ERROR"`** (bad/exhausted key, unknown state) used to decode as an empty master list, i.e. "this state passed no laws". It now throws `ServiceError.apiError`. The alert text echoes the caller's IP and full query string *including the API key* — only `LegiScanService.sanitized(_:)` output may be logged or shown.
+- `signedLaws` applied `limit` before dropping unusable rows, so a malformed-date row could eat a slot. Session selection tie-breaks on `session_id` now (it depended on sort stability when sessions shared a year, as Texas's three 2025 sessions do).
+- Known upstream limitation, not fixable here: a long session's roster is cumulative, so it can include members who have since left (NY showed 153/66 against 150/63 seats; TX's regular session still lists a departed senator — which is why the *newest* session is preferred).
+- Swift Testing runs separate suites in parallel and `StubURLProtocol.handler` is process-wide; a new network-stubbing suite should use its own `URLProtocol` subclass, as this one does.
 
 ## LegislatureListStore tests
 - [x] `LegislatureListStoreTests` pinning every `load(_:)` outcome
