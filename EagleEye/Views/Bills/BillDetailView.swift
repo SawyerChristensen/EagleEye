@@ -120,6 +120,8 @@ struct BillDetailView: View {
                     }
                 }
 
+                BillExplainerCard(bill: bill)
+
                 Text("Summary")
                     .font(.headline)
                     .underline()
