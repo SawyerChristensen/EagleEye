@@ -173,6 +173,31 @@ struct BillActionsResponse: Decodable {
     struct Action: Decodable {
         let text: String?
         let recordedVotes: [RecordedVote]?
+        /// "yyyy-MM-dd". Used by the bill timeline (`BillTimeline`).
+        let actionDate: String?
+        /// Congress.gov's coarse category, e.g. "IntroReferral", "Committee",
+        /// "Floor", "President", "BecameLaw".
+        let type: String?
+        let sourceSystem: SourceSystem?
+
+        struct SourceSystem: Decodable {
+            /// e.g. "Library of Congress", "House floor actions", "Senate".
+            let name: String?
+        }
+
+        init(
+            text: String?,
+            recordedVotes: [RecordedVote]? = nil,
+            actionDate: String? = nil,
+            type: String? = nil,
+            sourceSystem: SourceSystem? = nil
+        ) {
+            self.text = text
+            self.recordedVotes = recordedVotes
+            self.actionDate = actionDate
+            self.type = type
+            self.sourceSystem = sourceSystem
+        }
     }
 
     struct RecordedVote: Decodable {

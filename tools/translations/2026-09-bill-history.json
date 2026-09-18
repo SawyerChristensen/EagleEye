@@ -1,0 +1,32 @@
+{
+ "History": {
+  "de": "Verlauf",
+  "es": "Historial",
+  "fr": "Historique",
+  "fr-CA": "Historique",
+  "nb": "Historikk",
+  "nl": "Verloop",
+  "pt-BR": "Histórico",
+  "sv": "Historik"
+ },
+ "Show Milestones Only": {
+  "de": "Nur Meilensteine anzeigen",
+  "es": "Mostrar solo los hitos",
+  "fr": "Afficher uniquement les étapes clés",
+  "fr-CA": "Afficher uniquement les étapes clés",
+  "nb": "Vis bare milepæler",
+  "nl": "Toon alleen mijlpalen",
+  "pt-BR": "Mostrar apenas os marcos",
+  "sv": "Visa bara milstolpar"
+ },
+ "Show All %lld Actions": {
+  "de": "Alle %lld Schritte anzeigen",
+  "es": "Mostrar las %lld acciones",
+  "fr": "Afficher les %lld actions",
+  "fr-CA": "Afficher les %lld actions",
+  "nb": "Vis alle %lld handlinger",
+  "nl": "Toon alle %lld stappen",
+  "pt-BR": "Mostrar todas as %lld ações",
+  "sv": "Visa alla %lld åtgärder"
+ }
+}

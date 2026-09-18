@@ -134,6 +134,12 @@ Notes:
 - Limited to the user's delegation, whose profiles `RepresentativesStore` has already enriched. Comparing arbitrary members from the map roster would need both enriched on demand first (`CongressService.enrichedProfile`).
 - Not linked from `RepresentativeDetailView`: that screen is also presented from map sheets whose navigation stacks don't register `CompareDestination`.
 
+## Bill History timeline (milestones + full action record)
+- [x] `BillTimeline` / `BillAction`, `CongressService.billTimeline`, `BillTimelineSection`, cached in `BillDetailCache`
+Notes:
+- Congress.gov reports most events twice: the chamber's procedural entry and the Library of Congress's one-line summary (`sourceSystem.name == "Library of Congress"`). The LoC entries are the milestones; everything else shows only under "Show All N Actions".
+- `BillDetailCache` now memoizes its decoded dictionaries in memory. The vote store holds a full roster per bill, and alignment scoring reads it several times per render.
+
 ## Stances + scores for state legislators
 Notes:
 - Not started. `StateBillDetailView` has no stance card and LegiScan roll calls aren't wired into `AlignmentCalculator`. Would need a state-bill key scheme in `StanceRecord` and a LegiScan roll-call fetch.

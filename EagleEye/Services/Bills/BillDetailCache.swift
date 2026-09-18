@@ -13,6 +13,7 @@ import Foundation
 enum BillDetailCache {
     private static let billsKey = "cachedBillDetailsByReference"
     private static let votesKey = "cachedBillVoteOutcomes"
+    private static let timelinesKey = "cachedBillTimelines"
 
     private static func key(congress: Int, type: String, number: String) -> String {
         "\(congress)-\(type.uppercased())-\(number)"
@@ -52,14 +53,51 @@ enum BillDetailCache {
         save(cache, forKey: votesKey)
     }
 
+    // MARK: - Timeline
+
+    static func cachedTimeline(congress: Int, type: String, number: String) -> BillTimeline? {
+        load(timelinesKey, as: [String: BillTimeline].self)?[key(congress: congress, type: type, number: number)]
+    }
+
+    static func cacheTimeline(_ timeline: BillTimeline, congress: Int, type: String, number: String) {
+        var cache = load(timelinesKey, as: [String: BillTimeline].self) ?? [:]
+        cache[key(congress: congress, type: type, number: number)] = timeline
+        save(cache, forKey: timelinesKey)
+    }
+
     // MARK: - Storage
 
+    /// Decoded dictionaries, kept in memory after their first read. Each store
+    /// is one JSON blob — the vote store carries a full member roster per bill —
+    /// so decoding it afresh on every lookup got expensive once alignment
+    /// scoring started asking for several bills per member per render.
+    private static let memo = Memo()
+
+    private final class Memo: @unchecked Sendable {
+        private let lock = NSLock()
+        private var decoded: [String: Any] = [:]
+
+        func value<T>(for key: String, as type: T.Type) -> T? {
+            lock.lock(); defer { lock.unlock() }
+            return decoded[key] as? T
+        }
+
+        func set(_ value: Any, for key: String) {
+            lock.lock(); defer { lock.unlock() }
+            decoded[key] = value
+        }
+    }
+
     private static func load<T: Decodable>(_ key: String, as type: T.Type) -> T? {
-        guard let data = UserDefaults.standard.data(forKey: key) else { return nil }
-        return try? JSONDecoder().decode(T.self, from: data)
+        if let cached = memo.value(for: key, as: type) { return cached }
+        guard let data = UserDefaults.standard.data(forKey: key),
+              let value = try? JSONDecoder().decode(T.self, from: data) else { return nil }
+        memo.set(value, for: key)
+        return value
     }
 
     private static func save<T: Encodable>(_ value: T, forKey key: String) {
+        memo.set(value, for: key)
         if let data = try? JSONEncoder().encode(value) {
             UserDefaults.standard.set(data, forKey: key)
         }

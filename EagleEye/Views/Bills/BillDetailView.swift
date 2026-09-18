@@ -27,6 +27,9 @@ struct BillDetailView: View {
 
     private let service = CongressService()
     @State var voteLoad: VoteLoadState = .loading
+    /// The bill's action history; nil until loaded (the section is simply
+    /// absent meanwhile, and stays absent if the lookup fails).
+    @State private var timeline: BillTimeline?
 
     enum VoteLoadState {
         case loading
@@ -39,11 +42,17 @@ struct BillDetailView: View {
     /// once a recorded vote is loaded we surface whichever date is newer rather
     /// than showing a "last action" that predates the vote just above it.
     private var lastActionDate: Date {
+        var newest = bill.latestActionDate
         if case .recorded(let tallies) = voteLoad,
            let newestVote = tallies.compactMap(\.date).max() {
-            return max(bill.latestActionDate, newestVote)
+            newest = max(newest, newestVote)
         }
-        return bill.latestActionDate
+        // The action history is the authoritative record; once it's loaded the
+        // footer must never name an earlier day than the History section's top row.
+        if let newestAction = timeline?.allActions.first?.date {
+            newest = max(newest, newestAction)
+        }
+        return newest
     }
 
     /// The user's representatives' votes on this bill once a roll call has
@@ -163,6 +172,13 @@ struct BillDetailView: View {
 
                 votesSection
 
+                if let timeline, !timeline.isEmpty {
+                    Divider()
+                        .padding(.top, 8)
+
+                    BillTimelineSection(timeline: timeline)
+                }
+
                 Divider()
                     .padding(.top, 8)
 
@@ -203,6 +219,7 @@ struct BillDetailView: View {
             }
         }
         .task { await loadVotes() }
+        .task { await loadTimeline() }
         .sheet(isPresented: $isContactSheetPresented) {
             ContactRepsSheet(bill: bill, representatives: userRepresentatives)
         }
@@ -236,6 +253,20 @@ struct BillDetailView: View {
         // outcome if we had one rather than clobbering it with "unavailable".
         if case .loading = voteLoad {
             voteLoad = .unrecorded(nil)
+        }
+    }
+
+    private func loadTimeline() async {
+        guard let congress = bill.congress,
+              let type = bill.billType,
+              let number = bill.billNumber else { return }
+        // Cached first, so a bill opened before still shows its history offline.
+        if let cached = BillDetailCache.cachedTimeline(congress: congress, type: type, number: number) {
+            timeline = cached
+        }
+        if let fetched = await service.billTimeline(congress: congress, type: type, number: number) {
+            timeline = fetched
+            BillDetailCache.cacheTimeline(fetched, congress: congress, type: type, number: number)
         }
     }
 
