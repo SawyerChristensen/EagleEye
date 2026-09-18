@@ -228,6 +228,9 @@ struct RepresentativesView: View {
             .navigationDestination(for: ScorecardDestination.self) { _ in
                 ScorecardView(representatives: orderedRepresentatives)
             }
+            .navigationDestination(for: CompareDestination.self) { destination in
+                CompareMembersView(representatives: orderedRepresentatives, leadingID: destination.leadingID)
+            }
             .navigationDestination(for: Governor.self) { governor in
                 GovernorDetailView(governor: governor)
             }

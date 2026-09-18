@@ -38,7 +38,7 @@ Older finished work is logged in `docs/CompletedWork.md`.
 - [~] "Your Reps' Votes" widget — 🤖 agent · 👤 human
 - [~] Real-device checks for the auto-dev2 features — 👤 human
 - [ ] Localize the widget extension
-- [ ] Compare two members side by side
+- [x] Compare two members side by side
 - [ ] Stances + scores for state legislators
 
 ## 🧹 Polish & tech debt

@@ -127,8 +127,10 @@ Notes:
 - Not started. `EagleEyeWidget/` has no String Catalog, so both widgets render English in every locale. Add `EagleEyeWidget/Localizable.xcstrings` (+ `InfoPlist.xcstrings` for the display names), register them in the widget target, translate into the 8 shipped locales, and extend `StringCatalogCoverageTests` to cover them. `tools/xcstrings_merge.py --target PoliticaWidgetExtension --catalog EagleEyeWidget/Localizable.xcstrings` handles the merge.
 
 ## Compare two members side by side
+- [x] `MemberComparison` (bill-keyed shared votes, agreement %, splits) + `CompareMembersView`, reached from Your Scorecard
 Notes:
-- Not started. Pick any two members (from the delegation or the map roster) and show alignment, Recent Record, committees, and top funders in two columns. Reuse `AlignmentCalculator`, `VotingRecordSummary`.
+- Limited to the user's delegation, whose profiles `RepresentativesStore` has already enriched. Comparing arbitrary members from the map roster would need both enriched on demand first (`CongressService.enrichedProfile`).
+- Not linked from `RepresentativeDetailView`: that screen is also presented from map sheets whose navigation stacks don't register `CompareDestination`.
 
 ## Stances + scores for state legislators
 Notes:

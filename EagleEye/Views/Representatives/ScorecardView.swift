@@ -129,6 +129,18 @@ struct ScorecardView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+
+                // Comparing members doesn't depend on the user's stances, so
+                // it's offered in the empty state too.
+                if representatives.count >= 2 {
+                    NavigationLink(value: CompareDestination()) {
+                        Label("Compare Members", systemImage: "person.2")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 4)
+                    }
+                    .buttonStyle(.bordered)
+                }
             }
             .padding()
         }

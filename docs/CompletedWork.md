@@ -314,4 +314,4 @@ See `docs/InternationalExpansion.md` for the country ranking and per-country sta
 - [x] Recent Record card on the Votes tab; long bill summaries collapse behind "Read Full Summary".
 - [x] Election Countdown widget (small + three accessory families).
 - [x] `tools/xcstrings_merge.py` + `tools/translations/`: command-line String Catalog sync for headless sessions; 94 new keys translated into all 8 locales; `ProfileSection` titles made localizable; five France hub strings back-filled.
-
+- [x] Compare Members: two delegation members side by side (alignment, participation, tenure, committees, sponsored bills, top PAC funder) plus "Voting Together" — agreement rate over bills both took a side on, and the bills they split on (`MemberComparison`, `CompareMembersView`).

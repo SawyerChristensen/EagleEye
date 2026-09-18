@@ -1,0 +1,309 @@
+//
+//  CompareMembersView.swift
+//  EagleEye
+//
+//  "Compare" — two of the user's members of Congress side by side: how often
+//  each votes the user's way, their recent participation, committees,
+//  sponsored bills and top funder, then how often the two of them vote
+//  together and where they split. Reached from Your Scorecard and from a
+//  member's profile menu. Limited to the user's delegation, whose profiles are
+//  already fully loaded.
+//
+
+import SwiftUI
+
+/// Navigation value for pushing the comparison. `leadingID` preselects the
+/// left-hand member (e.g. the profile it was opened from).
+struct CompareDestination: Hashable {
+    var leadingID: UUID?
+}
+
+struct CompareMembersView: View {
+    let representatives: [Representative]
+
+    @Environment(StancesStore.self) private var stancesStore
+    @State private var firstID: UUID?
+    @State private var secondID: UUID?
+
+    init(representatives: [Representative], leadingID: UUID? = nil) {
+        self.representatives = representatives
+        let first = representatives.first { $0.id == leadingID } ?? representatives.first
+        _firstID = State(initialValue: first?.id)
+        _secondID = State(initialValue: representatives.first { $0.id != first?.id }?.id)
+    }
+
+    private var first: Representative? { representatives.first { $0.id == firstID } }
+    private var second: Representative? { representatives.first { $0.id == secondID } }
+
+    var body: some View {
+        ScrollView {
+            if let first, let second {
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(alignment: .top, spacing: 12) {
+                        memberHeader(first, selection: $firstID, excluding: secondID)
+                        memberHeader(second, selection: $secondID, excluding: firstID)
+                    }
+
+                    statsCard(first, second)
+                    togetherCard(first, second)
+                }
+                .padding()
+            } else {
+                ContentUnavailableView(
+                    "Nothing to Compare",
+                    systemImage: "person.2.slash",
+                    description: Text("Comparing needs at least two members in your delegation.")
+                )
+                .padding(.top, 40)
+            }
+        }
+        .navigationTitle("Compare")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    // MARK: - Header
+
+    private func memberHeader(_ member: Representative, selection: Binding<UUID?>, excluding other: UUID?) -> some View {
+        VStack(spacing: 8) {
+            RepresentativePortrait(representative: member, size: 84, style: .shadow)
+
+            // Only worth a picker when there's someone else to switch to.
+            let choices = representatives.filter { $0.id != other }
+            if choices.count > 1 {
+                Menu {
+                    Picker("Member", selection: selection) {
+                        ForEach(choices) { choice in
+                            Text(choice.name).tag(Optional(choice.id))
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(member.name)
+                            .font(.headline)
+                            .multilineTextAlignment(.center)
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.caption2.weight(.bold))
+                            .accessibilityHidden(true)
+                    }
+                    .foregroundStyle(.primary)
+                }
+            } else {
+                Text(member.name)
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+            }
+
+            Text(member.roleDescription)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Stats
+
+    private func statsCard(_ first: Representative, _ second: Representative) -> some View {
+        let stances = stancesStore.sortedRecords
+        let scores = (AlignmentCalculator.score(for: first, stances: stances),
+                      AlignmentCalculator.score(for: second, stances: stances))
+        let records = (VotingRecordSummary(votes: first.keyVotes), VotingRecordSummary(votes: second.keyVotes))
+
+        return VStack(spacing: 0) {
+            CompareRow(title: "Votes your way") {
+                AlignmentRing(percent: scores.0.percent, diameter: 48, lineWidth: 5)
+            } trailing: {
+                AlignmentRing(percent: scores.1.percent, diameter: 48, lineWidth: 5)
+            }
+            Divider()
+            CompareRow(title: "Participation") {
+                CompareValue(percent: records.0.participationPercent)
+            } trailing: {
+                CompareValue(percent: records.1.participationPercent)
+            }
+            Divider()
+            CompareRow(title: "In office") {
+                CompareValue(text: yearsInOffice(first))
+            } trailing: {
+                CompareValue(text: yearsInOffice(second))
+            }
+            Divider()
+            CompareRow(title: "Committees") {
+                CompareValue(number: first.committees.count)
+            } trailing: {
+                CompareValue(number: second.committees.count)
+            }
+            Divider()
+            CompareRow(title: "Bills sponsored") {
+                CompareValue(number: first.sponsoredBills.count)
+            } trailing: {
+                CompareValue(number: second.sponsoredBills.count)
+            }
+            if first.funders.first != nil || second.funders.first != nil {
+                Divider()
+                CompareRow(title: "Top PAC funder") {
+                    CompareValue(text: first.funders.first?.name, isProse: true)
+                } trailing: {
+                    CompareValue(text: second.funders.first?.name, isProse: true)
+                }
+            }
+        }
+        .padding(.horizontal)
+        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
+    }
+
+    private func yearsInOffice(_ member: Representative) -> String {
+        let years = Calendar.current.dateComponents([.year], from: member.tenureStart, to: Date()).year ?? 0
+        return String(localized: "\(years) yr", comment: "Compact years-in-office value in the member comparison, e.g. “14 yr”.")
+    }
+
+    // MARK: - Voting together
+
+    @ViewBuilder
+    private func togetherCard(_ first: Representative, _ second: Representative) -> some View {
+        let comparison = MemberComparison(first, second)
+        ProfileSection(title: "Voting Together", systemImage: "arrow.triangle.merge") {
+            if let percent = comparison.agreementPercent {
+                HStack(spacing: 16) {
+                    AlignmentRing(percent: percent)
+                    Text("Voted the same way on \(comparison.agreedCount) of the \(comparison.decided.count) recent bills both took a side on.")
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .combine)
+
+                if !comparison.splits.isEmpty {
+                    Divider()
+                    Text("Where They Split")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(.secondary)
+                        .accessibilityAddTraits(.isHeader)
+                    VStack(spacing: 12) {
+                        ForEach(comparison.splits) { vote in
+                            SplitVoteRow(vote: vote)
+                        }
+                    }
+                }
+            } else {
+                EmptyNote(String(localized: "These two haven't both cast a recorded vote on the same recent bill. That's common across chambers, since most bills only reach a roll call in one.", comment: "Empty state of the ‘Voting Together’ card when two members share no comparable votes."))
+            }
+        }
+    }
+}
+
+// MARK: - Pieces
+
+/// A centered label with one value either side of it.
+private struct CompareRow<Leading: View, Trailing: View>: View {
+    let title: LocalizedStringKey
+    @ViewBuilder let leading: Leading
+    @ViewBuilder let trailing: Trailing
+
+    var body: some View {
+        HStack(spacing: 8) {
+            leading.frame(maxWidth: .infinity)
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .frame(width: 92)
+            trailing.frame(maxWidth: .infinity)
+        }
+        .padding(.vertical, 12)
+    }
+}
+
+/// A single comparison value; an en dash when there's nothing to show.
+private struct CompareValue: View {
+    private let text: String?
+    private let isProse: Bool
+
+    init(text: String?, isProse: Bool = false) {
+        self.text = text
+        self.isProse = isProse
+    }
+
+    init(number: Int) {
+        text = number.formatted()
+        isProse = false
+    }
+
+    init(percent: Int?) {
+        text = percent.map { ($0.formatted(.number)) + "%" }
+        isProse = false
+    }
+
+    var body: some View {
+        Text(text ?? "–")
+            .font(isProse ? .caption : .system(.title3, design: .rounded, weight: .semibold))
+            .monospacedDigit()
+            .multilineTextAlignment(.center)
+            .foregroundStyle(text == nil ? .secondary : .primary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// A bill the two members took opposite sides on.
+private struct SplitVoteRow: View {
+    let vote: SharedVote
+
+    var body: some View {
+        if let reference = vote.reference {
+            NavigationLink(value: reference) { content(showChevron: true) }
+                .buttonStyle(.plain)
+        } else {
+            content(showChevron: false)
+        }
+    }
+
+    private func content(showChevron: Bool) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            PositionPill(position: vote.first)
+            Text(vote.billTitle.components(separatedBy: " — ").first ?? vote.billTitle)
+                .font(.subheadline)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+            PositionPill(position: vote.second)
+            if showChevron {
+                Image(systemName: "chevron.right")
+                    .font(.caption.bold())
+                    .foregroundStyle(.tertiary)
+                    .padding(.top, 4)
+                    .accessibilityHidden(true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct PositionPill: View {
+    let position: VotePosition
+
+    private var color: Color {
+        switch position {
+        case .yea: .green
+        case .nay: .red
+        case .present: .orange
+        case .notVoting: .secondary
+        }
+    }
+
+    var body: some View {
+        Text(LocalizedStringKey(position.rawValue))
+            .font(.caption2.bold())
+            .foregroundStyle(color)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(color.opacity(0.15), in: .capsule)
+    }
+}
+
+#if DEBUG
+#Preview {
+    NavigationStack {
+        CompareMembersView(representatives: SampleData.representatives)
+    }
+    .environment(StancesStore())
+}
+#endif

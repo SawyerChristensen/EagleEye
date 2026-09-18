@@ -1,0 +1,33 @@
+{
+  "Member": {"manual": true, "comment": "Accessibility label of the picker that chooses which member to compare.", "de": "Mitglied", "es": "Miembro", "fr": "Membre", "fr-CA": "Membre", "nb": "Medlem", "nl": "Lid", "pt-BR": "Membro", "sv": "Ledamot"},
+  "%lld yr": {"de": "%lld J.", "es": "%lld años", "fr": "%lld ans", "fr-CA": "%lld ans", "nb": "%lld år", "nl": "%lld jr", "pt-BR": "%lld anos", "sv": "%lld år"},
+  "Bills sponsored": {"de": "Eingebrachte Vorlagen", "es": "Proyectos presentados", "fr": "Textes déposés", "fr-CA": "Projets de loi parrainés", "nb": "Fremmede forslag", "nl": "Ingediende voorstellen", "pt-BR": "Projetos apresentados", "sv": "Väckta förslag"},
+  "Compare": {"de": "Vergleichen", "es": "Comparar", "fr": "Comparer", "fr-CA": "Comparer", "nb": "Sammenlign", "nl": "Vergelijk", "pt-BR": "Comparar", "sv": "Jämför"},
+  "Compare Members": {"de": "Mitglieder vergleichen", "es": "Comparar miembros", "fr": "Comparer les membres", "fr-CA": "Comparer les membres", "nb": "Sammenlign medlemmer", "nl": "Vergelijk leden", "pt-BR": "Comparar membros", "sv": "Jämför ledamöter"},
+  "Comparing needs at least two members in your delegation.": {"de": "Für einen Vergleich sind mindestens zwei Mitglieder in Ihrer Delegation nötig.", "es": "Para comparar hacen falta al menos dos miembros en tu delegación.", "fr": "La comparaison nécessite au moins deux membres dans votre délégation.", "fr-CA": "La comparaison nécessite au moins deux membres dans votre délégation.", "nb": "Sammenligning krever minst to medlemmer i delegasjonen din.", "nl": "Vergelijken vereist minstens twee leden in je delegatie.", "pt-BR": "Para comparar, é preciso ter pelo menos dois membros na sua delegação.", "sv": "För att jämföra krävs minst två ledamöter i din delegation."},
+  "In office": {"de": "Im Amt", "es": "En el cargo", "fr": "En fonction", "fr-CA": "En fonction", "nb": "I embetet", "nl": "In functie", "pt-BR": "No cargo", "sv": "I ämbetet"},
+  "Nothing to Compare": {"de": "Nichts zu vergleichen", "es": "Nada que comparar", "fr": "Rien à comparer", "fr-CA": "Rien à comparer", "nb": "Ingenting å sammenligne", "nl": "Niets te vergelijken", "pt-BR": "Nada para comparar", "sv": "Inget att jämföra"},
+  "Participation": {"de": "Beteiligung", "es": "Participación", "fr": "Participation", "fr-CA": "Participation", "nb": "Deltakelse", "nl": "Deelname", "pt-BR": "Participação", "sv": "Deltagande"},
+  "These two haven't both cast a recorded vote on the same recent bill. That's common across chambers, since most bills only reach a roll call in one.": {
+    "de": "Diese beiden haben zuletzt nicht beide namentlich über dieselbe Vorlage abgestimmt. Das ist kammerübergreifend üblich, da die meisten Vorlagen nur in einer Kammer zur namentlichen Abstimmung kommen.",
+    "es": "Estos dos no han emitido ambos un voto registrado sobre el mismo proyecto reciente. Es habitual entre cámaras, ya que la mayoría de los proyectos solo llega a votación nominal en una.",
+    "fr": "Ces deux membres n’ont pas tous deux un vote enregistré sur un même texte récent. C’est courant entre les deux chambres, car la plupart des textes ne font l’objet d’un scrutin public que dans l’une d’elles.",
+    "fr-CA": "Ces deux membres n’ont pas tous deux un vote enregistré sur un même projet de loi récent. C’est courant entre les deux chambres, car la plupart des projets de loi ne font l’objet d’un vote par appel nominal que dans l’une d’elles.",
+    "nb": "Disse to har ikke begge avgitt en registrert stemme over den samme saken i det siste. Det er vanlig på tvers av kamrene, siden de fleste saker bare kommer til navneopprop i ett av dem.",
+    "nl": "Deze twee hebben niet allebei een geregistreerde stem uitgebracht over hetzelfde recente wetsvoorstel. Dat is gebruikelijk tussen de kamers, omdat de meeste voorstellen maar in één kamer hoofdelijk in stemming komen.",
+    "pt-BR": "Esses dois não têm ambos um voto registrado sobre o mesmo projeto recente. Isso é comum entre as casas, já que a maioria dos projetos só chega a votação nominal em uma delas.",
+    "sv": "De här två har inte båda avgett en registrerad röst om samma förslag på senare tid. Det är vanligt mellan kamrarna, eftersom de flesta förslag bara går till omröstning med namnupprop i den ena."},
+  "Top PAC funder": {"de": "Größter PAC-Geldgeber", "es": "Principal PAC donante", "fr": "Premier PAC donateur", "fr-CA": "Premier PAC donateur", "nb": "Største PAC-giver", "nl": "Grootste PAC-donor", "pt-BR": "Principal PAC doador", "sv": "Största PAC-givare"},
+  "Voted the same way on %lld of the %lld recent bills both took a side on.": {
+    "de": "Haben bei %1$lld der %2$lld jüngsten Vorlagen, zu denen beide Stellung bezogen, gleich abgestimmt.",
+    "es": "Votaron igual en %1$lld de los %2$lld proyectos recientes en los que ambos tomaron partido.",
+    "fr": "Ont voté de la même façon sur %1$lld des %2$lld textes récents où tous deux ont pris position.",
+    "fr-CA": "Ont voté de la même façon sur %1$lld des %2$lld projets de loi récents où tous deux ont pris position.",
+    "nb": "Stemte likt i %1$lld av de %2$lld siste sakene der begge tok side.",
+    "nl": "Stemden hetzelfde bij %1$lld van de %2$lld recente wetsvoorstellen waarbij beiden een kant kozen.",
+    "pt-BR": "Votaram da mesma forma em %1$lld dos %2$lld projetos recentes em que ambos tomaram partido.",
+    "sv": "Röstade likadant i %1$lld av de %2$lld senaste förslag där båda tog ställning."},
+  "Votes your way": {"de": "Stimmt in Ihrem Sinne", "es": "Vota como tú", "fr": "Vote comme vous", "fr-CA": "Vote comme vous", "nb": "Stemmer som deg", "nl": "Stemt zoals jij", "pt-BR": "Vota como você", "sv": "Röstar som du"},
+  "Voting Together": {"de": "Gemeinsames Abstimmen", "es": "Votos en común", "fr": "Votes en commun", "fr-CA": "Votes en commun", "nb": "Stemmer sammen", "nl": "Samen stemmen", "pt-BR": "Votos em comum", "sv": "Röstar tillsammans"},
+  "Where They Split": {"de": "Wo sie auseinandergingen", "es": "Dónde discreparon", "fr": "Là où ils ont divergé", "fr-CA": "Là où ils ont divergé", "nb": "Der de skilte lag", "nl": "Waar ze uiteengingen", "pt-BR": "Onde divergiram", "sv": "Där de gick isär"}
+}
