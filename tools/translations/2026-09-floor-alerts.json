@@ -1,0 +1,22 @@
+{
+ "Coming to a House vote this week": {
+  "de": "Diese Woche zur Abstimmung im Repräsentantenhaus",
+  "es": "Se vota esta semana en la Cámara",
+  "fr": "Bientôt soumis au vote de la Chambre cette semaine",
+  "fr-CA": "Soumis au vote de la Chambre cette semaine",
+  "nb": "Kommer til avstemning i Representantenes hus denne uken",
+  "nl": "Komt deze week in stemming in het Huis",
+  "pt-BR": "Vai a votação na Câmara esta semana",
+  "sv": "Går till omröstning i representanthuset den här veckan"
+ },
+ "Scheduled for a House vote this week": {
+  "de": "Diese Woche zur Abstimmung im Repräsentantenhaus angesetzt",
+  "es": "Programado para votarse esta semana en la Cámara",
+  "fr": "Inscrit au vote de la Chambre cette semaine",
+  "fr-CA": "Inscrit au vote de la Chambre cette semaine",
+  "nb": "Satt opp til avstemning i Representantenes hus denne uken",
+  "nl": "Deze week geagendeerd voor stemming in het Huis",
+  "pt-BR": "Na pauta de votação da Câmara esta semana",
+  "sv": "Planerad för omröstning i representanthuset den här veckan"
+ }
+}

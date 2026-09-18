@@ -22,6 +22,7 @@ struct ContentView: View {
     @State private var stancesStore = StancesStore()
     @State private var followedTopicsStore = FollowedTopicsStore()
     @State private var topicAlertNotifier = TopicAlertNotifier()
+    @State private var floorAlertNotifier = FloorAlertNotifier()
     @State private var politicaPlusStore = PoliticaPlusStore()
     @State private var enactedLawsNotifier = EnactedLawsNotifier()
     @State private var repVoteNotifier = RepVoteNotifier()
@@ -432,6 +433,23 @@ struct ContentView: View {
         await bookmarksStore.refresh(feedBills: billsStore.bills)
         await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
         await topicAlertNotifier.checkForMilestones(in: billsStore.bills, followedTopics: followedTopicsStore.topics)
+        await checkFloorSchedule()
+    }
+
+    /// Alerts about tracked bills that are on this week's House floor schedule.
+    /// Skipped without a fetch when nothing is tracked or the House is away.
+    private func checkFloorSchedule() async {
+        let tracked = bookmarksStore.bookmarkedKeys.union(stancesStore.records.keys)
+        guard !tracked.isEmpty else { return }
+        let isHouseAway: Bool = {
+            if case .recess = CongressCalendarDirectory.status(of: .house) { true } else { false }
+        }()
+        guard !isHouseAway else { return }
+        await floorAlertNotifier.check(
+            schedule: await HouseFloorService().schedule(),
+            trackedKeys: tracked,
+            isHouseAway: isHouseAway
+        )
     }
 
     /// Handles an incoming `eagleeye://` URL — the top-bill widget's tap target

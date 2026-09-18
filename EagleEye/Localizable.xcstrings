@@ -6877,6 +6877,59 @@
         }
       }
     },
+    "Coming to a House vote this week" : {
+      "comment" : "Local notification title when a bill the user tracks is on the House floor schedule.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Woche zur Abstimmung im Repräsentantenhaus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se vota esta semana en la Cámara"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bientôt soumis au vote de la Chambre cette semaine"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soumis au vote de la Chambre cette semaine"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommer til avstemning i Representantenes hus denne uken"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komt deze week in stemming in het Huis"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai a votação na Câmara esta semana"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Går till omröstning i representanthuset den här veckan"
+          }
+        }
+      }
+    },
     "Commerce" : {
       "comment" : "A Library of Congress policy area assigned to a U.S. bill, shown as a topic chip.",
       "extractionState" : "manual",
@@ -27645,6 +27698,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fastställt av representanthusets ledning, med reservation för ändringar. Ett listat förslag kanske inte går till omröstning, och fler kan tillkomma."
+          }
+        }
+      }
+    },
+    "Scheduled for a House vote this week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Woche zur Abstimmung im Repräsentantenhaus angesetzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programado para votarse esta semana en la Cámara"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inscrit au vote de la Chambre cette semaine"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inscrit au vote de la Chambre cette semaine"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satt opp til avstemning i Representantenes hus denne uken"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze week geagendeerd voor stemming in het Huis"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na pauta de votação da Câmara esta semana"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planerad för omröstning i representanthuset den här veckan"
           }
         }
       }

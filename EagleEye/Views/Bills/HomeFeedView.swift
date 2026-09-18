@@ -30,6 +30,18 @@ struct HomeFeedView: View {
     /// The recess calendar's live overlay, refreshed at most daily.
     @State private var liveCalendar: CongressCalendarLive? = CongressCalendarLiveStore.cached()
 
+    /// Bills on this week's House schedule with their vote still ahead, for
+    /// the flag on the bill screen. Empty once the House has left for the week.
+    private var upcomingFloorKeys: Set<String> {
+        guard let floorSchedule else { return [] }
+        if case .recess = CongressCalendarDirectory.status(of: .house, live: liveCalendar) { return [] }
+        return Set(floorSchedule.categories.flatMap(\.items).compactMap { item in
+            item.reference.flatMap {
+                AlignmentCalculator.normalizedKey(congress: $0.congress, type: $0.type, number: $0.number)
+            }
+        })
+    }
+
     /// Stands in for "any topic I follow" in the chip row, alongside the real
     /// topic names. Not a valid policy-area name, so it can't collide with one.
     private static let followingFilter = "__following__"
@@ -192,6 +204,7 @@ struct HomeFeedView: View {
                 MemberProfileDeepLinkView(bioguideID: reference.bioguideID)
             }
         }
+        .environment(\.houseFloorBillKeys, upcomingFloorKeys)
         .onChange(of: deepLinkedBill, initial: true) { _, newValue in
             guard let newValue else { return }
             // Widget / share deep links are always U.S. bills — make sure that

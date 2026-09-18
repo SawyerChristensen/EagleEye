@@ -471,11 +471,22 @@ private struct UserRepMatchKeysKey: EnvironmentKey {
     static let defaultValue: Set<String> = []
 }
 
+private struct HouseFloorBillKeysKey: EnvironmentKey {
+    static let defaultValue: Set<String> = []
+}
+
 private struct UserRepresentativesKey: EnvironmentKey {
     static let defaultValue: [Representative] = []
 }
 
 extension EnvironmentValues {
+    /// Normalized keys ("119-HR-5334") of the bills on this week's House floor
+    /// schedule while votes are still ahead; empty once the House has left.
+    var houseFloorBillKeys: Set<String> {
+        get { self[HouseFloorBillKeysKey.self] }
+        set { self[HouseFloorBillKeysKey.self] = newValue }
+    }
+
     /// The user's own members of Congress, so a bill's detail screen can offer
     /// to contact them about it. Empty until the delegation has loaded.
     var userRepresentatives: [Representative] {

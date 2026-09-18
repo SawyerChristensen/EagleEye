@@ -191,6 +191,7 @@ Notes:
 Notes:
 - Source: `https://docs.house.gov/floor/Download.aspx?file=/billsthisweek/<yyyyMMdd>/<yyyyMMdd>.xml`, keyed by the week's Monday (Eastern). Public domain, fully live — nothing curated. A week with no schedule returns an **HTML page with HTTP 200**, so the parser requires a `<floorschedule>` root.
 - Labels like "Senate amendments to H.R. 5334" resolve to the underlying measure; items with a `remove-date` are dropped. The Senate publishes no equivalent feed.
+- `FloorAlertNotifier` alerts once per scheduled week when a bookmarked or stance-taken bill is on the schedule ("Coming to a House vote this week"), under the Saved-bills switch; skipped entirely — no fetch — when nothing is tracked or the House is away. The home stack also publishes `houseFloorBillKeys` so `BillDetailView` can flag a scheduled bill.
 - The briefing row is a `Button` that appends to the feed's `NavigationPath`, not a `NavigationLink`: nested in a List row that also holds other tappable content, a link drew a second chevron and didn't fire.
 
 ## Congress calendar for 2027

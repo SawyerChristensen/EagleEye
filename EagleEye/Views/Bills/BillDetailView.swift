@@ -25,6 +25,15 @@ struct BillDetailView: View {
     @Environment(FollowedTopicsStore.self) private var followedTopicsStore: FollowedTopicsStore?
     /// Optional for the same reason; only consulted by `PremiumFeature` checks.
     @Environment(PoliticaPlusStore.self) private var politicaPlusStore: PoliticaPlusStore?
+    @Environment(\.houseFloorBillKeys) private var houseFloorBillKeys
+
+    private var isOnHouseFloorThisWeek: Bool {
+        guard !bill.failed,
+              let key = AlignmentCalculator.normalizedKey(congress: bill.congress, type: bill.billType, number: bill.billNumber)
+        else { return false }
+        return houseFloorBillKeys.contains(key)
+    }
+
     /// The user's delegation, for the "Contact Your Reps" sheet.
     @Environment(\.userRepresentatives) private var userRepresentatives
     @State private var isContactSheetPresented = false
@@ -103,6 +112,15 @@ struct BillDetailView: View {
                     }
 
                     BillProgressStrip(status: bill.status, chamber: bill.chamber, failedChamber: bill.failedChamber)
+
+                    if isOnHouseFloorThisWeek {
+                        Label("Scheduled for a House vote this week", systemImage: "list.bullet.clipboard.fill")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.orange)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(.orange.opacity(0.14), in: .capsule)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
 
