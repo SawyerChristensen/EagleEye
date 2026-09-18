@@ -110,15 +110,3 @@ struct BillTimeline: Hashable, Codable {
         return formatter
     }()
 }
-
-extension CongressService {
-    /// The bill's full action history, or `nil` when it couldn't be loaded.
-    func billTimeline(congress: Int, type: String, number: String) async -> BillTimeline? {
-        guard let response = try? await getJSON(
-            BillActionsResponse.self,
-            path: "bill/\(congress)/\(type.lowercased())/\(number)/actions",
-            queryItems: [URLQueryItem(name: "limit", value: "250")]
-        ) else { return nil }
-        return BillTimeline.make(from: response.actions)
-    }
-}

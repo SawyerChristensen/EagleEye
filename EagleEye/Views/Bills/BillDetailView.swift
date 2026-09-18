@@ -262,8 +262,7 @@ struct BillDetailView: View {
                 }
             }
         }
-        .task { await loadVotes() }
-        .task { await loadTimeline() }
+        .task { await loadVotesAndTimeline() }
         .task { await loadSponsorship() }
         .sheet(isPresented: $isContactSheetPresented) {
             ContactRepsSheet(bill: bill, representatives: userRepresentatives)
@@ -272,7 +271,10 @@ struct BillDetailView: View {
 
     // MARK: - Vote loading
 
-    private func loadVotes() async {
+    /// Loads the roll calls and the History timeline together. Both come from
+    /// the bill's action feed, so it's fetched once and shared rather than
+    /// requested twice.
+    private func loadVotesAndTimeline() async {
         guard let congress = bill.congress,
               let type = bill.billType,
               let number = bill.billNumber else {
@@ -280,39 +282,33 @@ struct BillDetailView: View {
             return
         }
 
-        // Show the last-known outcome instantly (e.g. offline, or a bill
+        // Show the last-known state instantly (e.g. offline, or a bill
         // reopened from a profile) while a fresh lookup runs in the background.
         if let cached = BillDetailCache.cachedVoteOutcome(congress: congress, type: type, number: number) {
             apply(cached)
         } else {
             voteLoad = .loading
         }
-
-        let outcome = await service.billVote(congress: congress, type: type, number: number)
-        guard case .unavailable = outcome else {
-            apply(outcome)
-            BillDetailCache.cacheVoteOutcome(outcome, congress: congress, type: type, number: number)
-            return
-        }
-        // The lookup failed (e.g. no connection) — keep showing the cached
-        // outcome if we had one rather than clobbering it with "unavailable".
-        if case .loading = voteLoad {
-            voteLoad = .unrecorded(nil)
-        }
-    }
-
-    private func loadTimeline() async {
-        guard let congress = bill.congress,
-              let type = bill.billType,
-              let number = bill.billNumber else { return }
-        // Cached first, so a bill opened before still shows its history offline.
         if let cached = BillDetailCache.cachedTimeline(congress: congress, type: type, number: number) {
             timeline = cached
         }
-        if let fetched = await service.billTimeline(congress: congress, type: type, number: number) {
-            timeline = fetched
-            BillDetailCache.cacheTimeline(fetched, congress: congress, type: type, number: number)
+
+        guard let actions = await service.billActions(congress: congress, type: type, number: number) else {
+            // The lookup failed (e.g. no connection) — keep showing whatever
+            // was cached rather than clobbering it.
+            if case .loading = voteLoad { voteLoad = .unrecorded(nil) }
+            return
         }
+
+        // The timeline needs nothing further, so it lands first; resolving the
+        // roll calls to full rosters takes more requests.
+        let fetchedTimeline = BillTimeline.make(from: actions.actions)
+        timeline = fetchedTimeline
+        BillDetailCache.cacheTimeline(fetchedTimeline, congress: congress, type: type, number: number)
+
+        let outcome = await service.billVote(congress: congress, actions: actions)
+        apply(outcome)
+        BillDetailCache.cacheVoteOutcome(outcome, congress: congress, type: type, number: number)
     }
 
     private func loadSponsorship() async {

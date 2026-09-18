@@ -308,14 +308,25 @@ extension CongressService {
     func billVote(congress: Int, type: String, number: String) async -> BillVoteOutcome {
         // The bill's recorded votes live on its actions, each carrying the
         // chamber and a roll-call number we can resolve to a full member roster.
-        guard let actions = try? await getJSON(
+        guard let actions = await billActions(congress: congress, type: type, number: number) else {
+            return .unavailable
+        }
+        return await billVote(congress: congress, actions: actions)
+    }
+
+    /// The bill's raw action feed. Both the roll-call lookup and the History
+    /// timeline are built from it, so a caller that wants both fetches it once
+    /// and hands it to `billVote(congress:actions:)` and `BillTimeline.make`.
+    func billActions(congress: Int, type: String, number: String) async -> BillActionsResponse? {
+        try? await getJSON(
             BillActionsResponse.self,
             path: "bill/\(congress)/\(type.lowercased())/\(number)/actions",
             queryItems: [URLQueryItem(name: "limit", value: "250")]
-        ) else {
-            return .unavailable
-        }
+        )
+    }
 
+    /// `billVote` for a caller that already holds the bill's action feed.
+    func billVote(congress: Int, actions: BillActionsResponse) async -> BillVoteOutcome {
         let recorded = actions.actions.compactMap(\.recordedVotes).flatMap { $0 }
         async let house = latestHouseTally(among: recorded, fallbackCongress: congress)
         async let senate = latestSenateTally(among: recorded, fallbackCongress: congress)
