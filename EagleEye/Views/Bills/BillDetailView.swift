@@ -55,6 +55,10 @@ struct BillDetailView: View {
         return []
     }
 
+    /// Summaries longer than this open collapsed, so the stance card, contact
+    /// button, and roll call below aren't buried under several screens of text.
+    private static let longSummaryThreshold = 900
+
     /// The summary split into its paragraphs, so each renders as its own block
     /// rather than one undifferentiated wall of text.
     private var summaryParagraphs: [String] {
@@ -126,10 +130,12 @@ struct BillDetailView: View {
                     .font(.headline)
                     .underline()
                     .accessibilityAddTraits(.isHeader)
-                VStack(alignment: .leading, spacing: 12) {
-                    ForEach(Array(summaryParagraphs.enumerated()), id: \.offset) { _, paragraph in
-                        Text("\t\(paragraph)")
-                            .font(.body)
+                CollapsibleSummary(isLong: bill.summary.count > Self.longSummaryThreshold) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(Array(summaryParagraphs.enumerated()), id: \.offset) { _, paragraph in
+                            Text("\t\(paragraph)")
+                                .font(.body)
+                        }
                     }
                 }
 

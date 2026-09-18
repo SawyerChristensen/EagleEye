@@ -402,6 +402,65 @@ struct BillShareLink: View {
     }
 }
 
+// MARK: - Collapsible summary
+
+/// Shows a long bill summary clipped to a few paragraphs behind a fade, with a
+/// labeled button to read the rest. Short summaries pass straight through.
+struct CollapsibleSummary<Content: View>: View {
+    let isLong: Bool
+    @ViewBuilder let content: () -> Content
+
+    @State private var isExpanded = false
+    /// Tall enough for roughly two paragraphs at the default text size; scales
+    /// with Dynamic Type so larger text doesn't collapse to a sliver.
+    @ScaledMetric(relativeTo: .body) private var collapsedHeight: CGFloat = 280
+
+    var body: some View {
+        if !isLong {
+            content()
+        } else {
+            VStack(alignment: .leading, spacing: 10) {
+                if isExpanded {
+                    content()
+                } else {
+                    content()
+                        // Lay the text out at its full height first; without
+                        // this the height cap squeezes every paragraph down to
+                        // a truncated line or two instead of clipping the tail.
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxHeight: collapsedHeight, alignment: .top)
+                        .clipped()
+                        .mask(
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .black, location: 0),
+                                    .init(color: .black, location: 0.7),
+                                    .init(color: .clear, location: 1),
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                        // The clipped text is still fully readable to VoiceOver;
+                        // the button below just expands it visually.
+                }
+
+                Button {
+                    withAnimation(.easeInOut(duration: 0.25)) { isExpanded.toggle() }
+                } label: {
+                    Label(
+                        isExpanded ? "Show Less" : "Read Full Summary",
+                        systemImage: isExpanded ? "chevron.up" : "chevron.down"
+                    )
+                    .font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.tint)
+            }
+        }
+    }
+}
+
 // MARK: - Environment
 
 private struct UserRepBioguideIDsKey: EnvironmentKey {
