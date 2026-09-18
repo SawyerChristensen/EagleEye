@@ -46,6 +46,14 @@ struct DynamicLocalizationKeyTests {
         }
     }
 
+    /// The cosponsor party-split legend keys its labels off `Party.rawValue`.
+    @Test func everyPartyHasACatalogKey() throws {
+        let keys = try Self.catalogKeys()
+        let parties: [Party] = [.democrat, .republican, .independent]
+        let missing = parties.map(\.rawValue).filter { !keys.contains($0) }
+        #expect(missing.isEmpty, "Parties with no catalog key: \(missing)")
+    }
+
     @Test func unknownTopicsPassThroughUnchanged() {
         #expect(PolicyArea.localizedName(for: "Some Future Area") == "Some Future Area")
     }

@@ -148,6 +148,10 @@ struct HomeFeedView: View {
             .navigationDestination(for: LegislationRef.self) { reference in
                 MemberBillDetailView(reference: reference)
             }
+            // A bill's sponsors and cosponsors link to their profiles.
+            .navigationDestination(for: RepresentativeRef.self) { reference in
+                MemberProfileDeepLinkView(bioguideID: reference.bioguideID)
+            }
         }
         .onChange(of: deepLinkedBill, initial: true) { _, newValue in
             guard let newValue else { return }

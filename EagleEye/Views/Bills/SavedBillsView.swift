@@ -48,6 +48,10 @@ struct SavedBillsView: View {
             .navigationDestination(for: LegislationRef.self) { reference in
                 MemberBillDetailView(reference: reference)
             }
+            // A bill's sponsors and cosponsors link to their profiles.
+            .navigationDestination(for: RepresentativeRef.self) { reference in
+                MemberProfileDeepLinkView(bioguideID: reference.bioguideID)
+            }
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Done") { dismiss() }

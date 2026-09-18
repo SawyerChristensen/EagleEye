@@ -151,6 +151,12 @@ Notes:
 - Runs over `MapDataStore`'s `NationalHouseDirectory` / `NationalSenateDirectory`, which the launch prefetch already warms and caches — no requests of its own. A result opens the normal `RepresentativeDetailView`, which enriches sparse roster members on demand, so alignment scores work for any member.
 - The rosters carry `state` as a code for some members and a full name for others; `MemberSearch.searchText` indexes both.
 
+## Bill sponsors, cosponsor party split, full-text + CBO links
+- [x] `BillSponsorship` / `BillBacker`, `CongressService.billSponsorship`, `BillSponsorsSection`, cached in `BillDetailCache`
+Notes:
+- Two requests per bill (`bill/{c}/{t}/{n}` and `…/cosponsors?limit=250`), fired in parallel; a failed cosponsor list degrades to Congress.gov's count alone. Withdrawn cosponsors (`sponsorshipWithdrawnDate`) are excluded.
+- Backer rows link by `RepresentativeRef`; any navigation stack that can show `BillDetailView` must register `.navigationDestination(for: RepresentativeRef.self)` (Home, Saved Bills and Your Reps do).
+
 ## Stances + scores for state legislators
 Notes:
 - Not started. `StateBillDetailView` has no stance card and LegiScan roll calls aren't wired into `AlignmentCalculator`. Would need a state-bill key scheme in `StanceRecord` and a LegiScan roll-call fetch.

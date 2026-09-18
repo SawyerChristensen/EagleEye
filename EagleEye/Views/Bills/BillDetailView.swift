@@ -30,6 +30,8 @@ struct BillDetailView: View {
     /// The bill's action history; nil until loaded (the section is simply
     /// absent meanwhile, and stays absent if the lookup fails).
     @State private var timeline: BillTimeline?
+    /// Sponsor, cosponsors and official links; nil until loaded.
+    @State private var sponsorship: BillSponsorship?
 
     enum VoteLoadState {
         case loading
@@ -172,6 +174,13 @@ struct BillDetailView: View {
 
                 votesSection
 
+                if let sponsorship, !sponsorship.sponsors.isEmpty {
+                    Divider()
+                        .padding(.top, 8)
+
+                    BillSponsorsSection(sponsorship: sponsorship)
+                }
+
                 if let timeline, !timeline.isEmpty {
                     Divider()
                         .padding(.top, 8)
@@ -221,6 +230,7 @@ struct BillDetailView: View {
         }
         .task { await loadVotes() }
         .task { await loadTimeline() }
+        .task { await loadSponsorship() }
         .sheet(isPresented: $isContactSheetPresented) {
             ContactRepsSheet(bill: bill, representatives: userRepresentatives)
         }
@@ -268,6 +278,19 @@ struct BillDetailView: View {
         if let fetched = await service.billTimeline(congress: congress, type: type, number: number) {
             timeline = fetched
             BillDetailCache.cacheTimeline(fetched, congress: congress, type: type, number: number)
+        }
+    }
+
+    private func loadSponsorship() async {
+        guard let congress = bill.congress,
+              let type = bill.billType,
+              let number = bill.billNumber else { return }
+        if let cached = BillDetailCache.cachedSponsorship(congress: congress, type: type, number: number) {
+            sponsorship = cached
+        }
+        if let fetched = await service.billSponsorship(congress: congress, type: type, number: number) {
+            sponsorship = fetched
+            BillDetailCache.cacheSponsorship(fetched, congress: congress, type: type, number: number)
         }
     }
 

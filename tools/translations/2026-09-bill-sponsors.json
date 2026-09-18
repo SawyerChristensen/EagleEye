@@ -1,0 +1,168 @@
+{
+ "Democrat": {
+  "de": "Demokraten",
+  "es": "Demócratas",
+  "fr": "Démocrates",
+  "fr-CA": "Démocrates",
+  "nb": "Demokrater",
+  "nl": "Democraten",
+  "pt-BR": "Democratas",
+  "sv": "Demokrater",
+  "manual": true,
+  "comment": "A U.S. political party, as a legend label beside a count of members."
+ },
+ "Republican": {
+  "de": "Republikaner",
+  "es": "Republicanos",
+  "fr": "Républicains",
+  "fr-CA": "Républicains",
+  "nb": "Republikanere",
+  "nl": "Republikeinen",
+  "pt-BR": "Republicanos",
+  "sv": "Republikaner",
+  "manual": true,
+  "comment": "A U.S. political party, as a legend label beside a count of members."
+ },
+ "Independent": {
+  "de": "Unabhängige",
+  "es": "Independientes",
+  "fr": "Indépendants",
+  "fr-CA": "Indépendants",
+  "nb": "Uavhengige",
+  "nl": "Onafhankelijken",
+  "pt-BR": "Independentes",
+  "sv": "Oberoende",
+  "manual": true,
+  "comment": "A U.S. political party, as a legend label beside a count of members."
+ },
+ "%lld Cosponsors": {
+  "de": "%lld Mitunterzeichner",
+  "es": "%lld copatrocinadores",
+  "fr": "%lld cosignataires",
+  "fr-CA": "%lld coparrains",
+  "nb": "%lld medforslagsstillere",
+  "nl": "%lld mede-indieners",
+  "pt-BR": "%lld coautores",
+  "sv": "%lld medförslagsställare"
+ },
+ "Bipartisan": {
+  "de": "Überparteilich",
+  "es": "Bipartidista",
+  "fr": "Transpartisan",
+  "fr-CA": "Bipartite",
+  "nb": "Tverrpolitisk",
+  "nl": "Tweepartijensteun",
+  "pt-BR": "Bipartidário",
+  "sv": "Blocköverskridande"
+ },
+ "Cost Estimate": {
+  "de": "Kostenschätzung",
+  "es": "Estimación de costos",
+  "fr": "Estimation des coûts",
+  "fr-CA": "Estimation des coûts",
+  "nb": "Kostnadsanslag",
+  "nl": "Kostenraming",
+  "pt-BR": "Estimativa de custos",
+  "sv": "Kostnadsberäkning"
+ },
+ "Full Text": {
+  "de": "Volltext",
+  "es": "Texto completo",
+  "fr": "Texte intégral",
+  "fr-CA": "Texte intégral",
+  "nb": "Fulltekst",
+  "nl": "Volledige tekst",
+  "pt-BR": "Texto completo",
+  "sv": "Fulltext"
+ },
+ "Hide Cosponsors": {
+  "de": "Mitunterzeichner ausblenden",
+  "es": "Ocultar copatrocinadores",
+  "fr": "Masquer les cosignataires",
+  "fr-CA": "Masquer les coparrains",
+  "nb": "Skjul medforslagsstillere",
+  "nl": "Verberg mede-indieners",
+  "pt-BR": "Ocultar coautores",
+  "sv": "Dölj medförslagsställare"
+ },
+ "Show All Cosponsors": {
+  "de": "Alle Mitunterzeichner anzeigen",
+  "es": "Mostrar todos los copatrocinadores",
+  "fr": "Afficher tous les cosignataires",
+  "fr-CA": "Afficher tous les coparrains",
+  "nb": "Vis alle medforslagsstillere",
+  "nl": "Toon alle mede-indieners",
+  "pt-BR": "Mostrar todos os coautores",
+  "sv": "Visa alla medförslagsställare"
+ },
+ "Introduced %@": {
+  "de": "Eingebracht am %@",
+  "es": "Presentada el %@",
+  "fr": "Déposée le %@",
+  "fr-CA": "Déposée le %@",
+  "nb": "Fremmet %@",
+  "nl": "Ingediend op %@",
+  "pt-BR": "Apresentada em %@",
+  "sv": "Väckt %@"
+ },
+ "No cosponsors yet.": {
+  "de": "Noch keine Mitunterzeichner.",
+  "es": "Aún no hay copatrocinadores.",
+  "fr": "Aucun cosignataire pour l’instant.",
+  "fr-CA": "Aucun coparrain pour l’instant.",
+  "nb": "Ingen medforslagsstillere ennå.",
+  "nl": "Nog geen mede-indieners.",
+  "pt-BR": "Ainda não há coautores.",
+  "sv": "Inga medförslagsställare än."
+ },
+ "Opens the Congressional Budget Office's estimate": {
+  "de": "Öffnet die Schätzung des Congressional Budget Office",
+  "es": "Abre la estimación de la Oficina de Presupuesto del Congreso",
+  "fr": "Ouvre l’estimation du Congressional Budget Office",
+  "fr-CA": "Ouvre l’estimation du Congressional Budget Office",
+  "nb": "Åpner anslaget fra Congressional Budget Office",
+  "nl": "Opent de raming van het Congressional Budget Office",
+  "pt-BR": "Abre a estimativa do Congressional Budget Office",
+  "sv": "Öppnar beräkningen från Congressional Budget Office"
+ },
+ "Opens this bill on Congress.gov": {
+  "de": "Öffnet diese Vorlage auf Congress.gov",
+  "es": "Abre este proyecto en Congress.gov",
+  "fr": "Ouvre ce texte sur Congress.gov",
+  "fr-CA": "Ouvre ce projet de loi sur Congress.gov",
+  "nb": "Åpner denne saken på Congress.gov",
+  "nl": "Opent dit wetsvoorstel op Congress.gov",
+  "pt-BR": "Abre este projeto no Congress.gov",
+  "sv": "Öppnar det här förslaget på Congress.gov"
+ },
+ "Sponsors": {
+  "de": "Initiatoren",
+  "es": "Patrocinadores",
+  "fr": "Auteurs",
+  "fr-CA": "Parrains",
+  "nb": "Forslagsstillere",
+  "nl": "Indieners",
+  "pt-BR": "Autores",
+  "sv": "Förslagsställare"
+ },
+ "Your representative %@ cosponsored this bill.": {
+  "de": "Ihr Abgeordneter %@ hat diese Vorlage mitunterzeichnet.",
+  "es": "Tu representante %@ copatrocinó este proyecto.",
+  "fr": "Votre élu %@ a cosigné ce texte.",
+  "fr-CA": "Votre élu %@ a coparrainé ce projet de loi.",
+  "nb": "Representanten din %@ er medforslagsstiller for denne saken.",
+  "nl": "Je vertegenwoordiger %@ heeft dit wetsvoorstel mede ingediend.",
+  "pt-BR": "Seu representante %@ é coautor deste projeto.",
+  "sv": "Din representant %@ är medförslagsställare till det här förslaget."
+ },
+ "Your representative %@ introduced this bill.": {
+  "de": "Ihr Abgeordneter %@ hat diese Vorlage eingebracht.",
+  "es": "Tu representante %@ presentó este proyecto.",
+  "fr": "Votre élu %@ a déposé ce texte.",
+  "fr-CA": "Votre élu %@ a déposé ce projet de loi.",
+  "nb": "Representanten din %@ fremmet denne saken.",
+  "nl": "Je vertegenwoordiger %@ heeft dit wetsvoorstel ingediend.",
+  "pt-BR": "Seu representante %@ apresentou este projeto.",
+  "sv": "Din representant %@ väckte det här förslaget."
+ }
+}

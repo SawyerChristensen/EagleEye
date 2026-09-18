@@ -14,6 +14,7 @@ enum BillDetailCache {
     private static let billsKey = "cachedBillDetailsByReference"
     private static let votesKey = "cachedBillVoteOutcomes"
     private static let timelinesKey = "cachedBillTimelines"
+    private static let sponsorshipsKey = "cachedBillSponsorships"
 
     private static func key(congress: Int, type: String, number: String) -> String {
         "\(congress)-\(type.uppercased())-\(number)"
@@ -63,6 +64,18 @@ enum BillDetailCache {
         var cache = load(timelinesKey, as: [String: BillTimeline].self) ?? [:]
         cache[key(congress: congress, type: type, number: number)] = timeline
         save(cache, forKey: timelinesKey)
+    }
+
+    // MARK: - Sponsorship
+
+    static func cachedSponsorship(congress: Int, type: String, number: String) -> BillSponsorship? {
+        load(sponsorshipsKey, as: [String: BillSponsorship].self)?[key(congress: congress, type: type, number: number)]
+    }
+
+    static func cacheSponsorship(_ sponsorship: BillSponsorship, congress: Int, type: String, number: String) {
+        var cache = load(sponsorshipsKey, as: [String: BillSponsorship].self) ?? [:]
+        cache[key(congress: congress, type: type, number: number)] = sponsorship
+        save(cache, forKey: sponsorshipsKey)
     }
 
     // MARK: - Storage
