@@ -322,7 +322,9 @@ private struct SplitVoteRow: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(vote.billTitle). \(firstName): \(vote.first.localizedName). \(secondName): \(vote.second.localizedName).")
+        // Verbatim: it's only names and already-localized values joined by
+        // punctuation, so there is nothing here for a translator to translate.
+        .accessibilityLabel(Text(verbatim: "\(vote.billTitle). \(firstName): \(vote.first.localizedName). \(secondName): \(vote.second.localizedName)."))
     }
 }
 
