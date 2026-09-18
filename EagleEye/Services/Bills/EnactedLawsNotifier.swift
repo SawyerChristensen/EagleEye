@@ -41,6 +41,7 @@ final class EnactedLawsNotifier {
         }
         Self.saveStatuses(lastKnownStatuses)
 
+        guard NotificationCategory.newLaws.isEnabled() else { return }
         for bill in newlyEnacted {
             await LocalNotifications.post(
                 title: String(localized: "New Law", comment: "Local notification title when a bill in the feed is signed into law."),

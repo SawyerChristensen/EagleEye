@@ -23,6 +23,9 @@ struct SettingsView: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var isRestoring = false
+    /// Mirrors the notification switches so a toggle redraws immediately;
+    /// `NotificationCategory` (UserDefaults) stays the source of truth.
+    @State private var notificationToggles: [NotificationCategory: Bool] = [:]
 
     // SUBSCRIPTION (DORMANT):
     // @State private var isShowingManageSubscriptions = false
@@ -142,6 +145,25 @@ struct SettingsView: View {
                     Text("Politica+")
                 } footer: {
                     Text("Already bought Politica+? Restore it here after reinstalling or on a new device.")
+                }
+
+                Section {
+                    ForEach(NotificationCategory.allCases) { category in
+                        Toggle(isOn: Binding(
+                            get: { notificationToggles[category] ?? category.isEnabled() },
+                            set: { enabled in
+                                notificationToggles[category] = enabled
+                                category.setEnabled(enabled)
+                                if enabled { Task { await LocalNotifications.ensureAuthorized() } }
+                            }
+                        )) {
+                            Label(category.settingsTitle, systemImage: category.systemImage)
+                        }
+                    }
+                } header: {
+                    Text("Notifications")
+                } footer: {
+                    Text("Alerts are created on this device when the app refreshes in the background. Nothing about you is sent anywhere.")
                 }
 
                 Section {

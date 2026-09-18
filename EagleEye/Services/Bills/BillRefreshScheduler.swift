@@ -48,5 +48,14 @@ enum BillRefreshScheduler {
         await billsStore.load()
         await bookmarksStore.refresh(feedBills: billsStore.bills)
         await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
+
+        // Then the delegation's votes, from the location saved on a previous
+        // launch. Skipped entirely when that alert is off — it's the expensive
+        // half of the refresh and nothing else here needs it.
+        if NotificationCategory.representativeVotes.isEnabled() {
+            let representativesStore = RepresentativesStore()
+            await representativesStore.refreshUsingCachedLocation()
+            await RepVoteNotifier().checkForNewVotes(in: representativesStore.representatives)
+        }
     }
 }

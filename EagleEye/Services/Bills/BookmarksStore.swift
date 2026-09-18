@@ -112,7 +112,11 @@ final class BookmarksStore {
             guard let key = bill.stableKey, bookmarkedKeys.contains(key) else { continue }
             let current = Self.snapshot(for: bill)
             if let previous = lastKnownSnapshots[key], previous != current {
-                await LocalNotifications.post(title: bill.displayName, body: Self.notificationBody(for: bill))
+                // The category switch only silences the alert; the snapshot and
+                // dead-end cleanup below still run so tracking stays correct.
+                if NotificationCategory.savedBills.isEnabled() {
+                    await LocalNotifications.post(title: bill.displayName, body: Self.notificationBody(for: bill))
+                }
                 if bill.failed || bill.status == .enacted {
                     terminalKeys.append(key)
                 }

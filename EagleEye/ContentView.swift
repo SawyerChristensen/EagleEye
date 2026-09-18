@@ -22,6 +22,7 @@ struct ContentView: View {
     @State private var stancesStore = StancesStore()
     @State private var politicaPlusStore = PoliticaPlusStore()
     @State private var enactedLawsNotifier = EnactedLawsNotifier()
+    @State private var repVoteNotifier = RepVoteNotifier()
     @State private var location = LocationManager()
     /// A bill referenced by the home screen widget's tap URL, forwarded to the
     /// home feed's navigation stack once the main tabs are showing.
@@ -122,6 +123,9 @@ struct ContentView: View {
                     async let reps: Void = store.refreshUsingCachedLocation()
                     async let map: Void = mapData.prefetch()
                     _ = await (reps, map)
+                    // With the delegation fresh, note any votes cast since the
+                    // last look (a first sighting only records, never alerts).
+                    await repVoteNotifier.checkForNewVotes(in: store.representatives)
                 }
         }
     }
