@@ -194,7 +194,11 @@ struct HomeFeedView: View {
             SavedBillsView()
         }
         .sheet(isPresented: $isTopicPickerPresented) {
-            FollowedTopicsView()
+            if PremiumFeature.followedTopics.isAvailable(with: politicaPlusStore) {
+                FollowedTopicsView()
+            } else {
+                PoliticaPlusPaywallView(store: politicaPlusStore) { isTopicPickerPresented = false }
+            }
         }
         .sheet(isPresented: $isPaywallPresented) {
             PoliticaPlusPaywallView(store: politicaPlusStore)

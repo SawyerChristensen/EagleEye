@@ -124,8 +124,9 @@ struct WhatsNewView: View {
             .padding(.vertical, 16)
             .readableContentWidth(520)
         }
-        .interactiveDismissDisabled(false)
-        .onDisappear { WhatsNew.markSeen() }
+        // Recorded as soon as it's on screen, not on dismissal: someone who
+        // force-quits with the sheet up has still seen it.
+        .onAppear { WhatsNew.markSeen() }
     }
 }
 

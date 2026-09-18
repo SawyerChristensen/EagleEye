@@ -23,6 +23,8 @@ struct BillDetailView: View {
     @Environment(BookmarksStore.self) private var bookmarksStore
     /// Optional: bill detail is also shown from stacks that don't inject it.
     @Environment(FollowedTopicsStore.self) private var followedTopicsStore: FollowedTopicsStore?
+    /// Optional for the same reason; only consulted by `PremiumFeature` checks.
+    @Environment(PoliticaPlusStore.self) private var politicaPlusStore: PoliticaPlusStore?
     /// The user's delegation, for the "Contact Your Reps" sheet.
     @Environment(\.userRepresentatives) private var userRepresentatives
     @State private var isContactSheetPresented = false
@@ -134,7 +136,7 @@ struct BillDetailView: View {
                                 .padding(.vertical, 5)
                                 .background(Color(.systemGray5), in: .capsule)
 
-                            if let followedTopicsStore {
+                            if let followedTopicsStore, PremiumFeature.followedTopics.isAvailable(with: politicaPlusStore) {
                                 let isFollowing = followedTopicsStore.isFollowing(topic)
                                 Button {
                                     followedTopicsStore.toggle(topic)
@@ -161,7 +163,13 @@ struct BillDetailView: View {
                     }
                 }
 
-                BillExplainerCard(bill: bill)
+                // Hidden entirely where the on-device model isn't available, so
+                // a locked card never advertises something the device can't do.
+                if BillExplainer.isAvailable, BillExplainer.canExplain(bill) {
+                    PremiumGate(feature: .plainEnglishExplainer) {
+                        BillExplainerCard(bill: bill)
+                    }
+                }
 
                 Text("Summary")
                     .font(.headline)

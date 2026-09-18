@@ -11,7 +11,7 @@ Each `##` heading matches a feature in `TO DO.md`. Check a box when it's done an
 
 ## Decide what Politica+ includes beyond other legislatures
 - [ ] Decide which (if any) of the auto-dev2 features sit behind Politica+. Everything added on that branch is currently free. Candidates that cost nothing to run and feel premium: the on-device "Explain in Plain English" card, Your Scorecard + share image, and "your rep voted" notifications. Keeping stances and Contact Your Reps free is recommended — they're the civic core and the hook for the score. Whatever you choose, the paywall copy (`PoliticaPlusPaywallView.benefitList`) and the App Store description must name it, since App Review reads the paywall for the promises it makes.
-- [ ] If anything is gated, tell auto-dev which features; the gate itself is a `PoliticaPlusGate` / `politicaPlusStore.isUnlocked` check at each entry point.
+- [ ] The switch is already built: `EagleEye/Services/Common/PremiumFeature.swift` lists the gateable features (plain-English explainer, Your Scorecard, Compare Members, Find a Member, Follow Topics), all set to `false` (free). Flip one to `true` and its entry point shows an "Unlock with Politica+" card that opens the paywall — verified in the simulator. `PremiumFeatureTests` then fails on purpose until the paywall's benefit list names the feature, since the paywall currently only promises other legislatures, state legislatures, the world map and election coverage.
 
 ## "Your Reps' Votes" widget
 - [ ] Add an App Group (e.g. `group.Sawyer.EagleEye`) to both the Politica app and the PoliticaWidgetExtension in Signing & Capabilities. The widget can't read the app's saved delegation without it, and an entitlement change needs your Apple Developer account.

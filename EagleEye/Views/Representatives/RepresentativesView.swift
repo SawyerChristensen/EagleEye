@@ -232,10 +232,12 @@ struct RepresentativesView: View {
             }
             .navigationDestination(for: MemberSearchDestination.self) { _ in
                 if let mapData {
-                    MemberSearchView(
-                        houseDirectory: mapData.nationalHouseDirectory,
-                        senateDirectory: mapData.nationalSenateDirectory
-                    )
+                    PremiumGate(feature: .memberSearch) {
+                        MemberSearchView(
+                            houseDirectory: mapData.nationalHouseDirectory,
+                            senateDirectory: mapData.nationalSenateDirectory
+                        )
+                    }
                 }
             }
             .sheet(isPresented: $isSettingsPresented) {
@@ -245,10 +247,14 @@ struct RepresentativesView: View {
                 RepresentativeDetailView(representative: rep)
             }
             .navigationDestination(for: ScorecardDestination.self) { _ in
-                ScorecardView(representatives: orderedRepresentatives)
+                PremiumGate(feature: .scorecard) {
+                    ScorecardView(representatives: orderedRepresentatives)
+                }
             }
             .navigationDestination(for: CompareDestination.self) { destination in
-                CompareMembersView(representatives: orderedRepresentatives, leadingID: destination.leadingID)
+                PremiumGate(feature: .compareMembers) {
+                    CompareMembersView(representatives: orderedRepresentatives, leadingID: destination.leadingID)
+                }
             }
             .navigationDestination(for: Governor.self) { governor in
                 GovernorDetailView(governor: governor)

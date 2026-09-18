@@ -118,8 +118,11 @@ Notes:
 - The widget target lists its sources explicitly in `project.pbxproj` (it is not a synchronized folder), so a new widget file or shared model needs a PBXBuildFile + PBXFileReference + group + Sources-phase entry.
 
 ## Decide what Politica+ includes beyond other legislatures
+- [x] Build the switch: `PremiumFeature` (one `requiresPoliticaPlus` table, all `false`), `PremiumGate` / `LockedFeatureCard`, `PoliticaPlusStore` injected into the environment, entry points wrapped
 Notes:
-- Human decision; see `TO DO_human.md`. Nothing added on auto-dev2 is gated.
+- The decision itself is the owner's; see `TO DO_human.md`. Don't flip a feature to `true` without being told to. When told to: flip it, add a `benefitRow` to `PoliticaPlusPaywallView.benefitList` (translated), and update `PremiumFeatureTests.featuresThePaywallNames`.
+- A new gateable feature gets a case in `PremiumFeature` and a `PremiumGate(feature:)` (or an `isAvailable(with:)` check) at every entry point. Stances and Contact Your Reps are intentionally not in the enum.
+- To see a locked state in a DEBUG build: `xcrun simctl spawn <udid> defaults write Sawyer.EagleEye debugUnlocksEverything -bool NO` (delete the key afterwards).
 
 ## "Your Reps' Votes" widget
 - [ ] Mirror the delegation (names, party, latest `keyVotes`) into the shared App Group container whenever `RepresentativesStore` saves its cache, and add a `RepVotesWidget` (small/medium + accessoryRectangular) that reads it. (needs 👤: Add an App Group (e.g. `group.Sawyer.EagleEye`) to both the Politica app and the PoliticaWidgetExtension in Signing & Capabilities. The widget can't read the app's saved delegation without it, and an entitlement change needs your Apple Developer account.)

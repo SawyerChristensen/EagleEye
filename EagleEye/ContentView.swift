@@ -209,6 +209,8 @@ struct ContentView: View {
         .environment(bookmarksStore)
         .environment(stancesStore)
         .environment(followedTopicsStore)
+        // For `PremiumGate`, which reads it optionally.
+        .environment(politicaPlusStore)
     }
     
     /// The blue diagonal gradient behind both the first-run onboarding and the
