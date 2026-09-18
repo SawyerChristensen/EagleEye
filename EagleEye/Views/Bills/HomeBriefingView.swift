@@ -64,10 +64,21 @@ struct HomeBriefingView: View {
         !isStanceTipDismissed && (stancesStore?.records.isEmpty ?? false)
     }
 
+    /// Each chamber's recess status today, from the curated calendar.
+    private var recessStatuses: [(chamber: Chamber, status: CongressCalendarDirectory.Status)] {
+        [Chamber.house, .senate].map { ($0, CongressCalendarDirectory.status(of: $0, on: now)) }
+    }
+
+    /// True when at least one chamber is away — the only time the card earns
+    /// its space. With both meeting (or the calendar out of date) it's absent.
+    private var showsRecessCard: Bool {
+        recessStatuses.contains { if case .recess = $0.status { true } else { false } }
+    }
+
     /// Whether there's anything to show; the feed omits the row otherwise.
     /// (The tip alone doesn't count — it rides along with real content so a
     /// feed with no delegation yet isn't led by a bare promo.)
-    var hasContent: Bool { upcomingElection != nil || !votes.isEmpty }
+    var hasContent: Bool { upcomingElection != nil || !votes.isEmpty || showsRecessCard }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -84,6 +95,11 @@ struct HomeBriefingView: View {
                     houseMember: representatives.first { $0.office == .representative }
                 )
                 .padding(.horizontal)
+            }
+
+            if showsRecessCard {
+                CongressRecessCard(statuses: recessStatuses)
+                    .padding(.horizontal)
             }
 
             if !votes.isEmpty {
@@ -151,6 +167,76 @@ private struct StanceTipCard: View {
         }
         .padding(12)
         .background(.tint.opacity(0.1), in: .rect(cornerRadius: 16))
+    }
+}
+
+// MARK: - Recess
+
+/// Says which chamber is away and when it's back, so a quiet feed reads as
+/// "Congress is out" rather than "the app is stale".
+private struct CongressRecessCard: View {
+    let statuses: [(chamber: Chamber, status: CongressCalendarDirectory.Status)]
+
+    @ScaledMetric(relativeTo: .title3) private var iconDiameter: CGFloat = 40
+
+    private var chambersInRecess: [Chamber] {
+        statuses.compactMap { if case .recess = $0.status { $0.chamber } else { nil } }
+    }
+
+    private var title: String {
+        switch chambersInRecess {
+        case [.house, .senate], [.senate, .house]:
+            String(localized: "Congress is in recess", comment: "Home feed card title when both chambers are away.")
+        case [.house]:
+            String(localized: "The House is in recess", comment: "Home feed card title when only the House is away.")
+        default:
+            String(localized: "The Senate is in recess", comment: "Home feed card title when only the Senate is away.")
+        }
+    }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "moon.zzz.fill")
+                .font(.title3)
+                .foregroundStyle(.white)
+                .frame(width: iconDiameter, height: iconDiameter)
+                .background(Color.indigo.gradient, in: .circle)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                ForEach(statuses, id: \.chamber) { item in
+                    Text(detail(for: item.chamber, status: item.status))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func detail(for chamber: Chamber, status: CongressCalendarDirectory.Status) -> String {
+        let name = chamber.localizedName
+        switch status {
+        case .recess(_, let returns?):
+            let day = returns.date.formatted(.dateTime.weekday(.wide).month(.wide).day())
+            return String(localized: "\(name): back in session \(day).", comment: "Recess card line. First placeholder is House or Senate, second a date like “Thursday, October 1”.")
+        case .recess(let through, nil):
+            let day = through.date.formatted(.dateTime.month(.wide).day())
+            return String(localized: "\(name): out through \(day); no return date announced yet.", comment: "Recess card line when the chamber's return isn't on the published calendar. First placeholder is House or Senate, second a date.")
+        case .legislativePeriod:
+            // Deliberately not "in session today": neither chamber sits every
+            // day of a legislative period, and the calendars don't say which.
+            return String(localized: "\(name): not in recess.", comment: "Recess card line for the chamber that is not in recess. Placeholder is House or Senate.")
+        case .unknown:
+            return String(localized: "\(name): schedule not available.", comment: "Recess card line when the app has no verified calendar for that chamber and date. Placeholder is House or Senate.")
+        }
     }
 }
 

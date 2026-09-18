@@ -1,0 +1,72 @@
+{
+ "Congress is in recess": {
+  "de": "Der Kongress ist in der Sitzungspause",
+  "es": "El Congreso está en receso",
+  "fr": "Le Congrès est en vacances parlementaires",
+  "fr-CA": "Le Congrès est en relâche",
+  "nb": "Kongressen har pause",
+  "nl": "Het Congres is met reces",
+  "pt-BR": "O Congresso está em recesso",
+  "sv": "Kongressen har uppehåll"
+ },
+ "The House is in recess": {
+  "de": "Das Repräsentantenhaus ist in der Sitzungspause",
+  "es": "La Cámara está en receso",
+  "fr": "La Chambre est en vacances parlementaires",
+  "fr-CA": "La Chambre est en relâche",
+  "nb": "Representantenes hus har pause",
+  "nl": "Het Huis is met reces",
+  "pt-BR": "A Câmara está em recesso",
+  "sv": "Representanthuset har uppehåll"
+ },
+ "The Senate is in recess": {
+  "de": "Der Senat ist in der Sitzungspause",
+  "es": "El Senado está en receso",
+  "fr": "Le Sénat est en vacances parlementaires",
+  "fr-CA": "Le Sénat est en relâche",
+  "nb": "Senatet har pause",
+  "nl": "De Senaat is met reces",
+  "pt-BR": "O Senado está em recesso",
+  "sv": "Senaten har uppehåll"
+ },
+ "%@: back in session %@.": {
+  "de": "%1$@: tagt wieder am %2$@.",
+  "es": "%1$@: vuelve a sesionar el %2$@.",
+  "fr": "%1$@ : reprise des séances le %2$@.",
+  "fr-CA": "%1$@ : reprise des séances le %2$@.",
+  "nb": "%1$@: møtes igjen %2$@.",
+  "nl": "%1$@: vergadert weer op %2$@.",
+  "pt-BR": "%1$@: volta às sessões em %2$@.",
+  "sv": "%1$@: sammanträder igen %2$@."
+ },
+ "%@: not in recess.": {
+  "de": "%@: keine Sitzungspause.",
+  "es": "%@: no está en receso.",
+  "fr": "%@ : pas en vacances parlementaires.",
+  "fr-CA": "%@ : pas en relâche.",
+  "nb": "%@: har ikke pause.",
+  "nl": "%@: niet met reces.",
+  "pt-BR": "%@: não está em recesso.",
+  "sv": "%@: har inte uppehåll."
+ },
+ "%@: out through %@; no return date announced yet.": {
+  "de": "%1$@: Pause bis %2$@; noch kein Rückkehrtermin bekannt.",
+  "es": "%1$@: en receso hasta el %2$@; aún no se ha anunciado la fecha de regreso.",
+  "fr": "%1$@ : absent jusqu’au %2$@ ; date de reprise pas encore annoncée.",
+  "fr-CA": "%1$@ : absent jusqu’au %2$@ ; date de reprise pas encore annoncée.",
+  "nb": "%1$@: pause til og med %2$@; ingen returdato kunngjort ennå.",
+  "nl": "%1$@: afwezig t/m %2$@; nog geen terugkeerdatum bekend.",
+  "pt-BR": "%1$@: em recesso até %2$@; data de retorno ainda não anunciada.",
+  "sv": "%1$@: uppehåll till och med %2$@; inget återkomstdatum meddelat än."
+ },
+ "%@: schedule not available.": {
+  "de": "%@: Zeitplan nicht verfügbar.",
+  "es": "%@: calendario no disponible.",
+  "fr": "%@ : calendrier non disponible.",
+  "fr-CA": "%@ : calendrier non disponible.",
+  "nb": "%@: plan ikke tilgjengelig.",
+  "nl": "%@: schema niet beschikbaar.",
+  "pt-BR": "%@: calendário não disponível.",
+  "sv": "%@: schema inte tillgängligt."
+ }
+}

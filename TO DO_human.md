@@ -22,3 +22,6 @@ Each `##` heading matches a feature in `TO DO.md`. Check a box when it's done an
 - [ ] Leave the app backgrounded for a day with "Votes by your representatives" on and confirm an alert arrives after your House member votes.
 - [ ] Add the Election Countdown widget to the Home Screen and the Lock Screen and check all four sizes.
 
+## Congress calendar for 2027
+- [ ] In December, save the 2027 House calendar PDF from https://www.majorityleader.gov (the "Full Calendar PDF" link) to Downloads and tell auto-dev. The site serves it as a file download, so an agent can't fetch it itself. The Senate's schedule is a normal web page and needs nothing from you.
+

@@ -179,6 +179,18 @@ Notes:
 Notes:
 - There is no server, so the app keeps exactly one pending notification (identifier `weeklyRecap`, Sunday 18:00 local) and rewrites it with fresh counts on every refresh; an empty week sends nothing. It never prompts for notification permission on its own — it only schedules once notifications are already authorized.
 
+## Show when Congress is in recess
+- [x] `CongressCalendarDirectory` (curated, tested) + `CongressRecessCard` in the home briefing
+Notes:
+- Owner's idea (2026-09-18). No API exists for the congressional calendar. The Senate publishes its *absences* (ranges); the House publishes the days it *meets* — so the two are modeled differently, and a House gap of ≤ 3 days between session days counts as a weekend, not a recess.
+- Hard rule: nothing inferred. Each chamber has a verified window; outside it the status is `.unknown` and the card says nothing. The card never claims "in session today" — neither calendar says which days of a legislative period a chamber actually sits.
+- All day math is in `America/New_York`.
+
+## Congress calendar for 2027
+- [ ] Transcribe the 2027 calendars into `CongressCalendarDirectory` once published (usually December): Senate from `senate.gov/legislative/2027_schedule.htm` (HTML, fetchable); House from the Majority Leader's calendar. (needs 👤: Save the 2027 House calendar PDF from majorityleader.gov to Downloads and tell auto-dev — the site serves it as a file download, which an agent can't fetch on its own.)
+Notes:
+- `CongressCalendarTests.calendarStillCoversToday` starts failing on 2027-01-01 if this hasn't happened.
+
 ## Stances + scores for state legislators
 Notes:
 - Not started. `StateBillDetailView` has no stance card and LegiScan roll calls aren't wired into `AlignmentCalculator`. Would need a state-bill key scheme in `StanceRecord` and a LegiScan roll-call fetch.
