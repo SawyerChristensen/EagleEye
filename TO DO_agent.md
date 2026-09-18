@@ -13,6 +13,7 @@ Working file for auto-dev agents. Humans don't normally read this; be as technic
 - **Data accuracy gate:** no new countries until every feature in "🎯 Data accuracy & test coverage" is `- [x]`. Accuracy is the point, not coverage percentage: where a task says verify, check the value against the authoritative source, correct it, and say in the commit message which entries changed.
 - **Language rule:** no legislature, foreign or domestic, is finished before its language is. A country ships with every one of its official languages in `knownRegions` and translated across *every* key in both String Catalogs (`EagleEye/Localizable.xcstrings`, `EagleEye/InfoPlist.xcstrings`). See `docs/InternationalExpansion.md` § "Definition of done for a region".
 - Long-form design notes belong in a `docs/` file. When a feature is finished, also add a one-line entry to `docs/CompletedWork.md` (the project's shipped-work log).
+- **New UI strings must be translated in the same piece of work.** `xcodebuild` never writes extracted strings back into the String Catalog (only the Xcode IDE does), so a headless session's new strings otherwise ship English-only and later fail `StringCatalogCoverageTests`. After a build, run `tools/xcstrings_merge.py list --derived-data <dd>` to see the new keys, write a translations JSON under `tools/translations/`, and `apply` it. A `String`-typed title parameter renders verbatim and is never extracted — take `LocalizedStringKey` (see `ProfileSection`).
 - As of 2026-09-03 there were 25 test files and 24 were foreign-legislature tests. `GovernorDirectory`, `ElectionDirectory`, `CountryLeaderDirectory`, `CountryPoliticalProfileDirectory`, `CountryFlagDirectory`, `RepresentativesStore`, `LegiScanService`, `StateLegislatorService`, `StateBillsStore` and `MarketPerformanceService` had zero (several have since been covered).
 
 ---
@@ -72,6 +73,62 @@ Notes:
 - Do not start until every "🎯 Data accuracy & test coverage" feature in `TO DO.md` is `- [x]` (the owner blocked expansion on 2026-09-03 until then). If the gate isn't clear, this feature isn't workable.
 - One country at a time, each on its own branch, working down the ranking in `docs/InternationalExpansion.md`. The Norway and France entries in the archive below are the template: service + models, i18n pass for every official language, live-verify response shapes, shared `LegislatureMembersView`/`LegislatureBillsFeedView`/`LegislatureListStore` UI (see `docs/InternationalLegislatureSharedComponents.md`), boundary GeoJSON + loader + tests, map overlay/tap, hub block, docs + full test run.
 - `git stash` has an old "France scaffold WIP" entry; France has since shipped, so it's stale.
+
+## Bill stances (Support / Oppose) + "Votes Your Way" alignment scores
+- [x] `StancesStore` (UserDefaults `billStances.v1`), `AlignmentCalculator`, `BillStanceCard`, `AlignmentSection`/`AlignmentRing`, ring on `RepresentativeRow`, "Your Stances" segment in `SavedBillsView`, stance mark on `BillRow`
+Notes:
+- Only passage votes are ever compared: `keyVotes` are pre-filtered by `CongressService.isSignificant`, and a bill's cached tally is its passage roll call. Don't feed procedural votes in — a Yea on a motion to table means the opposite.
+- Senate tallies carry LIS IDs, so senators match on `MemberVote.matchKey` (state + surname); House on Bioguide ID.
+- Stance labels use keys `stance.support` / `stance.oppose`. The plain `"Support"` key is the Settings customer-support header and translates differently.
+
+## Your Scorecard screen + shareable image
+- [x] `ScorecardView`, `ScorecardEntryCard` (top of Your Reps), `ScorecardShareCard` via `ImageRenderer`
+Notes:
+- `ImageRenderer` draws one synchronous frame, so portraits are fetched from `ImageCache` first and passed in as `UIImage`s.
+
+## Contact Your Reps sheet with stance-aware call scripts
+- [x] `ContactScript` (pure, tested), `ContactRepsSheet`, `userRepresentatives` environment value
+
+## Home briefing strip (election countdown + how your reps voted)
+- [x] `HomeBriefingView`, `ElectionDirectory.nextElection` / `daysUntil`, `Election.displayDate`
+Notes:
+- Election dates are stored as midnight UTC. Always format `displayDate`, never `date`, or U.S. devices show the day before.
+
+## On-device "Explain in Plain English" for bills (iOS 26+)
+- [x] `BillExplainer` + `BillExplanationCache`, `BillExplainerCard`
+Notes:
+- Uses `SystemLanguageModel(guardrails: .permissiveContentTransformations)`; the default guardrails refuse bills with sensitive subject matter. Permissive mode is string-output only, which is why the reply is a SUMMARY/POINTS/AFFECTS text layout parsed by `BillExplainer.parse` rather than `@Generable` guided generation. Don't switch back to guided generation.
+- The instructions restrict the model to restating the supplied CRS summary. Keep it that way — no "arguments for/against", no predictions.
+
+## "Your rep voted" notifications + notification settings
+- [x] `RepVoteNotifier`, `NotificationCategory`, Settings › Notifications, background refresh hook
+
+## Recent Record card, collapsible bill summaries
+- [x] `VotingRecordSummaryView`, `CollapsibleSummary`
+
+## Election Countdown widget (Home + Lock Screen)
+- [x] `ElectionCountdownWidget`; `Election.swift` + `ElectionDirectory.swift` added to the widget target
+Notes:
+- The widget target lists its sources explicitly in `project.pbxproj` (it is not a synchronized folder), so a new widget file or shared model needs a PBXBuildFile + PBXFileReference + group + Sources-phase entry.
+
+## Decide what Politica+ includes beyond other legislatures
+Notes:
+- Human decision; see `TO DO_human.md`. Nothing added on auto-dev2 is gated.
+
+## "Your Reps' Votes" widget
+- [ ] Mirror the delegation (names, party, latest `keyVotes`) into the shared App Group container whenever `RepresentativesStore` saves its cache, and add a `RepVotesWidget` (small/medium + accessoryRectangular) that reads it. (needs 👤: Add an App Group (e.g. `group.Sawyer.EagleEye`) to both the Politica app and the PoliticaWidgetExtension in Signing & Capabilities. The widget can't read the app's saved delegation without it, and an entitlement change needs your Apple Developer account.)
+
+## Localize the widget extension
+Notes:
+- Not started. `EagleEyeWidget/` has no String Catalog, so both widgets render English in every locale. Add `EagleEyeWidget/Localizable.xcstrings` (+ `InfoPlist.xcstrings` for the display names), register them in the widget target, translate into the 8 shipped locales, and extend `StringCatalogCoverageTests` to cover them. `tools/xcstrings_merge.py --target PoliticaWidgetExtension --catalog EagleEyeWidget/Localizable.xcstrings` handles the merge.
+
+## Compare two members side by side
+Notes:
+- Not started. Pick any two members (from the delegation or the map roster) and show alignment, Recent Record, committees, and top funders in two columns. Reuse `AlignmentCalculator`, `VotingRecordSummary`.
+
+## Stances + scores for state legislators
+Notes:
+- Not started. `StateBillDetailView` has no stance card and LegiScan roll calls aren't wired into `AlignmentCalculator`. Would need a state-bill key scheme in `StanceRecord` and a LegiScan roll-call fetch.
 
 ## Shared member detail view for all legislatures
 Notes:

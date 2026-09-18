@@ -8,3 +8,17 @@ Each `##` heading matches a feature in `TO DO.md`. Check a box when it's done an
 ## Germany & Australia API keys
 - [ ] Register a Bundestag DIP API key and add it to `EagleEye/Secrets.plist` as `BundestagDIPAPIKey`.
 - [ ] Register a TheyVoteForYou API key and add it to `EagleEye/Secrets.plist` as `TheyVoteForYouAPIKey`.
+
+## Decide what Politica+ includes beyond other legislatures
+- [ ] Decide which (if any) of the auto-dev2 features sit behind Politica+. Everything added on that branch is currently free. Candidates that cost nothing to run and feel premium: the on-device "Explain in Plain English" card, Your Scorecard + share image, and "your rep voted" notifications. Keeping stances and Contact Your Reps free is recommended — they're the civic core and the hook for the score. Whatever you choose, the paywall copy (`PoliticaPlusPaywallView.benefitList`) and the App Store description must name it, since App Review reads the paywall for the promises it makes.
+- [ ] If anything is gated, tell auto-dev which features; the gate itself is a `PoliticaPlusGate` / `politicaPlusStore.isUnlocked` check at each entry point.
+
+## "Your Reps' Votes" widget
+- [ ] Add an App Group (e.g. `group.Sawyer.EagleEye`) to both the Politica app and the PoliticaWidgetExtension in Signing & Capabilities. The widget can't read the app's saved delegation without it, and an entitlement change needs your Apple Developer account.
+
+## Real-device checks for the auto-dev2 features
+- [ ] On an Apple Intelligence-capable iPhone (iOS 26+), open a few bills and tap "Explain in Plain English". Confirm the explanations read accurately against the official summary, including one bill on a sensitive subject (it was verified in the simulator on S. 307).
+- [ ] Place a call from the Contact Your Reps sheet (the simulator can't dial) and confirm the number connects to the right office.
+- [ ] Leave the app backgrounded for a day with "Votes by your representatives" on and confirm an alert arrives after your House member votes.
+- [ ] Add the Election Countdown widget to the Home Screen and the Lock Screen and check all four sizes.
+

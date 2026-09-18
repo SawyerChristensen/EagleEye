@@ -25,6 +25,21 @@ Older finished work is logged in `docs/CompletedWork.md`.
 - [x] Canadian French (fr-CA)
 - [ ] Next country (after the data accuracy gate)
 
+## ✨ Make it worth paying for (auto-dev2 branch)
+- [x] Bill stances (Support / Oppose) + "Votes Your Way" alignment scores
+- [x] Your Scorecard screen + shareable image
+- [x] Contact Your Reps sheet with stance-aware call scripts
+- [x] Home briefing strip (election countdown + how your reps voted)
+- [x] On-device "Explain in Plain English" for bills (iOS 26+)
+- [x] "Your rep voted" notifications + notification settings
+- [x] Recent Record card, collapsible bill summaries
+- [x] Election Countdown widget (Home + Lock Screen)
+- [~] Decide what Politica+ includes beyond other legislatures — 👤 human
+- [~] "Your Reps' Votes" widget — 🤖 agent · 👤 human
+- [ ] Localize the widget extension
+- [ ] Compare two members side by side
+- [ ] Stances + scores for state legislators
+
 ## 🧹 Polish & tech debt
 - [ ] Shared member detail view for all legislatures
 - [ ] Shared bill detail view for all legislatures
