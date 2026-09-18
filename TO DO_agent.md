@@ -118,6 +118,10 @@ Notes:
 ## "Your Reps' Votes" widget
 - [ ] Mirror the delegation (names, party, latest `keyVotes`) into the shared App Group container whenever `RepresentativesStore` saves its cache, and add a `RepVotesWidget` (small/medium + accessoryRectangular) that reads it. (needs 👤: Add an App Group (e.g. `group.Sawyer.EagleEye`) to both the Politica app and the PoliticaWidgetExtension in Signing & Capabilities. The widget can't read the app's saved delegation without it, and an entitlement change needs your Apple Developer account.)
 
+## Real-device checks for the auto-dev2 features
+Notes:
+- Human-only; see `TO DO_human.md`. If a check turns up a defect, add the fix as a task here.
+
 ## Localize the widget extension
 Notes:
 - Not started. `EagleEyeWidget/` has no String Catalog, so both widgets render English in every locale. Add `EagleEyeWidget/Localizable.xcstrings` (+ `InfoPlist.xcstrings` for the display names), register them in the widget target, translate into the 8 shipped locales, and extend `StringCatalogCoverageTests` to cover them. `tools/xcstrings_merge.py --target PoliticaWidgetExtension --catalog EagleEyeWidget/Localizable.xcstrings` handles the merge.

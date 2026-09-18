@@ -36,6 +36,7 @@ Older finished work is logged in `docs/CompletedWork.md`.
 - [x] Election Countdown widget (Home + Lock Screen)
 - [~] Decide what Politica+ includes beyond other legislatures — 👤 human
 - [~] "Your Reps' Votes" widget — 🤖 agent · 👤 human
+- [~] Real-device checks for the auto-dev2 features — 👤 human
 - [ ] Localize the widget extension
 - [ ] Compare two members side by side
 - [ ] Stances + scores for state legislators
