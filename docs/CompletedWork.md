@@ -315,3 +315,5 @@ See `docs/InternationalExpansion.md` for the country ranking and per-country sta
 - [x] Election Countdown widget (small + three accessory families).
 - [x] `tools/xcstrings_merge.py` + `tools/translations/`: command-line String Catalog sync for headless sessions; 94 new keys translated into all 8 locales; `ProfileSection` titles made localizable; five France hub strings back-filled.
 - [x] Compare Members: two delegation members side by side (alignment, participation, tenure, committees, sponsored bills, top PAC funder) plus "Voting Together" — agreement rate over bills both took a side on, and the bills they split on (`MemberComparison`, `CompareMembersView`).
+- [x] Localized the feed chrome that had been English-only in every locale — bill status pills, topic chips (all 32 policy areas), vote positions, chamber headings, filter chips — and added `DynamicLocalizationKeyTests` to pin dynamically keyed values to catalog entries.
+- [x] Localized the widget extension: its own `Localizable.xcstrings` (30 keys × 8 locales) under the coverage guardrail.

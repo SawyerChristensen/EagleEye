@@ -123,8 +123,10 @@ Notes:
 - Human-only; see `TO DO_human.md`. If a check turns up a defect, add the fix as a task here.
 
 ## Localize the widget extension
+- [x] `EagleEyeWidget/Localizable.xcstrings` registered in the widget target's Resources phase, 30 keys × 8 locales, covered by `StringCatalogCoverageTests.widgetCatalogCoversEveryShippedLocale`
 Notes:
-- Not started. `EagleEyeWidget/` has no String Catalog, so both widgets render English in every locale. Add `EagleEyeWidget/Localizable.xcstrings` (+ `InfoPlist.xcstrings` for the display names), register them in the widget target, translate into the 8 shipped locales, and extend `StringCatalogCoverageTests` to cover them. `tools/xcstrings_merge.py --target PoliticaWidgetExtension --catalog EagleEyeWidget/Localizable.xcstrings` handles the merge.
+- Shared model code compiled into the widget (`Bill.swift`'s status labels) resolves strings against the *widget's* bundle, so any localized string added to a shared file must be added to both catalogs. Merge with `tools/xcstrings_merge.py apply --target PoliticaWidgetExtension --catalog EagleEyeWidget/Localizable.xcstrings …`.
+- The widget display names/descriptions are `LocalizedStringKey`s in `Localizable`, so no separate `InfoPlist.xcstrings` was needed.
 
 ## Compare two members side by side
 - [x] `MemberComparison` (bill-keyed shared votes, agreement %, splits) + `CompareMembersView`, reached from Your Scorecard

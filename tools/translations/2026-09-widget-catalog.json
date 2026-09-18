@@ -1,0 +1,302 @@
+{
+ "Enacted": {
+  "de": "In Kraft",
+  "es": "Promulgada",
+  "fr": "Promulguée",
+  "fr-CA": "Promulguée",
+  "nb": "Vedtatt som lov",
+  "nl": "Aangenomen als wet",
+  "pt-BR": "Sancionada",
+  "sv": "Stiftad som lag"
+ },
+ "Failed in House": {
+  "de": "Im Repräsentantenhaus gescheitert",
+  "es": "Rechazada en la Cámara",
+  "fr": "Rejetée à la Chambre",
+  "fr-CA": "Rejetée à la Chambre",
+  "nb": "Falt i Representantenes hus",
+  "nl": "Verworpen in het Huis",
+  "pt-BR": "Rejeitada na Câmara",
+  "sv": "Föll i representanthuset"
+ },
+ "Failed in Senate": {
+  "de": "Im Senat gescheitert",
+  "es": "Rechazada en el Senado",
+  "fr": "Rejetée au Sénat",
+  "fr-CA": "Rejetée au Sénat",
+  "nb": "Falt i Senatet",
+  "nl": "Verworpen in de Senaat",
+  "pt-BR": "Rejeitada no Senado",
+  "sv": "Föll i senaten"
+ },
+ "House": {
+  "de": "Repräsentantenhaus",
+  "es": "Cámara",
+  "fr": "Chambre des représentants",
+  "fr-CA": "Chambre des représentants",
+  "nb": "Representantenes hus",
+  "nl": "Huis",
+  "pt-BR": "Câmara",
+  "sv": "Representanthuset"
+ },
+ "House Vote": {
+  "de": "Abstimmung im Repräsentantenhaus",
+  "es": "Votación en la Cámara",
+  "fr": "Vote de la Chambre",
+  "fr-CA": "Vote de la Chambre",
+  "nb": "Avstemning i Representantenes hus",
+  "nl": "Stemming in het Huis",
+  "pt-BR": "Votação na Câmara",
+  "sv": "Omröstning i representanthuset"
+ },
+ "In House Committee": {
+  "de": "Im Ausschuss des Repräsentantenhauses",
+  "es": "En comité de la Cámara",
+  "fr": "En commission à la Chambre",
+  "fr-CA": "En comité à la Chambre",
+  "nb": "I komité i Representantenes hus",
+  "nl": "In commissie van het Huis",
+  "pt-BR": "Em comissão na Câmara",
+  "sv": "I utskott i representanthuset"
+ },
+ "In Senate Committee": {
+  "de": "Im Senatsausschuss",
+  "es": "En comité del Senado",
+  "fr": "En commission au Sénat",
+  "fr-CA": "En comité au Sénat",
+  "nb": "I komité i Senatet",
+  "nl": "In commissie van de Senaat",
+  "pt-BR": "Em comissão no Senado",
+  "sv": "I utskott i senaten"
+ },
+ "Introduced to the House": {
+  "de": "Im Repräsentantenhaus eingebracht",
+  "es": "Presentada en la Cámara",
+  "fr": "Déposée à la Chambre",
+  "fr-CA": "Déposée à la Chambre",
+  "nb": "Fremmet i Representantenes hus",
+  "nl": "Ingediend in het Huis",
+  "pt-BR": "Apresentada na Câmara",
+  "sv": "Väckt i representanthuset"
+ },
+ "Introduced to the Senate": {
+  "de": "Im Senat eingebracht",
+  "es": "Presentada en el Senado",
+  "fr": "Déposée au Sénat",
+  "fr-CA": "Déposée au Sénat",
+  "nb": "Fremmet i Senatet",
+  "nl": "Ingediend in de Senaat",
+  "pt-BR": "Apresentada no Senado",
+  "sv": "Väckt i senaten"
+ },
+ "Passed House": {
+  "de": "Vom Repräsentantenhaus verabschiedet",
+  "es": "Aprobada en la Cámara",
+  "fr": "Adoptée par la Chambre",
+  "fr-CA": "Adoptée par la Chambre",
+  "nb": "Vedtatt i Representantenes hus",
+  "nl": "Aangenomen door het Huis",
+  "pt-BR": "Aprovada na Câmara",
+  "sv": "Antagen av representanthuset"
+ },
+ "Passed Senate": {
+  "de": "Vom Senat verabschiedet",
+  "es": "Aprobada en el Senado",
+  "fr": "Adoptée par le Sénat",
+  "fr-CA": "Adoptée par le Sénat",
+  "nb": "Vedtatt i Senatet",
+  "nl": "Aangenomen door de Senaat",
+  "pt-BR": "Aprovada no Senado",
+  "sv": "Antagen av senaten"
+ },
+ "Senate": {
+  "de": "Senat",
+  "es": "Senado",
+  "fr": "Sénat",
+  "fr-CA": "Sénat",
+  "nb": "Senatet",
+  "nl": "Senaat",
+  "pt-BR": "Senado",
+  "sv": "Senaten"
+ },
+ "Senate Vote": {
+  "de": "Abstimmung im Senat",
+  "es": "Votación en el Senado",
+  "fr": "Vote du Sénat",
+  "fr-CA": "Vote du Sénat",
+  "nb": "Avstemning i Senatet",
+  "nl": "Stemming in de Senaat",
+  "pt-BR": "Votação no Senado",
+  "sv": "Omröstning i senaten"
+ },
+ "To President": {
+  "de": "Beim Präsidenten",
+  "es": "Enviada al presidente",
+  "fr": "Transmise au président",
+  "fr-CA": "Transmise au président",
+  "nb": "Sendt til presidenten",
+  "nl": "Naar de president",
+  "pt-BR": "Enviada ao presidente",
+  "sv": "Skickad till presidenten"
+ },
+ "day": {
+  "de": "Tag",
+  "es": "día",
+  "fr": "jour",
+  "fr-CA": "jour",
+  "nb": "dag",
+  "nl": "dag",
+  "pt-BR": "dia",
+  "sv": "dag"
+ },
+ "days": {
+  "de": "Tage",
+  "es": "días",
+  "fr": "jours",
+  "fr-CA": "jours",
+  "nb": "dager",
+  "nl": "dagen",
+  "pt-BR": "dias",
+  "sv": "dagar"
+ },
+ "%lld days": {
+  "de": "%lld Tage",
+  "es": "%lld días",
+  "fr": "%lld jours",
+  "fr-CA": "%lld jours",
+  "nb": "%lld dager",
+  "nl": "%lld dagen",
+  "pt-BR": "%lld dias",
+  "sv": "%lld dagar"
+ },
+ "%lld days to Election Day": {
+  "de": "%lld Tage bis zum Wahltag",
+  "es": "%lld días para las elecciones",
+  "fr": "%lld jours avant le scrutin",
+  "fr-CA": "%lld jours avant le scrutin",
+  "nb": "%lld dager til valgdagen",
+  "nl": "%lld dagen tot de verkiezingen",
+  "pt-BR": "%lld dias para a eleição",
+  "sv": "%lld dagar till valdagen"
+ },
+ "Days until the next U.S. federal election.": {
+  "de": "Tage bis zur nächsten US-Bundeswahl.",
+  "es": "Días que faltan para las próximas elecciones federales de EE. UU.",
+  "fr": "Jours restants avant la prochaine élection fédérale américaine.",
+  "fr-CA": "Jours restants avant la prochaine élection fédérale américaine.",
+  "nb": "Dager til neste føderale valg i USA.",
+  "nl": "Dagen tot de volgende federale verkiezingen in de VS.",
+  "pt-BR": "Dias até a próxima eleição federal dos EUA.",
+  "sv": "Dagar till nästa federala val i USA."
+ },
+ "Election Countdown": {
+  "de": "Wahl-Countdown",
+  "es": "Cuenta regresiva electoral",
+  "fr": "Compte à rebours électoral",
+  "fr-CA": "Compte à rebours électoral",
+  "nb": "Nedtelling til valget",
+  "nl": "Aftellen naar de verkiezingen",
+  "pt-BR": "Contagem regressiva para a eleição",
+  "sv": "Nedräkning till valet"
+ },
+ "Election Day is today": {
+  "de": "Heute ist Wahltag",
+  "es": "Hoy son las elecciones",
+  "fr": "Le scrutin a lieu aujourd’hui",
+  "fr-CA": "Le scrutin a lieu aujourd’hui",
+  "nb": "Valgdagen er i dag",
+  "nl": "Vandaag zijn de verkiezingen",
+  "pt-BR": "A eleição é hoje",
+  "sv": "Valdagen är i dag"
+ },
+ "Midterm Election": {
+  "de": "Zwischenwahl",
+  "es": "Elecciones de mitad de mandato",
+  "fr": "Élections de mi-mandat",
+  "fr-CA": "Élections de mi-mandat",
+  "nb": "Mellomvalg",
+  "nl": "Tussentijdse verkiezingen",
+  "pt-BR": "Eleições de meio de mandato",
+  "sv": "Mellanårsval"
+ },
+ "Presidential Election": {
+  "de": "Präsidentschaftswahl",
+  "es": "Elecciones presidenciales",
+  "fr": "Élection présidentielle",
+  "fr-CA": "Élection présidentielle",
+  "nb": "Presidentvalg",
+  "nl": "Presidentsverkiezingen",
+  "pt-BR": "Eleição presidencial",
+  "sv": "Presidentval"
+ },
+ "No bill available": {
+  "de": "Keine Vorlage verfügbar",
+  "es": "No hay proyectos disponibles",
+  "fr": "Aucun texte disponible",
+  "fr-CA": "Aucun projet de loi disponible",
+  "nb": "Ingen sak tilgjengelig",
+  "nl": "Geen wetsvoorstel beschikbaar",
+  "pt-BR": "Nenhum projeto disponível",
+  "sv": "Inget förslag tillgängligt"
+ },
+ "No election scheduled": {
+  "de": "Keine Wahl angesetzt",
+  "es": "No hay elecciones programadas",
+  "fr": "Aucune élection prévue",
+  "fr-CA": "Aucune élection prévue",
+  "nb": "Ingen valg planlagt",
+  "nl": "Geen verkiezingen gepland",
+  "pt-BR": "Nenhuma eleição marcada",
+  "sv": "Inget val planerat"
+ },
+ "Shows the most important active bill from your feed.": {
+  "de": "Zeigt die wichtigste aktuelle Vorlage aus Ihrem Feed.",
+  "es": "Muestra el proyecto activo más importante de tu feed.",
+  "fr": "Affiche le texte en cours le plus important de votre fil.",
+  "fr-CA": "Affiche le projet de loi en cours le plus important de votre fil.",
+  "nb": "Viser den viktigste aktive saken fra feeden din.",
+  "nl": "Toont het belangrijkste lopende wetsvoorstel uit je feed.",
+  "pt-BR": "Mostra o projeto ativo mais importante do seu feed.",
+  "sv": "Visar det viktigaste aktuella förslaget från ditt flöde."
+ },
+ "Today": {
+  "de": "Heute",
+  "es": "Hoy",
+  "fr": "Aujourd’hui",
+  "fr-CA": "Aujourd’hui",
+  "nb": "I dag",
+  "nl": "Vandaag",
+  "pt-BR": "Hoje",
+  "sv": "I dag"
+ },
+ "Top Bill": {
+  "de": "Wichtigste Vorlage",
+  "es": "Proyecto destacado",
+  "fr": "Texte à la une",
+  "fr-CA": "Projet de loi à la une",
+  "nb": "Viktigste sak",
+  "nl": "Belangrijkste wetsvoorstel",
+  "pt-BR": "Projeto em destaque",
+  "sv": "Viktigaste förslaget"
+ },
+ "day to go": {
+  "de": "Tag noch",
+  "es": "día restante",
+  "fr": "jour restant",
+  "fr-CA": "jour restant",
+  "nb": "dag igjen",
+  "nl": "dag te gaan",
+  "pt-BR": "dia restante",
+  "sv": "dag kvar"
+ },
+ "days to go": {
+  "de": "Tage noch",
+  "es": "días restantes",
+  "fr": "jours restants",
+  "fr-CA": "jours restants",
+  "nb": "dager igjen",
+  "nl": "dagen te gaan",
+  "pt-BR": "dias restantes",
+  "sv": "dagar kvar"
+ }
+}

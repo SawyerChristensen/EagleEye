@@ -16,6 +16,7 @@
 		AF01C101EE01BEEF10240002 /* EagleEye/Services/Representatives/CongressService+Voting.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF01C101EE01BEEF10240001 /* EagleEye/Services/Representatives/CongressService+Voting.swift */; };
 		AF01C102EE01BEEF10240002 /* EagleEye/Services/Representatives/CongressService+Bills.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF01C102EE01BEEF10240001 /* EagleEye/Services/Representatives/CongressService+Bills.swift */; };
 		AF01C200EE01BEEF10240002 /* EagleEye/Services/Common/NetworkingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF01C200EE01BEEF10240001 /* EagleEye/Services/Common/NetworkingSession.swift */; };
+		12EE1314AA1C8CD8FBC2327E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA83BC6AFE6747C4ADCA4602 /* Localizable.xcstrings */; };
 		AF01C300EE01BEEF10240002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AF01C300EE01BEEF10240001 /* PrivacyInfo.xcprivacy */; };
 		BEF922482FEC3B3800C3EE25 /* TO DO.md in Resources */ = {isa = PBXBuildFile; fileRef = BEF922472FEC3B3800C3EE25 /* TO DO.md */; };
 		3624D649CF25573AD426C237 /* ElectionCountdownWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761DFE562AE1C61D4BF377E1 /* ElectionCountdownWidget.swift */; };
@@ -68,6 +69,7 @@
 		761DFE562AE1C61D4BF377E1 /* ElectionCountdownWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectionCountdownWidget.swift; sourceTree = "<group>"; };
 		2F63CC62897180FE2186E5B2 /* EagleEye/Models/Election.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Models/Election.swift; sourceTree = SOURCE_ROOT; };
 		D4E1EB75487EA6EEB64660D7 /* EagleEye/Services/Common/ElectionDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Services/Common/ElectionDirectory.swift; sourceTree = SOURCE_ROOT; };
+		AA83BC6AFE6747C4ADCA4602 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		086B23FDA18FBE1D53B95AD8 /* TopBillWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBillWidget.swift; sourceTree = "<group>"; };
 		12D838790D522B322BAB1145 /* EagleEye/Services/Representatives/CongressService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Services/Representatives/CongressService.swift; sourceTree = SOURCE_ROOT; };
 		32A5F89DAFF48F5A381EE153 /* EagleEye/Services/Representatives/SenateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Services/Representatives/SenateService.swift; sourceTree = SOURCE_ROOT; };
@@ -160,6 +162,7 @@
 				4A1E0F26589124F137552525 /* EagleEyeWidgetBundle.swift */,
 				086B23FDA18FBE1D53B95AD8 /* TopBillWidget.swift */,
 				761DFE562AE1C61D4BF377E1 /* ElectionCountdownWidget.swift */,
+				AA83BC6AFE6747C4ADCA4602 /* Localizable.xcstrings */,
 				7B9A2E5BBC7EFE52F4AB0CD4 /* Info.plist */,
 				AF01C300EE01BEEF10240001 /* PrivacyInfo.xcprivacy */,
 			);
@@ -365,6 +368,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AF01C300EE01BEEF10240002 /* PrivacyInfo.xcprivacy in Resources */,
+				12EE1314AA1C8CD8FBC2327E /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

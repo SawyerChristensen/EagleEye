@@ -31,6 +31,13 @@ struct StringCatalogCoverageTests {
         try Self.assertFullCoverage(of: "InfoPlist.xcstrings")
     }
 
+    /// The widget extension has its own bundle, so its own catalog: strings
+    /// it shows (including the shared `Bill` status labels) resolve there, not
+    /// in the app's.
+    @Test func widgetCatalogCoversEveryShippedLocale() throws {
+        try Self.assertFullCoverage(of: "Localizable.xcstrings", in: "EagleEyeWidget")
+    }
+
     // MARK: - Helpers
 
     /// Parse the named catalog from the repo's `EagleEye/` folder and
@@ -38,12 +45,13 @@ struct StringCatalogCoverageTests {
     /// `shippedLocales`.
     static func assertFullCoverage(
         of catalogName: String,
+        in folder: String = "EagleEye",
         file: StaticString = #filePath
     ) throws {
         let url = URL(fileURLWithPath: "\(file)")
             .deletingLastPathComponent()   // EagleEyeTests/
             .deletingLastPathComponent()   // repo root
-            .appendingPathComponent("EagleEye")
+            .appendingPathComponent(folder)
             .appendingPathComponent(catalogName)
 
         let data = try Data(contentsOf: url)
