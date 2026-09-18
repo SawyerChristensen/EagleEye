@@ -1,0 +1,32 @@
+{
+ "not available": {
+  "de": "nicht verfügbar",
+  "es": "no disponible",
+  "fr": "non disponible",
+  "fr-CA": "non disponible",
+  "nb": "ikke tilgjengelig",
+  "nl": "niet beschikbaar",
+  "pt-BR": "não disponível",
+  "sv": "inte tillgängligt"
+ },
+ "%lld percent": {
+  "de": "%lld Prozent",
+  "es": "%lld por ciento",
+  "fr": "%lld pour cent",
+  "fr-CA": "%lld pour cent",
+  "nb": "%lld prosent",
+  "nl": "%lld procent",
+  "pt-BR": "%lld por cento",
+  "sv": "%lld procent"
+ },
+ "%lld years": {
+  "de": "%lld Jahre",
+  "es": "%lld años",
+  "fr": "%lld ans",
+  "fr-CA": "%lld ans",
+  "nb": "%lld år",
+  "nl": "%lld jaar",
+  "pt-BR": "%lld anos",
+  "sv": "%lld år"
+ }
+}

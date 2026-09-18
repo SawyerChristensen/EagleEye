@@ -110,39 +110,61 @@ struct CompareMembersView: View {
                       AlignmentCalculator.score(for: second, stances: stances))
         let records = (VotingRecordSummary(votes: first.keyVotes), VotingRecordSummary(votes: second.keyVotes))
 
+        // Each row is one VoiceOver stop that names both members with their
+        // values; read piecemeal, "100%, Participation, 100%" says nothing
+        // about whose number is whose (and the rings aren't readable at all).
+        func spoken(_ title: String, _ firstValue: String?, _ secondValue: String?) -> String {
+            let none = String(localized: "not available", comment: "VoiceOver: a comparison value that has no data.")
+            return "\(title). \(first.name): \(firstValue ?? none). \(second.name): \(secondValue ?? none)."
+        }
+        func percentSpoken(_ percent: Int?) -> String? {
+            percent.map { String(localized: "\($0) percent", comment: "VoiceOver: a whole-number percentage.") }
+        }
+        func yearsSpoken(_ member: Representative) -> String {
+            let years = Calendar.current.dateComponents([.year], from: member.tenureStart, to: Date()).year ?? 0
+            return String(localized: "\(years) years", comment: "VoiceOver: years in office.")
+        }
+
+        let votesTitle = String(localized: "Votes your way")
+        let participationTitle = String(localized: "Participation")
+        let tenureTitle = String(localized: "In office")
+        let committeesTitle = String(localized: "Committees")
+        let sponsoredTitle = String(localized: "Bills sponsored")
+        let funderTitle = String(localized: "Top PAC funder")
+
         return VStack(spacing: 0) {
-            CompareRow(title: "Votes your way") {
+            CompareRow(title: votesTitle, spoken: spoken(votesTitle, percentSpoken(scores.0.percent), percentSpoken(scores.1.percent))) {
                 AlignmentRing(percent: scores.0.percent, diameter: 48, lineWidth: 5)
             } trailing: {
                 AlignmentRing(percent: scores.1.percent, diameter: 48, lineWidth: 5)
             }
             Divider()
-            CompareRow(title: "Participation") {
+            CompareRow(title: participationTitle, spoken: spoken(participationTitle, percentSpoken(records.0.participationPercent), percentSpoken(records.1.participationPercent))) {
                 CompareValue(percent: records.0.participationPercent)
             } trailing: {
                 CompareValue(percent: records.1.participationPercent)
             }
             Divider()
-            CompareRow(title: "In office") {
+            CompareRow(title: tenureTitle, spoken: spoken(tenureTitle, yearsSpoken(first), yearsSpoken(second))) {
                 CompareValue(text: yearsInOffice(first))
             } trailing: {
                 CompareValue(text: yearsInOffice(second))
             }
             Divider()
-            CompareRow(title: "Committees") {
+            CompareRow(title: committeesTitle, spoken: spoken(committeesTitle, first.committees.count.formatted(), second.committees.count.formatted())) {
                 CompareValue(number: first.committees.count)
             } trailing: {
                 CompareValue(number: second.committees.count)
             }
             Divider()
-            CompareRow(title: "Bills sponsored") {
+            CompareRow(title: sponsoredTitle, spoken: spoken(sponsoredTitle, first.sponsoredBills.count.formatted(), second.sponsoredBills.count.formatted())) {
                 CompareValue(number: first.sponsoredBills.count)
             } trailing: {
                 CompareValue(number: second.sponsoredBills.count)
             }
             if first.funders.first != nil || second.funders.first != nil {
                 Divider()
-                CompareRow(title: "Top PAC funder") {
+                CompareRow(title: funderTitle, spoken: spoken(funderTitle, first.funders.first?.name, second.funders.first?.name)) {
                     CompareValue(text: first.funders.first?.name, isProse: true)
                 } trailing: {
                     CompareValue(text: second.funders.first?.name, isProse: true)
@@ -181,7 +203,7 @@ struct CompareMembersView: View {
                         .accessibilityAddTraits(.isHeader)
                     VStack(spacing: 12) {
                         ForEach(comparison.splits) { vote in
-                            SplitVoteRow(vote: vote)
+                            SplitVoteRow(vote: vote, firstName: first.name, secondName: second.name)
                         }
                     }
                 }
@@ -196,7 +218,9 @@ struct CompareMembersView: View {
 
 /// A centered label with one value either side of it.
 private struct CompareRow<Leading: View, Trailing: View>: View {
-    let title: LocalizedStringKey
+    let title: String
+    /// The whole row as one sentence for VoiceOver, naming both members.
+    let spoken: String
     @ViewBuilder let leading: Leading
     @ViewBuilder let trailing: Trailing
 
@@ -223,6 +247,8 @@ private struct CompareRow<Leading: View, Trailing: View>: View {
             }
         }
         .padding(.vertical, 12)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken)
     }
 
     private var label: some View {
@@ -266,6 +292,8 @@ private struct CompareValue: View {
 /// A bill the two members took opposite sides on.
 private struct SplitVoteRow: View {
     let vote: SharedVote
+    let firstName: String
+    let secondName: String
 
     var body: some View {
         if let reference = vote.reference {
@@ -293,7 +321,8 @@ private struct SplitVoteRow: View {
                     .accessibilityHidden(true)
             }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(vote.billTitle). \(firstName): \(vote.first.localizedName). \(secondName): \(vote.second.localizedName).")
     }
 }
 
