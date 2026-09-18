@@ -1678,6 +1678,59 @@
         }
       }
     },
+    "%lld bills in topics you follow moved forward. Open Politica to see them." : {
+      "comment" : "Local notification body. Placeholder is the number of bills.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Vorlagen zu Themen, denen Sie folgen, sind vorangekommen. Öffnen Sie Politica, um sie zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld proyectos de temas que sigues avanzaron. Abre Politica para verlos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld textes dans des sujets que vous suivez ont avancé. Ouvrez Politica pour les voir."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld projets de loi dans des sujets que vous suivez ont avancé. Ouvrez Politica pour les voir."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saker i temaer du følger har gått videre. Åpne Politica for å se dem."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld wetsvoorstellen in onderwerpen die je volgt zijn verder gekomen. Open Politica om ze te bekijken."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld projetos em temas que você segue avançaram. Abra o Politica para vê-los."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld förslag i ämnen du följer har gått vidare. Öppna Politica för att se dem."
+          }
+        }
+      }
+    },
     "%lld Cosponsors" : {
       "localizations" : {
         "de" : {
@@ -3880,6 +3933,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lagförslag"
+          }
+        }
+      }
+    },
+    "Bills in the topics you follow get their own filter in the feed, and you're notified when one passes a chamber, reaches the president, or becomes law." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlagen zu Themen, denen Sie folgen, erhalten einen eigenen Filter im Feed, und Sie werden benachrichtigt, wenn eine davon eine Kammer passiert, den Präsidenten erreicht oder Gesetz wird."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los proyectos de los temas que sigues tienen su propio filtro en el feed, y recibirás un aviso cuando alguno sea aprobado en una cámara, llegue al presidente o se convierta en ley."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les textes des sujets que vous suivez ont leur propre filtre dans le fil, et vous êtes averti lorsqu’un d’eux est adopté par une chambre, parvient au président ou devient loi."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les projets de loi des sujets que vous suivez ont leur propre filtre dans le fil, et vous êtes averti lorsqu’un d’eux est adopté par une chambre, parvient au président ou devient loi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saker i temaene du følger får sitt eget filter i feeden, og du varsles når en av dem vedtas i et kammer, når presidenten eller blir lov."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wetsvoorstellen in onderwerpen die je volgt krijgen een eigen filter in de feed, en je krijgt een melding wanneer er een door een kamer komt, de president bereikt of wet wordt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os projetos dos temas que você segue ganham um filtro próprio no feed, e você é avisado quando um deles é aprovado em uma casa, chega ao presidente ou vira lei."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förslag i ämnen du följer får ett eget filter i flödet, och du får en notis när ett av dem antas av en kammare, når presidenten eller blir lag."
           }
         }
       }
@@ -11684,6 +11789,112 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Söker dina företrädare…"
+          }
+        }
+      }
+    },
+    "Follow" : {
+      "comment" : "Button that starts following a bill's policy area.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Følg"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Följ"
+          }
+        }
+      }
+    },
+    "Following" : {
+      "comment" : "Feed filter chip: only bills in topics the user follows.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folge ich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiendo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivis"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivis"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Følger"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgend"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguindo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Följer"
           }
         }
       }
@@ -20240,6 +20451,58 @@
         }
       }
     },
+    "None of the loaded bills are in a topic you follow." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine der geladenen Vorlagen gehört zu einem Thema, dem Sie folgen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguno de los proyectos cargados pertenece a un tema que sigues."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun des textes chargés ne relève d’un sujet que vous suivez."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun des projets de loi chargés ne relève d’un sujet que vous suivez."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen av de innlastede sakene tilhører et tema du følger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen van de geladen wetsvoorstellen valt onder een onderwerp dat je volgt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum dos projetos carregados pertence a um tema que você segue."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inget av de inlästa förslagen hör till ett ämne du följer."
+          }
+        }
+      }
+    },
     "None of the loaded bills are tagged %@." : {
       "comment" : "A description of the",
       "isCommentAutoGenerated" : true,
@@ -20665,6 +20928,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingen prenumeration"
+          }
+        }
+      }
+    },
+    "Nothing in Your Topics Yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts zu Ihren Themen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay nada en tus temas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien dans vos sujets pour l’instant"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien dans vos sujets pour l’instant"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingenting i temaene dine ennå"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog niets in jouw onderwerpen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada nos seus temas ainda"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inget i dina ämnen än"
           }
         }
       }
@@ -30653,6 +30968,111 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ämne:"
+          }
+        }
+      }
+    },
+    "Topics You Follow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Themen, denen Sie folgen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas que sigues"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujets que vous suivez"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujets que vous suivez"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temaer du følger"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderwerpen die je volgt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas que você segue"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ämnen du följer"
+          }
+        }
+      }
+    },
+    "Topics you follow" : {
+      "comment" : "Local notification title summarizing several bills that advanced in topics the user follows.\nSettings toggle: notify when a bill in a followed policy area advances.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Themen, denen Sie folgen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas que sigues"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujets que vous suivez"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujets que vous suivez"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temaer du følger"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderwerpen die je volgt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas que você segue"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ämnen du följer"
           }
         }
       }

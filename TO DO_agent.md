@@ -158,6 +158,13 @@ Notes:
 - Two requests per bill (`bill/{c}/{t}/{n}` and `…/cosponsors?limit=250`), fired in parallel; a failed cosponsor list degrades to Congress.gov's count alone. Withdrawn cosponsors (`sponsorshipWithdrawnDate`) are excluded.
 - Backer rows link by `RepresentativeRef`; any navigation stack that can show `BillDetailView` must register `.navigationDestination(for: RepresentativeRef.self)` (Home, Saved Bills and Your Reps do).
 
+## Follow topics: "Following" feed filter + milestone alerts
+- [x] `FollowedTopicsStore`, `FollowedTopicsView` (star beside the feed's chips), "Following" chip, Follow toggle on a bill's topic pill, `TopicAlertNotifier` + `NotificationCategory.followedTopics`
+Notes:
+- Alerts fire only for passed-a-chamber / to-president / enacted, never for introductions or committee referrals (hundreds a week). Every bill's stage is recorded whether or not its topic is followed, so following a topic later can't replay history.
+- The "Following" chip is a sentinel item (`HomeFeedView.followingFilter`) in the same `FilterChipRow` as the real topics; it only appears once something is followed.
+- The background refresh reads `FollowedTopicsStore.storedTopics()` straight from UserDefaults — it has no live store.
+
 ## Stances + scores for state legislators
 Notes:
 - Not started. `StateBillDetailView` has no stance card and LegiScan roll calls aren't wired into `AlignmentCalculator`. Would need a state-bill key scheme in `StanceRecord` and a LegiScan roll-call fetch.

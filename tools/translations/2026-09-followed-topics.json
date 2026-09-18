@@ -1,0 +1,82 @@
+{
+ "Follow": {
+  "de": "Folgen",
+  "es": "Seguir",
+  "fr": "Suivre",
+  "fr-CA": "Suivre",
+  "nb": "Følg",
+  "nl": "Volg",
+  "pt-BR": "Seguir",
+  "sv": "Följ"
+ },
+ "Following": {
+  "de": "Folge ich",
+  "es": "Siguiendo",
+  "fr": "Suivis",
+  "fr-CA": "Suivis",
+  "nb": "Følger",
+  "nl": "Volgend",
+  "pt-BR": "Seguindo",
+  "sv": "Följer"
+ },
+ "Topics You Follow": {
+  "de": "Themen, denen Sie folgen",
+  "es": "Temas que sigues",
+  "fr": "Sujets que vous suivez",
+  "fr-CA": "Sujets que vous suivez",
+  "nb": "Temaer du følger",
+  "nl": "Onderwerpen die je volgt",
+  "pt-BR": "Temas que você segue",
+  "sv": "Ämnen du följer"
+ },
+ "Topics you follow": {
+  "de": "Themen, denen Sie folgen",
+  "es": "Temas que sigues",
+  "fr": "Sujets que vous suivez",
+  "fr-CA": "Sujets que vous suivez",
+  "nb": "Temaer du følger",
+  "nl": "Onderwerpen die je volgt",
+  "pt-BR": "Temas que você segue",
+  "sv": "Ämnen du följer"
+ },
+ "Nothing in Your Topics Yet": {
+  "de": "Noch nichts zu Ihren Themen",
+  "es": "Aún no hay nada en tus temas",
+  "fr": "Rien dans vos sujets pour l’instant",
+  "fr-CA": "Rien dans vos sujets pour l’instant",
+  "nb": "Ingenting i temaene dine ennå",
+  "nl": "Nog niets in jouw onderwerpen",
+  "pt-BR": "Nada nos seus temas ainda",
+  "sv": "Inget i dina ämnen än"
+ },
+ "None of the loaded bills are in a topic you follow.": {
+  "de": "Keine der geladenen Vorlagen gehört zu einem Thema, dem Sie folgen.",
+  "es": "Ninguno de los proyectos cargados pertenece a un tema que sigues.",
+  "fr": "Aucun des textes chargés ne relève d’un sujet que vous suivez.",
+  "fr-CA": "Aucun des projets de loi chargés ne relève d’un sujet que vous suivez.",
+  "nb": "Ingen av de innlastede sakene tilhører et tema du følger.",
+  "nl": "Geen van de geladen wetsvoorstellen valt onder een onderwerp dat je volgt.",
+  "pt-BR": "Nenhum dos projetos carregados pertence a um tema que você segue.",
+  "sv": "Inget av de inlästa förslagen hör till ett ämne du följer."
+ },
+ "%lld bills in topics you follow moved forward. Open Politica to see them.": {
+  "de": "%lld Vorlagen zu Themen, denen Sie folgen, sind vorangekommen. Öffnen Sie Politica, um sie zu sehen.",
+  "es": "%lld proyectos de temas que sigues avanzaron. Abre Politica para verlos.",
+  "fr": "%lld textes dans des sujets que vous suivez ont avancé. Ouvrez Politica pour les voir.",
+  "fr-CA": "%lld projets de loi dans des sujets que vous suivez ont avancé. Ouvrez Politica pour les voir.",
+  "nb": "%lld saker i temaer du følger har gått videre. Åpne Politica for å se dem.",
+  "nl": "%lld wetsvoorstellen in onderwerpen die je volgt zijn verder gekomen. Open Politica om ze te bekijken.",
+  "pt-BR": "%lld projetos em temas que você segue avançaram. Abra o Politica para vê-los.",
+  "sv": "%lld förslag i ämnen du följer har gått vidare. Öppna Politica för att se dem."
+ },
+ "Bills in the topics you follow get their own filter in the feed, and you're notified when one passes a chamber, reaches the president, or becomes law.": {
+  "de": "Vorlagen zu Themen, denen Sie folgen, erhalten einen eigenen Filter im Feed, und Sie werden benachrichtigt, wenn eine davon eine Kammer passiert, den Präsidenten erreicht oder Gesetz wird.",
+  "es": "Los proyectos de los temas que sigues tienen su propio filtro en el feed, y recibirás un aviso cuando alguno sea aprobado en una cámara, llegue al presidente o se convierta en ley.",
+  "fr": "Les textes des sujets que vous suivez ont leur propre filtre dans le fil, et vous êtes averti lorsqu’un d’eux est adopté par une chambre, parvient au président ou devient loi.",
+  "fr-CA": "Les projets de loi des sujets que vous suivez ont leur propre filtre dans le fil, et vous êtes averti lorsqu’un d’eux est adopté par une chambre, parvient au président ou devient loi.",
+  "nb": "Saker i temaene du følger får sitt eget filter i feeden, og du varsles når en av dem vedtas i et kammer, når presidenten eller blir lov.",
+  "nl": "Wetsvoorstellen in onderwerpen die je volgt krijgen een eigen filter in de feed, en je krijgt een melding wanneer er een door een kamer komt, de president bereikt of wet wordt.",
+  "pt-BR": "Os projetos dos temas que você segue ganham um filtro próprio no feed, e você é avisado quando um deles é aprovado em uma casa, chega ao presidente ou vira lei.",
+  "sv": "Förslag i ämnen du följer får ett eget filter i flödet, och du får en notis när ett av dem antas av en kammare, når presidenten eller blir lag."
+ }
+}

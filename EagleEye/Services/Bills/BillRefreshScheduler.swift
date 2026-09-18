@@ -48,6 +48,10 @@ enum BillRefreshScheduler {
         await billsStore.load()
         await bookmarksStore.refresh(feedBills: billsStore.bills)
         await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
+        await TopicAlertNotifier().checkForMilestones(
+            in: billsStore.bills,
+            followedTopics: FollowedTopicsStore.storedTopics()
+        )
 
         // Then the delegation's votes, from the location saved on a previous
         // launch. Skipped entirely when that alert is off — it's the expensive

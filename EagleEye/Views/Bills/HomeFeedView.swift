@@ -22,6 +22,14 @@ struct HomeFeedView: View {
     /// `HomeFeedLegislature.freeForCurrentRegion`) behind Politica+.
     var politicaPlusStore: PoliticaPlusStore
 
+    /// The policy areas the user follows, for the "Following" filter.
+    @Environment(FollowedTopicsStore.self) private var followedTopicsStore
+    @State private var isTopicPickerPresented = false
+
+    /// Stands in for "any topic I follow" in the chip row, alongside the real
+    /// topic names. Not a valid policy-area name, so it can't collide with one.
+    private static let followingFilter = "__following__"
+
     /// The user's delegation, for the briefing strip above the feed.
     @Environment(\.userRepresentatives) private var userRepresentatives
 
@@ -69,8 +77,23 @@ struct HomeFeedView: View {
     /// isn't present in the current feed is treated as "All" rather than
     /// hiding every bill.
     private var selectedTopic: String? {
+        if storedTopic == Self.followingFilter {
+            return followedTopicsStore.topics.isEmpty ? nil : storedTopic
+        }
         guard !storedTopic.isEmpty, availableTopics.contains(storedTopic) else { return nil }
         return storedTopic
+    }
+
+    /// The chips offered: "Following" first once the user follows anything,
+    /// then every topic present in the loaded feed.
+    private var filterItems: [String] {
+        (followedTopicsStore.topics.isEmpty ? [] : [Self.followingFilter]) + availableTopics
+    }
+
+    private func filterLabel(_ item: String) -> String {
+        item == Self.followingFilter
+            ? String(localized: "Following", comment: "Feed filter chip: only bills in topics the user follows.")
+            : PolicyArea.localizedName(for: item)
     }
 
     private var topicBinding: Binding<String?> {
@@ -84,6 +107,9 @@ struct HomeFeedView: View {
     /// when one is set. Pagination stays keyed to the unfiltered `bills`.
     private var displayedBills: [Bill] {
         guard let selectedTopic else { return bills }
+        if selectedTopic == Self.followingFilter {
+            return bills.filter(followedTopicsStore.follows)
+        }
         return bills.filter { $0.topics.contains(selectedTopic) }
     }
 
@@ -166,6 +192,9 @@ struct HomeFeedView: View {
         }
         .sheet(isPresented: $isSavedBillsPresented) {
             SavedBillsView()
+        }
+        .sheet(isPresented: $isTopicPickerPresented) {
+            FollowedTopicsView()
         }
         .sheet(isPresented: $isPaywallPresented) {
             PoliticaPlusPaywallView(store: politicaPlusStore)
@@ -280,7 +309,15 @@ struct HomeFeedView: View {
                 .overlay {
                     // A persisted topic that matches nothing in the current
                     // feed leaves the list empty — offer a way back to "All".
-                    if displayedBills.isEmpty, let selectedTopic {
+                    if displayedBills.isEmpty, selectedTopic == Self.followingFilter {
+                        ContentUnavailableView {
+                            Label("Nothing in Your Topics Yet", systemImage: "star")
+                        } description: {
+                            Text("None of the loaded bills are in a topic you follow.")
+                        } actions: {
+                            Button("Show All Bills") { storedTopic = "" }
+                        }
+                    } else if displayedBills.isEmpty, let selectedTopic {
                         ContentUnavailableView {
                             Label("No \(PolicyArea.localizedName(for: selectedTopic)) Bills", systemImage: "line.3.horizontal.decrease.circle")
                         } description: {
@@ -306,12 +343,29 @@ struct HomeFeedView: View {
                 // Hidden until the feed carries at least two distinct topics,
                 // so a single-chip (or empty) bar never shows.
                 if availableTopics.count >= 2 {
-                    FilterChipRow(
-                        items: availableTopics,
-                        label: { PolicyArea.localizedName(for: $0) },
-                        icon: { PolicyArea.symbolName(for: $0) },
-                        selection: topicBinding
-                    )
+                    HStack(spacing: 0) {
+                        Button {
+                            isTopicPickerPresented = true
+                        } label: {
+                            Image(systemName: followedTopicsStore.topics.isEmpty ? "star" : "star.fill")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(followedTopicsStore.topics.isEmpty ? Color.secondary : Color.yellow)
+                                .frame(width: 34, height: 28)
+                                .background(Color.secondary.opacity(0.12), in: .capsule)
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.leading)
+                        .accessibilityLabel("Topics You Follow")
+
+                        FilterChipRow(
+                            items: filterItems,
+                            label: filterLabel,
+                            icon: { $0 == Self.followingFilter ? "star.fill" : PolicyArea.symbolName(for: $0) },
+                            selection: topicBinding
+                        )
+                        // The star already supplies the leading gutter.
+                        .padding(.leading, -8)
+                    }
                     .padding(.vertical, 8)
                     .background(.bar)
                 }
@@ -549,5 +603,6 @@ struct StatusBadge: View {
     HomeFeedView(bills: SampleData.bills, politicaPlusStore: PoliticaPlusStore())
         .environment(BookmarksStore())
         .environment(StancesStore())
+        .environment(FollowedTopicsStore())
 }
 #endif

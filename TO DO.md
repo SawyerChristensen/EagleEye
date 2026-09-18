@@ -42,6 +42,7 @@ Older finished work is logged in `docs/CompletedWork.md`.
 - [x] Bill History timeline (milestones + full action record)
 - [x] Find a Member: search all of Congress by name, state or party
 - [x] Bill sponsors, cosponsor party split, full-text + CBO links
+- [x] Follow topics: "Following" feed filter + milestone alerts
 - [ ] Stances + scores for state legislators
 
 ## 🧹 Polish & tech debt

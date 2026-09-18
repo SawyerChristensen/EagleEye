@@ -21,6 +21,8 @@ struct BillDetailView: View {
     @Environment(\.userRepBioguideIDs) var userRepIDs
     @Environment(\.userRepMatchKeys) var userRepMatchKeys
     @Environment(BookmarksStore.self) private var bookmarksStore
+    /// Optional: bill detail is also shown from stacks that don't inject it.
+    @Environment(FollowedTopicsStore.self) private var followedTopicsStore: FollowedTopicsStore?
     /// The user's delegation, for the "Contact Your Reps" sheet.
     @Environment(\.userRepresentatives) private var userRepresentatives
     @State private var isContactSheetPresented = false
@@ -131,6 +133,30 @@ struct BillDetailView: View {
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
                                 .background(Color(.systemGray5), in: .capsule)
+
+                            if let followedTopicsStore {
+                                let isFollowing = followedTopicsStore.isFollowing(topic)
+                                Button {
+                                    followedTopicsStore.toggle(topic)
+                                    if isFollowing { Haptics.selection() } else { Haptics.success() }
+                                } label: {
+                                    Label(
+                                        isFollowing
+                                            ? String(localized: "Following", comment: "Feed filter chip: only bills in topics the user follows.")
+                                            : String(localized: "Follow", comment: "Button that starts following a bill's policy area."),
+                                        systemImage: isFollowing ? "star.fill" : "star"
+                                    )
+                                    .font(.caption.weight(.semibold))
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 5)
+                                    .foregroundStyle(isFollowing ? Color.yellow : Color.accentColor)
+                                    .background(
+                                        (isFollowing ? Color.yellow : Color.accentColor).opacity(0.14),
+                                        in: .capsule
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                            }
                         }
                     }
                 }

@@ -10,6 +10,7 @@
 * **Where You Stand:** Mark any bill Support or Oppose. Politica scores how often each of your representatives voted the way you would have — on their profile, on the Your Reps list, and on a shareable Your Scorecard — comparing only votes on final passage. Stances never leave the device.
 * **Contact Your Reps:** From any bill, call or visit the site of each of your members with a ready-to-read script that reflects your stance and whether that member's chamber still has a vote ahead.
 * **Plain-English Explainers:** On devices with Apple's on-device language model (iOS 26+), any bill's official summary can be restated in everyday language — key points and who it affects — generated entirely on the phone.
+* **Follow Topics:** Pick the policy areas you care about; the feed gets a "Following" filter and you're alerted when a bill in one of them passes a chamber, reaches the president, or becomes law.
 * **Home Briefing & Alerts:** The feed opens with an election countdown and your delegation's latest votes; optional notifications tell you when one of your members casts a new vote.
 * **Representative Profiles:** Three tabs per representative — About (committees, sponsored/cosponsored bills, office contact info, social media), Votes (full voting history), and Money (supporting PACs).
 * **Governor Profiles:** Your state's governor, with a "Laws Passed" section pulled live from LegiScan covering everything enacted in the current legislative session.

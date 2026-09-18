@@ -20,6 +20,8 @@ struct ContentView: View {
     @State private var mapData = MapDataStore()
     @State private var bookmarksStore = BookmarksStore()
     @State private var stancesStore = StancesStore()
+    @State private var followedTopicsStore = FollowedTopicsStore()
+    @State private var topicAlertNotifier = TopicAlertNotifier()
     @State private var politicaPlusStore = PoliticaPlusStore()
     @State private var enactedLawsNotifier = EnactedLawsNotifier()
     @State private var repVoteNotifier = RepVoteNotifier()
@@ -193,6 +195,7 @@ struct ContentView: View {
         }))
         .environment(bookmarksStore)
         .environment(stancesStore)
+        .environment(followedTopicsStore)
     }
     
     /// The blue diagonal gradient behind both the first-run onboarding and the
@@ -406,6 +409,7 @@ struct ContentView: View {
         // their tracking stays current even when they're no longer recent.
         await bookmarksStore.refresh(feedBills: billsStore.bills)
         await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills)
+        await topicAlertNotifier.checkForMilestones(in: billsStore.bills, followedTopics: followedTopicsStore.topics)
     }
 
     /// Handles an incoming `eagleeye://` URL — the top-bill widget's tap target

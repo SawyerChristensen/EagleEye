@@ -18,6 +18,8 @@ enum NotificationCategory: String, CaseIterable, Identifiable {
     case newLaws
     /// One of the user's members of Congress cast a new passage vote.
     case representativeVotes
+    /// A bill in a policy area the user follows cleared a chamber or became law.
+    case followedTopics
 
     var id: String { rawValue }
 
@@ -44,6 +46,8 @@ extension NotificationCategory {
             String(localized: "New laws", comment: "Settings toggle: notify when a bill is signed into law.")
         case .representativeVotes:
             String(localized: "Votes by your representatives", comment: "Settings toggle: notify when one of the user's members of Congress casts a vote.")
+        case .followedTopics:
+            String(localized: "Topics you follow", comment: "Settings toggle: notify when a bill in a followed policy area advances.")
         }
     }
 
@@ -52,6 +56,7 @@ extension NotificationCategory {
         case .savedBills: "bookmark"
         case .newLaws: "scroll"
         case .representativeVotes: "checklist"
+        case .followedTopics: "star"
         }
     }
 }
