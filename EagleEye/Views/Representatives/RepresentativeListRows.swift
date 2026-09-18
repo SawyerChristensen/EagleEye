@@ -56,6 +56,9 @@ struct RowDivider: View {
 /// sheet to show the representative for a tapped district.
 struct RepresentativeRow: View {
     let representative: Representative
+    /// How often this member voted the user's way, shown as a small ring at the
+    /// trailing edge. `nil` (the default, and what the map passes) hides it.
+    var alignment: AlignmentScore? = nil
 
     var body: some View {
         HStack(spacing: 16) {
@@ -70,6 +73,10 @@ struct RepresentativeRow: View {
 
             Spacer()
 
+            if let percent = alignment?.percent {
+                AlignmentRing(percent: percent, diameter: 44, lineWidth: 5)
+            }
+
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)
@@ -77,8 +84,14 @@ struct RepresentativeRow: View {
         .padding(.vertical, 12)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(representative.name), \(representative.roleDescription)")
+        .accessibilityLabel(accessibilityText)
         .accessibilityAddTraits(.isButton)
+    }
+
+    private var accessibilityText: String {
+        let base = "\(representative.name), \(representative.roleDescription)"
+        guard let percent = alignment?.percent else { return base }
+        return base + ", " + String(localized: "votes your way \(percent) percent of the time", comment: "VoiceOver suffix on a representative's row. Placeholder is a whole-number percentage.")
     }
 }
 

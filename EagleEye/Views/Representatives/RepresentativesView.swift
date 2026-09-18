@@ -33,6 +33,17 @@ struct RepresentativesView: View {
 
     @State private var path = NavigationPath()
     @State private var isSettingsPresented = false
+    /// The user's bill stances, for the alignment ring on each member's row.
+    @Environment(StancesStore.self) private var stancesStore
+
+    /// The member's "votes your way" score, or `nil` until the user has a
+    /// stance on at least one bill that member took a side on — a row with
+    /// nothing to score shows no ring at all rather than an empty one.
+    private func alignment(for representative: Representative) -> AlignmentScore? {
+        guard !stancesStore.records.isEmpty else { return nil }
+        let score = AlignmentCalculator.score(for: representative, stances: stancesStore.sortedRecords)
+        return score.percent == nil ? nil : score
+    }
 
     private var senators: [Representative] {
         representatives.filter { $0.office == .senator }
@@ -68,7 +79,10 @@ struct RepresentativesView: View {
 
         ForEach(orderedRepresentatives.indices, id: \.self) { index in
             NavigationLink(value: orderedRepresentatives[index]) {
-                RepresentativeRow(representative: orderedRepresentatives[index])
+                RepresentativeRow(
+                    representative: orderedRepresentatives[index],
+                    alignment: alignment(for: orderedRepresentatives[index])
+                )
             }
             .buttonStyle(.plain)
 
@@ -283,5 +297,6 @@ struct RepresentativesView: View {
         governor: SampleData.governor,
         politicaPlusStore: PoliticaPlusStore()
     )
+    .environment(StancesStore())
 }
 #endif

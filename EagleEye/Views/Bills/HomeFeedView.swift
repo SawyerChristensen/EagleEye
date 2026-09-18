@@ -22,6 +22,9 @@ struct HomeFeedView: View {
     /// `HomeFeedLegislature.freeForCurrentRegion`) behind Politica+.
     var politicaPlusStore: PoliticaPlusStore
 
+    /// The user's delegation, for the briefing strip above the feed.
+    @Environment(\.userRepresentatives) private var userRepresentatives
+
     @State private var path = NavigationPath()
     @State private var isSearchPresented = false
     @State private var isSavedBillsPresented = false
@@ -227,6 +230,18 @@ struct HomeFeedView: View {
                 errorCollectingBills
             } else {
                 List {
+                    // The personalized strip leads the unfiltered feed only —
+                    // a topic filter is the user asking for just those bills.
+                    if selectedTopic == nil {
+                        let briefing = HomeBriefingView(representatives: userRepresentatives)
+                        if briefing.hasContent {
+                            briefing
+                                .listRowInsets(EdgeInsets())
+                                .listRowSeparator(.hidden, edges: .top)
+                                .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+                        }
+                    }
+
                     ForEach(displayedBills) { bill in
                         NavigationLink(value: bill) {
                             BillRow(bill: bill)
@@ -361,6 +376,10 @@ private struct FeedStatusBanner: View {
 struct BillRow: View {
     let bill: Bill
 
+    /// Optional so the row still renders anywhere the store isn't injected
+    /// (previews, the widget-style snapshots); it only adds the stance mark.
+    @Environment(StancesStore.self) private var stancesStore: StancesStore?
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
@@ -375,6 +394,17 @@ struct BillRow: View {
 
                 // Kept at full size and laid out first so a wide topic strip
                 // fades out before it ever reaches the date.
+                // A quiet mark on bills the user has already weighed in on.
+                if let stance = stancesStore?.stance(for: bill) {
+                    Image(systemName: stance == .support ? "hand.thumbsup.fill" : "hand.thumbsdown.fill")
+                        .font(.caption)
+                        .foregroundStyle(stance == .support ? .green : .red)
+                        .layoutPriority(1)
+                        .accessibilityLabel(stance == .support
+                            ? Text("You support this bill")
+                            : Text("You oppose this bill"))
+                }
+
                 Text(bill.latestActionDate, format: .dateTime.month().day())
                     .font(.caption)
                     .foregroundStyle(.secondary)

@@ -1060,7 +1060,7 @@ struct ElectionBanner: View {
                         Text(election.localizedOffice)
                             .font(.subheadline.bold())
                             .lineLimit(1)
-                        Text(election.date, style: .date)
+                        Text(election.displayDate, style: .date)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     } else {
@@ -1094,7 +1094,7 @@ struct ElectionBanner: View {
         // actionable.
         .accessibilityLabel(
             isUnlocked
-                ? "\(election.localizedOffice), \(election.date.formatted(date: .abbreviated, time: .omitted)). View election details."
+                ? "\(election.localizedOffice), \(election.displayDate.formatted(date: .abbreviated, time: .omitted)). View election details."
                 : "An election is underway. Unlock election details with Politica+."
         )
     }
@@ -1113,7 +1113,7 @@ struct ElectionDetailSheet: View {
                         Text(election.localizedOffice)
                             .font(.title2.bold())
                             .accessibilityAddTraits(.isHeader)
-                        Text(election.date, style: .date)
+                        Text(election.displayDate, style: .date)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }

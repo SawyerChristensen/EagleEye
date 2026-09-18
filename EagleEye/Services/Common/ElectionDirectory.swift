@@ -72,6 +72,27 @@ enum ElectionDirectory {
         ongoingElection(forCountryID: countryID, on: date) != nil
     }
 
+    /// The soonest election on or after `date` for the given country, for a
+    /// countdown. Compared by calendar day in UTC (how the dates above are
+    /// stored), so election day itself still counts as upcoming all day.
+    static func nextElection(forCountryID countryID: String, on date: Date = Date()) -> Election? {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let today = calendar.startOfDay(for: date)
+        return electionsByCountryID[countryID]?
+            .filter { $0.date >= today }
+            .min { $0.date < $1.date }
+    }
+
+    /// Whole days from `date` until the election's day, 0 on the day itself.
+    static func daysUntil(_ election: Election, from date: Date = Date()) -> Int {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let start = calendar.startOfDay(for: date)
+        let end = calendar.startOfDay(for: election.date)
+        return max(0, calendar.dateComponents([.day], from: start, to: end).day ?? 0)
+    }
+
     private static func makeUTCDate(year: Int, month: Int, day: Int) -> Date {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC")!

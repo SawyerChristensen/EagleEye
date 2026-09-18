@@ -30,6 +30,18 @@ struct Election: Identifiable, Codable, Hashable {
     /// election, along with numerous state and local races."
     let summary: String
 
+    /// `date` re-anchored to noon on the same calendar day in the device's own
+    /// time zone, for display. `date` is stored as midnight UTC, which a U.S.
+    /// device would otherwise render as the evening *before* — showing the
+    /// November 3 election as "November 2". Always format this, never `date`.
+    var displayDate: Date {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        var day = utc.dateComponents([.year, .month, .day], from: date)
+        day.hour = 12
+        return Calendar.current.date(from: day) ?? date
+    }
+
     /// `office` resolved through the String Catalog so `es`/`de` builds show a
     /// translated election name; falls back to the raw English string for any
     /// value not yet keyed in `Localizable.xcstrings`.
