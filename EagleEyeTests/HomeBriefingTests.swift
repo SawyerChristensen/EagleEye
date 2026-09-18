@@ -10,8 +10,8 @@
 //    • `Election.displayDate` lands on the election's own calendar day in the
 //      device's time zone (the stored midnight-UTC instant renders as the day
 //      *before* anywhere west of Greenwich);
-//    • `BriefingVote.latest` merges the delegation's votes newest first and
-//      honors the cap.
+//    • `BriefingVote.latest` merges the delegation's votes newest first, honors
+//      the cap, and limits each member so the House can't crowd out the Senate.
 //
 
 import Testing
@@ -76,9 +76,17 @@ struct HomeBriefingTests {
         #expect(merged[1].representative.name == "B Person")
     }
 
+    @Test func noMemberCrowdsTheOthersOut() {
+        let busy = member("House Person", votes: (0..<10).map { vote("h\($0)", daysAgo: Double($0)) })
+        let quiet = member("Senate Person", votes: [vote("s1", daysAgo: 40)])
+        let merged = BriefingVote.latest(from: [busy, quiet])
+        #expect(merged.filter { $0.representative.name == "House Person" }.count == 3)
+        #expect(merged.contains { $0.representative.name == "Senate Person" })
+    }
+
     @Test func latestVotesHonorTheCap() {
         let many = member("A Person", votes: (0..<20).map { vote("v\($0)", daysAgo: Double($0)) })
-        #expect(BriefingVote.latest(from: [many], limit: 5).count == 5)
+        #expect(BriefingVote.latest(from: [many], limit: 5, perMember: 20).count == 5)
         #expect(BriefingVote.latest(from: []).isEmpty)
     }
 }

@@ -20,10 +20,18 @@ struct BriefingVote: Identifiable, Hashable {
         "\(representative.id)|\(vote.billTitle)|\(vote.date.timeIntervalSince1970)"
     }
 
-    /// The delegation's votes merged newest first, capped at `limit`.
-    static func latest(from representatives: [Representative], limit: Int = 8) -> [BriefingVote] {
+    /// The delegation's votes merged newest first, capped at `limit`. Each
+    /// member contributes at most `perMember` — the House votes far more often
+    /// than the Senate, so without it a House member's votes crowd both
+    /// senators out of the strip entirely.
+    static func latest(from representatives: [Representative], limit: Int = 9, perMember: Int = 3) -> [BriefingVote] {
         representatives
-            .flatMap { rep in rep.keyVotes.map { BriefingVote(representative: rep, vote: $0) } }
+            .flatMap { rep in
+                rep.keyVotes
+                    .sorted { $0.date > $1.date }
+                    .prefix(perMember)
+                    .map { BriefingVote(representative: rep, vote: $0) }
+            }
             .sorted { $0.vote.date > $1.vote.date }
             .prefix(limit)
             .map { $0 }
