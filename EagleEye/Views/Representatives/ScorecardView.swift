@@ -163,7 +163,7 @@ struct ScorecardView: View {
 
     private var stanceSummary: some View {
         HStack(spacing: 12) {
-            summaryTile(value: stancesStore.records.count, label: "Stances", systemImage: "hand.raised", tint: .accentColor)
+            summaryTile(value: stancesStore.records.count, label: String(localized: "Stances", comment: "Scorecard tile label: how many bills the user has marked Support or Oppose."), systemImage: "hand.raised", tint: .accentColor)
             summaryTile(value: supportCount, label: BillStance.support.localizedName, systemImage: "hand.thumbsup.fill", tint: .green)
             summaryTile(value: opposeCount, label: BillStance.oppose.localizedName, systemImage: "hand.thumbsdown.fill", tint: .red)
         }

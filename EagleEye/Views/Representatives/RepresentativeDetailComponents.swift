@@ -14,7 +14,9 @@ import SwiftUI
 
 /// A titled card-style block used for each profile section.
 struct ProfileSection<Content: View>: View {
-    let title: String
+    /// A key, not a `String`: a `String` here renders verbatim and the section
+    /// titles silently stay English in every other locale.
+    let title: LocalizedStringKey
     let systemImage: String
     @ViewBuilder let content: Content
 
