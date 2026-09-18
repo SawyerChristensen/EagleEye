@@ -39,11 +39,29 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
     private var locationContinuation: CheckedContinuation<CLLocationCoordinate2D, Error>?
     private var authorizationContinuation: CheckedContinuation<CLAuthorizationStatus, Never>?
 
+    /// Whether CoreLocation has reported the real authorization status yet.
+    /// Until it has, `authorizationStatus` is only the `.notDetermined`
+    /// placeholder set in `init`.
+    private var hasInitialStatus = false
+    private var initialStatusWaiters: [CheckedContinuation<Void, Never>] = []
+
     override init() {
         authorizationStatus = .notDetermined
         super.init()
+        // Deliberately does NOT read `manager.authorizationStatus` here. That
+        // getter is a synchronous round trip to the location daemon, and this
+        // object is created on the main thread as the first view is built — so
+        // whenever the daemon is slow to answer (just after a reboot, under
+        // load) the app sat on a blank screen until it did. CoreLocation always
+        // calls `locationManagerDidChangeAuthorization` once after a delegate
+        // is set, which delivers the same value without blocking launch.
         manager.delegate = self
-        authorizationStatus = manager.authorizationStatus
+    }
+
+    /// Suspends until CoreLocation's first authorization callback has arrived.
+    private func waitForInitialStatus() async {
+        guard !hasInitialStatus else { return }
+        await withCheckedContinuation { initialStatusWaiters.append($0) }
     }
 
     /// Prompts for permission if needed and waits for the user's choice.
@@ -51,6 +69,9 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
     /// Callers should await this before treating location as available, since
     /// the system permission dialog (when shown) must be answered first.
     func requestAuthorizationIfNeeded() async throws {
+        // Decide from the real status, not the placeholder — otherwise a user
+        // who already denied access would be routed down the "ask" path.
+        await waitForInitialStatus()
         switch authorizationStatus {
         case .notDetermined:
             let status = await requestAuthorization()
@@ -86,6 +107,12 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         MainActor.assumeIsolated {
             authorizationStatus = manager.authorizationStatus
+            if !hasInitialStatus {
+                hasInitialStatus = true
+                let waiters = initialStatusWaiters
+                initialStatusWaiters = []
+                waiters.forEach { $0.resume() }
+            }
             // Only resume once the user has actually answered the prompt.
             if manager.authorizationStatus != .notDetermined,
                let continuation = authorizationContinuation {
