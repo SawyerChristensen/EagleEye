@@ -54,11 +54,29 @@ struct HomeBriefingView: View {
 
     private var votes: [BriefingVote] { BriefingVote.latest(from: representatives) }
 
+    /// Optional so previews without the store still render.
+    @Environment(StancesStore.self) private var stancesStore: StancesStore?
+    @AppStorage("briefing.stanceTipDismissed") private var isStanceTipDismissed = false
+
+    /// The stance feature lives a scroll down inside a bill, so until the user
+    /// has taken one (or waved the tip away) the feed points to it.
+    private var showsStanceTip: Bool {
+        !isStanceTipDismissed && (stancesStore?.records.isEmpty ?? false)
+    }
+
     /// Whether there's anything to show; the feed omits the row otherwise.
+    /// (The tip alone doesn't count — it rides along with real content so a
+    /// feed with no delegation yet isn't led by a bare promo.)
     var hasContent: Bool { upcomingElection != nil || !votes.isEmpty }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            if showsStanceTip {
+                StanceTipCard { withAnimation(.snappy) { isStanceTipDismissed = true } }
+                    .padding(.horizontal)
+                    .transition(.opacity)
+            }
+
             if let upcomingElection {
                 ElectionCountdownCard(
                     election: upcomingElection.election,
@@ -89,6 +107,46 @@ struct HomeBriefingView: View {
             }
         }
         .padding(.vertical, 12)
+    }
+}
+
+// MARK: - Stance tip
+
+private struct StanceTipCard: View {
+    let onDismiss: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "hand.thumbsup.fill")
+                .font(.title3)
+                .foregroundStyle(.white)
+                .frame(width: 40, height: 40)
+                .background(Color.accentColor.gradient, in: .circle)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Do your reps vote your way?")
+                    .font(.subheadline.weight(.semibold))
+                Text("Open any bill and mark it Support or Oppose. Politica scores each of your representatives against where you stand.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 0)
+
+            Button(action: onDismiss) {
+                Image(systemName: "xmark")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+                    .padding(6)
+                    .background(.quaternary, in: .circle)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Dismiss")
+        }
+        .padding(12)
+        .background(.tint.opacity(0.1), in: .rect(cornerRadius: 16))
     }
 }
 

@@ -1,0 +1,13 @@
+{
+  "Dismiss": {"de": "Schließen", "es": "Cerrar", "fr": "Fermer", "fr-CA": "Fermer", "nb": "Lukk", "nl": "Sluit", "pt-BR": "Fechar", "sv": "Stäng"},
+  "Do your reps vote your way?": {"de": "Stimmen Ihre Abgeordneten in Ihrem Sinne ab?", "es": "¿Tus representantes votan como tú?", "fr": "Vos élus votent-ils comme vous ?", "fr-CA": "Vos élus votent-ils comme vous?", "nb": "Stemmer representantene dine som deg?", "nl": "Stemmen je vertegenwoordigers zoals jij?", "pt-BR": "Seus representantes votam como você?", "sv": "Röstar dina representanter som du?"},
+  "Open any bill and mark it Support or Oppose. Politica scores each of your representatives against where you stand.": {
+    "de": "Öffnen Sie eine Vorlage und markieren Sie sie mit Dafür oder Dagegen. Politica bewertet jeden Ihrer Abgeordneten anhand Ihrer Haltung.",
+    "es": "Abre cualquier proyecto y márcalo como A favor o En contra. Politica puntúa a cada uno de tus representantes según tu postura.",
+    "fr": "Ouvrez un texte et indiquez Pour ou Contre. Politica évalue chacun de vos élus par rapport à vos positions.",
+    "fr-CA": "Ouvrez un projet de loi et indiquez Pour ou Contre. Politica évalue chacun de vos élus par rapport à vos positions.",
+    "nb": "Åpne en sak og merk den med For eller Mot. Politica vurderer hver av representantene dine opp mot standpunktene dine.",
+    "nl": "Open een wetsvoorstel en markeer het met Voor of Tegen. Politica beoordeelt elk van je vertegenwoordigers op basis van jouw standpunt.",
+    "pt-BR": "Abra qualquer projeto e marque A favor ou Contra. O Politica pontua cada um dos seus representantes de acordo com a sua posição.",
+    "sv": "Öppna ett förslag och markera det med För eller Emot. Politica bedömer var och en av dina representanter utifrån var du står."}
+}
