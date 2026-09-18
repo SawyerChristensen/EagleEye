@@ -19,6 +19,7 @@ struct ContentView: View {
     @State private var billsStore = BillsStore()
     @State private var mapData = MapDataStore()
     @State private var bookmarksStore = BookmarksStore()
+    @State private var stancesStore = StancesStore()
     @State private var politicaPlusStore = PoliticaPlusStore()
     @State private var enactedLawsNotifier = EnactedLawsNotifier()
     @State private var location = LocationManager()
@@ -172,6 +173,7 @@ struct ContentView: View {
             )
         }))
         .environment(bookmarksStore)
+        .environment(stancesStore)
     }
     
     /// The blue diagonal gradient behind both the first-run onboarding and the

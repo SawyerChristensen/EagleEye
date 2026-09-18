@@ -61,5 +61,6 @@ struct SavedBillsView: View {
 #Preview {
     SavedBillsView()
         .environment(BookmarksStore())
+        .environment(StancesStore())
 }
 #endif

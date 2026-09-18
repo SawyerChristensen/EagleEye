@@ -43,6 +43,15 @@ struct BillDetailView: View {
         return bill.latestActionDate
     }
 
+    /// The user's representatives' votes on this bill once a roll call has
+    /// loaded, for the stance card's "voted your way" line.
+    private var loadedUserVotes: [MemberVote] {
+        if case .recorded(let tallies) = voteLoad {
+            return combinedUserVotes(in: tallies)
+        }
+        return []
+    }
+
     /// The summary split into its paragraphs, so each renders as its own block
     /// rather than one undifferentiated wall of text.
     private var summaryParagraphs: [String] {
@@ -117,6 +126,13 @@ struct BillDetailView: View {
                         Text("\t\(paragraph)")
                             .font(.body)
                     }
+                }
+
+                // Only live bills can be keyed for a stance; sample data has no
+                // identifiers to match a representative's votes against.
+                if bill.stableKey != nil {
+                    BillStanceCard(bill: bill, userVotes: loadedUserVotes)
+                        .padding(.top, 4)
                 }
 
                 Divider()
@@ -257,5 +273,6 @@ struct MemberBillDetailView: View {
         BillDetailView(bill: SampleData.bills[0])
     }
     .environment(BookmarksStore())
+    .environment(StancesStore())
 }
 #endif

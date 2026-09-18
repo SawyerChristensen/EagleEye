@@ -47,6 +47,10 @@ struct RepresentativeDetailView: View {
         case requestFailed
     }
 
+    /// The user's bill stances, scored against this member's votes in the
+    /// Votes tab's alignment card. Internal for the `+VotesTab` extension.
+    @Environment(StancesStore.self) var stancesStore
+
     private let congressService = CongressService()
     private let committeeService = CommitteeService()
     private let contactService = MemberContactService()
@@ -104,6 +108,7 @@ struct RepresentativeDetailView: View {
                     sponsorshipSection
                     contactSection
                 case .votes:
+                    alignmentSection
                     votingHistorySection
                 case .money:
                     // "Beats the Market" is temporarily hidden — to be

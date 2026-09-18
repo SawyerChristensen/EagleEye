@@ -514,5 +514,6 @@ struct StatusBadge: View {
 #Preview {
     HomeFeedView(bills: SampleData.bills, politicaPlusStore: PoliticaPlusStore())
         .environment(BookmarksStore())
+        .environment(StancesStore())
 }
 #endif
