@@ -132,7 +132,7 @@ private struct StanceRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
             Label(
-                record.stance == .support ? "Support" : "Oppose",
+                record.stance.localizedName,
                 systemImage: record.stance == .support ? "hand.thumbsup.fill" : "hand.thumbsdown.fill"
             )
             .font(.caption.bold())

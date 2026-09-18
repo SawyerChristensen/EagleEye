@@ -33,14 +33,14 @@ struct BillStanceCard: View {
 
             HStack(spacing: 10) {
                 StanceButton(
-                    title: "Support",
+                    title: BillStance.support.localizedName,
                     systemImage: "hand.thumbsup",
                     tint: .green,
                     isSelected: stance == .support
                 ) { toggle(.support) }
 
                 StanceButton(
-                    title: "Oppose",
+                    title: BillStance.oppose.localizedName,
                     systemImage: "hand.thumbsdown",
                     tint: .red,
                     isSelected: stance == .oppose
@@ -96,7 +96,7 @@ struct BillStanceCard: View {
 /// One half of the Support / Oppose pair: outlined when idle, filled with its
 /// tint once chosen.
 private struct StanceButton: View {
-    let title: LocalizedStringKey
+    let title: String
     let systemImage: String
     let tint: Color
     let isSelected: Bool

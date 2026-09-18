@@ -16,6 +16,18 @@ enum BillStance: String, Codable, CaseIterable {
     case support
     case oppose
 
+    /// The stance's display name. Keyed explicitly rather than by its English
+    /// text because "Support" already exists in the catalog as the Settings
+    /// screen's customer-support header, which translates differently.
+    var localizedName: String {
+        switch self {
+        case .support:
+            String(localized: "stance.support", defaultValue: "Support", comment: "The user's stance on a bill: they are in favor of it. A verb/label on a button, not customer support.")
+        case .oppose:
+            String(localized: "stance.oppose", defaultValue: "Oppose", comment: "The user's stance on a bill: they are against it.")
+        }
+    }
+
     /// The floor vote that matches this stance: supporting a bill agrees with
     /// a "Yea" on its passage, opposing it agrees with a "Nay".
     var matchingPosition: VotePosition {
