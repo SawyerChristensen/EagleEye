@@ -1,0 +1,14 @@
+{
+ "Did Not Vote": {
+  "manual": true,
+  "comment": "A member's recorded position on a roll call: they did not cast a vote.",
+  "de": "Nicht abgestimmt",
+  "es": "No votó",
+  "fr": "N’a pas voté",
+  "fr-CA": "N’a pas voté",
+  "nb": "Stemte ikke",
+  "nl": "Niet gestemd",
+  "pt-BR": "Não votou",
+  "sv": "Röstade inte"
+ }
+}

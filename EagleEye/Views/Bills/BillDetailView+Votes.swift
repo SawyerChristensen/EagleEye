@@ -47,7 +47,7 @@ extension BillDetailView {
                     VStack(alignment: .leading, spacing: 10) {
                         // Label the chamber so a bill with both a House and a
                         // Senate vote reads clearly; harmless with just one.
-                        Text("\(tally.chamber.rawValue) Vote")
+                        Text(tally.chamber.voteHeading)
                             .font(.subheadline.bold())
                             .foregroundStyle(.secondary)
                             .accessibilityAddTraits(.isHeader)

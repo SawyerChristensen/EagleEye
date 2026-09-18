@@ -290,7 +290,7 @@ private struct PositionPill: View {
     }
 
     var body: some View {
-        Text(LocalizedStringKey(position.rawValue))
+        Text(position.localizedName)
             .font(.caption2.bold())
             .foregroundStyle(color)
             .padding(.horizontal, 8)

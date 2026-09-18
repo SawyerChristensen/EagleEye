@@ -127,6 +127,7 @@ private struct StanceTipCard: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Do your reps vote your way?")
                     .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("Open any bill and mark it Support or Oppose. Politica scores each of your representatives against where you stand.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -239,7 +240,7 @@ private struct BriefingVoteCard: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 4)
-                Text(LocalizedStringKey(item.vote.position.rawValue))
+                Text(item.vote.position.localizedName)
                     .font(.caption2.bold())
                     .foregroundStyle(color)
                     .padding(.horizontal, 8)

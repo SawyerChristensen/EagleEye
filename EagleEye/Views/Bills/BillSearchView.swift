@@ -104,14 +104,14 @@ struct BillSearchView: View {
             searchField
             FilterChipRow(
                 items: ProgressFilter.allCases,
-                label: \.rawValue,
+                label: { String(localized: String.LocalizationValue($0.rawValue)) },
                 icon: { _ in nil },
                 selection: $progressFilter
             )
             if !availableTopics.isEmpty {
                 FilterChipRow(
                     items: availableTopics,
-                    label: { $0 },
+                    label: { PolicyArea.localizedName(for: $0) },
                     icon: { PolicyArea.symbolName(for: $0) },
                     selection: $topicFilter
                 )

@@ -18,6 +18,33 @@ enum Chamber: String, Codable {
         case .senate: "building.columns.fill"
         }
     }
+
+    /// The chamber's name for display. `rawValue` stays English — it's what is
+    /// persisted and compared — so never show it directly.
+    var localizedName: String {
+        switch self {
+        case .house: String(localized: "House", comment: "The U.S. House of Representatives, as a short chamber name.")
+        case .senate: String(localized: "Senate", comment: "The U.S. Senate, as a short chamber name.")
+        }
+    }
+
+    /// "House Vote" / "Senate Vote" — the heading over a chamber's roll call.
+    var voteHeading: String {
+        switch self {
+        case .house: String(localized: "House Vote", comment: "Heading over the House roll-call tally on a bill.")
+        case .senate: String(localized: "Senate Vote", comment: "Heading over the Senate roll-call tally on a bill.")
+        }
+    }
+
+    /// "Failed in House" / "Failed in Senate" — a bill defeated on this
+    /// chamber's floor. Whole phrases per chamber, since the preposition and
+    /// article change with the noun in most of the shipped languages.
+    var failedLabel: String {
+        switch self {
+        case .house: String(localized: "Failed in House", comment: "Status pill for a bill defeated on the House floor.")
+        case .senate: String(localized: "Failed in Senate", comment: "Status pill for a bill defeated on the Senate floor.")
+        }
+    }
 }
 
 /// Where a bill currently sits in the legislative process.
@@ -40,11 +67,28 @@ enum BillStatus: String, Codable, CaseIterable {
     /// A single label that folds in the chamber where it adds meaning, e.g.
     /// "Introduced to the House". Stages that already name a chamber
     /// ("Passed House") or don't involve one ("Enacted") read on their own.
+    ///
+    /// Localized, and spelled out per chamber rather than interpolated so each
+    /// language can decline the phrase properly. `rawValue` is the persisted
+    /// English identifier and must not be shown in its place.
     func displayLabel(chamber: Chamber) -> String {
-        switch self {
-        case .introduced: "Introduced to the \(chamber.rawValue)"
-        case .inCommittee: "In \(chamber.rawValue) Committee"
-        case .passedHouse, .passedSenate, .toPresident, .enacted: rawValue
+        switch (self, chamber) {
+        case (.introduced, .house):
+            String(localized: "Introduced to the House", comment: "Bill status pill.")
+        case (.introduced, .senate):
+            String(localized: "Introduced to the Senate", comment: "Bill status pill.")
+        case (.inCommittee, .house):
+            String(localized: "In House Committee", comment: "Bill status pill.")
+        case (.inCommittee, .senate):
+            String(localized: "In Senate Committee", comment: "Bill status pill.")
+        case (.passedHouse, _):
+            String(localized: "Passed House", comment: "Bill status pill: the bill cleared the House.")
+        case (.passedSenate, _):
+            String(localized: "Passed Senate", comment: "Bill status pill: the bill cleared the Senate.")
+        case (.toPresident, _):
+            String(localized: "To President", comment: "Bill status pill: the bill has been sent to the president.")
+        case (.enacted, _):
+            String(localized: "Enacted", comment: "Bill status pill: the bill became law.")
         }
     }
 
@@ -142,6 +186,15 @@ enum PolicyArea: String, CaseIterable {
     static func named(_ raw: String) -> PolicyArea? {
         PolicyArea(rawValue: raw)
             ?? allCases.first { $0.rawValue.caseInsensitiveCompare(raw) == .orderedSame }
+    }
+
+    /// The display name for a raw topic string. The 32 canonical areas are
+    /// keyed in the String Catalog by their English name (added by hand — the
+    /// lookup is dynamic, so the compiler never extracts them); anything else
+    /// falls through unchanged.
+    static func localizedName(for topic: String) -> String {
+        guard let area = named(topic) else { return topic }
+        return String(localized: String.LocalizationValue(area.rawValue))
     }
 
     /// The SF Symbol for a raw topic string, falling back to a generic tag icon

@@ -210,7 +210,7 @@ struct VoteRow: View {
                     .foregroundStyle(.secondary)
             }
 
-            Text(vote.position.rawValue)
+            Text(vote.position.localizedName)
                 .font(.caption.bold())
                 .foregroundStyle(color)
                 .padding(.horizontal, 10)

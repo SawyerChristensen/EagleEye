@@ -278,9 +278,9 @@ struct HomeFeedView: View {
                     // feed leaves the list empty — offer a way back to "All".
                     if displayedBills.isEmpty, let selectedTopic {
                         ContentUnavailableView {
-                            Label("No \(selectedTopic) Bills", systemImage: "line.3.horizontal.decrease.circle")
+                            Label("No \(PolicyArea.localizedName(for: selectedTopic)) Bills", systemImage: "line.3.horizontal.decrease.circle")
                         } description: {
-                            Text("None of the loaded bills are tagged \(selectedTopic).")
+                            Text("None of the loaded bills are tagged \(PolicyArea.localizedName(for: selectedTopic)).")
                         } actions: {
                             Button("Show All Bills") { storedTopic = "" }
                         }
@@ -304,7 +304,7 @@ struct HomeFeedView: View {
                 if availableTopics.count >= 2 {
                     FilterChipRow(
                         items: availableTopics,
-                        label: { $0 },
+                        label: { PolicyArea.localizedName(for: $0) },
                         icon: { PolicyArea.symbolName(for: $0) },
                         selection: topicBinding
                     )
@@ -451,7 +451,7 @@ private struct TopicPillStrip: View {
                         HStack(spacing: 4) {
                             Image(systemName: PolicyArea.symbolName(for: topic))
                                 .accessibilityHidden(true)
-                            Text(topic)
+                            Text(PolicyArea.localizedName(for: topic))
                         }
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -496,7 +496,7 @@ struct StatusBadge: View {
 
     private var label: String {
         if let failedChamber {
-            return "Failed in \(failedChamber.rawValue)"
+            return failedChamber.failedLabel
         }
         return status.displayLabel(chamber: chamber)
     }

@@ -19,7 +19,7 @@ struct FilterChipRow<Item: Hashable>: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip(title: "All", systemImage: nil, isSelected: selection == nil) {
+                chip(title: String(localized: "All", comment: "Filter chip that clears the filter and shows every bill."), systemImage: nil, isSelected: selection == nil) {
                     selection = nil
                     Haptics.selection()
                 }

@@ -164,7 +164,7 @@ struct AlignmentComparisonRow: View {
     /// e.g. "You: Support · Voted Yea".
     private var detail: String {
         let stance = comparison.record.stance.localizedName
-        let position = String(localized: String.LocalizationValue(comparison.position.rawValue))
+        let position = comparison.position.localizedName
         return String(localized: "You: \(stance) · Voted \(position)", comment: "Caption on an alignment row. First placeholder is the user's stance (Support/Oppose), second is how the member voted (Yea/Nay/…).")
     }
 }

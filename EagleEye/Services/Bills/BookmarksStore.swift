@@ -142,9 +142,7 @@ final class BookmarksStore {
     /// The notification body for a changed bookmarked bill: which chamber
     /// defeated it, or its new stage label.
     private static func notificationBody(for bill: Bill) -> String {
-        bill.failedChamber.map {
-            String(localized: "Failed in \($0.rawValue)", comment: "Local notification body for a bookmarked bill defeated on the floor of a chamber.")
-        } ?? bill.status.displayLabel(chamber: bill.chamber)
+        bill.failedChamber?.failedLabel ?? bill.status.displayLabel(chamber: bill.chamber)
     }
 
     /// Rebuilds a `LegislationRef` from a persisted bookmark key (e.g.

@@ -77,7 +77,7 @@ final class RepVoteNotifier {
         }
         for item in fresh {
             let surname = MemberVote.lastName(fromDisplayName: item.representative.name)
-            let position = String(localized: String.LocalizationValue(item.vote.position.rawValue))
+            let position = item.vote.position.localizedName
             await post(
                 String(localized: "\(surname) voted \(position)", comment: "Local notification title when one of the user's members of Congress casts a vote. First placeholder is the member's surname, second is Yea / Nay / Present / Did Not Vote."),
                 Self.billName(for: item.vote)

@@ -115,7 +115,7 @@ struct BillDetailView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         ForEach(bill.topics, id: \.self) { topic in
-                            Label(topic, systemImage: PolicyArea.symbolName(for: topic))
+                            Label(PolicyArea.localizedName(for: topic), systemImage: PolicyArea.symbolName(for: topic))
                                 .font(.caption)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)

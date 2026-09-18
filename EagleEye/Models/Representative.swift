@@ -41,6 +41,14 @@ enum VotePosition: String, Codable {
     case nay = "Nay"
     case present = "Present"
     case notVoting = "Did Not Vote"
+
+    /// The position for display. `rawValue` is the persisted English value;
+    /// shown directly it stays English in every locale. Keyed dynamically, so
+    /// the four values are hand-added to the String Catalog (and pinned there
+    /// by `DynamicLocalizationKeyTests`).
+    var localizedName: String {
+        String(localized: String.LocalizationValue(rawValue))
+    }
 }
 
 /// A single recorded vote, used on the member's profile.
