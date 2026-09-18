@@ -87,13 +87,13 @@ final class RepVoteNotifier {
 
     // MARK: - Keys
 
-    static func memberKey(for representative: Representative) -> String {
+    nonisolated static func memberKey(for representative: Representative) -> String {
         representative.bioguideID ?? "\(representative.state)|\(representative.name)"
     }
 
     /// Identifies one vote: the measure plus the day, so a later, separate vote
     /// on the same bill (e.g. a conference report) still counts as new.
-    static func voteKey(for vote: VoteRecord) -> String {
+    nonisolated static func voteKey(for vote: VoteRecord) -> String {
         let measure = AlignmentCalculator.normalizedKey(congress: vote.congress, type: vote.type, number: vote.number)
             ?? vote.billTitle
         let day = Int(vote.date.timeIntervalSince1970 / 86_400)
@@ -101,7 +101,7 @@ final class RepVoteNotifier {
     }
 
     /// The measure's name without its trailing " — H.R. 123" code.
-    static func billName(for vote: VoteRecord) -> String {
+    nonisolated static func billName(for vote: VoteRecord) -> String {
         vote.billTitle.components(separatedBy: " — ").first ?? vote.billTitle
     }
 }

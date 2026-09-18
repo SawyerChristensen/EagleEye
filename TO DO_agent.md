@@ -174,6 +174,11 @@ Notes:
 Notes:
 - To announce a release, bump `WhatsNew.edition` and edit `WhatsNew.highlights`. Brand-new users never see it (onboarding is their intro, and `ContentView.init` marks the edition seen for them). DEBUG builds reset onboarding every launch, so it only shows under `-KeepOnboardingState`.
 
+## Weekly recap notification
+- [x] `WeeklyRecap` / `WeeklyRecapContent`, `NotificationCategory.weeklyRecap`, rescheduled from the foreground and background refresh
+Notes:
+- There is no server, so the app keeps exactly one pending notification (identifier `weeklyRecap`, Sunday 18:00 local) and rewrites it with fresh counts on every refresh; an empty week sends nothing. It never prompts for notification permission on its own — it only schedules once notifications are already authorized.
+
 ## Stances + scores for state legislators
 Notes:
 - Not started. `StateBillDetailView` has no stance card and LegiScan roll calls aren't wired into `AlignmentCalculator`. Would need a state-bill key scheme in `StanceRecord` and a LegiScan roll-call fetch.

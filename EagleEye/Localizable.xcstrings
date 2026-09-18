@@ -1678,6 +1678,59 @@
         }
       }
     },
+    "%lld bills became law." : {
+      "comment" : "Weekly recap notification sentence. Placeholder is a count of 2 or more.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Vorlagen wurden Gesetz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld proyectos se convirtieron en ley."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld textes sont devenus lois."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld projets de loi sont devenus lois."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saker ble lov."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld wetsvoorstellen werden wet."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld projetos viraram lei."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld förslag blev lag."
+          }
+        }
+      }
+    },
     "%lld bills in topics you follow moved forward. Open Politica to see them." : {
       "comment" : "Local notification body. Placeholder is the number of bills.",
       "localizations" : {
@@ -1727,6 +1780,59 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld förslag i ämnen du följer har gått vidare. Öppna Politica för att se dem."
+          }
+        }
+      }
+    },
+    "%lld bills passed a chamber." : {
+      "comment" : "Weekly recap notification sentence. Placeholder is a count of 2 or more.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Vorlagen haben eine Kammer passiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld proyectos fueron aprobados en una cámara."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld textes ont été adoptés par une chambre."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld projets de loi ont été adoptés par une chambre."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saker ble vedtatt i et kammer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld wetsvoorstellen zijn door een kamer aangenomen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld projetos foram aprovados em uma casa."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld förslag antogs av en kammare."
           }
         }
       }
@@ -2108,6 +2214,112 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld år"
+          }
+        }
+      }
+    },
+    "1 bill became law." : {
+      "comment" : "Weekly recap notification sentence.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Vorlage wurde Gesetz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 proyecto se convirtió en ley."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 texte est devenu loi."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 projet de loi est devenu loi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 sak ble lov."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 wetsvoorstel werd wet."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 projeto virou lei."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 förslag blev lag."
+          }
+        }
+      }
+    },
+    "1 bill passed a chamber." : {
+      "comment" : "Weekly recap notification sentence.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Vorlage hat eine Kammer passiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 proyecto fue aprobado en una cámara."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 texte a été adopté par une chambre."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 projet de loi a été adopté par une chambre."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 sak ble vedtatt i et kammer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 wetsvoorstel is door een kamer aangenomen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 projeto foi aprovado em uma casa."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 förslag antogs av en kammare."
           }
         }
       }
@@ -31226,6 +31438,59 @@
         }
       }
     },
+    "This week in Congress" : {
+      "comment" : "Title of the weekly recap notification.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Woche im Kongress"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta semana en el Congreso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette semaine au Congrès"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette semaine au Congrès"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne uken i Kongressen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze week in het Congres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta semana no Congresso"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den här veckan i kongressen"
+          }
+        }
+      }
+    },
     "To President" : {
       "comment" : "Bill status pill: the bill has been sent to the president.",
       "localizations" : {
@@ -34441,6 +34706,59 @@
         }
       }
     },
+    "Weekly recap" : {
+      "comment" : "Settings toggle: a Sunday-evening notification summarizing the week in Congress.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wochenrückblick"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumen semanal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Récapitulatif hebdomadaire"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Récapitulatif hebdomadaire"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukentlig oppsummering"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekoverzicht"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo semanal"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veckosammanfattning"
+          }
+        }
+      }
+    },
     "Welcome to Politica" : {
       "comment" : "A welcome message displayed on the onboarding screen.",
       "isCommentAutoGenerated" : true,
@@ -35927,6 +36245,112 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dina företrädare"
+          }
+        }
+      }
+    },
+    "Your representatives cast %lld votes." : {
+      "comment" : "Weekly recap notification sentence. Placeholder is a count of 2 or more.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Abgeordneten haben %lld Stimmen abgegeben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus representantes emitieron %lld votos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos élus ont émis %lld votes."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos élus ont émis %lld votes."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representantene dine avga %lld stemmer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je vertegenwoordigers brachten %lld stemmen uit."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus representantes deram %lld votos."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina representanter avgav %lld röster."
+          }
+        }
+      }
+    },
+    "Your representatives cast 1 vote." : {
+      "comment" : "Weekly recap notification sentence.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Abgeordneten haben 1 Stimme abgegeben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus representantes emitieron 1 voto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos élus ont émis 1 vote."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos élus ont émis 1 vote."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Representantene dine avga 1 stemme."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je vertegenwoordigers brachten 1 stem uit."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus representantes deram 1 voto."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina representanter avgav 1 röst."
           }
         }
       }

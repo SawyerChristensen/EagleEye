@@ -44,6 +44,7 @@ Older finished work is logged in `docs/CompletedWork.md`.
 - [x] Bill sponsors, cosponsor party split, full-text + CBO links
 - [x] Follow topics: "Following" feed filter + milestone alerts
 - [x] What's New sheet
+- [x] Weekly recap notification
 - [ ] Stances + scores for state legislators
 
 ## 🧹 Polish & tech debt

@@ -154,6 +154,8 @@ struct ContentView: View {
                     // With the delegation fresh, note any votes cast since the
                     // last look (a first sighting only records, never alerts).
                     await repVoteNotifier.checkForNewVotes(in: store.representatives)
+                    // Both halves of the recap are fresh now; rewrite it.
+                    await WeeklyRecap.reschedule(bills: billsStore.bills, representatives: store.representatives)
                 }
         }
     }

@@ -20,6 +20,8 @@ enum NotificationCategory: String, CaseIterable, Identifiable {
     case representativeVotes
     /// A bill in a policy area the user follows cleared a chamber or became law.
     case followedTopics
+    /// The Sunday-evening summary of the week (see `WeeklyRecap`).
+    case weeklyRecap
 
     var id: String { rawValue }
 
@@ -48,6 +50,8 @@ extension NotificationCategory {
             String(localized: "Votes by your representatives", comment: "Settings toggle: notify when one of the user's members of Congress casts a vote.")
         case .followedTopics:
             String(localized: "Topics you follow", comment: "Settings toggle: notify when a bill in a followed policy area advances.")
+        case .weeklyRecap:
+            String(localized: "Weekly recap", comment: "Settings toggle: a Sunday-evening notification summarizing the week in Congress.")
         }
     }
 
@@ -57,6 +61,7 @@ extension NotificationCategory {
         case .newLaws: "scroll"
         case .representativeVotes: "checklist"
         case .followedTopics: "star"
+        case .weeklyRecap: "calendar"
         }
     }
 }

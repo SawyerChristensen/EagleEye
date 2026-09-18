@@ -1,0 +1,82 @@
+{
+ "This week in Congress": {
+  "de": "Diese Woche im Kongress",
+  "es": "Esta semana en el Congreso",
+  "fr": "Cette semaine au Congrès",
+  "fr-CA": "Cette semaine au Congrès",
+  "nb": "Denne uken i Kongressen",
+  "nl": "Deze week in het Congres",
+  "pt-BR": "Esta semana no Congresso",
+  "sv": "Den här veckan i kongressen"
+ },
+ "Weekly recap": {
+  "de": "Wochenrückblick",
+  "es": "Resumen semanal",
+  "fr": "Récapitulatif hebdomadaire",
+  "fr-CA": "Récapitulatif hebdomadaire",
+  "nb": "Ukentlig oppsummering",
+  "nl": "Weekoverzicht",
+  "pt-BR": "Resumo semanal",
+  "sv": "Veckosammanfattning"
+ },
+ "1 bill became law.": {
+  "de": "1 Vorlage wurde Gesetz.",
+  "es": "1 proyecto se convirtió en ley.",
+  "fr": "1 texte est devenu loi.",
+  "fr-CA": "1 projet de loi est devenu loi.",
+  "nb": "1 sak ble lov.",
+  "nl": "1 wetsvoorstel werd wet.",
+  "pt-BR": "1 projeto virou lei.",
+  "sv": "1 förslag blev lag."
+ },
+ "%lld bills became law.": {
+  "de": "%lld Vorlagen wurden Gesetz.",
+  "es": "%lld proyectos se convirtieron en ley.",
+  "fr": "%lld textes sont devenus lois.",
+  "fr-CA": "%lld projets de loi sont devenus lois.",
+  "nb": "%lld saker ble lov.",
+  "nl": "%lld wetsvoorstellen werden wet.",
+  "pt-BR": "%lld projetos viraram lei.",
+  "sv": "%lld förslag blev lag."
+ },
+ "1 bill passed a chamber.": {
+  "de": "1 Vorlage hat eine Kammer passiert.",
+  "es": "1 proyecto fue aprobado en una cámara.",
+  "fr": "1 texte a été adopté par une chambre.",
+  "fr-CA": "1 projet de loi a été adopté par une chambre.",
+  "nb": "1 sak ble vedtatt i et kammer.",
+  "nl": "1 wetsvoorstel is door een kamer aangenomen.",
+  "pt-BR": "1 projeto foi aprovado em uma casa.",
+  "sv": "1 förslag antogs av en kammare."
+ },
+ "%lld bills passed a chamber.": {
+  "de": "%lld Vorlagen haben eine Kammer passiert.",
+  "es": "%lld proyectos fueron aprobados en una cámara.",
+  "fr": "%lld textes ont été adoptés par une chambre.",
+  "fr-CA": "%lld projets de loi ont été adoptés par une chambre.",
+  "nb": "%lld saker ble vedtatt i et kammer.",
+  "nl": "%lld wetsvoorstellen zijn door een kamer aangenomen.",
+  "pt-BR": "%lld projetos foram aprovados em uma casa.",
+  "sv": "%lld förslag antogs av en kammare."
+ },
+ "Your representatives cast 1 vote.": {
+  "de": "Ihre Abgeordneten haben 1 Stimme abgegeben.",
+  "es": "Tus representantes emitieron 1 voto.",
+  "fr": "Vos élus ont émis 1 vote.",
+  "fr-CA": "Vos élus ont émis 1 vote.",
+  "nb": "Representantene dine avga 1 stemme.",
+  "nl": "Je vertegenwoordigers brachten 1 stem uit.",
+  "pt-BR": "Seus representantes deram 1 voto.",
+  "sv": "Dina representanter avgav 1 röst."
+ },
+ "Your representatives cast %lld votes.": {
+  "de": "Ihre Abgeordneten haben %lld Stimmen abgegeben.",
+  "es": "Tus representantes emitieron %lld votos.",
+  "fr": "Vos élus ont émis %lld votes.",
+  "fr-CA": "Vos élus ont émis %lld votes.",
+  "nb": "Representantene dine avga %lld stemmer.",
+  "nl": "Je vertegenwoordigers brachten %lld stemmen uit.",
+  "pt-BR": "Seus representantes deram %lld votos.",
+  "sv": "Dina representanter avgav %lld röster."
+ }
+}

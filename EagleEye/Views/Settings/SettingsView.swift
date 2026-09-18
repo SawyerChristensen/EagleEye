@@ -17,6 +17,7 @@
 
 import StoreKit
 import SwiftUI
+import UserNotifications
 
 struct SettingsView: View {
     let politicaPlusStore: PoliticaPlusStore
@@ -155,6 +156,12 @@ struct SettingsView: View {
                                 notificationToggles[category] = enabled
                                 category.setEnabled(enabled)
                                 if enabled { Task { await LocalNotifications.ensureAuthorized() } }
+                                // Switching the recap off should cancel the one
+                                // already queued, not just future ones.
+                                if category == .weeklyRecap, !enabled {
+                                    UNUserNotificationCenter.current()
+                                        .removePendingNotificationRequests(withIdentifiers: [WeeklyRecap.notificationIdentifier])
+                                }
                             }
                         )) {
                             Label(category.settingsTitle, systemImage: category.systemImage)

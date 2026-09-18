@@ -56,10 +56,15 @@ enum BillRefreshScheduler {
         // Then the delegation's votes, from the location saved on a previous
         // launch. Skipped entirely when that alert is off — it's the expensive
         // half of the refresh and nothing else here needs it.
-        if NotificationCategory.representativeVotes.isEnabled() {
+        var representatives: [Representative] = []
+        if NotificationCategory.representativeVotes.isEnabled() || NotificationCategory.weeklyRecap.isEnabled() {
             let representativesStore = RepresentativesStore()
             await representativesStore.refreshUsingCachedLocation()
-            await RepVoteNotifier().checkForNewVotes(in: representativesStore.representatives)
+            representatives = representativesStore.representatives
         }
+        if NotificationCategory.representativeVotes.isEnabled() {
+            await RepVoteNotifier().checkForNewVotes(in: representatives)
+        }
+        await WeeklyRecap.reschedule(bills: billsStore.bills, representatives: representatives)
     }
 }
