@@ -25,3 +25,6 @@ Each `##` heading matches a feature in `TO DO.md`. Check a box when it's done an
 ## Congress calendar for 2027
 - [ ] Optional, each December: save the new House calendar PDF from https://www.majorityleader.gov (the "Full Calendar PDF" link) to Downloads and tell auto-dev. The recess card keeps working without it — the Senate side updates itself from senate.gov, and the House side falls back to house.gov's calendar — but the PDF gives exact session days and return dates further ahead. The site serves it as a file download, so an agent can't fetch it itself.
 
+## App Store listing for the auto-dev2 release
+- [ ] Review `docs/AppStoreListing.md` — a draft name/subtitle, promotional text, keywords, description, "What's New" and screenshot plan written against what the branch ships. Edit to taste and paste into App Store Connect. If you gate anything behind Politica+, move its line in the description under the Politica+ paragraph.
+

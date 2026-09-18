@@ -37,6 +37,7 @@ Older finished work is logged in `docs/CompletedWork.md`.
 - [~] Decide what Politica+ includes beyond other legislatures — 👤 human
 - [~] "Your Reps' Votes" widget — 🤖 agent · 👤 human
 - [~] Real-device checks for the auto-dev2 features — 👤 human
+- [~] App Store listing for the auto-dev2 release — 👤 human
 - [x] Localize the widget extension
 - [x] Compare two members side by side
 - [x] Bill History timeline (milestones + full action record)

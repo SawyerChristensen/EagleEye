@@ -132,6 +132,10 @@ Notes:
 Notes:
 - Human-only; see `TO DO_human.md`. If a check turns up a defect, add the fix as a task here.
 
+## App Store listing for the auto-dev2 release
+Notes:
+- Draft is in `docs/AppStoreListing.md`; the rest is the owner's (App Store Connect). Keep the draft in step if a feature it names is cut or gated.
+
 ## Localize the widget extension
 - [x] `EagleEyeWidget/Localizable.xcstrings` registered in the widget target's Resources phase, 30 keys × 8 locales, covered by `StringCatalogCoverageTests.widgetCatalogCoversEveryShippedLocale`
 Notes:
