@@ -23,5 +23,5 @@ Each `##` heading matches a feature in `TO DO.md`. Check a box when it's done an
 - [ ] Add the Election Countdown widget to the Home Screen and the Lock Screen and check all four sizes.
 
 ## Congress calendar for 2027
-- [ ] In December, save the 2027 House calendar PDF from https://www.majorityleader.gov (the "Full Calendar PDF" link) to Downloads and tell auto-dev. The site serves it as a file download, so an agent can't fetch it itself. The Senate's schedule is a normal web page and needs nothing from you.
+- [ ] Optional, each December: save the new House calendar PDF from https://www.majorityleader.gov (the "Full Calendar PDF" link) to Downloads and tell auto-dev. The recess card keeps working without it — the Senate side updates itself from senate.gov, and the House side falls back to house.gov's calendar — but the PDF gives exact session days and return dates further ahead. The site serves it as a file download, so an agent can't fetch it itself.
 

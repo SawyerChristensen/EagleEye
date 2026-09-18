@@ -46,6 +46,7 @@ Older finished work is logged in `docs/CompletedWork.md`.
 - [x] What's New sheet
 - [x] Weekly recap notification
 - [x] Show when Congress is in recess
+- [x] On the House floor this week (live from the Clerk's feed)
 - [~] Congress calendar for 2027 — 🤖 agent · 👤 human
 - [ ] Stances + scores for state legislators
 

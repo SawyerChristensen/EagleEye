@@ -107,14 +107,109 @@ struct CongressCalendarTests {
         }
     }
 
-    /// Both chambers publish a new calendar each December. Once everything here
-    /// is in the past the card silently disappears, which is safe — but this
-    /// fails so someone transcribes the next year instead of never noticing.
-    @Test func calendarStillCoversToday() {
+    // MARK: - Live overlay
+
+    private static let senateXML = """
+    <?xml version="1.0" encoding="UTF-8"?><schedule>
+        <title>Tentative 2027 Legislative Schedule</title>
+        <year>2027</year>
+        <dates>
+           <date><beginDate>2027-02-15</beginDate><endDate>2027-02-19</endDate><action/><note>Presidents' Day</note></date>
+           <date><beginDate>2027-01-18</beginDate><endDate>2027-01-22</endDate><action>State Work Period</action><note/></date>
+           <date><beginDate>2027-06-18</beginDate><endDate></endDate><action/><note>Juneteenth</note></date>
+           <date><beginDate>garbage</beginDate><endDate>2027-03-01</endDate></date>
+        </dates></schedule>
+    """
+
+    @Test func senateXMLParsesSortsAndToleratesBadRows() throws {
+        let parsed = try #require(SenateScheduleXML.parse(Data(Self.senateXML.utf8)))
+        #expect(parsed.year == 2027)
+        #expect(parsed.recesses == [
+            .init(start: Day(2027, 1, 18), end: Day(2027, 1, 22)),
+            .init(start: Day(2027, 2, 15), end: Day(2027, 2, 19)),
+            .init(start: Day(2027, 6, 18), end: Day(2027, 6, 18)),   // one-day entry, no end date
+        ])
+        // The HTML a not-yet-published year redirects to isn't a schedule.
+        #expect(SenateScheduleXML.parse(Data("<!DOCTYPE html><html><body>Not found</body></html>".utf8)) == nil)
+    }
+
+    @Test func liveSenateScheduleExtendsPastTheCuratedYearAndOverridesIt() throws {
+        let parsed = try #require(SenateScheduleXML.parse(Data(Self.senateXML.utf8)))
+        var live = CongressCalendarLive()
+        live.senateRecessesByYear[2027] = parsed.recesses
+
+        // 2027 is unknown without the overlay, answered with it.
+        #expect(CongressCalendarDirectory.status(of: .senate, on: Day(2027, 1, 20)) == .unknown)
+        #expect(CongressCalendarDirectory.status(of: .senate, on: Day(2027, 1, 20), live: live)
+                == .recess(through: Day(2027, 1, 22), returns: Day(2027, 1, 25)))
+        #expect(CongressCalendarDirectory.status(of: .senate, on: Day(2027, 3, 3), live: live) == .legislativePeriod)
+
+        // A revised 2026 schedule replaces the curated one for that year.
+        live.senateRecessesByYear[2026] = [.init(start: Day(2026, 9, 18), end: Day(2026, 9, 18))]
+        #expect(CongressCalendarDirectory.status(of: .senate, on: Day(2026, 9, 18), live: live)
+                == .recess(through: Day(2026, 9, 18), returns: Day(2026, 9, 21)))
+    }
+
+    private func houseHTML(month: String, year: Int, days: ClosedRange<Int>, away: Set<Int>) -> String {
+        days.map { day in
+            let cls = away.contains(day) ? "district-work" : ""
+            return "<td class=\"\(cls)\"><span aria-hidden=\"true\">\(day)</span>\n   <span class=\"screen-reader-text\">\(month) \(day), \(year)</span></td>"
+        }.joined()
+    }
+
+    @Test func houseGovFallbackCoversDatesTheCuratedCalendarDoesNot() throws {
+        // February 2027: district work Feb 15–19; the page covers Feb 1–28.
+        let html = houseHTML(month: "February", year: 2027, days: 1...28, away: [15, 16, 17, 18, 19])
+        let parsed = try #require(HouseCalendarHTML.parse(html))
+        #expect(parsed.from == Day(2027, 2, 1) && parsed.through == Day(2027, 2, 28))
+        #expect(parsed.away.count == 5)
+
+        var live = CongressCalendarLive()
+        live.houseAwayDays = parsed.away
+        live.houseCoveredFrom = parsed.from
+        live.houseCoveredThrough = parsed.through
+
+        #expect(CongressCalendarDirectory.status(of: .house, on: Day(2027, 2, 17), live: live)
+                == .recess(through: Day(2027, 2, 19), returns: Day(2027, 2, 22)))
+        #expect(CongressCalendarDirectory.status(of: .house, on: Day(2027, 2, 3), live: live) == .legislativePeriod)
+        // Outside what the page covered: still unknown.
+        #expect(CongressCalendarDirectory.status(of: .house, on: Day(2027, 4, 1), live: live) == .unknown)
+    }
+
+    @Test func houseRecessRunningOffThePageHasNoReturnDate() throws {
+        let html = houseHTML(month: "March", year: 2027, days: 1...31, away: Set(22...31))
+        let parsed = try #require(HouseCalendarHTML.parse(html))
+        var live = CongressCalendarLive()
+        live.houseAwayDays = parsed.away
+        live.houseCoveredFrom = parsed.from
+        live.houseCoveredThrough = parsed.through
+        #expect(CongressCalendarDirectory.status(of: .house, on: Day(2027, 3, 24), live: live)
+                == .recess(through: Day(2027, 3, 31), returns: nil))
+    }
+
+    @Test func curatedHouseCalendarWinsInsideItsWindow() {
+        // house.gov disagreed about Oct 1, 2026; the Majority Leader's calendar stands.
+        var live = CongressCalendarLive()
+        live.houseAwayDays = [Day(2026, 10, 1)]
+        live.houseCoveredFrom = Day(2026, 8, 1)
+        live.houseCoveredThrough = Day(2026, 10, 31)
+        #expect(CongressCalendarDirectory.status(of: .house, on: Day(2026, 10, 1), live: live) == .legislativePeriod)
+    }
+
+    @Test func aPageThatIsNotTheCalendarIsRejected() {
+        #expect(HouseCalendarHTML.parse("<html><body>Maintenance</body></html>") == nil)
+    }
+
+    /// The curated calendar covers 2026. After that the Senate side updates
+    /// itself from senate.gov's XML and the House side falls back to house.gov,
+    /// so nothing breaks — but the House fallback only sees a month or two
+    /// ahead and can't tell a Friday from a session day. This fails once 2026
+    /// is over as a nudge to transcribe the Majority Leader's new calendar.
+    @Test func curatedHouseCalendarStillCoversToday() {
         let today = Day(date: Date())
         #expect(
-            today <= CongressCalendarDirectory.senateVerifiedThrough,
-            "CongressCalendarDirectory has run out. Transcribe the new Senate schedule (senate.gov/legislative/<year>_schedule.htm) and the House Majority Leader's calendar, then bump lastVerified."
+            today <= CongressCalendarDirectory.houseVerifiedThrough,
+            "The curated House calendar has run out; the app is on its house.gov fallback. Transcribe the Majority Leader's new calendar into CongressCalendarDirectory.houseSessionDays and bump lastVerified."
         )
     }
 }

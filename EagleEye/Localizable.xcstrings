@@ -2171,6 +2171,112 @@
         }
       }
     },
+    "%lld measures scheduled. Weigh in before the vote." : {
+      "comment" : "Subtitle of the House floor row while votes are still ahead. Placeholder is a count.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Vorlagen angesetzt. Beziehen Sie vor der Abstimmung Stellung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld medidas programadas. Opina antes de la votación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld textes à l’ordre du jour. Prononcez-vous avant le vote."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mesures à l’ordre du jour. Prononcez-vous avant le vote."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saker på planen. Si din mening før avstemningen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld voorstellen geagendeerd. Laat je horen vóór de stemming."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld medidas na pauta. Opine antes da votação."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ärenden på dagordningen. Tyck till före omröstningen."
+          }
+        }
+      }
+    },
+    "%lld measures were scheduled. See what came up." : {
+      "comment" : "Subtitle of the House floor row once the House has finished for the week. Placeholder is a count.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Vorlagen waren angesetzt. Sehen Sie, was behandelt wurde."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se programaron %lld medidas. Mira qué se trató."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld textes étaient à l’ordre du jour. Voyez ce qui a été examiné."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mesures étaient à l’ordre du jour. Voyez ce qui a été examiné."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saker sto på planen. Se hva som kom opp."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er stonden %lld voorstellen op de agenda. Bekijk wat aan bod kwam."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld medidas estavam na pauta. Veja o que foi discutido."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ärenden stod på dagordningen. Se vad som togs upp."
+          }
+        }
+      }
+    },
     "%lld new votes by your members of Congress. Open Politica to see how they voted." : {
       "comment" : "Local notification body. Placeholder is the number of new votes.",
       "localizations" : {
@@ -22578,6 +22684,110 @@
         }
       }
     },
+    "On the House Floor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Plenum des Repräsentantenhauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el pleno de la Cámara"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À l’ordre du jour de la Chambre"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À l’ordre du jour de la Chambre"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I Representantenes hus"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In het Huis"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No plenário da Câmara"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I representanthusets kammare"
+          }
+        }
+      }
+    },
+    "On the House floor this week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Woche im Plenum des Repräsentantenhauses"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta semana en el pleno de la Cámara"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette semaine à la Chambre"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette semaine à la Chambre"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne uken i Representantenes hus"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze week in het Huis"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta semana no plenário da Câmara"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den här veckan i representanthuset"
+          }
+        }
+      }
+    },
     "On vacation? Type in your home zip code to find your representatives:" : {
       "localizations" : {
         "de" : {
@@ -27383,6 +27593,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sparade lagförslag"
+          }
+        }
+      }
+    },
+    "Scheduled by House leadership and subject to change. A listed bill may not reach a vote, and others can be added." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von der Führung des Repräsentantenhauses angesetzt, Änderungen vorbehalten. Eine aufgeführte Vorlage kommt möglicherweise nicht zur Abstimmung, und weitere können hinzukommen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programado por el liderazgo de la Cámara y sujeto a cambios. Un proyecto de la lista puede no llegar a votarse, y pueden añadirse otros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Établi par la direction de la Chambre et susceptible de changer. Un texte inscrit peut ne pas être mis aux voix, et d’autres peuvent s’ajouter."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Établi par la direction de la Chambre et susceptible de changer. Un texte inscrit peut ne pas être mis aux voix, et d’autres peuvent s’ajouter."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satt opp av ledelsen i Representantenes hus, med forbehold for endringer. En oppført sak kommer kanskje ikke til avstemning, og andre kan komme til."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geagendeerd door de leiding van het Huis, onder voorbehoud van wijzigingen. Een vermeld wetsvoorstel komt mogelijk niet in stemming, en er kunnen andere bijkomen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauta definida pela liderança da Câmara e sujeita a alterações. Um projeto listado pode não chegar a ser votado, e outros podem ser incluídos."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fastställt av representanthusets ledning, med reservation för ändringar. Ett listat förslag kanske inte går till omröstning, och fler kan tillkomma."
           }
         }
       }
@@ -34011,6 +34273,58 @@
         }
       }
     },
+    "Updated %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisiert: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizado: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis à jour : %@"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis à jour : %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppdatert %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bijgewerkt: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizado: %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppdaterad %@"
+          }
+        }
+      }
+    },
     "Version" : {
       "comment" : "Settings row label for the app version and build number.",
       "localizations" : {
@@ -35085,6 +35399,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Webbplats"
+          }
+        }
+      }
+    },
+    "Week of %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woche vom %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semana del %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semaine du %@"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semaine du %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uken fra %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week van %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semana de %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veckan från %@"
           }
         }
       }

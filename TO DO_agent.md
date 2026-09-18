@@ -186,10 +186,18 @@ Notes:
 - Hard rule: nothing inferred. Each chamber has a verified window; outside it the status is `.unknown` and the card says nothing. The card never claims "in session today" — neither calendar says which days of a legislative period a chamber actually sits.
 - All day math is in `America/New_York`.
 
-## Congress calendar for 2027
-- [ ] Transcribe the 2027 calendars into `CongressCalendarDirectory` once published (usually December): Senate from `senate.gov/legislative/2027_schedule.htm` (HTML, fetchable); House from the Majority Leader's calendar. (needs 👤: Save the 2027 House calendar PDF from majorityleader.gov to Downloads and tell auto-dev — the site serves it as a file download, which an agent can't fetch on its own.)
+## On the House floor this week (live from the Clerk's feed)
+- [x] `HouseFloorService` / `HouseFloorScheduleParser` / `HouseFloorMeasure`, `HouseFloorView`, `HouseFloorBriefingRow`
 Notes:
-- `CongressCalendarTests.calendarStillCoversToday` starts failing on 2027-01-01 if this hasn't happened.
+- Source: `https://docs.house.gov/floor/Download.aspx?file=/billsthisweek/<yyyyMMdd>/<yyyyMMdd>.xml`, keyed by the week's Monday (Eastern). Public domain, fully live — nothing curated. A week with no schedule returns an **HTML page with HTTP 200**, so the parser requires a `<floorschedule>` root.
+- Labels like "Senate amendments to H.R. 5334" resolve to the underlying measure; items with a `remove-date` are dropped. The Senate publishes no equivalent feed.
+- The briefing row is a `Button` that appends to the feed's `NavigationPath`, not a `NavigationLink`: nested in a List row that also holds other tappable content, a link drew a second chevron and didn't fire.
+
+## Congress calendar for 2027
+- [ ] Optional precision upgrade: transcribe the Majority Leader's 2027 House calendar into `CongressCalendarDirectory.houseSessionDays` once published (usually December). The Senate needs nothing — `CongressCalendarLive` reads `senate.gov/legislative/<year>_schedule.xml` itself — and without this the House side still runs off its house.gov fallback. (needs 👤: Save the 2027 House calendar PDF from majorityleader.gov to Downloads and tell auto-dev — the site serves it as a file download, which an agent can't fetch on its own.)
+Notes:
+- `CongressCalendarTests.curatedHouseCalendarStillCoversToday` starts failing on 2027-01-01 as the nudge. The app keeps working either way.
+- The house.gov fallback only sees the months around today and knows district-work days, not which weekdays the House actually sits — hence "optional but better".
 
 ## Stances + scores for state legislators
 Notes:

@@ -40,6 +40,11 @@ struct BriefingVote: Identifiable, Hashable {
 
 struct HomeBriefingView: View {
     let representatives: [Representative]
+    /// This week's House floor schedule, when one is published.
+    var floorSchedule: HouseFloorSchedule? = nil
+    var onOpenFloorSchedule: (HouseFloorSchedule) -> Void = { _ in }
+    /// The auto-refreshed calendar overlay; defaults to the on-device cache.
+    var liveCalendar: CongressCalendarLive? = CongressCalendarLiveStore.cached()
     /// Injectable so previews and tests can pin "today".
     var now: Date = Date()
 
@@ -66,7 +71,11 @@ struct HomeBriefingView: View {
 
     /// Each chamber's recess status today, from the curated calendar.
     private var recessStatuses: [(chamber: Chamber, status: CongressCalendarDirectory.Status)] {
-        [Chamber.house, .senate].map { ($0, CongressCalendarDirectory.status(of: $0, on: now)) }
+        [Chamber.house, .senate].map { ($0, CongressCalendarDirectory.status(of: $0, on: now, live: liveCalendar)) }
+    }
+
+    private var isHouseAway: Bool {
+        if case .recess = CongressCalendarDirectory.status(of: .house, on: now, live: liveCalendar) { true } else { false }
     }
 
     /// True when at least one chamber is away — the only time the card earns
@@ -78,7 +87,7 @@ struct HomeBriefingView: View {
     /// Whether there's anything to show; the feed omits the row otherwise.
     /// (The tip alone doesn't count — it rides along with real content so a
     /// feed with no delegation yet isn't led by a bare promo.)
-    var hasContent: Bool { upcomingElection != nil || !votes.isEmpty || showsRecessCard }
+    var hasContent: Bool { upcomingElection != nil || !votes.isEmpty || showsRecessCard || floorSchedule != nil }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -91,8 +100,16 @@ struct HomeBriefingView: View {
             // The election countdown and recess notice share one card: as
             // separate cards they pushed the first bill most of the way down
             // the screen, and the feed is what people came for.
-            if upcomingElection != nil || showsRecessCard {
+            if upcomingElection != nil || showsRecessCard || floorSchedule != nil {
                 VStack(alignment: .leading, spacing: 10) {
+                    if let floorSchedule {
+                        HouseFloorBriefingRow(
+                            schedule: floorSchedule,
+                            isHouseAway: isHouseAway,
+                            onOpen: { onOpenFloorSchedule(floorSchedule) }
+                        )
+                        if upcomingElection != nil || showsRecessCard { Divider() }
+                    }
                     if let upcomingElection {
                         ElectionCountdownCard(
                             election: upcomingElection.election,

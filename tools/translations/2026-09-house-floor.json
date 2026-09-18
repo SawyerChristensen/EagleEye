@@ -1,0 +1,72 @@
+{
+ "On the House Floor": {
+  "de": "Im Plenum des Repräsentantenhauses",
+  "es": "En el pleno de la Cámara",
+  "fr": "À l’ordre du jour de la Chambre",
+  "fr-CA": "À l’ordre du jour de la Chambre",
+  "nb": "I Representantenes hus",
+  "nl": "In het Huis",
+  "pt-BR": "No plenário da Câmara",
+  "sv": "I representanthusets kammare"
+ },
+ "On the House floor this week": {
+  "de": "Diese Woche im Plenum des Repräsentantenhauses",
+  "es": "Esta semana en el pleno de la Cámara",
+  "fr": "Cette semaine à la Chambre",
+  "fr-CA": "Cette semaine à la Chambre",
+  "nb": "Denne uken i Representantenes hus",
+  "nl": "Deze week in het Huis",
+  "pt-BR": "Esta semana no plenário da Câmara",
+  "sv": "Den här veckan i representanthuset"
+ },
+ "%lld measures scheduled. Weigh in before the vote.": {
+  "de": "%lld Vorlagen angesetzt. Beziehen Sie vor der Abstimmung Stellung.",
+  "es": "%lld medidas programadas. Opina antes de la votación.",
+  "fr": "%lld textes à l’ordre du jour. Prononcez-vous avant le vote.",
+  "fr-CA": "%lld mesures à l’ordre du jour. Prononcez-vous avant le vote.",
+  "nb": "%lld saker på planen. Si din mening før avstemningen.",
+  "nl": "%lld voorstellen geagendeerd. Laat je horen vóór de stemming.",
+  "pt-BR": "%lld medidas na pauta. Opine antes da votação.",
+  "sv": "%lld ärenden på dagordningen. Tyck till före omröstningen."
+ },
+ "%lld measures were scheduled. See what came up.": {
+  "de": "%lld Vorlagen waren angesetzt. Sehen Sie, was behandelt wurde.",
+  "es": "Se programaron %lld medidas. Mira qué se trató.",
+  "fr": "%lld textes étaient à l’ordre du jour. Voyez ce qui a été examiné.",
+  "fr-CA": "%lld mesures étaient à l’ordre du jour. Voyez ce qui a été examiné.",
+  "nb": "%lld saker sto på planen. Se hva som kom opp.",
+  "nl": "Er stonden %lld voorstellen op de agenda. Bekijk wat aan bod kwam.",
+  "pt-BR": "%lld medidas estavam na pauta. Veja o que foi discutido.",
+  "sv": "%lld ärenden stod på dagordningen. Se vad som togs upp."
+ },
+ "Scheduled by House leadership and subject to change. A listed bill may not reach a vote, and others can be added.": {
+  "de": "Von der Führung des Repräsentantenhauses angesetzt, Änderungen vorbehalten. Eine aufgeführte Vorlage kommt möglicherweise nicht zur Abstimmung, und weitere können hinzukommen.",
+  "es": "Programado por el liderazgo de la Cámara y sujeto a cambios. Un proyecto de la lista puede no llegar a votarse, y pueden añadirse otros.",
+  "fr": "Établi par la direction de la Chambre et susceptible de changer. Un texte inscrit peut ne pas être mis aux voix, et d’autres peuvent s’ajouter.",
+  "fr-CA": "Établi par la direction de la Chambre et susceptible de changer. Un texte inscrit peut ne pas être mis aux voix, et d’autres peuvent s’ajouter.",
+  "nb": "Satt opp av ledelsen i Representantenes hus, med forbehold for endringer. En oppført sak kommer kanskje ikke til avstemning, og andre kan komme til.",
+  "nl": "Geagendeerd door de leiding van het Huis, onder voorbehoud van wijzigingen. Een vermeld wetsvoorstel komt mogelijk niet in stemming, en er kunnen andere bijkomen.",
+  "pt-BR": "Pauta definida pela liderança da Câmara e sujeita a alterações. Um projeto listado pode não chegar a ser votado, e outros podem ser incluídos.",
+  "sv": "Fastställt av representanthusets ledning, med reservation för ändringar. Ett listat förslag kanske inte går till omröstning, och fler kan tillkomma."
+ },
+ "Updated %@": {
+  "de": "Aktualisiert: %@",
+  "es": "Actualizado: %@",
+  "fr": "Mis à jour : %@",
+  "fr-CA": "Mis à jour : %@",
+  "nb": "Oppdatert %@",
+  "nl": "Bijgewerkt: %@",
+  "pt-BR": "Atualizado: %@",
+  "sv": "Uppdaterad %@"
+ },
+ "Week of %@": {
+  "de": "Woche vom %@",
+  "es": "Semana del %@",
+  "fr": "Semaine du %@",
+  "fr-CA": "Semaine du %@",
+  "nb": "Uken fra %@",
+  "nl": "Week van %@",
+  "pt-BR": "Semana de %@",
+  "sv": "Veckan från %@"
+ }
+}

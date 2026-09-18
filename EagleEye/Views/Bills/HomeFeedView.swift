@@ -25,6 +25,10 @@ struct HomeFeedView: View {
     /// The policy areas the user follows, for the "Following" filter.
     @Environment(FollowedTopicsStore.self) private var followedTopicsStore
     @State private var isTopicPickerPresented = false
+    /// This week's House floor schedule; nil when none is published (recess).
+    @State private var floorSchedule: HouseFloorSchedule?
+    /// The recess calendar's live overlay, refreshed at most daily.
+    @State private var liveCalendar: CongressCalendarLive? = CongressCalendarLiveStore.cached()
 
     /// Stands in for "any topic I follow" in the chip row, alongside the real
     /// topic names. Not a valid policy-area name, so it can't collide with one.
@@ -171,6 +175,15 @@ struct HomeFeedView: View {
             .navigationDestination(for: Bill.self) { bill in
                 BillDetailView(bill: bill)
             }
+            .navigationDestination(for: HouseFloorDestination.self) { destination in
+                HouseFloorView(schedule: destination.schedule)
+            }
+            .task {
+                async let floor = HouseFloorService().schedule()
+                async let calendar = CongressCalendarLiveStore.refreshIfNeeded()
+                floorSchedule = await floor
+                liveCalendar = await calendar
+            }
             .navigationDestination(for: LegislationRef.self) { reference in
                 MemberBillDetailView(reference: reference)
             }
@@ -270,7 +283,12 @@ struct HomeFeedView: View {
                     // The personalized strip leads the unfiltered feed only —
                     // a topic filter is the user asking for just those bills.
                     if selectedTopic == nil {
-                        let briefing = HomeBriefingView(representatives: userRepresentatives)
+                        let briefing = HomeBriefingView(
+                            representatives: userRepresentatives,
+                            floorSchedule: floorSchedule,
+                            onOpenFloorSchedule: { path.append(HouseFloorDestination(schedule: $0)) },
+                            liveCalendar: liveCalendar
+                        )
                         if briefing.hasContent {
                             briefing
                                 .listRowInsets(EdgeInsets())

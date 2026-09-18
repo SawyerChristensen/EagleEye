@@ -11,7 +11,7 @@
 * **Contact Your Reps:** From any bill, call or visit the site of each of your members with a ready-to-read script that reflects your stance and whether that member's chamber still has a vote ahead.
 * **Plain-English Explainers:** On devices with Apple's on-device language model (iOS 26+), any bill's official summary can be restated in everyday language — key points and who it affects — generated entirely on the phone.
 * **Follow Topics:** Pick the policy areas you care about; the feed gets a "Following" filter and you're alerted when a bill in one of them passes a chamber, reaches the president, or becomes law.
-* **Home Briefing & Alerts:** The feed opens with an election countdown and your delegation's latest votes; optional notifications tell you when one of your members casts a new vote.
+* **Home Briefing & Alerts:** The feed opens with what's on the House floor this week (live from the Clerk's schedule), whether Congress is in recess and when it's back, an election countdown, and your delegation's latest votes; optional notifications tell you when one of your members casts a new vote.
 * **Representative Profiles:** Three tabs per representative — About (committees, sponsored/cosponsored bills, office contact info, social media), Votes (full voting history), and Money (supporting PACs).
 * **Governor Profiles:** Your state's governor, with a "Laws Passed" section pulled live from LegiScan covering everything enacted in the current legislative session.
 * **Campaign Finance & Trading Transparency:** Top PAC and individual funders (via OpenFEC), plus a trading-activity indicator built from House Periodic Transaction Reports and the Senate eFD portal.

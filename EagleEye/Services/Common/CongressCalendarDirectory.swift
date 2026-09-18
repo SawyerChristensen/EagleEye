@@ -32,7 +32,7 @@ enum CongressCalendarDirectory {
     /// A calendar day in Washington, D.C., as a sortable value. Congress keeps
     /// Eastern time, so "is the House in recess today" is asked in that zone
     /// wherever the phone is.
-    struct CalendarDay: Comparable, Hashable {
+    struct CalendarDay: Comparable, Hashable, Codable {
         let year: Int, month: Int, day: Int
 
         init(_ year: Int, _ month: Int, _ day: Int) {
@@ -67,7 +67,7 @@ enum CongressCalendarDirectory {
     }
 
     /// One scheduled stretch away, first and last day inclusive.
-    struct Recess: Hashable {
+    struct Recess: Hashable, Codable {
         let start: CalendarDay
         let end: CalendarDay
 
@@ -152,29 +152,44 @@ enum CongressCalendarDirectory {
         case unknown
     }
 
-    static func status(of chamber: Chamber, on date: Date = Date()) -> Status {
-        status(of: chamber, on: CalendarDay(date: date))
+    /// `live` is the auto-refreshed overlay (see `CongressCalendarLive`); it
+    /// defaults to whatever was last cached on-device.
+    static func status(
+        of chamber: Chamber,
+        on date: Date = Date(),
+        live: CongressCalendarLive? = CongressCalendarLiveStore.cached()
+    ) -> Status {
+        status(of: chamber, on: CalendarDay(date: date), live: live)
     }
 
-    static func status(of chamber: Chamber, on day: CalendarDay) -> Status {
+    static func status(of chamber: Chamber, on day: CalendarDay, live: CongressCalendarLive? = nil) -> Status {
         switch chamber {
-        case .senate: senateStatus(on: day)
-        case .house: houseStatus(on: day)
+        case .senate: senateStatus(on: day, live: live)
+        case .house: houseStatus(on: day, live: live)
         }
     }
 
-    /// The Senate publishes its absences, so: in a listed period → recess.
-    private static func senateStatus(on day: CalendarDay) -> Status {
-        let horizon = senateVerifiedThrough
-        guard day <= horizon, day >= CalendarDay(2026, 1, 1) else { return .unknown }
-        guard let current = senateRecesses.first(where: { $0.contains(day) }) else { return .legislativePeriod }
+    /// The Senate publishes its absences, so: in a listed period → recess. The
+    /// live XML for the year wins over the curated list when there is one.
+    private static func senateStatus(on day: CalendarDay, live: CongressCalendarLive?) -> Status {
+        let periods: [Recess]
+        if let fetched = live?.senateRecessesByYear[day.year], !fetched.isEmpty {
+            periods = fetched
+        } else if day.year == 2026 {
+            periods = senateRecesses
+        } else {
+            return .unknown
+        }
+        // A year's schedule says nothing about the next year, so it is the horizon.
+        let horizon = CalendarDay(day.year, 12, 31)
+        guard let current = periods.first(where: { $0.contains(day) }) else { return .legislativePeriod }
 
         // Walk forward to the first weekday that isn't in any listed recess.
         // Back-to-back periods (and the weekend between them) chain together.
         var candidate = current.end.adding(days: 1)
         var lastAwayDay = current.end
         while candidate <= horizon {
-            if let next = senateRecesses.first(where: { $0.contains(candidate) }) {
+            if let next = periods.first(where: { $0.contains(candidate) }) {
                 lastAwayDay = next.end
                 candidate = next.end.adding(days: 1)
             } else if candidate.isWeekend {
@@ -188,9 +203,12 @@ enum CongressCalendarDirectory {
 
     /// The House publishes the days it meets, so: a session day, or an ordinary
     /// weekend-sized gap before the next one → legislative period; a longer gap
-    /// → recess until that next session day.
-    private static func houseStatus(on day: CalendarDay) -> Status {
-        guard day >= houseVerifiedFrom, day <= houseVerifiedThrough else { return .unknown }
+    /// → recess until that next session day. Outside the curated window, the
+    /// live house.gov calendar (district-work days) takes over if it covers the day.
+    private static func houseStatus(on day: CalendarDay, live: CongressCalendarLive?) -> Status {
+        guard day >= houseVerifiedFrom, day <= houseVerifiedThrough else {
+            return liveHouseStatus(on: day, live: live)
+        }
         if houseSessionDays.contains(day) { return .legislativePeriod }
         guard let next = houseSessionDays.first(where: { $0 > day }) else {
             return .recess(through: houseVerifiedThrough, returns: nil)
@@ -199,5 +217,25 @@ enum CongressCalendarDirectory {
         return gap <= ordinaryGapDays
             ? .legislativePeriod
             : .recess(through: next.adding(days: -1), returns: next)
+    }
+
+    private static func liveHouseStatus(on day: CalendarDay, live: CongressCalendarLive?) -> Status {
+        guard let live, let from = live.houseCoveredFrom, let through = live.houseCoveredThrough,
+              day >= from, day <= through else { return .unknown }
+        guard live.houseAwayDays.contains(day) else { return .legislativePeriod }
+
+        // Extend across consecutive away days and the weekends between them.
+        var lastAway = day
+        var candidate = day.adding(days: 1)
+        while candidate <= through {
+            if live.houseAwayDays.contains(candidate) {
+                lastAway = candidate
+            } else if !candidate.isWeekend {
+                return .recess(through: lastAway, returns: candidate)
+            }
+            candidate = candidate.adding(days: 1)
+        }
+        // The page ran out before the recess did: the return date isn't known.
+        return .recess(through: lastAway, returns: nil)
     }
 }
