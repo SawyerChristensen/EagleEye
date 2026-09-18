@@ -34,7 +34,9 @@ struct AlignmentRing: View {
                 .stroke(.quaternary, lineWidth: lineWidth)
             if let percent {
                 Circle()
-                    .trim(from: 0, to: CGFloat(percent) / 100)
+                    // A sliver even at 0%, so "never agreed" reads as a red
+                    // score rather than as an empty, unscored ring.
+                    .trim(from: 0, to: max(CGFloat(percent) / 100, 0.025))
                     .stroke(
                         Self.color(for: percent),
                         style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)

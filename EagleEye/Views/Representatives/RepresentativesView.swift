@@ -74,6 +74,15 @@ struct RepresentativesView: View {
     @ViewBuilder
     private var usDelegationSection: some View {
         if !orderedRepresentatives.isEmpty {
+            NavigationLink(value: ScorecardDestination()) {
+                ScorecardEntryCard(
+                    entries: ScorecardEntry.entries(for: orderedRepresentatives, stances: stancesStore.sortedRecords),
+                    stanceCount: stancesStore.records.count
+                )
+            }
+            .buttonStyle(.plain)
+            .padding(.bottom, 8)
+
             SectionSubheader(title: "In Congress")
         }
 
@@ -215,6 +224,9 @@ struct RepresentativesView: View {
             }
             .navigationDestination(for: Representative.self) { rep in
                 RepresentativeDetailView(representative: rep)
+            }
+            .navigationDestination(for: ScorecardDestination.self) { _ in
+                ScorecardView(representatives: orderedRepresentatives)
             }
             .navigationDestination(for: Governor.self) { governor in
                 GovernorDetailView(governor: governor)
