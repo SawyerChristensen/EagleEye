@@ -125,6 +125,7 @@ struct RepresentativeDetailView: View {
                 }
             }
             .padding()
+            .readableContentWidth()
         }
         .navigationTitle(member.name)
         .navigationBarTitleDisplayMode(.inline)

@@ -187,6 +187,7 @@ struct BillDetailView: View {
                     .foregroundStyle(.secondary)
             }
             .padding(.horizontal)
+            .readableContentWidth()
             .padding(.bottom)
             //.padding(.top, 4)
         }

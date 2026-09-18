@@ -68,6 +68,7 @@ struct GovernorDetailView: View {
                 individualFundersSection
             }
             .padding()
+            .readableContentWidth()
         }
         .navigationTitle(governor.name)
         .navigationBarTitleDisplayMode(.inline)

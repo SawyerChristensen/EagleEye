@@ -41,6 +41,7 @@ struct StateBillDetailView: View {
                 }
             }
             .padding()
+            .readableContentWidth()
         }
         .navigationTitle("\(MapBoundary.stateName(for: bill.state)) Bill")
         .navigationBarTitleDisplayMode(.inline)

@@ -59,6 +59,7 @@ struct ContactRepsSheet: View {
                         .foregroundStyle(.secondary)
                 }
                 .padding()
+                .readableContentWidth()
             }
             .navigationTitle("Contact Your Reps")
             .navigationBarTitleDisplayMode(.inline)

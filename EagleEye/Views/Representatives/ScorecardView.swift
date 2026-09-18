@@ -143,6 +143,7 @@ struct ScorecardView: View {
                 }
             }
             .padding()
+            .readableContentWidth()
         }
         .navigationTitle("Your Scorecard")
         .navigationBarTitleDisplayMode(.inline)

@@ -62,6 +62,19 @@ struct ContentView: View {
         ZStack {
             content
                 .onOpenURL(perform: handleDeepLink)
+                #if DEBUG
+                // `-DebugOpenURL eagleeye://…` routes a deep link through the
+                // normal handler at launch. `simctl openurl` raises a system
+                // "Open in Politica?" prompt that a scripted run can't answer.
+                .task {
+                    let arguments = ProcessInfo.processInfo.arguments
+                    if let flag = arguments.firstIndex(of: "-DebugOpenURL"),
+                       arguments.indices.contains(flag + 1),
+                       let url = URL(string: arguments[flag + 1]) {
+                        handleDeepLink(url)
+                    }
+                }
+                #endif
 
             if !hasCompletedOnboarding {
                 onboardingView

@@ -48,6 +48,7 @@ struct CompareMembersView: View {
                     togetherCard(first, second)
                 }
                 .padding()
+                .readableContentWidth()
             } else {
                 ContentUnavailableView(
                     "Nothing to Compare",

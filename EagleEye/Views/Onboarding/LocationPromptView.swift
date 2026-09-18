@@ -110,6 +110,8 @@ struct LocationPromptView: View {
                     }
                 }
                 .padding(.horizontal, 32)
+                // On iPad the button and ZIP field otherwise run edge to edge.
+                .readableContentWidth(480)
             }
         }
     }
