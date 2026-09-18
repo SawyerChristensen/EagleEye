@@ -165,6 +165,11 @@ Notes:
 - The "Following" chip is a sentinel item (`HomeFeedView.followingFilter`) in the same `FilterChipRow` as the real topics; it only appears once something is followed.
 - The background refresh reads `FollowedTopicsStore.storedTopics()` straight from UserDefaults — it has no live store.
 
+## What's New sheet
+- [x] `WhatsNew` + `WhatsNewView`, presented once per edition after the launch cover clears
+Notes:
+- To announce a release, bump `WhatsNew.edition` and edit `WhatsNew.highlights`. Brand-new users never see it (onboarding is their intro, and `ContentView.init` marks the edition seen for them). DEBUG builds reset onboarding every launch, so it only shows under `-KeepOnboardingState`.
+
 ## Stances + scores for state legislators
 Notes:
 - Not started. `StateBillDetailView` has no stance card and LegiScan roll calls aren't wired into `AlignmentCalculator`. Would need a state-bill key scheme in `StanceRecord` and a LegiScan roll-call fetch.

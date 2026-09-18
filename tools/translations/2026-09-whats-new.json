@@ -1,0 +1,112 @@
+{
+ "What's New in Politica": {
+  "de": "Neu in Politica",
+  "es": "Novedades de Politica",
+  "fr": "Nouveautés de Politica",
+  "fr-CA": "Nouveautés de Politica",
+  "nb": "Nytt i Politica",
+  "nl": "Nieuw in Politica",
+  "pt-BR": "Novidades do Politica",
+  "sv": "Nytt i Politica"
+ },
+ "Continue": {
+  "de": "Weiter",
+  "es": "Continuar",
+  "fr": "Continuer",
+  "fr-CA": "Continuer",
+  "nb": "Fortsett",
+  "nl": "Ga door",
+  "pt-BR": "Continuar",
+  "sv": "Fortsätt"
+ },
+ "Contact your reps in one tap": {
+  "de": "Abgeordnete mit einem Tipp kontaktieren",
+  "es": "Contacta a tus representantes con un toque",
+  "fr": "Contactez vos élus en un geste",
+  "fr-CA": "Contactez vos élus en un geste",
+  "nb": "Kontakt representantene dine med ett trykk",
+  "nl": "Neem met één tik contact op",
+  "pt-BR": "Fale com seus representantes com um toque",
+  "sv": "Kontakta dina representanter med ett tryck"
+ },
+ "Every bill comes with a ready-to-read call script and your members' office numbers.": {
+  "de": "Zu jeder Vorlage gibt es ein fertiges Gesprächsskript und die Büronummern Ihrer Abgeordneten.",
+  "es": "Cada proyecto incluye un guion de llamada listo para leer y los teléfonos de las oficinas de tus representantes.",
+  "fr": "Chaque texte s’accompagne d’un script d’appel prêt à lire et des numéros des bureaux de vos élus.",
+  "fr-CA": "Chaque projet de loi s’accompagne d’un script d’appel prêt à lire et des numéros des bureaux de vos élus.",
+  "nb": "Hver sak kommer med et ferdig samtalemanus og telefonnumrene til representantenes kontorer.",
+  "nl": "Bij elk wetsvoorstel hoort een kant-en-klaar belscript en de kantoornummers van je vertegenwoordigers.",
+  "pt-BR": "Cada projeto vem com um roteiro de ligação pronto e os telefones dos gabinetes dos seus representantes.",
+  "sv": "Varje förslag har ett färdigt samtalsmanus och telefonnumren till dina representanters kontor."
+ },
+ "Follow the topics you care about": {
+  "de": "Folgen Sie den Themen, die Ihnen wichtig sind",
+  "es": "Sigue los temas que te importan",
+  "fr": "Suivez les sujets qui comptent pour vous",
+  "fr-CA": "Suivez les sujets qui comptent pour vous",
+  "nb": "Følg temaene du bryr deg om",
+  "nl": "Volg de onderwerpen die jij belangrijk vindt",
+  "pt-BR": "Siga os temas que importam para você",
+  "sv": "Följ de ämnen du bryr dig om"
+ },
+ "Filter the feed to your topics and get alerted when one of their bills passes.": {
+  "de": "Filtern Sie den Feed nach Ihren Themen und erhalten Sie einen Hinweis, wenn eine Vorlage dazu verabschiedet wird.",
+  "es": "Filtra el feed por tus temas y recibe un aviso cuando se apruebe alguno de sus proyectos.",
+  "fr": "Filtrez le fil selon vos sujets et soyez averti lorsqu’un de leurs textes est adopté.",
+  "fr-CA": "Filtrez le fil selon vos sujets et soyez averti lorsqu’un de leurs projets de loi est adopté.",
+  "nb": "Filtrer feeden på temaene dine og få varsel når en av sakene vedtas.",
+  "nl": "Filter de feed op jouw onderwerpen en krijg een melding wanneer een van die wetsvoorstellen wordt aangenomen.",
+  "pt-BR": "Filtre o feed pelos seus temas e seja avisado quando um dos projetos for aprovado.",
+  "sv": "Filtrera flödet på dina ämnen och få en notis när något av deras förslag antas."
+ },
+ "The full story of every bill": {
+  "de": "Die ganze Geschichte jeder Vorlage",
+  "es": "La historia completa de cada proyecto",
+  "fr": "Toute l’histoire de chaque texte",
+  "fr-CA": "Toute l’histoire de chaque projet de loi",
+  "nb": "Hele historien om hver sak",
+  "nl": "Het hele verhaal van elk wetsvoorstel",
+  "pt-BR": "A história completa de cada projeto",
+  "sv": "Hela historien om varje förslag"
+ },
+ "Sponsors, cosponsors by party, a milestone timeline, and links to the full text and cost estimate.": {
+  "de": "Initiatoren, Mitunterzeichner nach Partei, eine Zeitleiste der Meilensteine sowie Links zum Volltext und zur Kostenschätzung.",
+  "es": "Patrocinadores, copatrocinadores por partido, una cronología de hitos y enlaces al texto completo y a la estimación de costos.",
+  "fr": "Auteurs, cosignataires par parti, chronologie des étapes clés et liens vers le texte intégral et l’estimation des coûts.",
+  "fr-CA": "Parrains, coparrains par parti, chronologie des étapes clés et liens vers le texte intégral et l’estimation des coûts.",
+  "nb": "Forslagsstillere, medforslagsstillere etter parti, en tidslinje over milepæler og lenker til fullteksten og kostnadsanslaget.",
+  "nl": "Indieners, mede-indieners per partij, een tijdlijn met mijlpalen en links naar de volledige tekst en de kostenraming.",
+  "pt-BR": "Autores, coautores por partido, uma linha do tempo de marcos e links para o texto completo e a estimativa de custos.",
+  "sv": "Förslagsställare, medförslagsställare per parti, en tidslinje med milstolpar och länkar till fulltexten och kostnadsberäkningen."
+ },
+ "Find and compare any member": {
+  "de": "Jedes Mitglied finden und vergleichen",
+  "es": "Busca y compara a cualquier miembro",
+  "fr": "Trouvez et comparez n’importe quel membre",
+  "fr-CA": "Trouvez et comparez n’importe quel membre",
+  "nb": "Finn og sammenlign ethvert medlem",
+  "nl": "Vind en vergelijk elk lid",
+  "pt-BR": "Encontre e compare qualquer membro",
+  "sv": "Hitta och jämför vilken ledamot som helst"
+ },
+ "Search all of Congress by name, state or party, and put two of your members side by side.": {
+  "de": "Durchsuchen Sie den gesamten Kongress nach Name, Bundesstaat oder Partei und stellen Sie zwei Ihrer Abgeordneten nebeneinander.",
+  "es": "Busca en todo el Congreso por nombre, estado o partido, y compara a dos de tus representantes lado a lado.",
+  "fr": "Recherchez dans tout le Congrès par nom, État ou parti, et comparez deux de vos élus côte à côte.",
+  "fr-CA": "Recherchez dans tout le Congrès par nom, État ou parti, et comparez deux de vos élus côte à côte.",
+  "nb": "Søk i hele Kongressen etter navn, delstat eller parti, og sett to av medlemmene dine side om side.",
+  "nl": "Doorzoek het hele Congres op naam, staat of partij en zet twee van je vertegenwoordigers naast elkaar.",
+  "pt-BR": "Pesquise todo o Congresso por nome, estado ou partido e coloque dois dos seus representantes lado a lado.",
+  "sv": "Sök i hela kongressen på namn, delstat eller parti och ställ två av dina ledamöter sida vid sida."
+ },
+ "Mark any bill Support or Oppose and Politica scores each of your representatives against where you stand.": {
+  "de": "Markieren Sie eine Vorlage mit Dafür oder Dagegen, und Politica bewertet jeden Ihrer Abgeordneten anhand Ihrer Haltung.",
+  "es": "Marca cualquier proyecto como A favor o En contra y Politica puntúa a cada uno de tus representantes según tu postura.",
+  "fr": "Indiquez Pour ou Contre sur un texte et Politica évalue chacun de vos élus par rapport à vos positions.",
+  "fr-CA": "Indiquez Pour ou Contre sur un projet de loi et Politica évalue chacun de vos élus par rapport à vos positions.",
+  "nb": "Merk en sak med For eller Mot, så vurderer Politica hver av representantene dine opp mot standpunktene dine.",
+  "nl": "Markeer een wetsvoorstel met Voor of Tegen en Politica beoordeelt elk van je vertegenwoordigers op basis van jouw standpunt.",
+  "pt-BR": "Marque qualquer projeto como A favor ou Contra e o Politica pontua cada um dos seus representantes de acordo com a sua posição.",
+  "sv": "Markera ett förslag med För eller Emot, så bedömer Politica var och en av dina representanter utifrån var du står."
+ }
+}

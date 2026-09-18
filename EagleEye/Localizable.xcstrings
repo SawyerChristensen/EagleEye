@@ -7180,6 +7180,58 @@
         }
       }
     },
+    "Contact your reps in one tap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgeordnete mit einem Tipp kontaktieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacta a tus representantes con un toque"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contactez vos élus en un geste"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contactez vos élus en un geste"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakt representantene dine med ett trykk"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neem met één tik contact op"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fale com seus representantes com um toque"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakta dina representanter med ett tryck"
+          }
+        }
+      }
+    },
     "Contains Parliamentary information licensed under the Open Parliament Licence v3.0." : {
       "comment" : "Data Sources & Attributions row: attribution text for UK Parliament. MANDATED VERBATIM by the Open Parliament Licence v3.0 — do not translate or reword.",
       "localizations" : {
@@ -7229,6 +7281,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contains Parliamentary information licensed under the Open Parliament Licence v3.0."
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsett"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga door"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsätt"
           }
         }
       }
@@ -10834,6 +10938,58 @@
         }
       }
     },
+    "Every bill comes with a ready-to-read call script and your members' office numbers." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu jeder Vorlage gibt es ein fertiges Gesprächsskript und die Büronummern Ihrer Abgeordneten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada proyecto incluye un guion de llamada listo para leer y los teléfonos de las oficinas de tus representantes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque texte s’accompagne d’un script d’appel prêt à lire et des numéros des bureaux de vos élus."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque projet de loi s’accompagne d’un script d’appel prêt à lire et des numéros des bureaux de vos élus."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hver sak kommer med et ferdig samtalemanus og telefonnumrene til representantenes kontorer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bij elk wetsvoorstel hoort een kant-en-klaar belscript en de kantoornummers van je vertegenwoordigers."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada projeto vem com um roteiro de ligação pronto e os telefones dos gabinetes dos seus representantes."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varje förslag har ett färdigt samtalsmanus och telefonnumren till dina representanters kontor."
+          }
+        }
+      }
+    },
     "Every external data provider Politica reads from, along with its required attribution, is listed in Settings › “Data Sources & Attributions.” Requests to those providers are made directly from your device over HTTPS." : {
       "comment" : "A description of the data sources that the app uses.",
       "isCommentAutoGenerated" : true,
@@ -11527,6 +11683,58 @@
         }
       }
     },
+    "Filter the feed to your topics and get alerted when one of their bills passes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtern Sie den Feed nach Ihren Themen und erhalten Sie einen Hinweis, wenn eine Vorlage dazu verabschiedet wird."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtra el feed por tus temas y recibe un aviso cuando se apruebe alguno de sus proyectos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrez le fil selon vos sujets et soyez averti lorsqu’un de leurs textes est adopté."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrez le fil selon vos sujets et soyez averti lorsqu’un de leurs projets de loi est adopté."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrer feeden på temaene dine og få varsel når en av sakene vedtas."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter de feed op jouw onderwerpen en krijg een melding wanneer een van die wetsvoorstellen wordt aangenomen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtre o feed pelos seus temas e seja avisado quando um dos projetos for aprovado."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrera flödet på dina ämnen och få en notis när något av deras förslag antas."
+          }
+        }
+      }
+    },
     "Finance and Financial Sector" : {
       "comment" : "A Library of Congress policy area assigned to a U.S. bill, shown as a topic chip.",
       "extractionState" : "manual",
@@ -11687,6 +11895,58 @@
         }
       }
     },
+    "Find and compare any member" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Mitglied finden und vergleichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca y compara a cualquier miembro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvez et comparez n’importe quel membre"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvez et comparez n’importe quel membre"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finn og sammenlign ethvert medlem"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vind en vergelijk elk lid"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontre e compare qualquer membro"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hitta och jämför vilken ledamot som helst"
+          }
+        }
+      }
+    },
     "Find Your Representatives" : {
       "comment" : "A title for the screen that shows the user's location.",
       "isCommentAutoGenerated" : true,
@@ -11842,6 +12102,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Följ"
+          }
+        }
+      }
+    },
+    "Follow the topics you care about" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgen Sie den Themen, die Ihnen wichtig sind"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue los temas que te importan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivez les sujets qui comptent pour vous"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivez les sujets qui comptent pour vous"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Følg temaene du bryr deg om"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg de onderwerpen die jij belangrijk vindt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siga os temas que importam para você"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Följ de ämnen du bryr dig om"
           }
         }
       }
@@ -17163,6 +17475,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Karta"
+          }
+        }
+      }
+    },
+    "Mark any bill Support or Oppose and Politica scores each of your representatives against where you stand." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markieren Sie eine Vorlage mit Dafür oder Dagegen, und Politica bewertet jeden Ihrer Abgeordneten anhand Ihrer Haltung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marca cualquier proyecto como A favor o En contra y Politica puntúa a cada uno de tus representantes según tu postura."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indiquez Pour ou Contre sur un texte et Politica évalue chacun de vos élus par rapport à vos positions."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indiquez Pour ou Contre sur un projet de loi et Politica évalue chacun de vos élus par rapport à vos positions."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merk en sak med For eller Mot, så vurderer Politica hver av representantene dine opp mot standpunktene dine."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markeer een wetsvoorstel met Voor of Tegen en Politica beoordeelt elk van je vertegenwoordigers op basis van jouw standpunt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marque qualquer projeto como A favor ou Contra e o Politica pontua cada um dos seus representantes de acordo com a sua posição."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markera ett förslag med För eller Emot, så bedömer Politica var och en av dina representanter utifrån var du står."
           }
         }
       }
@@ -26534,6 +26898,58 @@
         }
       }
     },
+    "Search all of Congress by name, state or party, and put two of your members side by side." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durchsuchen Sie den gesamten Kongress nach Name, Bundesstaat oder Partei und stellen Sie zwei Ihrer Abgeordneten nebeneinander."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca en todo el Congreso por nombre, estado o partido, y compara a dos de tus representantes lado a lado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherchez dans tout le Congrès par nom, État ou parti, et comparez deux de vos élus côte à côte."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherchez dans tout le Congrès par nom, État ou parti, et comparez deux de vos élus côte à côte."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk i hele Kongressen etter navn, delstat eller parti, og sett to av medlemmene dine side om side."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doorzoek het hele Congres op naam, staat of partij en zet twee van je vertegenwoordigers naast elkaar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquise todo o Congresso por nome, estado ou partido e coloque dois dos seus representantes lado a lado."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sök i hela kongressen på namn, delstat eller parti och ställ två av dina ledamöter sida vid sida."
+          }
+        }
+      }
+    },
     "Search Bills" : {
       "comment" : "A title for a screen that lets users search for bills.",
       "isCommentAutoGenerated" : true,
@@ -27913,6 +28329,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Förslagsställare"
+          }
+        }
+      }
+    },
+    "Sponsors, cosponsors by party, a milestone timeline, and links to the full text and cost estimate." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Initiatoren, Mitunterzeichner nach Partei, eine Zeitleiste der Meilensteine sowie Links zum Volltext und zur Kostenschätzung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patrocinadores, copatrocinadores por partido, una cronología de hitos y enlaces al texto completo y a la estimación de costos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auteurs, cosignataires par parti, chronologie des étapes clés et liens vers le texte intégral et l’estimation des coûts."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parrains, coparrains par parti, chronologie des étapes clés et liens vers le texte intégral et l’estimation des coûts."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forslagsstillere, medforslagsstillere etter parti, en tidslinje over milepæler og lenker til fullteksten og kostnadsanslaget."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indieners, mede-indieners per partij, een tijdlijn met mijlpalen en links naar de volledige tekst en de kostenraming."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autores, coautores por partido, uma linha do tempo de marcos e links para o texto completo e a estimativa de custos."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förslagsställare, medförslagsställare per parti, en tidslinje med milstolpar och länkar till fulltexten och kostnadsberäkningen."
           }
         }
       }
@@ -30011,6 +30479,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tack för att du tog dig tid."
+          }
+        }
+      }
+    },
+    "The full story of every bill" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die ganze Geschichte jeder Vorlage"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La historia completa de cada proyecto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toute l’histoire de chaque texte"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toute l’histoire de chaque projet de loi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hele historien om hver sak"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het hele verhaal van elk wetsvoorstel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A história completa de cada projeto"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hela historien om varje förslag"
           }
         }
       }
@@ -34026,6 +34546,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vad som stannar på din enhet"
+          }
+        }
+      }
+    },
+    "What's New in Politica" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu in Politica"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novedades de Politica"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveautés de Politica"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveautés de Politica"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nytt i Politica"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuw in Politica"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novidades do Politica"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nytt i Politica"
           }
         }
       }

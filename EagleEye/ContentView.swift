@@ -46,6 +46,12 @@ struct ContentView: View {
     @State private var launchCoverFade = false
     @State private var launchCoverDragUp = false
 
+    /// The one-time "What's New" sheet for existing users (see `WhatsNew`).
+    @State private var isWhatsNewPresented = false
+    /// Whether onboarding was already done when this launch began — i.e. this
+    /// is an existing user, not someone who just finished onboarding.
+    private let hadCompletedOnboardingAtLaunch: Bool
+
     @Environment(\.scenePhase) private var scenePhase
 
     /// Defaults to the map tab when an election is ongoing (see
@@ -56,8 +62,12 @@ struct ContentView: View {
         if ElectionDirectory.isElectionOngoing(forCountryID: "USA") {
             _selection = State(initialValue: .map)
         }
-        _showLaunchCover = State(initialValue:
-            UserDefaults.standard.bool(forKey: "hasCompletedOnboarding"))
+        let onboarded = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
+        _showLaunchCover = State(initialValue: onboarded)
+        hadCompletedOnboardingAtLaunch = onboarded
+        // Someone installing fresh gets the onboarding, not a changelog — and
+        // must not be shown this edition on their *next* launch either.
+        if !onboarded { WhatsNew.markSeen() }
     }
 
     var body: some View {
@@ -83,6 +93,9 @@ struct ContentView: View {
             } else if showLaunchCover {
                 launchCoverView
             }
+        }
+        .sheet(isPresented: $isWhatsNewPresented) {
+            WhatsNewView()
         }
         .onChange(of: scenePhase) { _, newPhase in
             switch newPhase {
@@ -397,6 +410,11 @@ struct ContentView: View {
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             showLaunchCover = false
+            // Once the cover is gone and the feed is on screen, introduce this
+            // release's features to people who were already using the app.
+            if WhatsNew.shouldPresent(hadCompletedOnboardingAtLaunch: hadCompletedOnboardingAtLaunch) {
+                isWhatsNewPresented = true
+            }
         }
     }
 
