@@ -354,7 +354,10 @@ struct HomeFeedView: View {
                             Image(systemName: followedTopicsStore.topics.isEmpty ? "star" : "star.fill")
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(followedTopicsStore.topics.isEmpty ? Color.secondary : Color.yellow)
-                                .frame(width: 34, height: 28)
+                                // Padding, not a fixed frame, so the capsule
+                                // grows with the glyph at larger text sizes.
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 6)
                                 .background(Color.secondary.opacity(0.12), in: .capsule)
                         }
                         .buttonStyle(.plain)

@@ -36,13 +36,16 @@ struct ScorecardEntryCard: View {
     let entries: [ScorecardEntry]
     let stanceCount: Int
 
+    /// Scales with Dynamic Type so the glyph never outgrows its circle.
+    @ScaledMetric(relativeTo: .title2) private var iconDiameter: CGFloat = 44
+
     var body: some View {
         HStack(spacing: 14) {
             if stanceCount == 0 {
                 Image(systemName: "person.fill.checkmark")
                     .font(.title2)
                     .foregroundStyle(.tint)
-                    .frame(width: 44, height: 44)
+                    .frame(width: iconDiameter, height: iconDiameter)
                     .background(.tint.opacity(0.12), in: .circle)
                     .accessibilityHidden(true)
             } else {

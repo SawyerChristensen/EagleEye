@@ -200,17 +200,36 @@ private struct CompareRow<Leading: View, Trailing: View>: View {
     @ViewBuilder let leading: Leading
     @ViewBuilder let trailing: Trailing
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        HStack(spacing: 8) {
-            leading.frame(maxWidth: .infinity)
-            Text(title)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .frame(width: 92)
-            trailing.frame(maxWidth: .infinity)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                // The narrow middle column hyphenates every label at these
+                // sizes ("Partici-pation"), so the label moves above the pair.
+                VStack(spacing: 6) {
+                    label
+                    HStack(spacing: 8) {
+                        leading.frame(maxWidth: .infinity)
+                        trailing.frame(maxWidth: .infinity)
+                    }
+                }
+            } else {
+                HStack(spacing: 8) {
+                    leading.frame(maxWidth: .infinity)
+                    label.frame(width: 92)
+                    trailing.frame(maxWidth: .infinity)
+                }
+            }
         }
         .padding(.vertical, 12)
+    }
+
+    private var label: some View {
+        Text(title)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
     }
 }
 

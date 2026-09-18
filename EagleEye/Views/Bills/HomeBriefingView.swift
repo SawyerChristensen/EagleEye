@@ -115,12 +115,15 @@ struct HomeBriefingView: View {
 private struct StanceTipCard: View {
     let onDismiss: () -> Void
 
+    /// Scales with Dynamic Type so the glyph never outgrows its circle.
+    @ScaledMetric(relativeTo: .title3) private var iconDiameter: CGFloat = 40
+
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "hand.thumbsup.fill")
                 .font(.title3)
                 .foregroundStyle(.white)
-                .frame(width: 40, height: 40)
+                .frame(width: iconDiameter, height: iconDiameter)
                 .background(Color.accentColor.gradient, in: .circle)
                 .accessibilityHidden(true)
 
@@ -159,18 +162,26 @@ private struct ElectionCountdownCard: View {
     /// The user's House member, whose seat is on every federal ballot.
     let houseMember: Representative?
 
+    @ScaledMetric(relativeTo: .title) private var tileSide: CGFloat = 64
+    @ScaledMetric(relativeTo: .title) private var numberSize: CGFloat = 30
+
     var body: some View {
         HStack(spacing: 14) {
             VStack(spacing: 0) {
                 Text(days, format: .number)
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                    .font(.system(size: numberSize, weight: .bold, design: .rounded))
                     .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                 Text(days == 1 ? "day" : "days")
                     .font(.caption2.weight(.semibold))
                     .textCase(.uppercase)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
             .foregroundStyle(.white)
-            .frame(width: 64, height: 64)
+            .padding(4)
+            .frame(width: tileSide, height: tileSide)
             .background(Color.accentColor.gradient, in: .rect(cornerRadius: 14))
             .accessibilityHidden(true)
 
@@ -203,6 +214,11 @@ private struct ElectionCountdownCard: View {
 private struct BriefingVoteCard: View {
     let item: BriefingVote
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .footnote) private var cardWidth: CGFloat = 210
+    @ScaledMetric(relativeTo: .footnote) private var portraitSize: CGFloat = 30
+    @ScaledMetric(relativeTo: .footnote) private var titleMinHeight: CGFloat = 50
+
     private var color: Color {
         switch item.vote.position {
         case .yea: .green
@@ -227,10 +243,20 @@ private struct BriefingVoteCard: View {
         }
     }
 
+    private var positionPill: some View {
+        Text(item.vote.position.localizedName)
+            .font(.caption2.bold())
+            .foregroundStyle(color)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(color.opacity(0.15), in: .capsule)
+            .fixedSize()
+    }
+
     private var card: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                RepresentativePortrait(representative: item.representative, size: 30)
+                RepresentativePortrait(representative: item.representative, size: portraitSize)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(MemberVote.lastName(fromDisplayName: item.representative.name))
                         .font(.footnote.weight(.semibold))
@@ -238,24 +264,24 @@ private struct BriefingVoteCard: View {
                     Text(item.vote.date, format: .dateTime.month().day())
                         .font(.caption2)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
                 Spacer(minLength: 4)
-                Text(item.vote.position.localizedName)
-                    .font(.caption2.bold())
-                    .foregroundStyle(color)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(color.opacity(0.15), in: .capsule)
+                // At accessibility sizes the pill moves to its own line below,
+                // where it has room; squeezed in here it crushed the name.
+                if !dynamicTypeSize.isAccessibilitySize { positionPill }
             }
+            if dynamicTypeSize.isAccessibilitySize { positionPill }
 
             Text(billName)
                 .font(.footnote)
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, minHeight: 50, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: titleMinHeight, alignment: .topLeading)
         }
         .padding(12)
-        .frame(width: 210)
+        // Capped so one card never outgrows the screen at the largest sizes.
+        .frame(width: min(cardWidth, 330))
         .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
         .contentShape(.rect(cornerRadius: 16))
         .accessibilityElement(children: .combine)
