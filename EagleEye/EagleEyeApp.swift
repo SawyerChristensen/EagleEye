@@ -11,8 +11,11 @@ import SwiftUI
 struct EagleEyeApp: App {
     init() {
         #if DEBUG
-        // Force the onboarding to show up every time we build the app
-        UserDefaults.standard.set(false, forKey: "hasCompletedOnboarding")
+        // Force the onboarding to show up every time we build the app. Pass
+        // `-KeepOnboardingState` to skip this (e.g. scripted simulator runs).
+        if !ProcessInfo.processInfo.arguments.contains("-KeepOnboardingState") {
+            UserDefaults.standard.set(false, forKey: "hasCompletedOnboarding")
+        }
         
         if ProcessInfo.processInfo.arguments.contains("-ResetAppState"),
            let bundleID = Bundle.main.bundleIdentifier {

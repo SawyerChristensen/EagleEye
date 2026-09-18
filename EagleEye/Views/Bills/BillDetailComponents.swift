@@ -412,7 +412,18 @@ private struct UserRepMatchKeysKey: EnvironmentKey {
     static let defaultValue: Set<String> = []
 }
 
+private struct UserRepresentativesKey: EnvironmentKey {
+    static let defaultValue: [Representative] = []
+}
+
 extension EnvironmentValues {
+    /// The user's own members of Congress, so a bill's detail screen can offer
+    /// to contact them about it. Empty until the delegation has loaded.
+    var userRepresentatives: [Representative] {
+        get { self[UserRepresentativesKey.self] }
+        set { self[UserRepresentativesKey.self] = newValue }
+    }
+
     /// Bioguide IDs of the user's own representatives, used to surface their
     /// votes at the top of a bill's House roll-call breakdown.
     var userRepBioguideIDs: Set<String> {

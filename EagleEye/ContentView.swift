@@ -165,6 +165,7 @@ struct ContentView: View {
         // roll-call tally can surface their representatives' votes on top. The
         // House tally matches on Bioguide ID; the Senate roster has none, so it
         // matches on a state+surname key instead.
+        .environment(\.userRepresentatives, store.representatives)
         .environment(\.userRepBioguideIDs, Set(store.representatives.compactMap(\.bioguideID)))
         .environment(\.userRepMatchKeys, Set(store.representatives.map {
             MemberVote.matchKey(

@@ -21,6 +21,9 @@ struct BillDetailView: View {
     @Environment(\.userRepBioguideIDs) var userRepIDs
     @Environment(\.userRepMatchKeys) var userRepMatchKeys
     @Environment(BookmarksStore.self) private var bookmarksStore
+    /// The user's delegation, for the "Contact Your Reps" sheet.
+    @Environment(\.userRepresentatives) private var userRepresentatives
+    @State private var isContactSheetPresented = false
 
     private let service = CongressService()
     @State var voteLoad: VoteLoadState = .loading
@@ -133,6 +136,18 @@ struct BillDetailView: View {
                 if bill.stableKey != nil {
                     BillStanceCard(bill: bill, userVotes: loadedUserVotes)
                         .padding(.top, 4)
+
+                    if !userRepresentatives.isEmpty {
+                        Button {
+                            isContactSheetPresented = true
+                        } label: {
+                            Label("Contact Your Reps About This Bill", systemImage: "phone.bubble")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 4)
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
                 }
 
                 Divider()
@@ -180,6 +195,9 @@ struct BillDetailView: View {
             }
         }
         .task { await loadVotes() }
+        .sheet(isPresented: $isContactSheetPresented) {
+            ContactRepsSheet(bill: bill, representatives: userRepresentatives)
+        }
     }
 
     // MARK: - Vote loading
