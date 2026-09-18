@@ -88,18 +88,28 @@ struct HomeBriefingView: View {
                     .transition(.opacity)
             }
 
-            if let upcomingElection {
-                ElectionCountdownCard(
-                    election: upcomingElection.election,
-                    days: upcomingElection.days,
-                    houseMember: representatives.first { $0.office == .representative }
-                )
+            // The election countdown and recess notice share one card: as
+            // separate cards they pushed the first bill most of the way down
+            // the screen, and the feed is what people came for.
+            if upcomingElection != nil || showsRecessCard {
+                VStack(alignment: .leading, spacing: 10) {
+                    if let upcomingElection {
+                        ElectionCountdownCard(
+                            election: upcomingElection.election,
+                            days: upcomingElection.days,
+                            houseMember: representatives.first { $0.office == .representative }
+                        )
+                    }
+                    if upcomingElection != nil, showsRecessCard {
+                        Divider()
+                    }
+                    if showsRecessCard {
+                        CongressRecessCard(statuses: recessStatuses)
+                    }
+                }
+                .padding(12)
+                .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
                 .padding(.horizontal)
-            }
-
-            if showsRecessCard {
-                CongressRecessCard(statuses: recessStatuses)
-                    .padding(.horizontal)
             }
 
             if !votes.isEmpty {
@@ -177,7 +187,9 @@ private struct StanceTipCard: View {
 private struct CongressRecessCard: View {
     let statuses: [(chamber: Chamber, status: CongressCalendarDirectory.Status)]
 
-    @ScaledMetric(relativeTo: .title3) private var iconDiameter: CGFloat = 40
+    /// Matches `ElectionCountdownCard.tileSide` so the two rows' text aligns.
+    @ScaledMetric(relativeTo: .title) private var columnWidth: CGFloat = 48
+    @ScaledMetric(relativeTo: .title3) private var iconDiameter: CGFloat = 36
 
     private var chambersInRecess: [Chamber] {
         statuses.compactMap { if case .recess = $0.status { $0.chamber } else { nil } }
@@ -195,19 +207,22 @@ private struct CongressRecessCard: View {
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .center, spacing: 12) {
             Image(systemName: "moon.zzz.fill")
                 .font(.title3)
                 .foregroundStyle(.white)
                 .frame(width: iconDiameter, height: iconDiameter)
                 .background(Color.indigo.gradient, in: .circle)
+                .frame(width: columnWidth)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
                     .font(.subheadline.weight(.semibold))
                     .fixedSize(horizontal: false, vertical: true)
-                ForEach(statuses, id: \.chamber) { item in
+                // Only the chambers that are away get a line; the title already
+                // implies the other one isn't ("The House is in recess").
+                ForEach(statuses.filter { chambersInRecess.contains($0.chamber) }, id: \.chamber) { item in
                     Text(detail(for: item.chamber, status: item.status))
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -216,8 +231,6 @@ private struct CongressRecessCard: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(12)
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
         .accessibilityElement(children: .combine)
     }
 
@@ -248,11 +261,11 @@ private struct ElectionCountdownCard: View {
     /// The user's House member, whose seat is on every federal ballot.
     let houseMember: Representative?
 
-    @ScaledMetric(relativeTo: .title) private var tileSide: CGFloat = 64
-    @ScaledMetric(relativeTo: .title) private var numberSize: CGFloat = 30
+    @ScaledMetric(relativeTo: .title) private var tileSide: CGFloat = 48
+    @ScaledMetric(relativeTo: .title) private var numberSize: CGFloat = 22
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             VStack(spacing: 0) {
                 Text(days, format: .number)
                     .font(.system(size: numberSize, weight: .bold, design: .rounded))
@@ -268,7 +281,7 @@ private struct ElectionCountdownCard: View {
             .foregroundStyle(.white)
             .padding(4)
             .frame(width: tileSide, height: tileSide)
-            .background(Color.accentColor.gradient, in: .rect(cornerRadius: 14))
+            .background(Color.accentColor.gradient, in: .rect(cornerRadius: 12))
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
@@ -286,8 +299,6 @@ private struct ElectionCountdownCard: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(12)
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(days == 0
             ? Text("\(election.localizedOffice) is today")
