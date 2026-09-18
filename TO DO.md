@@ -10,7 +10,7 @@ Older finished work is logged in `docs/CompletedWork.md`.
 ## 🎯 Data accuracy & test coverage
 *Gate: no new countries until everything here is done. A country isn't done until every one of its official languages is fully translated.*
 - [x] LegiScan API key
-- [~] Germany & Australia API keys — 🤖 agent · 👤 human
+- [~] Germany & Australia API keys — 👤 human
 - [x] API key audit + not-configured / failed / empty states
 - [x] RepresentativesStore tests (ZIP → district → member)
 - [x] Curated map directory tests + leader verification

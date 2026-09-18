@@ -24,7 +24,7 @@ Working file for auto-dev agents. Humans don't normally read this; be as technic
 - [x] `LegiScanAPIKey` configured in `EagleEye/Secrets.plist` (owner did this 2026-09-15)
 
 ## Germany & Australia API keys
-- [ ] Add `TheyVoteForYouAPIKey` to `EagleEye/Secrets.example.plist` with an explanatory comment like the existing `LegiScanAPIKey`/`BundestagDIPAPIKey` entries, so a fresh clone learns it's needed. (`BundestagDIPAPIKey` is already there.)
+- [x] Add `TheyVoteForYouAPIKey` to `EagleEye/Secrets.example.plist` with an explanatory comment like the existing `LegiScanAPIKey`/`BundestagDIPAPIKey` entries, so a fresh clone learns it's needed. (`BundestagDIPAPIKey` is already there.)
 Notes:
 - Both keys are unconfigured, so Germany's and Australia's feeds are dark in every build. The not-configured UI state already exists (see API key audit).
 - Once the human adds the keys, live-check the Germany (Bundestag DIP) and Australia (TheyVoteForYou) members and bills screens load real data.
