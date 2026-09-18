@@ -10,5 +10,6 @@ import SwiftUI
 struct EagleEyeWidgetBundle: WidgetBundle {
     var body: some Widget {
         TopBillWidget()
+        ElectionCountdownWidget()
     }
 }

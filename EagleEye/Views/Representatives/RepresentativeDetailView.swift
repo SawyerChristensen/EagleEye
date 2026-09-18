@@ -109,6 +109,9 @@ struct RepresentativeDetailView: View {
                     contactSection
                 case .votes:
                     alignmentSection
+                    if !member.keyVotes.isEmpty {
+                        VotingRecordSummaryView(summary: VotingRecordSummary(votes: member.keyVotes))
+                    }
                     votingHistorySection
                 case .money:
                     // "Beats the Market" is temporarily hidden — to be
