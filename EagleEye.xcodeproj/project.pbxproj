@@ -79,6 +79,8 @@
 		BE7E57010000000000000007 /* EagleEyeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EagleEyeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BEF59A582FEB30D7009C2382 /* Politica.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Politica.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BEF922472FEC3B3800C3EE25 /* TO DO.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "TO DO.md"; sourceTree = "<group>"; };
+		C14931EFB42FFA74C2C2646D /* TO DO_agent.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "TO DO_agent.md"; sourceTree = "<group>"; };
+		3B68FE78CA8D2BA7E7DF82A6 /* TO DO_human.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "TO DO_human.md"; sourceTree = "<group>"; };
 		F7D0B29BC7BC65D443ECBD02 /* EagleEye/Models/Representative.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Models/Representative.swift; sourceTree = SOURCE_ROOT; };
 		FCE025ADD4CD955F782E96B4 /* EagleEye/Models/Bill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EagleEye/Models/Bill.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
@@ -177,6 +179,8 @@
 			isa = PBXGroup;
 			children = (
 				BEF922472FEC3B3800C3EE25 /* TO DO.md */,
+				C14931EFB42FFA74C2C2646D /* TO DO_agent.md */,
+				3B68FE78CA8D2BA7E7DF82A6 /* TO DO_human.md */,
 				BE4CABCE304A07CA00AAD046 /* Politica.storekit */,
 				BEF59A5A2FEB30D7009C2382 /* EagleEye */,
 				BEF59A682FEB30D9009C2382 /* EagleEyeTests */,
