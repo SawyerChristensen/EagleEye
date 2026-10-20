@@ -9,6 +9,7 @@
 //  no behavior change.
 //
 
+import CoreLocation
 import SwiftUI
 
 // MARK: - Navigation title
@@ -479,6 +480,10 @@ private struct UserRepresentativesKey: EnvironmentKey {
     static let defaultValue: [Representative] = []
 }
 
+private struct UserCoordinateKey: EnvironmentKey {
+    static let defaultValue: CLLocationCoordinate2D? = nil
+}
+
 extension EnvironmentValues {
     /// Normalized keys ("119-HR-5334") of the bills on this week's House floor
     /// schedule while votes are still ahead; empty once the House has left.
@@ -499,6 +504,14 @@ extension EnvironmentValues {
     var userRepBioguideIDs: Set<String> {
         get { self[UserRepBioguideIDsKey.self] }
         set { self[UserRepBioguideIDsKey.self] = newValue }
+    }
+
+    /// The coordinate the delegation was last resolved for, used by the home
+    /// briefing to sort nearby early-voting sites and drop boxes by distance
+    /// on-device. `nil` until a location or ZIP has been resolved.
+    var userCoordinate: CLLocationCoordinate2D? {
+        get { self[UserCoordinateKey.self] }
+        set { self[UserCoordinateKey.self] = newValue }
     }
 
     /// State+surname keys (see `MemberVote.matchKey`) for the user's own

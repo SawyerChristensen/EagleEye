@@ -9,6 +9,7 @@
 //  `ElectionDirectory` — so it costs no extra network requests.
 //
 
+import CoreLocation
 import SwiftUI
 
 /// One of the user's members' recent votes, flattened for the briefing strip.
@@ -45,6 +46,13 @@ struct HomeBriefingView: View {
     var onOpenFloorSchedule: (HouseFloorSchedule) -> Void = { _ in }
     /// The auto-refreshed calendar overlay; defaults to the on-device cache.
     var liveCalendar: CongressCalendarLive? = CongressCalendarLiveStore.cached()
+    /// Nearby early-voting sites and drop boxes, when a lookup has succeeded.
+    /// Fetched by the feed only while an election is actually running, so this
+    /// is `nil` for most of the cycle.
+    var votingFeed: VotingLocationFeed? = nil
+    /// Where to measure those sites from; `nil` until a location or ZIP has
+    /// resolved, in which case the card stays away rather than guessing.
+    var userCoordinate: CLLocationCoordinate2D? = nil
     /// Injectable so previews and tests can pin "today".
     var now: Date = Date()
 
@@ -58,6 +66,14 @@ struct HomeBriefingView: View {
     }
 
     private var votes: [BriefingVote] { BriefingVote.latest(from: representatives) }
+
+    /// The voting-locations card, or `nil` when there's no feed, no origin to
+    /// measure from, or nothing in the feed worth a row.
+    private var votingCard: VotingLocationsCard? {
+        guard let votingFeed, let userCoordinate else { return nil }
+        let card = VotingLocationsCard(feed: votingFeed, origin: userCoordinate)
+        return card.hasContent ? card : nil
+    }
 
     /// Optional so previews without the store still render.
     @Environment(StancesStore.self) private var stancesStore: StancesStore?
@@ -87,7 +103,9 @@ struct HomeBriefingView: View {
     /// Whether there's anything to show; the feed omits the row otherwise.
     /// (The tip alone doesn't count — it rides along with real content so a
     /// feed with no delegation yet isn't led by a bare promo.)
-    var hasContent: Bool { upcomingElection != nil || !votes.isEmpty || showsRecessCard || floorSchedule != nil }
+    var hasContent: Bool {
+        upcomingElection != nil || !votes.isEmpty || showsRecessCard || floorSchedule != nil || votingCard != nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -100,7 +118,7 @@ struct HomeBriefingView: View {
             // The election countdown and recess notice share one card: as
             // separate cards they pushed the first bill most of the way down
             // the screen, and the feed is what people came for.
-            if upcomingElection != nil || showsRecessCard || floorSchedule != nil {
+            if upcomingElection != nil || showsRecessCard || floorSchedule != nil || votingCard != nil {
                 VStack(alignment: .leading, spacing: 10) {
                     if let floorSchedule {
                         HouseFloorBriefingRow(
@@ -108,7 +126,7 @@ struct HomeBriefingView: View {
                             isHouseAway: isHouseAway,
                             onOpen: { onOpenFloorSchedule(floorSchedule) }
                         )
-                        if upcomingElection != nil || showsRecessCard { Divider() }
+                        if upcomingElection != nil || showsRecessCard || votingCard != nil { Divider() }
                     }
                     if let upcomingElection {
                         ElectionCountdownCard(
@@ -117,7 +135,14 @@ struct HomeBriefingView: View {
                             houseMember: representatives.first { $0.office == .representative }
                         )
                     }
-                    if upcomingElection != nil, showsRecessCard {
+                    // Voting locations sit directly under the countdown: the
+                    // countdown is what makes them urgent, and together they
+                    // answer "when" and "where" in one glance.
+                    if let votingCard {
+                        if upcomingElection != nil { Divider() }
+                        votingCard
+                    }
+                    if upcomingElection != nil || votingCard != nil, showsRecessCard {
                         Divider()
                     }
                     if showsRecessCard {

@@ -5,6 +5,7 @@
 //  The center "Home" tab: a feed of bills moving through Congress.
 //
 
+import CoreLocation
 import SwiftUI
 
 struct HomeFeedView: View {
@@ -29,6 +30,9 @@ struct HomeFeedView: View {
     @State private var floorSchedule: HouseFloorSchedule?
     /// The recess calendar's live overlay, refreshed at most daily.
     @State private var liveCalendar: CongressCalendarLive?
+    /// Nearby early-voting sites and drop boxes, looked up only while an
+    /// election is actually running.
+    @State private var votingFeed: VotingLocationFeed?
 
     /// Bills on this week's House schedule with their vote still ahead, for
     /// the flag on the bill screen. Empty once the House has left for the week.
@@ -48,8 +52,18 @@ struct HomeFeedView: View {
 
     /// The user's delegation, for the briefing strip above the feed.
     @Environment(\.userRepresentatives) private var userRepresentatives
+    @Environment(\.userCoordinate) private var userCoordinate
 
     @State private var path = NavigationPath()
+
+    /// Keys the voting-location lookup: a coarse coordinate while a U.S.
+    /// election is inside its ongoing window, `nil` otherwise. Re-running on
+    /// change means the card fills in the moment the delegation resolves,
+    /// rather than only on the launch after one.
+    private var votingLookupKey: String? {
+        guard let userCoordinate, ElectionDirectory.isElectionOngoing(forCountryID: "USA") else { return nil }
+        return String(format: "%.2f,%.2f", userCoordinate.latitude, userCoordinate.longitude)
+    }
     @State private var isSearchPresented = false
     @State private var isSavedBillsPresented = false
     @State private var isPaywallPresented = false
@@ -199,6 +213,17 @@ struct HomeFeedView: View {
                 floorSchedule = await floor
                 liveCalendar = await calendar
             }
+            .task(id: votingLookupKey) {
+                // `refreshIfNeeded` serves its own cache while that cache is
+                // inside Google's 24-hour ceiling, so this is a no-op on most
+                // launches and returns nil (dropping the card) once the data
+                // is older than we're allowed to show.
+                guard votingLookupKey != nil, let userCoordinate else {
+                    votingFeed = nil
+                    return
+                }
+                votingFeed = await VotingLocationStore.refreshIfNeeded(to: userCoordinate)
+            }
             .navigationDestination(for: LegislationRef.self) { reference in
                 MemberBillDetailView(reference: reference)
             }
@@ -305,7 +330,9 @@ struct HomeFeedView: View {
                             representatives: userRepresentatives,
                             floorSchedule: floorSchedule,
                             onOpenFloorSchedule: { path.append(HouseFloorDestination(schedule: $0)) },
-                            liveCalendar: liveCalendar
+                            liveCalendar: liveCalendar,
+                            votingFeed: votingFeed,
+                            userCoordinate: userCoordinate
                         )
                         if briefing.hasContent {
                             briefing

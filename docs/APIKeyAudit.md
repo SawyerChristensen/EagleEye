@@ -8,7 +8,7 @@ the key is absent — plus whether that surface currently *distinguishes*
 not-configured / request-failed / genuinely-empty, which is the code half of the
 task (tracked as the remaining subtasks under the same parent).
 
-Last audited: 2026-09-04.
+Last audited: 2026-10-19.
 
 ## Key configuration status
 
@@ -22,8 +22,9 @@ Last audited: 2026-09-04.
 | `LegiScanAPIKey` | **no** | yes | **no** |
 | `BundestagDIPAPIKey` | **no** | yes | **no** |
 | `TheyVoteForYouAPIKey` | **no** | **no** | **no** |
+| `GoogleCivicAPIKey` | **no** | yes | **no** |
 
-So three keys are unconfigured and every surface below that depends on one of
+So four keys are unconfigured and every surface below that depends on one of
 them is dark. `TheyVoteForYouAPIKey` is not even named in the example plist, so a
 fresh clone has no way to learn Australia needs it — see the blocked TODO line
 "Configure the other two missing API keys".
@@ -73,6 +74,12 @@ sibling `GovernorDetailView` fix lumped the Census ACS sections in with it.
 |---|---|---|---|
 | Australia member roster | `AustraliaParliamentService.currentMembers` via `LegislatureListStore` | **Fixed** (completed TODO): same `LegislatureLoadDiagnosable` path as Germany → `loadFailure = .notConfigured`, "Live data needs an API key" empty state, no "Try Again". | **Yes** |
 | Australia bill feed | `AustraliaParliamentService` (`.billsSourceUnavailable`, a *permanent* no-source condition, not a key problem) via `LegislatureListStore` | **Fixed**: `.billsSourceUnavailable` maps to `isSourcePermanentlyUnavailable` → `loadFailure = .sourceUnavailable`, its own "No bill feed available" / "No machine-readable source of bills exists for this legislature." copy, no "Try Again". | **Yes** — genuinely-absent, worded as such |
+
+### `GoogleCivicAPIKey` — Google Civic Information (NOT configured ❌ — dark)
+
+| Surface | Service | Not-configured behavior | Distinguishes 3 states? |
+|---|---|---|---|
+| Home briefing → "Voting near you" | `VotingLocationService` via `VotingLocationStore.refreshIfNeeded` | `nearest` throws `.notConfigured` before any request; the store returns `nil`, `votingFeed` stays `nil`, and `HomeBriefingView.votingCard` is `nil`, so the card is simply absent. | **No** — and deliberately so: the card only exists inside an election window anyway, so an "add an API key" placeholder would be dead copy for most of the cycle. The trade is that a *failed request* and a *missing key* look identical from the feed. |
 
 ### `OpenFECAPIKey` — OpenFEC (configured ✅)
 

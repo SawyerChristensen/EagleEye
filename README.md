@@ -11,7 +11,7 @@
 * **Contact Your Reps:** From any bill, call or visit the site of each of your members with a ready-to-read script that reflects your stance and whether that member's chamber still has a vote ahead.
 * **Plain-English Explainers:** On devices with Apple's on-device language model (iOS 26+), any bill's official summary can be restated in everyday language — key points and who it affects — generated entirely on the phone.
 * **Follow Topics:** Pick the policy areas you care about; the feed gets a "Following" filter and you're alerted when a bill in one of them passes a chamber, reaches the president, or becomes law.
-* **Home Briefing & Alerts:** The feed opens with what's on the House floor this week (live from the Clerk's schedule), whether Congress is in recess and when it's back, an election countdown, and your delegation's latest votes; optional notifications tell you when one of your members casts a new vote.
+* **Home Briefing & Alerts:** The feed opens with what's on the House floor this week (live from the Clerk's schedule), whether Congress is in recess and when it's back, an election countdown, and your delegation's latest votes; optional notifications tell you when one of your members casts a new vote. While an election is running it also lists the early-voting sites and ballot drop boxes nearest you — those are county-wide, so the closest one genuinely works — and links to your state's official finder for the Election Day polling place, which is assigned by precinct and can't be answered by distance.
 * **Representative Profiles:** Three tabs per representative — About (committees, sponsored/cosponsored bills, office contact info, social media), Votes (full voting history), and Money (supporting PACs).
 * **Governor Profiles:** Your state's governor, with a "Laws Passed" section pulled live from LegiScan covering everything enacted in the current legislative session.
 * **Campaign Finance & Trading Transparency:** Top PAC and individual funders (via OpenFEC), plus a trading-activity indicator built from House Periodic Transaction Reports and the Senate eFD portal.
@@ -34,6 +34,7 @@
   * [OpenFEC API](https://api.open.fec.gov/developers/) — campaign finance / top funders
   * House Clerk financial disclosure index (on-device ZIP/TSV parsing) and efdsearch.senate.gov — trading-activity disclosures
   * Apple's `CLGeocoder`/Census geocoding — representative lookup by location
+  * [Google Civic Information API](https://developers.google.com/civic-information) — early-voting sites and ballot drop boxes in the home briefing, carrying the [Voting Information Project](https://www.votinginfoproject.org/)'s data collected from election officials (free key, 25,000 queries/day)
   * [U.S. Census Bureau Data API](https://www.census.gov/data/developers/data-sets.html) — congressional-district demographics powering the interactive map (population, primary industries, and average income from the ACS 5-year estimates; requires a free API key), plus the keyless [Census geocoder](https://geocoding.geo.census.gov/), [TIGERweb](https://tigerweb.geo.census.gov/) place geometry, and Population Estimates Program city populations
   * Bundled Census Bureau cartographic boundary files (`cb_2022_us_cd118_5m`) — the congressional-district outlines drawn on the map
   * National-parliament open-data APIs powering the "Other Legislatures" hub — [UK Parliament](https://developer.parliament.uk/) (`members-api` / `bills-api`), Canada's [LEGISinfo](https://www.parl.ca/legisinfo/) + ourcommons.ca, the [Houses of the Oireachtas API](https://api.oireachtas.ie/) (Ireland), [TheyVoteForYou](https://theyvoteforyou.org.au/api/) (Australia, free API key), the [Bundestag DIP API](https://dip.bundestag.de/%C3%BCber-dip/hilfe/api) (Germany, published key), Brazil's [Câmara dos Deputados Dados Abertos](https://dadosabertos.camara.leg.br/), the [Tweede Kamer open data](https://opendata.tweedekamer.nl/) (Netherlands), [data.riksdagen.se](https://data.riksdagen.se/) (Sweden), [data.stortinget.no](https://data.stortinget.no/) (Norway), and [nosdeputes.fr](https://www.nosdeputes.fr/api) (France)
@@ -44,12 +45,12 @@
 ### Prerequisites
 * macOS running Xcode 26+
 * iOS 18.0+ deployment target
-* A free [Congress.gov API key](https://api.congress.gov/sign-up/); optionally a free [OpenFEC API key](https://api.data.gov/signup/) for the Top Funders section, a free [Census Bureau API key](https://api.census.gov/data/key_signup.html) for the map's district demographics, a free [LegiScan API key](https://legiscan.com/legiscan) for governors' "Laws Passed" section, and — for the Politica+ Germany and Australia screens — the Bundestag's [published DIP key](https://dip.bundestag.de/%C3%BCber-dip/hilfe/api) and a free [TheyVoteForYou key](https://theyvoteforyou.org.au/api/). The other seven "Other Legislatures" countries use keyless APIs.
+* A free [Congress.gov API key](https://api.congress.gov/sign-up/); optionally a free [OpenFEC API key](https://api.data.gov/signup/) for the Top Funders section, a free [Census Bureau API key](https://api.census.gov/data/key_signup.html) for the map's district demographics, a free [LegiScan API key](https://legiscan.com/legiscan) for governors' "Laws Passed" section, and — for the Politica+ Germany and Australia screens — the Bundestag's [published DIP key](https://dip.bundestag.de/%C3%BCber-dip/hilfe/api) and a free [TheyVoteForYou key](https://theyvoteforyou.org.au/api/); optionally a free [Google Civic Information API key](https://console.cloud.google.com/apis/library/civicinfo.googleapis.com) for the briefing's "Voting near you" card. The other seven "Other Legislatures" countries use keyless APIs.
 
 ### Installation
 1.  Clone the repository.
 2.  Open `EagleEye.xcodeproj` in Xcode.
-3.  Duplicate `EagleEye/Secrets.example.plist`, rename the copy to `Secrets.plist`, and add your Congress.gov API key (and the OpenFEC, Census Bureau, LegiScan, and Bundestag DIP keys, if you have them).
+3.  Duplicate `EagleEye/Secrets.example.plist`, rename the copy to `Secrets.plist`, and add your Congress.gov API key (and the OpenFEC, Census Bureau, LegiScan, Bundestag DIP, and Google Civic keys, if you have them).
 4.  Select your target simulator or device and hit **Build and Run** (`Cmd + R`).
 
 Without a `Secrets.plist` key, the app falls back to bundled sample data.

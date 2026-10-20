@@ -22,6 +22,11 @@ Each `##` heading matches a feature in `TO DO.md`. Check a box when it's done an
 - [ ] Leave the app backgrounded for a day with "Votes by your representatives" on and confirm an alert arrives after your House member votes.
 - [ ] Add the Election Countdown widget to the Home Screen and the Lock Screen and check all four sizes.
 
+## "Voting near you" card
+- [ ] Register a Google Civic Information API key and add it to `EagleEye/Secrets.plist` as `GoogleCivicAPIKey`. It is free and needs no billing account: create a project at https://console.cloud.google.com, enable "Civic Information API" from the API Library, then make an API key under APIs & Services → Credentials and restrict it to that one API. 25,000 queries a day.
+- [ ] Once the key is in, confirm the card actually fills for a few addresses. Coverage comes from the Voting Information Project, and some states do not publish early-voting sites until roughly four weeks out, so a state that is empty today may populate later — check a vote-by-mail state (Utah, Colorado) and an in-person one (Georgia, Texas) before deciding the feature is ready to ship. The card's query is place-level ("City, ST ZIP"), which has not yet been verified against the live API; if a state returns nothing for a place-level query but does return sites for a full street address, that is the thing to report back.
+- [ ] Decide whether the Election Day footer link is enough. It currently uses whatever `votingLocationFinderUrl` the API returns for the state; if that comes back empty for some states, the fallback is a curated table of the 51 official lookup URLs (not built).
+
 ## Congress calendar for 2027
 - [ ] Optional, each December: save the new House calendar PDF from https://www.majorityleader.gov (the "Full Calendar PDF" link) to Downloads and tell auto-dev. The recess card keeps working without it — the Senate side updates itself from senate.gov, and the House side falls back to house.gov's calendar — but the PDF gives exact session days and return dates further ahead. The site serves it as a file download, so an agent can't fetch it itself.
 
