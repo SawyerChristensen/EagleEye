@@ -27,11 +27,30 @@ final class BookmarksStore {
 
     /// Used to re-fetch bookmarked bills that have dropped out of the recent feed.
     private let service: CongressService
+    private let defaults: UserDefaults
+    /// Injected so tests can capture notifications instead of posting them.
+    private let post: (_ title: String, _ body: String) async -> Void
 
-    init(service: CongressService = CongressService()) {
+    init(
+        service: CongressService = CongressService(),
+        defaults: UserDefaults = .standard,
+        post: @escaping (_ title: String, _ body: String) async -> Void = { title, body in
+            await LocalNotifications.post(title: title, body: body)
+        }
+    ) {
         self.service = service
-        bookmarkedKeys = Self.loadBookmarks()
-        lastKnownSnapshots = Self.loadSnapshots()
+        self.defaults = defaults
+        self.post = post
+        bookmarkedKeys = Self.loadBookmarks(from: defaults)
+        lastKnownSnapshots = Self.loadSnapshots(from: defaults)
+    }
+
+    /// The bills whose changes this store announces, for the other notifiers to
+    /// stand down on: everything bookmarked, plus bookmarked bills that became
+    /// law. Those lose their bookmark the moment they're announced, so going by
+    /// `bookmarkedKeys` alone let "New Law" announce the same bill again.
+    var announcedKeys: Set<String> {
+        bookmarkedKeys.union(Self.loadAnnouncedLaws(from: defaults))
     }
 
     func isBookmarked(_ bill: Bill) -> Bool {
@@ -56,8 +75,8 @@ final class BookmarksStore {
             bookmarkedBills = Self.sortedByLatestAction(bookmarkedBills + [bill])
             Task { await LocalNotifications.ensureAuthorized() }
         }
-        Self.saveBookmarks(bookmarkedKeys)
-        Self.saveSnapshots(lastKnownSnapshots)
+        saveBookmarks()
+        saveSnapshots()
     }
 
     /// Brings every bookmarked bill up to date and notifies about any that
@@ -67,6 +86,7 @@ final class BookmarksStore {
     /// bill scrolled off the top of Congress's recent-activity list. Safe to run
     /// from a background refresh — the store is entirely UserDefaults-backed.
     func refresh(feedBills: [Bill]) async {
+        reloadPersistedState()
         guard !bookmarkedKeys.isEmpty else {
             bookmarkedBills = []
             return
@@ -103,36 +123,46 @@ final class BookmarksStore {
     /// Compares freshly fetched bills against the last known status of each
     /// bookmarked bill and fires a local notification for anything that changed.
     /// Once a bookmarked bill reaches a dead end — defeated on the floor, or
-    /// signed into law — its bookmark is dropped after the user is notified of
+    /// signed into law — its bookmark is dropped and the user is notified of
     /// the outcome, since there's no further progress left to track.
+    ///
+    /// Everything is recorded *before* the first alert is posted. Posting
+    /// suspends, and a refresh that overlaps this one (launch starts two) would
+    /// otherwise read the old snapshots and announce the same changes again.
     func checkForUpdates(in bills: [Bill]) async {
+        reloadPersistedState()
         guard !bookmarkedKeys.isEmpty else { return }
-        // Re-read from disk so a change a background pass already announced
-        // isn't announced again by this longer-lived instance.
-        lastKnownSnapshots = Self.loadSnapshots().merging(lastKnownSnapshots) { persisted, _ in persisted }
-        var terminalKeys: [String] = []
+        // The category switch only silences the alerts; the snapshots and the
+        // dead-end cleanup still run so tracking stays correct.
+        let isAnnouncing = NotificationCategory.savedBills.isEnabled(in: defaults)
+        var changed: [Bill] = []
+        var terminalKeys: Set<String> = []
+        var announcedLaws = Self.loadAnnouncedLaws(from: defaults)
         for bill in bills {
             guard let key = bill.stableKey, bookmarkedKeys.contains(key) else { continue }
+            let previous = lastKnownSnapshots[key]
             let current = Self.snapshot(for: bill)
-            if let previous = lastKnownSnapshots[key], previous != current {
-                // The category switch only silences the alert; the snapshot and
-                // dead-end cleanup below still run so tracking stays correct.
-                if NotificationCategory.savedBills.isEnabled() {
-                    await LocalNotifications.post(title: bill.displayName, body: Self.notificationBody(for: bill))
-                }
-                if bill.failed || bill.status == .enacted {
-                    terminalKeys.append(key)
-                }
-            }
             lastKnownSnapshots[key] = current
+            guard let previous, previous != current else { continue }
+            changed.append(bill)
+            if bill.failed || bill.status == .enacted {
+                terminalKeys.insert(key)
+            }
+            if isAnnouncing, bill.status == .enacted {
+                announcedLaws.insert(key)
+            }
         }
-        for key in terminalKeys {
-            bookmarkedKeys.remove(key)
-            lastKnownSnapshots.removeValue(forKey: key)
-        }
-        Self.saveSnapshots(lastKnownSnapshots)
         if !terminalKeys.isEmpty {
-            Self.saveBookmarks(bookmarkedKeys)
+            bookmarkedKeys.subtract(terminalKeys)
+            terminalKeys.forEach { lastKnownSnapshots.removeValue(forKey: $0) }
+            defaults.set(Array(announcedLaws), forKey: Self.announcedLawsKey)
+            saveBookmarks()
+        }
+        saveSnapshots()
+
+        guard isAnnouncing else { return }
+        for bill in changed {
+            await post(bill.displayName, Self.notificationBody(for: bill))
         }
     }
 
@@ -167,21 +197,36 @@ final class BookmarksStore {
 
     private static let bookmarksKey = "bookmarkedBillKeys"
     private static let snapshotsKey = "bookmarkedBillSnapshots"
+    private static let announcedLawsKey = "bookmarksStore.announcedLaws.v1"
 
-    private static func loadBookmarks() -> Set<String> {
-        guard let array = UserDefaults.standard.array(forKey: bookmarksKey) as? [String] else { return [] }
-        return Set(array)
+    /// Picks up what another instance recorded. The background refresh runs its
+    /// own throwaway store in this same process, and may have announced a
+    /// bill's outcome and dropped its bookmark since this one last looked.
+    /// Every change is saved as it's made, so what's on disk is always current.
+    private func reloadPersistedState() {
+        let persisted = Self.loadBookmarks(from: defaults)
+        // Assigned only when different, so views observing it don't re-render.
+        if persisted != bookmarkedKeys { bookmarkedKeys = persisted }
+        lastKnownSnapshots = Self.loadSnapshots(from: defaults)
     }
 
-    private static func saveBookmarks(_ keys: Set<String>) {
-        UserDefaults.standard.set(Array(keys), forKey: bookmarksKey)
+    private static func loadBookmarks(from defaults: UserDefaults) -> Set<String> {
+        Set(defaults.stringArray(forKey: bookmarksKey) ?? [])
     }
 
-    private static func loadSnapshots() -> [String: String] {
-        UserDefaults.standard.dictionary(forKey: snapshotsKey) as? [String: String] ?? [:]
+    private func saveBookmarks() {
+        defaults.set(Array(bookmarkedKeys), forKey: Self.bookmarksKey)
     }
 
-    private static func saveSnapshots(_ snapshots: [String: String]) {
-        UserDefaults.standard.set(snapshots, forKey: snapshotsKey)
+    private static func loadSnapshots(from defaults: UserDefaults) -> [String: String] {
+        defaults.dictionary(forKey: snapshotsKey) as? [String: String] ?? [:]
+    }
+
+    private func saveSnapshots() {
+        defaults.set(lastKnownSnapshots, forKey: Self.snapshotsKey)
+    }
+
+    private static func loadAnnouncedLaws(from defaults: UserDefaults) -> Set<String> {
+        Set(defaults.stringArray(forKey: announcedLawsKey) ?? [])
     }
 }

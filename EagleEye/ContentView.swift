@@ -434,12 +434,12 @@ struct ContentView: View {
         await bookmarksStore.refresh(feedBills: billsStore.bills)
         // A bookmarked bill's changes are announced by the bookmarks store, so
         // the other two stand down for it rather than saying it again.
-        let bookmarked = bookmarksStore.bookmarkedKeys
-        await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills, coveredElsewhere: bookmarked)
+        let announced = bookmarksStore.announcedKeys
+        await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills, coveredElsewhere: announced)
         await topicAlertNotifier.checkForMilestones(
             in: billsStore.bills,
             followedTopics: followedTopicsStore.topics,
-            coveredElsewhere: bookmarked
+            coveredElsewhere: announced
         )
         await checkFloorSchedule()
     }

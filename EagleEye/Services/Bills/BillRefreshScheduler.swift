@@ -47,8 +47,8 @@ enum BillRefreshScheduler {
 
         await billsStore.load()
         await bookmarksStore.refresh(feedBills: billsStore.bills)
-        let bookmarked = bookmarksStore.bookmarkedKeys
-        await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills, coveredElsewhere: bookmarked)
+        let announced = bookmarksStore.announcedKeys
+        await enactedLawsNotifier.checkForNewlyEnacted(in: billsStore.bills, coveredElsewhere: announced)
         // Tracked bills coming to the House floor this week. Stances are read
         // straight from storage — there's no live store in the background.
         let trackedKeys = bookmarksStore.bookmarkedKeys.union(StancesStore().records.keys)
@@ -67,7 +67,7 @@ enum BillRefreshScheduler {
         await TopicAlertNotifier().checkForMilestones(
             in: billsStore.bills,
             followedTopics: FollowedTopicsStore.storedTopics(),
-            coveredElsewhere: bookmarked
+            coveredElsewhere: announced
         )
 
         // Then the delegation's votes, from the location saved on a previous
