@@ -98,6 +98,16 @@ Also new:
 - Better on iPad, with larger text, and with VoiceOver
 - Fixed election dates showing a day early in U.S. time zones, and a hang on launch
 
+## Search results image
+
+[`AppStoreSearchHeader.png`](AppStoreSearchHeader.png): 3840×2560, the embossed Capitol
+beside "Politica" on the brand gradient. Placed once, as the `APP_STORE_SEARCH_RESULTS_ASSET`,
+on 1.1 en-US only (es-MX has no placement of its own), through the App Store Connect API
+on 2026-12-21.
+Regenerate with `swift tools/appstore-art/make_search_header.swift docs/AppStoreSearchHeader.png`
+(`--guides` outlines Apple's safe area; don't upload that version). A changed image means a
+new asset library upload and a new placement, since placements can't be edited.
+
 ## Screenshot plan (6.9" iPhone; order matters — the first three show in search)
 
 1. **Your Scorecard** with three scored members — caption: *"Do your reps vote your way?"*
