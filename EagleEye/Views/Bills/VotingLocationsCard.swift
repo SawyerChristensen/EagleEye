@@ -23,7 +23,6 @@ struct VotingLocationsCard: View {
     /// Matches `ElectionCountdownCard.tileSide` so every briefing row's text
     /// starts on the same vertical line.
     @ScaledMetric(relativeTo: .title) private var columnWidth: CGFloat = 48
-    @ScaledMetric(relativeTo: .title3) private var iconDiameter: CGFloat = 36
 
     /// How many sites the card lists. The feed carries every site in the
     /// jurisdiction (the map draws them all); the card keeps to the closest
@@ -44,10 +43,8 @@ struct VotingLocationsCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center, spacing: 12) {
                 Image(systemName: "mappin.and.ellipse")
-                    .font(.title3)
-                    .foregroundStyle(.white)
-                    .frame(width: iconDiameter, height: iconDiameter)
-                    .background(Color.green.gradient, in: .circle)
+                    .font(.title2)
+                    .foregroundStyle(Color.green)
                     .frame(width: columnWidth)
                     .accessibilityHidden(true)
 

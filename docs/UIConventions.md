@@ -26,6 +26,11 @@ Pocket Congress, 5 Calls); they are deliberately few.
 - Empty and error states are the system `ContentUnavailableView` with a Title
   Case heading, the status message as the description and, where useful, a
   single prominent action. No bespoke centered stacks.
+- An icon beside a card's text (the home briefing's rows, the stance tip) is
+  the bare SF Symbol at `.title2` in its tint, never set in a filled circle.
+  Rows that share a card center it in the same column as the election
+  countdown tile, so every row's text starts on one line. (Owner, 2026-12-21:
+  just the symbols next to the text looks more modern.)
 
 ## People
 - List rows: `RepresentativePortrait`/`GovernorPortrait` at **56pt**, name

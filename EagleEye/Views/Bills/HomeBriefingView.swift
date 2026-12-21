@@ -187,16 +187,11 @@ struct HomeBriefingView: View {
 private struct StanceTipCard: View {
     let onDismiss: () -> Void
 
-    /// Scales with Dynamic Type so the glyph never outgrows its circle.
-    @ScaledMetric(relativeTo: .title3) private var iconDiameter: CGFloat = 40
-
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "hand.thumbsup.fill")
-                .font(.title3)
-                .foregroundStyle(.white)
-                .frame(width: iconDiameter, height: iconDiameter)
-                .background(Color.accentColor.gradient, in: .circle)
+                .font(.title2)
+                .foregroundStyle(.tint)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
@@ -235,7 +230,6 @@ private struct CongressRecessCard: View {
 
     /// Matches `ElectionCountdownCard.tileSide` so the two rows' text aligns.
     @ScaledMetric(relativeTo: .title) private var columnWidth: CGFloat = 48
-    @ScaledMetric(relativeTo: .title3) private var iconDiameter: CGFloat = 36
 
     private var chambersInRecess: [Chamber] {
         statuses.compactMap { if case .recess = $0.status { $0.chamber } else { nil } }
@@ -255,10 +249,8 @@ private struct CongressRecessCard: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             Image(systemName: "moon.zzz.fill")
-                .font(.title3)
-                .foregroundStyle(.white)
-                .frame(width: iconDiameter, height: iconDiameter)
-                .background(Color.indigo.gradient, in: .circle)
+                .font(.title2)
+                .foregroundStyle(Color.indigo)
                 .frame(width: columnWidth)
                 .accessibilityHidden(true)
 

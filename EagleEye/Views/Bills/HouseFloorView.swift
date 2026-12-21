@@ -93,16 +93,15 @@ struct HouseFloorBriefingRow: View {
     let onOpen: () -> Void
 
     @ScaledMetric(relativeTo: .title) private var columnWidth: CGFloat = 48
-    @ScaledMetric(relativeTo: .title3) private var iconDiameter: CGFloat = 36
 
     var body: some View {
         Button(action: onOpen) {
             HStack(spacing: 12) {
                 Image(systemName: "list.bullet.clipboard.fill")
-                    .font(.title3)
-                    .foregroundStyle(.white)
-                    .frame(width: iconDiameter, height: iconDiameter)
-                    .background(Color.orange.gradient, in: .circle)
+                    .font(.title2)
+                    // Brown, not orange: bright orange washed out the
+                    // clipboard's shape (owner, 2026-12-21).
+                    .foregroundStyle(Color.brown)
                     .frame(width: columnWidth)
                     .accessibilityHidden(true)
 
