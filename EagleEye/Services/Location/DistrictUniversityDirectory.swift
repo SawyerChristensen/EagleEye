@@ -26,8 +26,8 @@ final class DistrictUniversityDirectory {
 
     /// The cached top universities for a district, if it's already been
     /// fetched this app session or a previous one.
-    func cachedTopUniversities(state: String, district: Int) -> [String]? {
-        cache[key(state: state, district: district)]
+    func cachedTopUniversities(for boundary: MapBoundary) -> [String]? {
+        cache[key(for: boundary)]
     }
 
     /// Fetches and caches a district's most populous universities, if not
@@ -35,8 +35,7 @@ final class DistrictUniversityDirectory {
     /// or a territory with no institution data on file).
     func loadIfNeeded(boundary: MapBoundary, limit: Int = 4) async {
         let state = boundary.state
-        let district = boundary.district ?? 0
-        let key = key(state: state, district: district)
+        let key = key(for: boundary)
         guard cache[key] == nil else { return }
 
         let universities: [DistrictUniversityService.University]
@@ -73,8 +72,10 @@ final class DistrictUniversityDirectory {
         Self.saveCache(cache)
     }
 
-    private func key(state: String, district: Int) -> String {
-        "\(state)-\(district)"
+    /// Filed under the Congress whose map the district is from: the same
+    /// number covers other ground, and other places, on another Congress's map.
+    private func key(for boundary: MapBoundary) -> String {
+        "\(boundary.congress ?? 0)-\(boundary.state)-\(boundary.district ?? 0)"
     }
 
     private static let enrollmentFormatter: NumberFormatter = {
@@ -85,7 +86,10 @@ final class DistrictUniversityDirectory {
 
     // MARK: - Cache
 
-    private static let cacheKey = "cachedDistrictUniversities"
+    private static let cacheKey = "cachedDistrictUniversitiesByMap"
+    /// Worked out on the 118th Congress's lines and filed by district number
+    /// alone. Dropped rather than shown for a redrawn district.
+    private static let legacyCacheKey = "cachedDistrictUniversities"
 
     private static func saveCache(_ cache: [String: [String]]) {
         if let data = try? JSONEncoder().encode(cache) {
@@ -94,6 +98,7 @@ final class DistrictUniversityDirectory {
     }
 
     private static func loadCache() -> [String: [String]] {
+        UserDefaults.standard.removeObject(forKey: legacyCacheKey)
         guard let data = UserDefaults.standard.data(forKey: cacheKey),
               let cache = try? JSONDecoder().decode([String: [String]].self, from: data)
         else { return [:] }

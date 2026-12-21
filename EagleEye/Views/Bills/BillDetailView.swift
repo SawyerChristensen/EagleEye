@@ -40,6 +40,10 @@ struct BillDetailView: View {
 
     private let service = CongressService()
     @State var voteLoad: VoteLoadState = .loading
+    /// A chamber whose roll call on this bill couldn't be read (Senate.gov
+    /// turns some networks away), so the section says so instead of implying
+    /// it passed without a recorded vote. Internal for `+Votes`.
+    @State var unreadableChamber: Chamber?
     /// The bill's action history; nil until loaded (the section is simply
     /// absent meanwhile, and stays absent if the lookup fails).
     @State private var timeline: BillTimeline?
@@ -144,16 +148,14 @@ struct BillDetailView: View {
                 }
 
                 if !bill.topics.isEmpty {
-                    HStack(spacing: 6) {
-                        Text("Topic:")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                    WrappingHStack(spacing: 6, lineSpacing: 6) {
                         ForEach(bill.topics, id: \.self) { topic in
                             Label(PolicyArea.localizedName(for: topic), systemImage: PolicyArea.symbolName(for: topic))
-                                .font(.caption)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.secondary)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
-                                .background(Color(.systemGray5), in: .capsule)
+                                .background(.secondary.opacity(0.1), in: .capsule)
 
                             if let followedTopicsStore, PremiumFeature.followedTopics.isAvailable(with: politicaPlusStore) {
                                 let isFollowing = followedTopicsStore.isFollowing(topic)
@@ -192,13 +194,13 @@ struct BillDetailView: View {
 
                 Text("Summary")
                     .font(.headline)
-                    .underline()
                     .accessibilityAddTraits(.isHeader)
                 CollapsibleSummary(isLong: bill.summary.count > Self.longSummaryThreshold) {
                     VStack(alignment: .leading, spacing: 12) {
                         ForEach(Array(summaryParagraphs.enumerated()), id: \.offset) { _, paragraph in
-                            Text("\t\(paragraph)")
+                            Text(paragraph)
                                 .font(.body)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }
@@ -325,7 +327,10 @@ struct BillDetailView: View {
         timeline = fetchedTimeline
         BillDetailCache.cacheTimeline(fetchedTimeline, congress: congress, type: type, number: number)
 
-        let outcome = await service.billVote(congress: congress, actions: actions)
+        // An outcome missing a roll call it couldn't read keeps the cached
+        // one if that already has it.
+        let cached = BillDetailCache.cachedVoteOutcome(congress: congress, type: type, number: number)
+        let outcome = await service.billVote(congress: congress, actions: actions).replacing(cached)
         apply(outcome)
         BillDetailCache.cacheVoteOutcome(outcome, congress: congress, type: type, number: number)
     }
@@ -344,10 +349,14 @@ struct BillDetailView: View {
     }
 
     private func apply(_ outcome: BillVoteOutcome) {
+        unreadableChamber = nil
         switch outcome {
         case .recorded(let tallies): voteLoad = .recorded(tallies)
         case .unrecorded(let method): voteLoad = .unrecorded(method)
         case .unavailable: voteLoad = .unrecorded(nil)
+        case .incomplete(let tallies, let chamber):
+            voteLoad = tallies.isEmpty ? .unrecorded(nil) : .recorded(tallies)
+            unreadableChamber = chamber
         }
     }
 }

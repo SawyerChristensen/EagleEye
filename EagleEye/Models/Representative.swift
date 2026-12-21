@@ -51,6 +51,28 @@ enum VotePosition: String, Codable {
     }
 }
 
+/// Why a member's recent votes couldn't be loaded. Senators' votes come from
+/// Senate.gov, whose CDN turns away some networks outright (see
+/// `SenateService`), so an empty record can mean "couldn't ask" as easily as
+/// "hasn't voted" — this keeps the two apart.
+enum VoteLoadFailure: String, Codable, Hashable, Sendable, Error {
+    /// The source answered but refused the request (HTTP 401, 403 or 429).
+    case refused
+    /// The source couldn't be reached, or answered with something unreadable.
+    case unreachable
+
+    /// The more telling of several failures: a refusal names its cause, so it
+    /// wins over a generic "couldn't reach". `nil` for no failures.
+    static func combined(_ failures: some Sequence<VoteLoadFailure>) -> VoteLoadFailure? {
+        var result: VoteLoadFailure?
+        for failure in failures {
+            if failure == .refused { return .refused }
+            result = failure
+        }
+        return result
+    }
+}
+
 /// A single recorded vote, used on the member's profile.
 struct VoteRecord: Codable, Hashable {
     /// Display name of the legislation voted on, e.g.
@@ -316,8 +338,12 @@ struct Representative: Identifiable, Codable, Hashable {
     let tenureStart: Date
     /// Congressional committees the member sits on.
     let committees: [String]
-    /// A sampling of notable votes (placeholder until a votes API is wired up).
+    /// The member's recent significant floor votes, newest first.
     let keyVotes: [VoteRecord]
+    /// Why the last refresh couldn't load `keyVotes`; `nil` when it could. Set
+    /// alongside whatever votes are still on hand — none, or the ones loaded
+    /// on an earlier refresh — so "couldn't load" never reads as "hasn't voted".
+    let voteLoadFailure: VoteLoadFailure?
     /// Bills the member sponsored.
     let sponsoredBills: [LegislationRef]
     /// Bills the member cosponsored.
@@ -364,6 +390,7 @@ struct Representative: Identifiable, Codable, Hashable {
             tenureStart: tenureStart,
             committees: committees,
             keyVotes: keyVotes,
+            voteLoadFailure: voteLoadFailure,
             sponsoredBills: sponsored,
             cosponsoredBills: cosponsored,
             funders: funders,
@@ -376,7 +403,8 @@ struct Representative: Identifiable, Codable, Hashable {
 
     /// Returns a copy with the voting history replaced, used to fill in that
     /// profile section after the member's recent floor votes are loaded.
-    func withVotes(_ keyVotes: [VoteRecord]) -> Representative {
+    /// `failure` says why they couldn't be, when they couldn't.
+    func withVotes(_ keyVotes: [VoteRecord], failure: VoteLoadFailure? = nil) -> Representative {
         Representative(
             id: id,
             name: name,
@@ -391,6 +419,7 @@ struct Representative: Identifiable, Codable, Hashable {
             tenureStart: tenureStart,
             committees: committees,
             keyVotes: keyVotes,
+            voteLoadFailure: failure,
             sponsoredBills: sponsoredBills,
             cosponsoredBills: cosponsoredBills,
             funders: funders,
@@ -418,6 +447,7 @@ struct Representative: Identifiable, Codable, Hashable {
             tenureStart: tenureStart,
             committees: committees,
             keyVotes: keyVotes,
+            voteLoadFailure: voteLoadFailure,
             sponsoredBills: sponsoredBills,
             cosponsoredBills: cosponsoredBills,
             funders: funders,
@@ -446,6 +476,7 @@ struct Representative: Identifiable, Codable, Hashable {
             tenureStart: tenureStart,
             committees: committees,
             keyVotes: keyVotes,
+            voteLoadFailure: voteLoadFailure,
             sponsoredBills: sponsoredBills,
             cosponsoredBills: cosponsoredBills,
             funders: pac,
@@ -473,6 +504,7 @@ struct Representative: Identifiable, Codable, Hashable {
             tenureStart: tenureStart,
             committees: committees,
             keyVotes: keyVotes,
+            voteLoadFailure: voteLoadFailure,
             sponsoredBills: sponsoredBills,
             cosponsoredBills: cosponsoredBills,
             funders: funders,
@@ -500,6 +532,7 @@ struct Representative: Identifiable, Codable, Hashable {
             tenureStart: tenureStart,
             committees: committees,
             keyVotes: keyVotes,
+            voteLoadFailure: voteLoadFailure,
             sponsoredBills: sponsoredBills,
             cosponsoredBills: cosponsoredBills,
             funders: funders,
@@ -527,6 +560,7 @@ struct Representative: Identifiable, Codable, Hashable {
             tenureStart: tenureStart,
             committees: committees,
             keyVotes: keyVotes,
+            voteLoadFailure: voteLoadFailure,
             sponsoredBills: sponsoredBills,
             cosponsoredBills: cosponsoredBills,
             funders: funders,
@@ -554,6 +588,7 @@ struct Representative: Identifiable, Codable, Hashable {
             tenureStart: tenureStart,
             committees: committees,
             keyVotes: keyVotes,
+            voteLoadFailure: voteLoadFailure,
             sponsoredBills: sponsoredBills,
             cosponsoredBills: cosponsoredBills,
             funders: funders,
@@ -606,6 +641,7 @@ struct Representative: Identifiable, Codable, Hashable {
         tenureStart: Date = Date(),
         committees: [String] = [],
         keyVotes: [VoteRecord] = [],
+        voteLoadFailure: VoteLoadFailure? = nil,
         sponsoredBills: [LegislationRef] = [],
         cosponsoredBills: [LegislationRef] = [],
         funders: [Funder] = [],
@@ -627,6 +663,7 @@ struct Representative: Identifiable, Codable, Hashable {
         self.tenureStart = tenureStart
         self.committees = committees
         self.keyVotes = keyVotes
+        self.voteLoadFailure = voteLoadFailure
         self.sponsoredBills = sponsoredBills
         self.cosponsoredBills = cosponsoredBills
         self.funders = funders

@@ -48,20 +48,28 @@ struct GovernorDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                VStack(spacing: 12) {
-                    GovernorPortrait(governor: governor, size: 140, style: .shadow)
+                VStack(spacing: 14) {
+                    GovernorPortrait(governor: governor, size: 120, style: .elevated)
                         .accessibilityHidden(true)
 
-                    VStack(spacing: 4) {
+                    VStack(spacing: 6) {
                         Text(governor.name)
                             .font(.title2.bold())
+                            .multilineTextAlignment(.center)
                             .accessibilityAddTraits(.isHeader)
-                        Text(governor.roleDescription)
-                            .font(.headline)
-                            .foregroundStyle(partyColor)
+                        HStack(spacing: 6) {
+                            Circle()
+                                .fill(partyColor)
+                                .frame(width: 8, height: 8)
+                                .accessibilityHidden(true)
+                            Text(governor.roleDescription)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity)
+                .padding(.top, 4)
 
                 lawsPassedSection
                 pacFundersSection
@@ -73,9 +81,16 @@ struct GovernorDetailView: View {
         .navigationTitle(governor.name)
         .navigationBarTitleDisplayMode(.inline)
         .task(id: governor.state) {
-            laws = StateLawCache.cachedLaws(forState: governor.state) ?? []
+            laws = signedByThisGovernor(StateLawCache.cachedLaws(forState: governor.state) ?? [])
             await loadLaws()
         }
+    }
+
+    /// Drops laws from before this governor took office. A session can span a
+    /// handover, and the ones before it were their predecessor's to sign.
+    private func signedByThisGovernor(_ laws: [StateLaw]) -> [StateLaw] {
+        guard let tookOffice = governor.tookOffice else { return laws }
+        return laws.filter { $0.dateSigned >= tookOffice }
     }
 
     /// Fetches this governor's state's recently enacted bills from LegiScan
@@ -86,7 +101,7 @@ struct GovernorDetailView: View {
     private func loadLaws() async {
         do {
             let fetched = try await legiScanService.signedLaws(forState: governor.state)
-            laws = fetched
+            laws = signedByThisGovernor(fetched)
             lawsLoadFailure = nil
             StateLawCache.cacheLaws(fetched, forState: governor.state)
         } catch LegiScanService.ServiceError.missingAPIKey {
@@ -119,7 +134,7 @@ struct GovernorDetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+        .cardBackground()
     }
 
     /// The line shown in place of the law list when it's empty — a factual
@@ -161,7 +176,7 @@ struct GovernorDetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+        .cardBackground()
     }
 
     /// Top individual contributors, grouped by employer or occupation.
@@ -189,7 +204,7 @@ struct GovernorDetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+        .cardBackground()
     }
 }
 

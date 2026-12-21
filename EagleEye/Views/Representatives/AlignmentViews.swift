@@ -70,6 +70,9 @@ struct AlignmentSection: View {
     /// How many stances the user has taken overall, to tell "no stances yet"
     /// apart from "stances, but none on bills this member voted on".
     let totalStances: Int
+    /// The member's votes couldn't be loaded, so an empty score means nothing
+    /// about how they voted.
+    var votesUnavailable = false
 
     var body: some View {
         ProfileSection(title: "Votes Your Way", systemImage: "person.fill.checkmark") {
@@ -116,9 +119,13 @@ struct AlignmentSection: View {
     }
 
     private var emptyText: String {
-        totalStances == 0
-            ? String(localized: "Mark bills Support or Oppose to see how often \(memberName) votes your way.", comment: "Empty state of the alignment card before the user has taken any stance. Placeholder is the member's name.")
-            : String(localized: "\(memberName) hasn't had a recorded vote on any bill you've weighed in on yet.", comment: "Empty state of the alignment card when the user has stances but none overlap with this member's votes. Placeholder is the member's name.")
+        if totalStances == 0 {
+            return String(localized: "Mark bills Support or Oppose to see how often \(memberName) votes your way.", comment: "Empty state of the alignment card before the user has taken any stance. Placeholder is the member's name.")
+        }
+        if votesUnavailable {
+            return String(localized: "Couldn't load \(memberName)'s votes, so there's nothing to compare yet.", comment: "Empty state of the alignment card when the member's votes couldn't be loaded (e.g. Senate.gov refused the request). Placeholder is the member's name.")
+        }
+        return String(localized: "\(memberName) hasn't had a recorded vote on any bill you've weighed in on yet.", comment: "Empty state of the alignment card when the user has stances but none overlap with this member's votes. Placeholder is the member's name.")
     }
 }
 

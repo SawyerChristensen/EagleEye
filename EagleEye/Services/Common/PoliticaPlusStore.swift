@@ -50,6 +50,15 @@ import StoreKit
 @MainActor
 @Observable
 final class PoliticaPlusStore {
+    /// Whether this release offers Politica+ at all.
+    ///
+    /// Parked for 1.1 (owner, 2026-12-20). While this is `false` nothing the
+    /// user can reach mentions Politica+: every gate is open, Settings and the
+    /// privacy policy leave it out, and the store never contacts the App Store.
+    /// The purchase code stays compiled so that offering it again starts with
+    /// this one line; `TO DO_agent.md` lists what else has to be true first.
+    nonisolated static let isOffered = false
+
     /// The one-time Politica+ unlock. Raw value is the App Store Connect
     /// product ID and must match it exactly (and the local `.storekit`
     /// testing configuration — see the file header).
@@ -117,6 +126,7 @@ final class PoliticaPlusStore {
     /// feature gate asks — nothing outside this file should care *why* it is
     /// true.
     var isUnlocked: Bool {
+        guard Self.isOffered else { return true }
         #if DEBUG
         if debugUnlocksEverything { return true }
         #endif
@@ -162,6 +172,7 @@ final class PoliticaPlusStore {
         debugUnlocksEverything = UserDefaults.standard.object(forKey: Self.debugUnlockKey) as? Bool
             ?? Self.debugUnlocksEverythingDefault
         #endif
+        guard Self.isOffered else { return }
         transactionListenerTask = Task { [weak self] in
             for await update in Transaction.updates {
                 await self?.handle(update)

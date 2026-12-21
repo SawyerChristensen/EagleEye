@@ -111,7 +111,8 @@ enum AlignmentCalculator {
     /// House rows are matched on Bioguide ID; Senate rows carry LIS IDs, so
     /// senators are matched on the same state+surname key the bill screen uses.
     static func position(of representative: Representative, in outcome: BillVoteOutcome) -> VotePosition? {
-        guard case .recorded(let tallies) = outcome else { return nil }
+        // An incomplete outcome's tallies are still sound, as far as they go.
+        let tallies = outcome.tallies
         let chamber: Chamber = representative.office == .senator ? .senate : .house
         let matchKey = MemberVote.matchKey(
             state: representative.state,

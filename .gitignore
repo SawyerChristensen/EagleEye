@@ -13,3 +13,6 @@ build/
 *.ipa
 *.dSYM.zip
 *.dSYM
+
+# Python
+__pycache__/

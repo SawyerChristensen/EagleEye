@@ -45,8 +45,10 @@ struct GovernorDirectoryTests {
         }
     }
 
-    @Test func everyPortraitURLIsPresentParseableAndNGAHosted() {
-        for governor in GovernorDirectory.all {
+    /// Governors-elect are exempt: the NGA publishes a portrait once they're in
+    /// office. Moving one into `seated` is when it has to be added.
+    @Test func everySeatedPortraitURLIsPresentParseableAndNGAHosted() {
+        for governor in GovernorDirectory.seated {
             guard let url = governor.portraitURL else {
                 Issue.record("missing portrait URL for \(governor.state) (\(governor.name))")
                 continue
@@ -67,5 +69,41 @@ struct GovernorDirectoryTests {
             #expect(GovernorDirectory.governor(forState: governor.state.lowercased())?.id == governor.id)
         }
         #expect(GovernorDirectory.governor(forState: "ZZ") == nil)
+    }
+
+    // MARK: - Handovers
+
+    private func eastern(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 18) -> Date {
+        CongressCalendarDirectory.easternCalendar.date(
+            from: DateComponents(year: year, month: month, day: day, hour: hour)
+        )!
+    }
+
+    @Test func eachGovernorElectTakesOverOnTheDayTheyAreSwornIn() throws {
+        for incoming in GovernorDirectory.incoming {
+            let day = try #require(incoming.tookOffice, "\(incoming.state) has no swearing-in date")
+            let before = GovernorDirectory.governor(forState: incoming.state, on: day.addingTimeInterval(-86_400))
+            #expect(before?.name != incoming.name, "\(incoming.name) is shown too early")
+            #expect(GovernorDirectory.governor(forState: incoming.state, on: day)?.id == incoming.id)
+        }
+    }
+
+    @Test func theRosterStaysFiftyStatesThroughoutTheHandovers() {
+        for day in 1...31 {
+            let states = GovernorDirectory.governors(on: eastern(2027, 1, day)).map(\.state)
+            #expect(states.count == 50 && Set(states) == Self.canonicalStateCodes, "Jan \(day)")
+        }
+    }
+
+    /// Spot checks against the results: Alaska changed hands in December, Texas
+    /// is the last of January's, and the parties add up to the 30–20 split the
+    /// 2026 elections produced.
+    @Test func theMidtermResultsAreReflected() {
+        #expect(GovernorDirectory.governor(forState: "AK", on: eastern(2026, 12, 20))?.name == "Jonathan Kreiss-Tomkins")
+        #expect(GovernorDirectory.governor(forState: "TX", on: eastern(2027, 1, 18))?.name == "Greg Abbott")
+        #expect(GovernorDirectory.governor(forState: "TX", on: eastern(2027, 1, 19))?.name == "Gina Hinojosa")
+        let settled = GovernorDirectory.governors(on: eastern(2027, 2, 1))
+        #expect(settled.filter { $0.party == .democrat }.count == 30)
+        #expect(settled.filter { $0.party == .republican }.count == 20)
     }
 }

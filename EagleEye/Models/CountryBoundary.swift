@@ -25,21 +25,15 @@ struct CountryBoundary: Identifiable {
     /// Full-detail geometry (simplified to ~110m at load), mirroring
     /// `MapBoundary.rings`.
     let rings: [[CLLocationCoordinate2D]]
-    /// A coarser copy (simplified to ~2km) for drawing once zoomed out,
-    /// mirroring `MapBoundary.coarseRings`.
-    let coarseRings: [[CLLocationCoordinate2D]]
     /// One full-detail `MKPolygon` per ring, ready to hand to MapKit.
     let fillPolygons: [MKPolygon]
     /// This boundary's bounding box in Mercator map-point space.
     let boundingBox: MKMapRect
 
-    private static let coarseTolerance = 0.02
-
     init(id: String, name: String, rings: [[CLLocationCoordinate2D]]) {
         self.id = id
         self.name = name
         self.rings = rings
-        self.coarseRings = rings.map { BoundaryLoader.simplify($0, tolerance: Self.coarseTolerance) }
         let polygons = rings.compactMap { ring -> MKPolygon? in
             guard ring.count > 2 else { return nil }
             return MKPolygon(coordinates: ring, count: ring.count)

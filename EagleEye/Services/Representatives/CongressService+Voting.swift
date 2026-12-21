@@ -32,26 +32,33 @@ extension CongressService {
         )
         async let votes = recentVotes(for: representative)
 
+        let (keyVotes, failure) = await votes
         return representative
             .withBills(sponsored: await sponsored, cosponsored: await cosponsored)
-            .withVotes(await votes)
+            .withVotes(keyVotes, failure: failure)
     }
 
     /// Loads a member's recent significant votes from the right source: the
     /// House roll calls on Congress.gov for representatives, Senate.gov for
-    /// senators (whose votes Congress.gov doesn't cover).
-    private func recentVotes(for representative: Representative) async -> [VoteRecord] {
+    /// senators (whose votes Congress.gov doesn't cover). `failure` says why a
+    /// senator's couldn't be read, so the profile doesn't show "no votes".
+    private func recentVotes(for representative: Representative) async -> (votes: [VoteRecord], failure: VoteLoadFailure?) {
         switch representative.office {
         case .senator:
             // Resolve Senate measures' titles through the same Congress.gov
             // lookup the House feed uses, so both chambers' rows read alike.
             var senate = senateService
-            senate.resolveTitle = { _, type, number in
-                await self.billName(type: type, number: number)
+            senate.today = today
+            senate.resolveTitle = { congress, type, number in
+                await self.billName(congress: congress, type: type, number: number)
             }
-            return await senate.votingHistory(for: representative)
+            do {
+                return (try await senate.votingHistory(for: representative), nil)
+            } catch {
+                return ([], error)
+            }
         case .representative:
-            return await votingHistory(for: representative)
+            return (await votingHistory(for: representative), nil)
         }
     }
 
@@ -96,29 +103,48 @@ extension CongressService {
     /// votes to choose from.
     private static let voteScanWindow = 40
 
-    /// Fetches the most recent House roll-call votes of the current Congress,
-    /// newest first. Both sessions are pulled and merged because the list
-    /// endpoint returns votes in an arbitrary order and isn't sortable, so the
-    /// newest `limit` across both sessions are selected client-side.
+    /// Fetches the most recent House roll-call votes, newest first. Both
+    /// sessions are pulled and merged because the list endpoint returns votes in
+    /// an arbitrary order and isn't sortable, so the newest `limit` across both
+    /// sessions are selected client-side.
     private func recentHouseVotes(limit: Int) async -> [HouseVoteDTO] {
-        async let firstSession = houseVotes(session: 1)
-        async let secondSession = houseVotes(session: 2)
-        let votes = await firstSession + secondSession
+        let votes = await withTaskGroup(of: [HouseVoteDTO].self) { group in
+            for congress in Self.recentCongresses(on: today()) {
+                for session in 1...2 {
+                    group.addTask { await self.houseVotes(congress: congress, session: session) }
+                }
+            }
+            return await group.reduce(into: []) { $0 += $1 }
+        }
         return votes
             .sorted { ($0.startDate ?? "") > ($1.startDate ?? "") }
             .prefix(limit)
             .map { $0 }
     }
 
-    /// Loads one session's House roll-call vote list. Returns an empty list on
-    /// any failure or for a session that hasn't taken place yet.
-    private func houseVotes(session: Int) async -> [HouseVoteDTO] {
-        let response = try? await getJSON(
+    /// Loads one session's whole House roll-call vote list. Every page is
+    /// needed: the House takes well over 250 votes a year, the endpoint's
+    /// maximum per page, and the newest aren't on the first one. Returns what it
+    /// has on a failure, and an empty list for a session yet to take place.
+    private func houseVotes(congress: Int, session: Int) async -> [HouseVoteDTO] {
+        let pageSize = 250
+        var votes: [HouseVoteDTO] = []
+        while let page = try? await getJSON(
             HouseVoteListResponse.self,
-            path: "house-vote/\(Self.currentCongress)/\(session)",
-            queryItems: [URLQueryItem(name: "limit", value: "250")]
-        )
-        return response?.houseRollCallVotes ?? []
+            path: "house-vote/\(congress)/\(session)",
+            queryItems: [
+                URLQueryItem(name: "limit", value: String(pageSize)),
+                URLQueryItem(name: "offset", value: String(votes.count)),
+            ]
+        ).houseRollCallVotes {
+            votes += page.map { vote in
+                var vote = vote
+                vote.congress = vote.congress ?? congress
+                return vote
+            }
+            guard page.count == pageSize else { break }
+        }
+        return votes
     }
 
     /// Fetches each candidate's lightweight detail (which carries the vote's
@@ -151,14 +177,16 @@ extension CongressService {
     /// Loads a single roll call's detail (question, legislation, date), without
     /// the full member roster. Returns nil on any failure.
     private func voteDetail(for vote: HouseVoteDTO) async -> HouseVoteDetail? {
-        guard let session = vote.sessionNumber, let number = vote.rollCallNumber else {
+        guard let congress = vote.congress, let session = vote.sessionNumber, let number = vote.rollCallNumber else {
             return nil
         }
         let response = try? await getJSON(
             HouseVoteDetailResponse.self,
-            path: "house-vote/\(Self.currentCongress)/\(session)/\(number)"
+            path: "house-vote/\(congress)/\(session)/\(number)"
         )
-        return response?.houseRollCallVote
+        var detail = response?.houseRollCallVote
+        detail?.congress = congress
+        return detail
     }
 
     /// Looks up how a member voted on a single roll call, returning nil when the
@@ -166,12 +194,12 @@ extension CongressService {
     /// the bill's title are fetched concurrently so each row can show the bill's
     /// name rather than the procedural question.
     private func voteRecord(for bioguideID: String, on vote: HouseVoteDetail) async -> VoteRecord? {
-        guard let session = vote.sessionNumber, let number = vote.rollCallNumber else {
+        guard let congress = vote.congress, let session = vote.sessionNumber, let number = vote.rollCallNumber else {
             return nil
         }
 
-        async let roster = memberRoster(session: session, rollCall: number)
-        async let billName = billName(type: vote.legislationType, number: vote.legislationNumber)
+        async let roster = memberRoster(congress: congress, session: session, rollCall: number)
+        async let billName = billName(congress: congress, type: vote.legislationType, number: vote.legislationNumber)
 
         // Skip the vote unless we have both the member's position and a bill name
         // to show — a nameless row would just read as a procedural question.
@@ -185,7 +213,7 @@ extension CongressService {
             position: Self.position(fromCast: member.voteCast),
             date: Self.parseVoteDate(vote.startDate) ?? Date(),
             question: Self.question(for: vote),
-            congress: Self.currentCongress,
+            congress: congress,
             type: vote.legislationType,
             number: vote.legislationNumber
         )
@@ -193,21 +221,21 @@ extension CongressService {
 
     /// Fetches how every member was recorded on a roll call. Returns nil on
     /// failure.
-    private func memberRoster(session: Int, rollCall: Int) async -> [MemberVoteDTO]? {
+    private func memberRoster(congress: Int, session: Int, rollCall: Int) async -> [MemberVoteDTO]? {
         let response = try? await getJSON(
             HouseVoteMembersResponse.self,
-            path: "house-vote/\(Self.currentCongress)/\(session)/\(rollCall)/members"
+            path: "house-vote/\(congress)/\(session)/\(rollCall)/members"
         )
         return response?.houseRollCallVoteMemberVotes.results
     }
 
     /// Fetches the title of a numbered bill or resolution. Returns nil for votes
     /// not tied to a numbered measure, or on any failure.
-    private func billName(type: String?, number: String?) async -> String? {
+    private func billName(congress: Int, type: String?, number: String?) async -> String? {
         guard let type, let number, !number.isEmpty else { return nil }
         let response = try? await getJSON(
             BillDetailResponse.self,
-            path: "bill/\(Self.currentCongress)/\(type.lowercased())/\(number)"
+            path: "bill/\(congress)/\(type.lowercased())/\(number)"
         )
         guard let title = response?.bill.title, !title.isEmpty else { return nil }
         return title
@@ -335,16 +363,29 @@ extension CongressService {
         )
     }
 
-    /// `billVote` for a caller that already holds the bill's action feed.
+    /// `billVote` for a caller that already holds the bill's action feed. When
+    /// the bill's Senate roll call couldn't be read from Senate.gov the outcome
+    /// is `.incomplete`, so the screen says so rather than implying the Senate
+    /// passed it without a recorded vote.
     func billVote(congress: Int, actions: BillActionsResponse) async -> BillVoteOutcome {
         let recorded = actions.actions.compactMap(\.recordedVotes).flatMap { $0 }
         async let house = latestHouseTally(among: recorded, fallbackCongress: congress)
         async let senate = latestSenateTally(among: recorded, fallbackCongress: congress)
 
-        let tallies = [await house, await senate]
+        let senateTally: BillVoteTally?
+        var unreadable: Chamber?
+        switch await senate {
+        case .success(let tally): senateTally = tally
+        case .failure: senateTally = nil; unreadable = .senate
+        }
+
+        let tallies = [await house, senateTally]
             .compactMap { $0 }
             .sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
 
+        if let unreadable {
+            return .incomplete(recorded: tallies, unavailable: unreadable)
+        }
         if !tallies.isEmpty {
             return .recorded(tallies)
         }
@@ -372,21 +413,26 @@ extension CongressService {
     }
 
     /// Resolves the bill's most recent Senate roll call to a full roster via
-    /// Senate.gov, or nil when it has no Senate recorded vote.
+    /// Senate.gov: nil when it has no Senate recorded vote, a failure when it
+    /// has one that couldn't be read.
     private func latestSenateTally(
         among recorded: [BillActionsResponse.RecordedVote],
         fallbackCongress: Int
-    ) async -> BillVoteTally? {
+    ) async -> Result<BillVoteTally?, VoteLoadFailure> {
         let senateVotes = recorded.filter {
             ($0.chamber ?? "").localizedCaseInsensitiveContains("senate")
         }
         guard let latest = senateVotes.max(by: { ($0.date ?? "") < ($1.date ?? "") }),
               let session = latest.sessionNumber, let roll = latest.rollNumber else {
-            return nil
+            return .success(nil)
         }
-        return await senateService.billTally(
-            congress: latest.congress ?? fallbackCongress, session: session, rollCall: roll
-        )
+        do {
+            return .success(try await senateService.billTally(
+                congress: latest.congress ?? fallbackCongress, session: session, rollCall: roll
+            ))
+        } catch {
+            return .failure(error)
+        }
     }
 
     /// Resolves a House roll call to its full member roster and summary. Returns

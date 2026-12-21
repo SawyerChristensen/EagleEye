@@ -162,6 +162,23 @@ enum CongressCalendarDirectory {
         status(of: chamber, on: CalendarDay(date: date), live: live)
     }
 
+    /// The House's status, corrected by its own floor schedule. The Clerk
+    /// publishes one only for a week the House meets, and the House adds
+    /// sessions after its calendars are drawn up: it voted on December 21,
+    /// 2026, a week both house.gov's calendar and the one above had marked as
+    /// district work. A schedule for the week wins.
+    static func houseStatus(
+        on date: Date = Date(),
+        live: CongressCalendarLive? = CongressCalendarLiveStore.cached(),
+        floorSchedule: HouseFloorSchedule?
+    ) -> Status {
+        if let floorSchedule, !floorSchedule.isEmpty,
+           HouseFloorService.monday(ofWeekContaining: floorSchedule.weekOf) == HouseFloorService.monday(ofWeekContaining: date) {
+            return .legislativePeriod
+        }
+        return status(of: .house, on: date, live: live)
+    }
+
     static func status(of chamber: Chamber, on day: CalendarDay, live: CongressCalendarLive? = nil) -> Status {
         switch chamber {
         case .senate: senateStatus(on: day, live: live)

@@ -8,8 +8,8 @@
 //
 //  `delegation(from:district:)` is the seam where a resolved district — or a
 //  geocoder miss that leaves the district unknown — is narrowed to the three
-//  members the app shows. These tests pin the exact match, the no-seated-member
-//  fallback, the six at-large states (AK/DE/ND/SD/VT/WY), and the senators-first
+//  members the app shows. These tests pin the exact match, that an unknown or
+//  unseated district never borrows another's member, the six at-large states (AK/DE/ND/SD/VT/WY), and the senators-first
 //  ordering. The coordinate → district and coordinate → state hops need
 //  injectable seams before they can be driven here; see "TO DO.md".
 //
@@ -51,9 +51,9 @@ struct RepresentativesStoreTests {
         #expect(result.first { $0.office == .representative }?.district == 7)
     }
 
-    @Test func unknownDistrictFallsBackToLowestNumberedHouseMember() {
+    @Test func anUnknownOrUnseatedDistrictNamesNobody() {
         // A geocoder miss (district nil), or a resolved district with no seated
-        // member, still seats a House member — the lowest-numbered district.
+        // member: showing any of these members would be a wrong answer.
         let members = [
             senator("Sen A"), senator("Sen B", party: .republican),
             houseMember("Rep 3", district: 3),
@@ -62,9 +62,16 @@ struct RepresentativesStoreTests {
         ]
         for lookup in [nil, 5, 99] as [Int?] {
             let result = RepresentativesStore.delegation(from: members, district: lookup)
-            #expect(result.first { $0.office == .representative }?.district == 3,
-                    "district lookup \(String(describing: lookup)) did not fall back to district 3")
+            #expect(result.allSatisfy { $0.office == .senator },
+                    "district lookup \(String(describing: lookup)) borrowed another district's member")
+            #expect(result.count == 2)
         }
+    }
+
+    @Test func theOtherMemberOfATwoSeatStateIsNotBorrowedForAVacancy() {
+        let members = [senator("Sen A"), senator("Sen B"), houseMember("Rep 2", district: 2)]
+        #expect(RepresentativesStore.delegation(from: members, district: 1).count == 2)
+        #expect(RepresentativesStore.delegation(from: members, district: 2).count == 3)
     }
 
     @Test func atLargeStatesSeatTheirLoneHouseMemberForAnyDistrictLookup() {

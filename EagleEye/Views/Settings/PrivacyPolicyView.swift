@@ -33,7 +33,7 @@ struct PrivacyPolicyView: View {
 
             Section {
                 row(
-                    "Your bookmarked and saved bills, every downloaded cache (representatives, bills, district demographics, historical prices, map boundaries), your Politica+ purchase status, and your saved preferences (such as the home-feed topic filter) are stored only on this device, in the app's local storage.",
+                    "Your bookmarked and saved bills, every downloaded cache (representatives, bills, district demographics, historical prices, map boundaries), and your saved preferences (such as the home-feed topic filter) are stored only on this device, in the app's local storage.",
                     "This data is never uploaded to a Politica server — there is no Politica server. It is removed if you delete the app."
                 )
             } header: {
@@ -66,10 +66,12 @@ struct PrivacyPolicyView: View {
                     "Yahoo Finance",
                     "A stock ticker symbol and a date range, used to compute a member's disclosed-trade performance. No data about you is included."
                 )
-                outboundRow(
-                    "Apple (StoreKit)",
-                    "Politica+ is a one-time purchase processed entirely by Apple. Politica never sees your Apple ID or payment details — only whether the purchase is active on this device."
-                )
+                if PoliticaPlusStore.isOffered {
+                    outboundRow(
+                        "Apple (StoreKit)",
+                        "Politica+ is a one-time purchase processed entirely by Apple. Politica never sees your Apple ID or payment details — only whether the purchase is active on this device."
+                    )
+                }
             } header: {
                 header("What Each Request Sends")
             } footer: {

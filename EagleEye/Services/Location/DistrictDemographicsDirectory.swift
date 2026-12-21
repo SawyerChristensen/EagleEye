@@ -29,18 +29,20 @@ final class DistrictDemographicsDirectory {
 
     /// The cached demographics for a district, if already fetched this app
     /// session or a previous one.
-    func cachedDemographics(state: String, district: Int) -> DistrictDemographics? {
-        cache[key(state: state, district: district)]
+    func cachedDemographics(for boundary: MapBoundary) -> DistrictDemographics? {
+        key(for: boundary).flatMap { cache[$0] }
     }
 
     /// Fetches and caches a district's demographics, if not already on file.
     /// Leaves the cache untouched on failure (e.g. offline, or a territory
     /// with no ACS congressional-district data).
-    func loadIfNeeded(state: String, district: Int) async {
-        let key = key(state: state, district: district)
-        guard cache[key] == nil else { return }
+    func loadIfNeeded(for boundary: MapBoundary) async {
+        guard let vintage = CongressionalDistrictMap.acsVintage(for: boundary),
+              let key = key(for: boundary), cache[key] == nil else { return }
         do {
-            guard let demographics = try await service.demographics(state: state, district: district) else { return }
+            guard let demographics = try await service.demographics(
+                state: boundary.state, district: boundary.district ?? 0, vintage: vintage
+            ) else { return }
             cache[key] = demographics
             Self.saveCache(cache)
         } catch DistrictDemographicsService.ServiceError.missingAPIKey {
@@ -51,13 +53,20 @@ final class DistrictDemographicsDirectory {
         }
     }
 
-    private func key(state: String, district: Int) -> String {
-        "\(state)-\(district)"
+    /// Figures are filed under the ACS edition they come from as well as the
+    /// district number, which names another area on another edition's lines.
+    /// `nil` when no edition matches the lines the district is drawn with.
+    private func key(for boundary: MapBoundary) -> String? {
+        guard let vintage = CongressionalDistrictMap.acsVintage(for: boundary) else { return nil }
+        return "\(vintage)-\(boundary.state)-\(boundary.district ?? 0)"
     }
 
     // MARK: - Cache
 
-    private static let cacheKey = "cachedDistrictDemographics"
+    private static let cacheKey = "cachedDistrictDemographicsByEdition"
+    /// Figures from the 2022 edition, on the 118th Congress's lines, filed by
+    /// district number alone. Dropped rather than mislabelled.
+    private static let legacyCacheKey = "cachedDistrictDemographics"
 
     private static func saveCache(_ cache: [String: DistrictDemographics]) {
         if let data = try? JSONEncoder().encode(cache) {
@@ -66,6 +75,7 @@ final class DistrictDemographicsDirectory {
     }
 
     private static func loadCache() -> [String: DistrictDemographics] {
+        UserDefaults.standard.removeObject(forKey: legacyCacheKey)
         guard let data = UserDefaults.standard.data(forKey: cacheKey),
               let cache = try? JSONDecoder().decode([String: DistrictDemographics].self, from: data)
         else { return [:] }

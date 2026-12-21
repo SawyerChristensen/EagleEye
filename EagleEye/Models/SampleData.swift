@@ -13,6 +13,7 @@
 //  them to render correctly; only free-text identity fields are genericized.
 //
 
+import CoreLocation
 import Foundation
 
 // Placeholder data is compiled into DEBUG builds only, so it never bloats the
@@ -197,5 +198,39 @@ enum SampleData {
         party: .democrat,
         state: "CA"
     )
+
+    /// A made-up early-voting feed scattered around `origin`, for the map's
+    /// dots and the briefing card when no Google Civic key is configured.
+    /// Seeded by the `-DebugVotingSites` launch argument (see `ContentView`).
+    static func votingFeed(around origin: CLLocationCoordinate2D) -> VotingLocationFeed {
+        func site(_ name: String?, _ kind: VotingLocation.Kind, dLat: Double, dLon: Double, hours: String?) -> VotingLocation {
+            VotingLocation(
+                kind: kind,
+                name: name,
+                address: "\(Int(abs(dLat * 10_000) + 100)) Sample St, Sampleton, UT 84005",
+                latitude: origin.latitude + dLat,
+                longitude: origin.longitude + dLon,
+                hours: hours,
+                startDate: "2026-10-20",
+                endDate: "2026-11-02"
+            )
+        }
+        var feed = VotingLocationFeed()
+        feed.electionName = "Sample General Election"
+        feed.officialFinderURL = "https://vote.utah.gov/find"
+        feed.locations = [
+            site("Sample Library", .earlyVote, dLat: 0.004, dLon: -0.002, hours: "Mon–Fri 8am–5pm"),
+            site("County Clerk", .earlyVote, dLat: -0.03, dLon: 0.21, hours: "Mon–Fri 8am–5pm, Sat 9am–1pm"),
+            site("Recreation Center", .earlyVote, dLat: 0.06, dLon: 0.09, hours: "Mon–Sat 10am–7pm"),
+            site("Senior Center", .earlyVote, dLat: -0.08, dLon: -0.05, hours: "Tue–Thu 9am–4pm"),
+            site(nil, .dropBox, dLat: 0.012, dLon: 0.015, hours: "24 hours"),
+            site(nil, .dropBox, dLat: -0.02, dLon: -0.03, hours: "24 hours"),
+            site("City Hall Drop Box", .dropBox, dLat: 0.045, dLon: 0.18, hours: "24 hours"),
+            site(nil, .dropBox, dLat: 0.11, dLon: 0.12, hours: "24 hours"),
+            site("Fire Station 2", .dropBox, dLat: -0.05, dLon: 0.08, hours: "24 hours"),
+            site("Post Office", .dropBox, dLat: 0.02, dLon: -0.09, hours: "Mon–Fri 9am–5pm"),
+        ]
+        return feed
+    }
 }
 #endif

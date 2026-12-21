@@ -54,12 +54,32 @@ extension BillDetailView {
                         VoteTallyView(tally: tally, userRepIDs: userIDs(for: tally.chamber))
                     }
                 }
+
+                if unreadableChamber != nil {
+                    unreadableTallyNote
+                }
             }
         case .unrecorded(let method):
-            Text(unavailableMessage(method: method))
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+            if unreadableChamber != nil {
+                unreadableTallyNote
+            } else {
+                Text(unavailableMessage(method: method))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
+    }
+
+    /// Stands in for a roll call the bill has but that couldn't be read. Only
+    /// Senate roll calls are read from Senate.gov, which turns some networks away.
+    var unreadableTallyNote: some View {
+        Label {
+            Text("The Senate's roll call couldn't be loaded from Senate.gov.", comment: "Bill detail: the bill has a Senate roll-call vote, but Senate.gov refused or couldn't be reached.")
+        } icon: {
+            Image(systemName: "exclamationmark.triangle")
+        }
+        .font(.subheadline)
+        .foregroundStyle(.secondary)
     }
 
     /// "Roll Call Votes" when both chambers voted, singular otherwise.

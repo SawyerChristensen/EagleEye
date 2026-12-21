@@ -2,9 +2,12 @@
 //  DistrictMapView.swift
 //  EagleEye
 //
-//  The right "Map" tab: colored congressional-district outlines across the US,
-//  fading to governor pins when zoomed out. State flags to be added in a future
-//  update.
+//  The right "Map" tab: party-colored congressional districts with their
+//  representatives' pins (and, during an election, dots for early-voting
+//  sites) when zoomed in; governor-tinted states with their governors' pins
+//  once zoomed out to the state map. One tier is drawn at a time — see
+//  `DistrictMapRepresentable` and `MapTierPolicy`. State flags to be added in
+//  a future update.
 //
 
 import SwiftUI
@@ -30,11 +33,24 @@ struct DistrictMapView: View {
     private var countryBoundaries: [CountryBoundary] { mapData.countryBoundaries }
     private var disputedBorders: [DisputedBorder] { mapData.disputedBorders }
     private var nationalHouseDirectory: NationalHouseDirectory { mapData.nationalHouseDirectory }
+    /// The House members drawn on the districts: the roster whose Congress's
+    /// map `districtBoundaries` is (see `MapDataStore.houseMembersOnDistrictMap`).
+    private var houseMembersOnMap: [Representative] { mapData.houseMembersOnDistrictMap }
     private var nationalSenateDirectory: NationalSenateDirectory { mapData.nationalSenateDirectory }
+
+    /// Early-voting sites and ballot drop boxes to dot the district tier
+    /// with while an election is running. Empty otherwise.
+    var votingLocations: [VotingLocation] = []
 
     /// Whether the world country-outline overlay (and the wider camera range
     /// it needs to be visible) is available — gated behind Politica+.
-    private var showWorldMap: Bool { politicaPlusStore.isUnlocked }
+    ///
+    /// Parked for this release (owner, 2026-10-20): the map is U.S.-only for
+    /// now — districts, states and governors — while the other-countries
+    /// layer and its leader pins wait for their own pass. Restore the
+    /// commented line to bring the world map back.
+    // private var showWorldMap: Bool { politicaPlusStore.isUnlocked }
+    private var showWorldMap: Bool { false }
 
     /// The election counted as ongoing right now, if any, surfaced as a
     /// banner over the map (see `electionBanner`). The app only has
@@ -51,6 +67,8 @@ struct DistrictMapView: View {
     /// layers share this one selection + one `.sheet(item:)` (see
     /// `subdivisionLayers`) instead of a `@State` and a modifier each.
     @State private var selectedSubdivision: SubdivisionSelection?
+    /// The early-voting site whose dot was tapped.
+    @State private var selectedVotingLocation: VotingLocation?
     @State private var selectedElection: Election?
     @State private var isPresentingElectionPaywall = false
     @State private var hasSetInitialRegion = false
@@ -68,6 +86,10 @@ struct DistrictMapView: View {
     /// `partyByDistrict`, rebuilt only when the underlying roster actually
     /// changes rather than on every access.
     @State private var partyByDistrictCache: [String: Party] = [:]
+    /// Changes whenever the drawn map or the members on it do, even when the
+    /// counts don't (the January switch to a new Congress keeps 437 districts),
+    /// so the representable knows to redraw the fills and pins.
+    @State private var districtDataVersion = 0
     @State private var populationDirectory = DistrictPopulationDirectory()
     @State private var demographicsDirectory = DistrictDemographicsDirectory()
     @State private var industryDirectory = DistrictIndustryDirectory()
@@ -103,12 +125,11 @@ struct DistrictMapView: View {
     /// as usual, with no world outlines competing for attention.
     static let worldOutlineZoomThreshold: CLLocationDegrees = 20
 
-    /// The camera's latitude span, past which a tap selects the whole state
-    /// rather than a single congressional district. Once the map is zoomed out
-    /// this far the districts are slivers too small to aim at, so `handleTap`
-    /// routes to `StateDetailSheet` instead — mirroring how it routes to a
-    /// country above `worldOutlineZoomThreshold`.
-    static let stateZoomThreshold: CLLocationDegrees = 6
+    // The district ↔ state tier switch (where districts give way to the
+    // governor-tinted state map, taps select a state, and the governor pins
+    // appear) is decided by `MapTierPolicy`: a latitude span that is never
+    // below `MapTierPolicy.baselineStateTierSpan` and never inside the user's
+    // own district framing, with hysteresis so it can't flap mid-pinch.
 
     /// Members to show as pins. Senators are excluded — they represent a whole
     /// state rather than a single district, so they have no "middle of the
@@ -117,11 +138,27 @@ struct DistrictMapView: View {
         representatives.filter { $0.office == .representative }
     }
 
+    /// The district key of the user's own district on the drawn map, so its
+    /// pin is never the one MapKit hides when neighbouring pins overlap.
+    private var userDistrictKeys: Set<String> {
+        userDistrictBoundary.map { [Self.districtKey(state: $0.state, district: $0.district)] } ?? []
+    }
+
     private func rebuildPartyByDistrictCache() {
+        let members = houseMembersOnMap
         partyByDistrictCache = Dictionary(
-            nationalHouseDirectory.members.map { (Self.districtKey(state: $0.state, district: $0.district), $0.party) },
+            members.map { (Self.districtKey(state: $0.state, district: $0.district), $0.party) },
             uniquingKeysWith: { first, _ in first }
         )
+        var hasher = Hasher()
+        hasher.combine(mapData.districtMapCongress)
+        for member in members {
+            hasher.combine(member.bioguideID)
+            hasher.combine(member.state)
+            hasher.combine(member.district)
+            hasher.combine(member.party)
+        }
+        districtDataVersion = hasher.finalize()
     }
 
     /// A lookup key combining state and district number; at-large districts use
@@ -220,7 +257,10 @@ struct DistrictMapView: View {
                 disputedBorders: disputedBorders,
                 subdivisionLayers: subdivisionLayers,
                 partyByDistrict: partyByDistrictCache,
-                allRepresentatives: nationalHouseDirectory.members,
+                allRepresentatives: houseMembersOnMap,
+                districtDataVersion: districtDataVersion,
+                userDistrictKeys: userDistrictKeys,
+                votingLocations: votingLocations,
                 colorSchemeIsDark: colorScheme == .dark,
                 initialRegion: initialRegion,
                 recenterRegion: recenterRegion,
@@ -230,6 +270,7 @@ struct DistrictMapView: View {
                 selectedDistrict: $selectedDistrict,
                 selectedState: $selectedState,
                 selectedCountry: $selectedCountry,
+                selectedVotingLocation: $selectedVotingLocation,
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
@@ -296,6 +337,18 @@ struct DistrictMapView: View {
             .onChange(of: representatives) { centerOnUserDistrictIfNeeded() }
             .onChange(of: nationalHouseDirectory.members) { _, _ in
                 rebuildPartyByDistrictCache()
+                // The user's district is found through this roster, which on a
+                // first launch can arrive after both their reps and the lines.
+                centerOnUserDistrictIfNeeded()
+            }
+            // A roster from another Congress needs that Congress's lines; until
+            // they load, `houseMembersOnMap` is empty rather than mismatched.
+            .onChange(of: nationalHouseDirectory.congress) { _, _ in
+                Task { await mapData.matchDistrictMapToHouseRoster() }
+            }
+            .onChange(of: mapData.districtMapCongress) { _, _ in
+                rebuildPartyByDistrictCache()
+                centerOnUserDistrictIfNeeded()
             }
             .sheet(item: $selectedDistrict) { boundary in
                 DistrictDetailSheet(
@@ -339,6 +392,11 @@ struct DistrictMapView: View {
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }
+            .sheet(item: $selectedVotingLocation) { location in
+                VotingSiteDetailSheet(location: location, origin: userCoordinate)
+                    .presentationDetents([.fraction(0.4), .medium])
+                    .presentationDragIndicator(.visible)
+            }
             .sheet(item: $selectedElection) { election in
                 ElectionDetailSheet(election: election)
                     .presentationDetents([.medium])
@@ -366,10 +424,18 @@ struct DistrictMapView: View {
         return districtBoundaries.first { Self.districtKey(state: $0.state, district: $0.district) == key }
     }
 
-    /// The boundary of the user's own district, i.e. their House member's
-    /// district — `mappable` only ever contains the user's own delegation.
+    /// The user's own district on the drawn map: their House member's, found
+    /// by Bioguide ID in the map's roster rather than by district number, which
+    /// in a new Congress's first days may be from another Congress's map than
+    /// the one drawn. Failing that, the district their location falls in.
     private var userDistrictBoundary: MapBoundary? {
-        mappable.first.flatMap(districtBoundary(for:))
+        let ids = Set(mappable.compactMap(\.bioguideID))
+        if !ids.isEmpty,
+           let member = houseMembersOnMap.first(where: { $0.bioguideID.map(ids.contains) ?? false }),
+           let boundary = districtBoundary(for: member) {
+            return boundary
+        }
+        return userCoordinate.flatMap(mapData.district(at:))
     }
 
     /// The region the recenter button (and initial auto-center) targets:
@@ -461,10 +527,10 @@ struct DistrictMapView: View {
         .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
     }
 
-    /// The House member who represents a given district, if any is on file.
+    /// The House member who represents a given district, if any is on file
+    /// for the Congress whose map it's from.
     private func representative(for boundary: MapBoundary) -> Representative? {
-        let key = Self.districtKey(state: boundary.state, district: boundary.district)
-        return nationalHouseDirectory.members.first { Self.districtKey(state: $0.state, district: $0.district) == key }
+        mapData.houseMember(for: boundary)
     }
 
 }

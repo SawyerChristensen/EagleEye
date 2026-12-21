@@ -1,0 +1,32 @@
+{
+ "Early voting site": {
+  "de": "Vorzeitiges Wahllokal",
+  "es": "Centro de votación anticipada",
+  "fr": "Bureau de vote par anticipation",
+  "fr-CA": "Bureau de vote par anticipation",
+  "nb": "Forhåndsstemmested",
+  "nl": "Locatie voor vervroegd stemmen",
+  "pt-BR": "Local de votação antecipada",
+  "sv": "Förtidsröstningslokal"
+ },
+ "Ballot drop box": {
+  "de": "Wahlbriefkasten",
+  "es": "Buzón electoral",
+  "fr": "Boîte de dépôt des bulletins",
+  "fr-CA": "Boîte de dépôt des bulletins",
+  "nb": "Valgurne",
+  "nl": "Stembusbrievenbus",
+  "pt-BR": "Urna de depósito de cédulas",
+  "sv": "Valurna"
+ },
+ "Open in Maps": {
+  "de": "In Karten öffnen",
+  "es": "Abrir en Mapas",
+  "fr": "Ouvrir dans Plans",
+  "fr-CA": "Ouvrir dans Plans",
+  "nb": "Åpne i Kart",
+  "nl": "Openen in Kaarten",
+  "pt-BR": "Abrir no Mapas",
+  "sv": "Öppna i Kartor"
+ }
+}

@@ -232,6 +232,7 @@ struct HouseVoteListResponse: Decodable {
 /// One entry from the roll-call vote list endpoint. Only the fields needed to
 /// order the votes and address each detail lookup are decoded.
 struct HouseVoteDTO: Decodable {
+    var congress: Int?
     let rollCallNumber: Int?
     let sessionNumber: Int?
     let startDate: String?
@@ -245,6 +246,7 @@ struct HouseVoteDetailResponse: Decodable {
 /// concerned, and when it was taken — everything needed to label and classify
 /// the vote, without the full member roster.
 struct HouseVoteDetail: Decodable {
+    var congress: Int?
     let rollCallNumber: Int?
     let sessionNumber: Int?
     let startDate: String?
@@ -504,7 +506,7 @@ private let billDateFormatter: DateFormatter = {
 
 extension CongressService {
     /// Decodes a `/member` roster page into `Representative` rows, as
-    /// `currentMembers(forState:)` and the nationwide roster fetches do.
+    /// `currentRoster(forState:)` and the nationwide roster fetches do.
     static func decodeMembers(_ data: Data) -> [Representative] {
         guard let payload = try? JSONDecoder().decode(MemberListResponse.self, from: data) else { return [] }
         return payload.members.compactMap(Representative.init(member:))

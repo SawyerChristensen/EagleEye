@@ -62,6 +62,68 @@ struct VotingLocation: Identifiable, Codable, Hashable {
         return CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
             .distance(from: CLLocation(latitude: origin.latitude, longitude: origin.longitude))
     }
+
+    /// What kind of site this is, for a callout or an unnamed site's title.
+    var kindDescription: String {
+        switch kind {
+        case .earlyVote:
+            String(localized: "Early voting site", comment: "What a dot on the map is: a place to vote early.")
+        case .dropBox:
+            String(localized: "Ballot drop box", comment: "What a dot on the map is: a box to drop a ballot in.")
+        }
+    }
+
+    /// The site's open window as "Oct 20 – Oct 30", when the feed gave dates.
+    /// Dates the feed sends in a shape other than `yyyy-MM-dd` are shown as
+    /// sent rather than dropped.
+    var openWindowDescription: String? {
+        let ends = [startDate, endDate].compactMap { $0 }.map(Self.displayDate)
+        return ends.isEmpty ? nil : ends.joined(separator: " – ")
+    }
+
+    private static let feedDateParser: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(identifier: "UTC")
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter
+    }()
+
+    private static func displayDate(_ raw: String) -> String {
+        guard let date = feedDateParser.date(from: raw) else { return raw }
+        // Formatted in UTC too, so the calendar day never shifts west of it.
+        return date.formatted(Date.FormatStyle(timeZone: TimeZone(identifier: "UTC")!).month(.abbreviated).day())
+    }
+
+    /// Straight-line distance from `origin` in the viewer's own units — one
+    /// decimal below ten units, whole numbers above, which is about as much
+    /// precision as a straight line honestly carries. `nil` without a
+    /// coordinate to measure.
+    func distanceDescription(from origin: CLLocationCoordinate2D?) -> String? {
+        guard let origin, let metres = distance(from: origin) else { return nil }
+        let usesMetric = Locale.current.measurementSystem != .us
+        let measurement = Measurement(value: metres, unit: UnitLength.meters)
+            .converted(to: usesMetric ? .kilometers : .miles)
+        return measurement.formatted(
+            .measurement(
+                width: .abbreviated,
+                usage: .asProvided,
+                numberFormatStyle: .number.precision(.fractionLength(measurement.value < 10 ? 1 : 0))
+            )
+        )
+    }
+
+    /// Apple Maps at the site's coordinate, labelled so the pin reads as the
+    /// place rather than a bare dropped pin. `nil` without a coordinate.
+    var appleMapsURL: URL? {
+        guard let coordinate else { return nil }
+        var components = URLComponents(string: "https://maps.apple.com/")!
+        components.queryItems = [
+            .init(name: "ll", value: "\(coordinate.latitude),\(coordinate.longitude)"),
+            .init(name: "q", value: name ?? address),
+        ]
+        return components.url
+    }
 }
 
 extension Array where Element == VotingLocation {

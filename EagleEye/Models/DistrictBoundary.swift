@@ -3,7 +3,9 @@
 //  EagleEye
 //
 //  State and congressional-district border geometry, bundled from Census
-//  Bureau cartographic boundary files (cb_2022_us_cd118_5m / cb_2022_us_state_20m).
+//  Bureau boundary files: states from cb_2022_us_state_20m, House districts
+//  for the 119th and 120th Congresses as `CongressionalDistrictMap` describes
+//  (built by `tools/congressional_districts.py`).
 //
 
 import Foundation
@@ -16,16 +18,13 @@ struct MapBoundary: Identifiable {
     let id: String
     let state: String
     let district: Int?
+    /// For a House district, the Congress whose map it's from: the same
+    /// number means another place on another Congress's map. `nil` for states.
+    let congress: Int?
     /// Full-detail geometry (simplified to ~110m at load) — used for
     /// hit-testing, the detail-sheet thumbnail, and drawing when zoomed in
     /// close enough that the extra vertices are actually visible.
     let rings: [[CLLocationCoordinate2D]]
-    /// A far coarser copy of `rings` (simplified to ~2km) drawn in place of
-    /// the full geometry once the map is zoomed out — at that scale the
-    /// dropped vertices are sub-pixel, but they're the bulk of the polygon
-    /// data MapKit has to buffer, so swapping to this cuts the Metal resource
-    /// count dramatically when many boundaries are on screen at once.
-    let coarseRings: [[CLLocationCoordinate2D]]
     /// One full-detail `MKPolygon` per ring, ready to hand straight to MapKit as
     /// a map overlay. Built here — during boundary loading, which runs off the
     /// main thread — so the map's overlay rebuild only has to wrap these in an
@@ -37,16 +36,12 @@ struct MapBoundary: Identifiable {
     /// visible viewport instead of handing every one to MapKit every frame.
     let boundingBox: MKMapRect
 
-    /// The coarse geometry is simplified this aggressively (in degrees, ≈2km).
-    /// Only ever drawn when zoomed far enough out that this is imperceptible.
-    private static let coarseTolerance = 0.02
-
-    init(id: String, state: String, district: Int?, rings: [[CLLocationCoordinate2D]]) {
+    init(id: String, state: String, district: Int?, congress: Int? = nil, rings: [[CLLocationCoordinate2D]]) {
         self.id = id
         self.state = state
         self.district = district
+        self.congress = congress
         self.rings = rings
-        self.coarseRings = rings.map { BoundaryLoader.simplify($0, tolerance: Self.coarseTolerance) }
         // Build the overlay polygons once, here, and keep both them and the
         // bounding box derived from them (MapKit computes `boundingMapRect` in
         // optimized C). Rings with fewer than three points can't form a polygon.
@@ -166,9 +161,11 @@ struct MapBoundary: Identifiable {
         return inside
     }
 
-    /// Whether `point` falls inside any of this boundary's rings.
+    /// Whether `point` falls inside this boundary. Holes are bundled as rings
+    /// of their own, so a point inside an odd number of rings is inside: one
+    /// in a hole (a district wholly surrounded by this one) is in two.
     func contains(_ point: CLLocationCoordinate2D) -> Bool {
-        rings.contains { Self.ringContains(point, $0) }
+        rings.reduce(false) { inside, ring in Self.ringContains(point, ring) ? !inside : inside }
     }
 
     /// Signed area of a ring via the shoelace formula (positive/negative
@@ -282,8 +279,10 @@ enum BoundaryLoader {
         load(resource: "StateBoundaries")
     }
 
-    static func loadDistricts() -> [MapBoundary] {
-        load(resource: "CongressionalDistricts")
+    /// The House districts as `congress`'s map draws them (see
+    /// `CongressionalDistrictMap.edition(forRosterOf:)` for which map that is).
+    static func loadDistricts(congress: Int = CongressionalDistrictMap.newestCongress) -> [MapBoundary] {
+        districts(congress: congress) { load(resource: $0, congress: $1) }
     }
 
     // MARK: - Disk-cached loading
@@ -298,9 +297,22 @@ enum BoundaryLoader {
         loadCached(resource: "StateBoundaries")
     }
 
-    /// Same as `loadDistricts()`, backed by the on-disk simplified cache.
-    static func loadDistrictsCached() -> [MapBoundary] {
-        loadCached(resource: "CongressionalDistricts")
+    /// Same as `loadDistricts(congress:)`, backed by the on-disk simplified cache.
+    static func loadDistrictsCached(congress: Int) -> [MapBoundary] {
+        districts(congress: congress) { loadCached(resource: $0, congress: $1) }
+    }
+
+    /// The newest map in full, with an older Congress's states laid over it
+    /// where they had other lines.
+    private static func districts(
+        congress: Int, load: (_ resource: String, _ congress: Int) -> [MapBoundary]
+    ) -> [MapBoundary] {
+        let edition = CongressionalDistrictMap.edition(forRosterOf: congress)
+        let newest = load(CongressionalDistrictMap.resource(for: CongressionalDistrictMap.newestCongress), edition)
+        guard edition != CongressionalDistrictMap.newestCongress else { return newest }
+        let older = load(CongressionalDistrictMap.resource(for: edition), edition)
+        let patched = Set(older.map(\.state))
+        return (newest.filter { !patched.contains($0.state) } + older).sorted { $0.id < $1.id }
     }
 
     /// Returns the simplified boundaries from the Caches directory when a
@@ -309,33 +321,48 @@ enum BoundaryLoader {
     /// Runs entirely off the main thread (callers dispatch it to a background
     /// task); the cache is derived from immutable bundled files, so it only
     /// needs invalidating across app versions via `cacheVersion`.
-    private static func loadCached(resource: String) -> [MapBoundary] {
+    private static func loadCached(resource: String, congress: Int? = nil) -> [MapBoundary] {
         if let url = cacheURL(for: resource),
            let data = try? Data(contentsOf: url),
            let collection = try? JSONDecoder().decode(BoundaryCollectionDTO.self, from: data) {
-            return collection.features.map(makeBoundary)
+            return collection.features.map { makeBoundary(from: $0, congress: congress) }
         }
-        let boundaries = load(resource: resource)
+        let boundaries = load(resource: resource, congress: congress)
         persist(boundaries, for: resource)
         return boundaries
     }
 
-    private static func makeBoundary(from feature: BoundaryFeatureDTO) -> MapBoundary {
+    private static func makeBoundary(from feature: BoundaryFeatureDTO, congress: Int?) -> MapBoundary {
         MapBoundary(
             id: feature.id,
             state: feature.state,
             district: feature.district,
+            congress: congress,
             rings: feature.rings.map { ring in
                 ring.map { CLLocationCoordinate2D(latitude: $0[1], longitude: $0[0]) }
             }
         )
     }
 
+    /// Named for the bundled file's size as well as `cacheVersion`, so new
+    /// data under the same resource name (a redrawn House map) is never
+    /// answered from the old one's cache.
     private static func cacheURL(for resource: String) -> URL? {
-        guard let dir = try? FileManager.default.url(
-            for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true
-        ) else { return nil }
-        return dir.appendingPathComponent("\(resource)-simplified-v\(cacheVersion).json")
+        guard let bundled = Bundle.main.url(forResource: resource, withExtension: "json"),
+              let size = try? bundled.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+              let dir = try? FileManager.default.url(
+                  for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true
+              ) else { return nil }
+        return dir.appendingPathComponent("\(resource)-\(size)-simplified-v\(cacheVersion).json")
+    }
+
+    /// Deletes caches of `resource` other than `current`, left by older data.
+    private static func removeStaleCaches(of resource: String, keeping current: URL) {
+        let dir = current.deletingLastPathComponent()
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
+        for name in names where name.hasPrefix("\(resource)-") && name != current.lastPathComponent {
+            try? FileManager.default.removeItem(at: dir.appendingPathComponent(name))
+        }
     }
 
     /// Writes the already-simplified rings back out in the same `[lng, lat]`
@@ -353,9 +380,10 @@ enum BoundaryLoader {
         if let data = try? JSONEncoder().encode(collection) {
             try? data.write(to: url, options: .atomic)
         }
+        removeStaleCaches(of: resource, keeping: url)
     }
 
-    private static func load(resource: String) -> [MapBoundary] {
+    private static func load(resource: String, congress: Int? = nil) -> [MapBoundary] {
         guard let url = Bundle.main.url(forResource: resource, withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let collection = try? JSONDecoder().decode(BoundaryCollectionDTO.self, from: data) else {
@@ -366,6 +394,7 @@ enum BoundaryLoader {
                 id: feature.id,
                 state: feature.state,
                 district: feature.district,
+                congress: congress,
                 rings: feature.rings.map { ring in
                     simplify(
                         ring.map { CLLocationCoordinate2D(latitude: $0[1], longitude: $0[0]) },

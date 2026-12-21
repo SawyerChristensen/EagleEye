@@ -73,8 +73,8 @@ struct ScorecardEntryCard: View {
                 .accessibilityHidden(true)
         }
         .padding(14)
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
-        .contentShape(.rect(cornerRadius: 16))
+        .cardBackground()
+        .contentShape(AppCard.shape)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
     }
@@ -201,7 +201,7 @@ struct ScorecardView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+        .cardBackground()
         .accessibilityElement(children: .combine)
     }
 
@@ -247,13 +247,16 @@ private struct ScorecardRow: View {
             AlignmentRing(percent: entry.score.percent, diameter: 56, lineWidth: 6)
         }
         .padding(14)
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
-        .contentShape(.rect(cornerRadius: 16))
+        .cardBackground()
+        .contentShape(AppCard.shape)
         .accessibilityElement(children: .combine)
     }
 
     private var detail: String {
         guard entry.score.decided > 0 else {
+            if entry.representative.voteLoadFailure != nil, entry.representative.keyVotes.isEmpty {
+                return String(localized: "Votes couldn't be loaded", comment: "Scorecard row caption when the member's votes couldn't be loaded (e.g. Senate.gov refused the request), so there's nothing to compare.")
+            }
             return String(localized: "No comparable votes yet", comment: "Scorecard row caption when none of the user's stances overlap with this member's votes.")
         }
         return String(localized: "Agreed on \(entry.score.agreed) of \(entry.score.decided)", comment: "Scorecard row caption. First number is votes matching the user's stance, second is comparable votes.")

@@ -30,15 +30,15 @@ struct HomeFeedView: View {
     @State private var floorSchedule: HouseFloorSchedule?
     /// The recess calendar's live overlay, refreshed at most daily.
     @State private var liveCalendar: CongressCalendarLive?
-    /// Nearby early-voting sites and drop boxes, looked up only while an
-    /// election is actually running.
-    @State private var votingFeed: VotingLocationFeed?
+    /// Nearby early-voting sites and drop boxes, looked up by `ContentView`
+    /// only while an election is actually running (the map shares it).
+    var votingFeed: VotingLocationFeed? = nil
 
     /// Bills on this week's House schedule with their vote still ahead, for
     /// the flag on the bill screen. Empty once the House has left for the week.
     private var upcomingFloorKeys: Set<String> {
         guard let floorSchedule else { return [] }
-        if case .recess = CongressCalendarDirectory.status(of: .house, live: liveCalendar) { return [] }
+        if case .recess = CongressCalendarDirectory.houseStatus(live: liveCalendar, floorSchedule: floorSchedule) { return [] }
         return Set(floorSchedule.categories.flatMap(\.items).compactMap { item in
             item.reference.flatMap {
                 AlignmentCalculator.normalizedKey(congress: $0.congress, type: $0.type, number: $0.number)
@@ -56,14 +56,6 @@ struct HomeFeedView: View {
 
     @State private var path = NavigationPath()
 
-    /// Keys the voting-location lookup: a coarse coordinate while a U.S.
-    /// election is inside its ongoing window, `nil` otherwise. Re-running on
-    /// change means the card fills in the moment the delegation resolves,
-    /// rather than only on the launch after one.
-    private var votingLookupKey: String? {
-        guard let userCoordinate, ElectionDirectory.isElectionOngoing(forCountryID: "USA") else { return nil }
-        return String(format: "%.2f,%.2f", userCoordinate.latitude, userCoordinate.longitude)
-    }
     @State private var isSearchPresented = false
     @State private var isSavedBillsPresented = false
     @State private var isPaywallPresented = false
@@ -84,7 +76,8 @@ struct HomeFeedView: View {
         onRefresh: (() async -> Void)? = nil,
         onLoadMore: (() async -> Void)? = nil,
         deepLinkedBill: Binding<LegislationRef?> = .constant(nil),
-        politicaPlusStore: PoliticaPlusStore
+        politicaPlusStore: PoliticaPlusStore,
+        votingFeed: VotingLocationFeed? = nil
     ) {
         self.bills = bills
         self.isLoading = isLoading
@@ -94,6 +87,7 @@ struct HomeFeedView: View {
         self.onLoadMore = onLoadMore
         self._deepLinkedBill = deepLinkedBill
         self.politicaPlusStore = politicaPlusStore
+        self.votingFeed = votingFeed
     }
 
     /// Topics actually present among the loaded `bills`, alphabetized, so the
@@ -144,8 +138,16 @@ struct HomeFeedView: View {
     }
 
     /// The active legislature, resolved from the persisted raw value.
+    ///
+    /// Parked for this release (owner, 2026-10-20): the feed is the U.S.
+    /// Congress only while the app focuses on representatives, the governor
+    /// and the map. The globe menu is commented out below; restore it and the
+    /// commented line here to bring the other legislatures back. A persisted
+    /// non-U.S. pick is deliberately ignored rather than stranding someone on
+    /// a feed with no way to switch.
     private var legislature: HomeFeedLegislature {
-        HomeFeedLegislature(rawValue: storedLegislature) ?? .unitedStates
+        // HomeFeedLegislature(rawValue: storedLegislature) ?? .unitedStates
+        .unitedStates
     }
 
     /// The legislature this device's region reads for free.
@@ -176,9 +178,11 @@ struct HomeFeedView: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    legislatureMenu
-                }
+                // Other legislatures are parked for this release — see
+                // `legislature` above.
+                // ToolbarItem(placement: .navigationBarLeading) {
+                //     legislatureMenu
+                // }
                 if legislature == .unitedStates && isLegislatureAvailable {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Button {
@@ -212,17 +216,6 @@ struct HomeFeedView: View {
                 async let calendar = CongressCalendarLiveStore.refreshIfNeeded()
                 floorSchedule = await floor
                 liveCalendar = await calendar
-            }
-            .task(id: votingLookupKey) {
-                // `refreshIfNeeded` serves its own cache while that cache is
-                // inside Google's 24-hour ceiling, so this is a no-op on most
-                // launches and returns nil (dropping the card) once the data
-                // is older than we're allowed to show.
-                guard votingLookupKey != nil, let userCoordinate else {
-                    votingFeed = nil
-                    return
-                }
-                votingFeed = await VotingLocationStore.refreshIfNeeded(to: userCoordinate)
             }
             .navigationDestination(for: LegislationRef.self) { reference in
                 MemberBillDetailView(reference: reference)
@@ -323,6 +316,7 @@ struct HomeFeedView: View {
                 errorCollectingBills
             } else {
                 List {
+                    Section {
                     // The personalized strip leads the unfiltered feed only —
                     // a topic filter is the user asking for just those bills.
                     if selectedTopic == nil {
@@ -371,6 +365,12 @@ struct HomeFeedView: View {
                         .listRowSeparator(.hidden)
                         .accessibilityLabel("Loading more bills")
                     }
+                    } header: {
+                        // Pinned by the plain list style; sits under the large
+                        // title at rest and under the inline one once scrolled.
+                        feedHeader
+                            .listRowInsets(EdgeInsets())
+                    }
                 }
                 .listStyle(.plain)
                 .overlay {
@@ -399,8 +399,19 @@ struct HomeFeedView: View {
                 }
             }
         }
-        .safeAreaInset(edge: .top, spacing: 0) {
-            VStack(spacing: 0) {
+        // A large title on the tab root, inline once a bill is pushed — the
+        // same rhythm as Apple's own tabbed apps.
+        .navigationTitle("Bills")
+        .navigationBarTitleDisplayMode(.large)
+    }
+
+    /// The status banner and topic-filter chips that head the feed. Rendered
+    /// as the list's pinned section header rather than a top safe-area inset:
+    /// an inset covers the spot where iOS lays out the large title, so the
+    /// title never showed.
+    @ViewBuilder
+    private var feedHeader: some View {
+        VStack(spacing: 0) {
                 // The empty-state below already surfaces `statusMessage`
                 // itself, so the banner is only needed when there are bills
                 // on screen for it to sit above.
@@ -439,43 +450,30 @@ struct HomeFeedView: View {
                     .padding(.vertical, 8)
                     .background(.bar)
                 }
-            }
         }
-        .navigationTitle("Recent Bills")
-        .navigationBarTitleDisplayMode(.inline)
+        // Headers in a plain list are otherwise typeset as small gray
+        // captions; this one carries real controls.
+        .textCase(nil)
+        .font(.body)
     }
 
     /// Shown when the feed failed to load and there's nothing cached to fall
-    /// back on.
+    /// back on. The system empty-state layout, so it matches Search and Saved.
     private var errorCollectingBills: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 6) {
-                Text("Error collecting recent bill information")
-                    .font(.title3.weight(.semibold))
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-
-                if let statusMessage {
-                    Text(statusMessage)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                }
+        ContentUnavailableView {
+            Label("Couldn't Load Bills", systemImage: "wifi.exclamationmark")
+        } description: {
+            if let statusMessage {
+                Text(statusMessage)
             }
-
+        } actions: {
             if let onRefresh {
-                Button {
+                Button("Try Again") {
                     Task { await onRefresh() }
-                } label: {
-                    Text("Try Again")
-                        .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .frame(maxWidth: 200)
             }
         }
-        .padding(.horizontal, 32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

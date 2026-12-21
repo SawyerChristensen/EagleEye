@@ -20,13 +20,18 @@ struct Governor: Identifiable, Codable, Hashable {
     /// governors directory (nga.org/governors). When `nil`, the UI falls
     /// back to initials, same as `Representative.portraitURL`.
     let portraitURL: URL?
+    /// When they were sworn in, recorded for those who took over after a
+    /// handover the app knows about, so a predecessor's laws aren't credited to
+    /// them. `nil` when it isn't recorded.
+    let tookOffice: Date?
 
-    init(id: UUID = UUID(), name: String, party: Party, state: String, portraitURL: URL? = nil) {
+    init(id: UUID = UUID(), name: String, party: Party, state: String, portraitURL: URL? = nil, tookOffice: Date? = nil) {
         self.id = id
         self.name = name
         self.party = party
         self.state = state
         self.portraitURL = portraitURL
+        self.tookOffice = tookOffice
     }
 
     /// The state's full name, e.g. "California" for "CA".

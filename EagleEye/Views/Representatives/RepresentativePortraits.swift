@@ -9,12 +9,20 @@
 
 import SwiftUI
 
-/// How a portrait's party affiliation is indicated.
+/// How a portrait is finished. Party is always a thin ring — a small, honest
+/// data cue — never a tinted glow, which read as decoration and overpowered
+/// the photo. The hero variant adds a neutral drop shadow for lift.
 enum PortraitAccentStyle {
-    /// A colored ring stroked around the portrait.
+    /// A thin party-colored ring around the portrait (list rows, cards).
     case outline
-    /// A soft colored glow behind the portrait, with no ring.
-    case shadow
+    /// The ring plus a soft neutral shadow (profile headers).
+    case elevated
+}
+
+/// The ring width that reads right at a given portrait size: 2pt on list
+/// portraits, up to 3pt on the large profile hero.
+func portraitRingWidth(for size: CGFloat) -> CGFloat {
+    min(3, max(2, size * 0.035))
 }
 
 /// The member's official portrait, falling back to colored initials when no
@@ -58,13 +66,12 @@ struct RepresentativePortrait: View {
         .frame(width: size, height: size)
         .clipShape(Circle())
         .overlay {
-            if style == .outline {
-                Circle().strokeBorder(partyColor.opacity(0.6), lineWidth: 3)
-            }
+            Circle().strokeBorder(partyColor.opacity(0.7), lineWidth: portraitRingWidth(for: size))
         }
         .shadow(
-            color: style == .shadow ? partyColor.opacity(0.7) : .clear,
-            radius: style == .shadow ? size * 0.12 : 0
+            color: style == .elevated ? .black.opacity(0.18) : .clear,
+            radius: style == .elevated ? size * 0.08 : 0,
+            y: style == .elevated ? size * 0.03 : 0
         )
     }
 
@@ -119,13 +126,12 @@ struct GovernorPortrait: View {
         .frame(width: size, height: size)
         .clipShape(Circle())
         .overlay {
-            if style == .outline {
-                Circle().strokeBorder(partyColor.opacity(0.6), lineWidth: 3)
-            }
+            Circle().strokeBorder(partyColor.opacity(0.7), lineWidth: portraitRingWidth(for: size))
         }
         .shadow(
-            color: style == .shadow ? partyColor.opacity(0.7) : .clear,
-            radius: style == .shadow ? size * 0.12 : 0
+            color: style == .elevated ? .black.opacity(0.18) : .clear,
+            radius: style == .elevated ? size * 0.08 : 0,
+            y: style == .elevated ? size * 0.03 : 0
         )
     }
 

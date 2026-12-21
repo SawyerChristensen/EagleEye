@@ -368,6 +368,32 @@ enum BillVoteOutcome: Codable {
     case unrecorded(method: PassageMethod?)
     /// No vote was found — the bill is still pre-floor, or the lookup failed.
     case unavailable
+    /// The bill has a roll call in `unavailable` whose roster couldn't be
+    /// loaded — Senate.gov turns some networks away — so its absence from
+    /// `recorded` (whatever did load, possibly nothing) says nothing about
+    /// whether that chamber voted.
+    case incomplete(recorded: [BillVoteTally], unavailable: Chamber)
+
+    /// The tallies that loaded, complete or not.
+    var tallies: [BillVoteTally] {
+        switch self {
+        case .recorded(let tallies), .incomplete(let tallies, _): tallies
+        case .unrecorded, .unavailable: []
+        }
+    }
+
+    /// What to show and cache in place of a `cached` outcome. A fresh lookup
+    /// that couldn't load a chamber's roll call doesn't displace a cached
+    /// outcome that holds that chamber's tally: a passing refusal shouldn't
+    /// erase a vote seen earlier. Anything else replaces the cache.
+    func replacing(_ cached: BillVoteOutcome?) -> BillVoteOutcome {
+        guard case .incomplete(_, let missing) = self,
+              let cached,
+              cached.tallies.contains(where: { $0.chamber == missing }) else {
+            return self
+        }
+        return cached
+    }
 }
 
 // MARK: - Display formatting

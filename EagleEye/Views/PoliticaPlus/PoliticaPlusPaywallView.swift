@@ -482,21 +482,32 @@ struct PoliticaPlusGate<Content: View>: View {
             Button {
                 isPresentingPaywall = true
             } label: {
-                VStack(spacing: 8) {
+                HStack(spacing: 12) {
                     Image(systemName: systemImage)
-                        .font(.largeTitle)
+                        .font(.title3)
                         .foregroundStyle(.tint)
+                        .frame(width: 32)
                         .accessibilityHidden(true)
-                    Text(title)
-                        .font(.headline)
-                    Text("Unlock with Politica+")
-                        .font(.subheadline)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text("Unlock with Politica+")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "lock.fill")
+                        .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 24)
+                .padding()
+                .cardBackground()
+                .contentShape(AppCard.shape)
             }
             .buttonStyle(.plain)
+            .padding(.vertical, 8)
             .accessibilityElement(children: .combine)
             .sheet(isPresented: $isPresentingPaywall) {
                 PoliticaPlusPaywallView(store: store)
@@ -509,6 +520,9 @@ struct PoliticaPlusGate<Content: View>: View {
     PoliticaPlusPaywallView(store: PoliticaPlusStore())
 }
 
+#if DEBUG
+// `.previewLocked` exists only in DEBUG, and a #Preview is still compiled in a
+// Release build, so this one has to be fenced off like its helper.
 #Preview("Locked Gate") {
     // Previews are DEBUG builds, where the store unlocks everything by
     // default — hence `.previewLocked`, or this shows the unlocked branch.
@@ -521,3 +535,4 @@ struct PoliticaPlusGate<Content: View>: View {
     }
     .padding()
 }
+#endif

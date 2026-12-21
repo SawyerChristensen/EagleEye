@@ -35,6 +35,20 @@ struct PremiumFeatureTests {
         }
     }
 
+    /// While Politica+ isn't offered there is no way to buy it, so someone who
+    /// hasn't must never meet a lock.
+    #if DEBUG   // `previewLocked` is DEBUG-only
+    @Test func nothingIsLockedWhilePoliticaPlusIsNotOffered() {
+        guard !PoliticaPlusStore.isOffered else { return }
+        let store = PoliticaPlusStore.previewLocked
+        #expect(!store.hasOneTimeUnlock)
+        #expect(store.isUnlocked)
+        for feature in PremiumFeature.allCases {
+            #expect(feature.isAvailable(with: store))
+        }
+    }
+    #endif
+
     @Test func everyFeatureHasATitleAndSymbol() {
         for feature in PremiumFeature.allCases {
             #expect(!feature.title.isEmpty)

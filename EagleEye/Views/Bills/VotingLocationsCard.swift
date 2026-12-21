@@ -25,10 +25,20 @@ struct VotingLocationsCard: View {
     @ScaledMetric(relativeTo: .title) private var columnWidth: CGFloat = 48
     @ScaledMetric(relativeTo: .title3) private var iconDiameter: CGFloat = 36
 
+    /// How many sites the card lists. The feed carries every site in the
+    /// jurisdiction (the map draws them all); the card keeps to the closest
+    /// few, which is the question it answers.
+    static let maxRows = 3
+
+    /// The rows actually shown: the `maxRows` sites nearest the user.
+    private var nearestLocations: [VotingLocation] {
+        feed.locations.nearest(Self.maxRows, to: origin)
+    }
+
     /// Nothing to say when there are no sites and no mail-only explanation for
     /// the absence; the briefing drops the card entirely rather than show a
     /// header over blank space.
-    var hasContent: Bool { !feed.locations.isEmpty || feed.isMailOnly }
+    var hasContent: Bool { !nearestLocations.isEmpty || feed.isMailOnly }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -62,7 +72,7 @@ struct VotingLocationsCard: View {
                     .padding(.leading, columnWidth + 12)
             }
 
-            ForEach(Array(feed.locations.enumerated()), id: \.element.id) { index, location in
+            ForEach(Array(nearestLocations.enumerated()), id: \.element.id) { index, location in
                 VotingLocationRow(location: location, origin: origin, rank: index + 1, columnWidth: columnWidth)
             }
 
@@ -103,35 +113,12 @@ private struct VotingLocationRow: View {
     let rank: Int
     let columnWidth: CGFloat
 
-    /// Straight-line distance, rendered in the viewer's own units. Shown to one
-    /// decimal below ten units and whole numbers above, which is about as much
-    /// precision as a straight line honestly carries.
-    private var distanceText: String? {
-        guard let metres = location.distance(from: origin) else { return nil }
-        let locale = Locale.current
-        let usesMetric = locale.measurementSystem != .us
-        let measurement = Measurement(value: metres, unit: UnitLength.meters)
-            .converted(to: usesMetric ? .kilometers : .miles)
-        return measurement.formatted(
-            .measurement(
-                width: .abbreviated,
-                usage: .asProvided,
-                numberFormatStyle: .number.precision(.fractionLength(measurement.value < 10 ? 1 : 0))
-            )
-        )
-    }
+    /// Straight-line distance in the viewer's own units, shared with the
+    /// map's site sheet.
+    private var distanceText: String? { location.distanceDescription(from: origin) }
 
-    /// Apple Maps at the site's coordinate, labelled so the pin reads as the
-    /// place rather than a bare dropped pin.
-    private var mapsURL: URL? {
-        guard let coordinate = location.coordinate else { return nil }
-        var components = URLComponents(string: "https://maps.apple.com/")!
-        components.queryItems = [
-            .init(name: "ll", value: "\(coordinate.latitude),\(coordinate.longitude)"),
-            .init(name: "q", value: location.name ?? location.address),
-        ]
-        return components.url
-    }
+    /// Apple Maps at the site, shared with the map's callout button.
+    private var mapsURL: URL? { location.appleMapsURL }
 
     var body: some View {
         let content = HStack(alignment: .top, spacing: 12) {
@@ -216,6 +203,6 @@ private struct VotingLocationRow: View {
         origin: .init(latitude: 40.3100, longitude: -112.0050)
     )
     .padding(12)
-    .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
+    .cardBackground()
     .padding()
 }

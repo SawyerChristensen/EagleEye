@@ -52,12 +52,15 @@ enum BillRefreshScheduler {
         // Tracked bills coming to the House floor this week. Stances are read
         // straight from storage — there's no live store in the background.
         let trackedKeys = bookmarksStore.bookmarkedKeys.union(StancesStore().records.keys)
-        let isHouseAway: Bool = {
-            if case .recess = CongressCalendarDirectory.status(of: .house) { true } else { false }
-        }()
-        if !trackedKeys.isEmpty, !isHouseAway {
+        // The schedule is fetched whatever the calendar says: one for this week
+        // means the House meets this week, even one its calendar marks as away.
+        if !trackedKeys.isEmpty {
+            let schedule = await HouseFloorService().schedule()
+            let isHouseAway: Bool = {
+                if case .recess = CongressCalendarDirectory.houseStatus(floorSchedule: schedule) { true } else { false }
+            }()
             await FloorAlertNotifier().check(
-                schedule: await HouseFloorService().schedule(),
+                schedule: schedule,
                 trackedKeys: trackedKeys,
                 alreadyActedOn: Bill.keysTheHouseHasActedOn(in: billsStore.bills + bookmarksStore.bookmarkedBills),
                 isHouseAway: isHouseAway

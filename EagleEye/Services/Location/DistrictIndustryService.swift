@@ -35,11 +35,6 @@ struct DistrictIndustryService {
 
     var session: URLSession = NetworkingSession.shared
 
-    /// The ACS 5-year vintage to query — 2022 matches the bundled 118th
-    /// Congress district boundaries (`cb_2022_us_cd118_5m`), since district
-    /// lines shift between Congresses in states that redistrict.
-    private let vintage = 2022
-
     /// The employed civilian population's top industries in a congressional
     /// district, most- to least-employing, each with its share of the
     /// district's total employment — or `nil` if the state has no FIPS code
@@ -47,7 +42,12 @@ struct DistrictIndustryService {
     /// ACS congressional-district geography) or the API has no matching row.
     /// `limit` caps how many industries are returned; the share is computed
     /// against the full set of leaf industries, not just the returned top few.
-    func topIndustries(state: String, district: Int, limit: Int = 3) async throws -> [IndustryShare]? {
+    ///
+    /// `vintage` is the ACS 5-year edition to read, which has to be one
+    /// tabulated on the same district lines as the map the district is drawn
+    /// from (`CongressionalDistrictMap.acsVintage`): the same number is
+    /// another area on another Congress's map.
+    func topIndustries(state: String, district: Int, vintage: Int, limit: Int = 3) async throws -> [IndustryShare]? {
         guard let fips = CensusStateFIPS.byPostalCode[state] else { return nil }
         // The Census Data API rejects keyless requests; without a key there is
         // nothing to fetch, so signal that distinctly from a request failure.

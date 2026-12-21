@@ -2,8 +2,7 @@
 
 A working draft for App Store Connect, written against what the `auto-dev2` branch
 actually ships. Nothing here has been submitted. Every claim below maps to a feature
-in the app; if a feature is cut or put behind Politica+, edit the matching line
-before using this.
+in the app; if a feature is cut, edit the matching line before using this.
 
 Character limits: name 30 · subtitle 30 · promotional text 170 · keywords 100 ·
 description 4,000 · what's new 4,000.
@@ -60,6 +59,7 @@ of their bills passes a chamber or becomes law.
 **The whole picture.**
 - Search every member of Congress by name, state, or party
 - Compare two of your members: how often they vote together, and where they split
+- Your state legislature: who serves in it, and the bills it's working on
 - An interactive map of every congressional district, with demographics
 - Know when Congress is in recess and when it's back
 - Election countdown, weekly recap, and alerts when your representatives vote
@@ -69,11 +69,8 @@ of their bills passes a chamber or becomes law.
 No account. No analytics. Your location, your stances, and the topics you follow
 never leave your device.
 
-**Politica+** *(one-time purchase, shared with Family Sharing)*
-Your own country's national legislature is always free. Politica+ adds ten more —
-the UK, Canada, Ireland, Australia, Germany, Brazil, the Netherlands, Sweden, Norway
-and France — plus U.S. state legislatures, world-map political profiles, and live
-election coverage.
+**Free.**
+Everything in the app is included. No purchases, no subscription, no ads.
 
 Available in English, Spanish, German, French, Canadian French, Brazilian Portuguese,
 Dutch, Swedish, and Norwegian.
@@ -122,9 +119,8 @@ so the floor schedule is populated.
   on-device; ZIP entry works with location denied.
 - **Notifications:** all local, created on-device during background refresh; each
   category has its own switch in Settings › Notifications.
-- **Politica+:** one-time non-consumable; the paywall lists exactly what it unlocks.
-  If any feature in `PremiumFeature.swift` is ever gated, add it to the paywall's
-  benefit list first — `PremiumFeatureTests` enforces this.
+- **Purchases:** none. This release sells nothing and locks nothing, so don't attach
+  an in-app purchase to the version in App Store Connect.
 - **On-device AI:** "Explain in Plain English" uses Apple's on-device model
   (iOS 26+, Apple Intelligence devices only); it restates the official summary,
   is labeled as generated, and is hidden where the model is unavailable.

@@ -85,13 +85,17 @@ struct HomeBriefingView: View {
         !isStanceTipDismissed && (stancesStore?.records.isEmpty ?? false)
     }
 
-    /// Each chamber's recess status today, from the curated calendar.
+    /// Each chamber's recess status today, from the calendars, with the House's
+    /// corrected by a floor schedule published for this week.
     private var recessStatuses: [(chamber: Chamber, status: CongressCalendarDirectory.Status)] {
-        [Chamber.house, .senate].map { ($0, CongressCalendarDirectory.status(of: $0, on: now, live: liveCalendar)) }
+        [
+            (.house, CongressCalendarDirectory.houseStatus(on: now, live: liveCalendar, floorSchedule: floorSchedule)),
+            (.senate, CongressCalendarDirectory.status(of: .senate, on: now, live: liveCalendar)),
+        ]
     }
 
     private var isHouseAway: Bool {
-        if case .recess = CongressCalendarDirectory.status(of: .house, on: now, live: liveCalendar) { true } else { false }
+        if case .recess = recessStatuses[0].status { true } else { false }
     }
 
     /// True when at least one chamber is away — the only time the card earns
@@ -150,7 +154,7 @@ struct HomeBriefingView: View {
                     }
                 }
                 .padding(12)
-                .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
+                .cardBackground()
                 .padding(.horizontal)
             }
 
@@ -421,8 +425,8 @@ private struct BriefingVoteCard: View {
         .padding(12)
         // Capped so one card never outgrows the screen at the largest sizes.
         .frame(width: min(cardWidth, 330))
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
-        .contentShape(.rect(cornerRadius: 16))
+        .cardBackground()
+        .contentShape(AppCard.shape)
         .accessibilityElement(children: .combine)
     }
 }

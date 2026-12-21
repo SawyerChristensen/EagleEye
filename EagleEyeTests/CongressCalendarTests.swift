@@ -54,6 +54,27 @@ struct CongressCalendarTests {
         #expect(status(.house, 2026, 10, 20) == .recess(through: Day(2026, 11, 8), returns: Day(2026, 11, 9)))
     }
 
+    /// December 21, 2026: house.gov's calendar and the curated one both had the
+    /// week as district work, and the House came in that day to vote on sixteen
+    /// bills. Its floor schedule for the week is what said so.
+    @Test func aFloorScheduleForTheWeekMeansTheHouseMeets() throws {
+        func schedule(_ week: String, items: Int) throws -> HouseFloorSchedule {
+            let rows = String(repeating: "<floor-item><legis-num>S. 4035</legis-num><floor-text>DEATH BETS Act</floor-text></floor-item>", count: items)
+            let xml = #"<floorschedule congress-num="119" week-date="\#(week)"><category type="suspension">\#(rows)</category></floorschedule>"#
+            return try #require(HouseFloorScheduleParser.parse(Data(xml.utf8)))
+        }
+        let monday = CongressCalendarDirectory.easternCalendar.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 15))!
+        let calendarOnly = CongressCalendarDirectory.houseStatus(on: monday, live: nil, floorSchedule: nil)
+        guard case .recess = calendarOnly else { Issue.record("expected the calendar to say recess"); return }
+
+        #expect(CongressCalendarDirectory.houseStatus(on: monday, live: nil, floorSchedule: try schedule("2026-12-21", items: 16)) == .legislativePeriod)
+        let friday = monday.addingTimeInterval(4 * 86_400)
+        #expect(CongressCalendarDirectory.houseStatus(on: friday, live: nil, floorSchedule: try schedule("2026-12-21", items: 16)) == .legislativePeriod)
+        // Last week's schedule, or an empty one, says nothing about this week.
+        #expect(CongressCalendarDirectory.houseStatus(on: monday, live: nil, floorSchedule: try schedule("2026-12-14", items: 55)) == calendarOnly)
+        #expect(CongressCalendarDirectory.houseStatus(on: monday, live: nil, floorSchedule: try schedule("2026-12-21", items: 0)) == calendarOnly)
+    }
+
     @Test func anOrdinaryLongWeekendIsNotARecess() {
         // Friday Dec 4: next session day is Tuesday Dec 8 (4 days) → a recess-length gap…
         #expect(status(.house, 2026, 12, 4) == .recess(through: Day(2026, 12, 7), returns: Day(2026, 12, 8)))

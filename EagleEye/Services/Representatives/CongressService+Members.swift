@@ -11,127 +11,99 @@
 import Foundation
 
 extension CongressService {
+    /// A state's sitting members, and the Congress the list is for. District
+    /// numbers only mean something together with the Congress they belong to:
+    /// several states redrew their maps between the 119th and the 120th.
+    struct StateRoster {
+        let congress: Int
+        let members: [Representative]
+    }
+
     /// Fetches the current delegation for a state, identified by its
-    /// two-letter postal code (e.g. "CA"). Returns the state's senators and
-    /// all of its House members.
-    func currentMembers(forState stateCode: String) async throws -> [Representative] {
-        guard !apiKey.isEmpty, apiKey != Self.apiKeyPlaceholder else {
-            throw ServiceError.missingAPIKey
+    /// two-letter postal code (e.g. "CA"): its senators and all of its House
+    /// members. In the first days of a new Congress, before Congress.gov has
+    /// listed that Congress's members, the previous one's roster stands in.
+    func currentRoster(forState stateCode: String) async throws -> StateRoster {
+        var partial: StateRoster?
+        for congress in Self.recentCongresses(on: today()) {
+            let members = try await memberPage("\(congress)/\(stateCode)").members
+            let roster = StateRoster(congress: congress, members: members)
+            if members.contains(where: { $0.office == .representative }) { return roster }
+            if partial == nil, !members.isEmpty { partial = roster }
         }
+        return partial ?? StateRoster(congress: Self.congress(on: today()), members: [])
+    }
 
-        var components = URLComponents(
-            string: "https://api.congress.gov/v3/member/congress/\(Self.currentCongress)/\(stateCode)"
-        )!
-        components.queryItems = [
-            URLQueryItem(name: "currentMember", value: "true"),
-            URLQueryItem(name: "limit", value: "250"),
-            URLQueryItem(name: "format", value: "json"),
-            URLQueryItem(name: "api_key", value: apiKey),
-        ]
-
-        guard let url = components.url else {
-            throw URLError(.badURL)
-        }
-
-        let (data, response) = try await session.data(from: url)
-
-        guard let http = response as? HTTPURLResponse else {
-            throw ServiceError.badResponse(-1)
-        }
-
-        guard 200..<300 ~= http.statusCode else {
-            throw ServiceError.badResponse(http.statusCode)
-        }
-
-        let payload = try JSONDecoder().decode(MemberListResponse.self, from: data)
-        return payload.members.compactMap(Representative.init(member:))
+    /// One chamber's sitting members nationwide, and the Congress the list is
+    /// for. The district map draws that Congress's lines under the House list.
+    struct NationalRoster: Codable, Equatable {
+        let congress: Int
+        let members: [Representative]
     }
 
     /// Fetches every current member of the House of Representatives nationwide
     /// — independent of any one state — so the district map can fill in every
     /// congressional district with its representative's party color, not just
-    /// the user's own. Paginates the bulk member-roster endpoint (up to 250
-    /// members per page), which the per-state `currentMembers(forState:)`
-    /// lookup above doesn't use.
-    func allCurrentHouseMembers() async throws -> [Representative] {
-        guard !apiKey.isEmpty, apiKey != Self.apiKeyPlaceholder else {
-            throw ServiceError.missingAPIKey
-        }
-
-        let pageSize = 250
-        var offset = 0
-        var members: [Representative] = []
-
-        while true {
-            var components = URLComponents(
-                string: "https://api.congress.gov/v3/member/congress/\(Self.currentCongress)"
-            )!
-            components.queryItems = [
-                URLQueryItem(name: "currentMember", value: "true"),
-                URLQueryItem(name: "limit", value: String(pageSize)),
-                URLQueryItem(name: "offset", value: String(offset)),
-                URLQueryItem(name: "format", value: "json"),
-                URLQueryItem(name: "api_key", value: apiKey),
-            ]
-            guard let url = components.url else { throw URLError(.badURL) }
-
-            let (data, response) = try await session.data(from: url)
-            guard let http = response as? HTTPURLResponse, 200..<300 ~= http.statusCode else {
-                throw ServiceError.badResponse((response as? HTTPURLResponse)?.statusCode ?? -1)
-            }
-
-            let payload = try JSONDecoder().decode(MemberListResponse.self, from: data)
-            members += payload.members.compactMap(Representative.init(member:)).filter {
-                $0.office == .representative
-            }
-
-            guard payload.members.count == pageSize else { break }
-            offset += pageSize
-        }
-
-        return members
+    /// the user's own.
+    func currentHouseRoster() async throws -> NationalRoster {
+        // 435 seats plus six delegates, less the odd vacancy.
+        try await nationwideRoster(expecting: 400) { $0.office == .representative }
     }
 
     /// Fetches every current U.S. Senator nationwide — independent of any one
     /// state — so the district map's state-level sheet can show a tapped
-    /// state's two senators without a per-tap network round trip. Mirrors
-    /// `allCurrentHouseMembers()`, just filtered to the Senate.
-    func allCurrentSenateMembers() async throws -> [Representative] {
+    /// state's two senators without a per-tap network round trip.
+    func currentSenateRoster() async throws -> NationalRoster {
+        try await nationwideRoster(expecting: 90) { $0.office == .senator }
+    }
+
+    /// The newest nationwide roster with at least `minimum` members in it, so a
+    /// new Congress's half-published list doesn't blank most of the map. Falls
+    /// back to the fullest one when none is complete.
+    private func nationwideRoster(
+        expecting minimum: Int, where belongs: (Representative) -> Bool
+    ) async throws -> NationalRoster {
+        var fullest = NationalRoster(congress: Self.congress(on: today()), members: [])
+        for congress in Self.recentCongresses(on: today()) {
+            let members = try await allMembers(ofCongress: congress).filter(belongs)
+            let roster = NationalRoster(congress: congress, members: members)
+            if members.count >= minimum { return roster }
+            if members.count > fullest.members.count { fullest = roster }
+        }
+        return fullest
+    }
+
+    /// Pages through the bulk member-roster endpoint (up to 250 per page).
+    private func allMembers(ofCongress congress: Int) async throws -> [Representative] {
+        var offset = 0
+        var members: [Representative] = []
+        while true {
+            let page = try await memberPage("\(congress)", offset: offset)
+            members += page.members
+            guard page.count == Self.memberPageSize else { return members }
+            offset += Self.memberPageSize
+        }
+    }
+
+    private static let memberPageSize = 250
+
+    /// One page of `/member/congress/{path}`. `count` is the page's raw length,
+    /// before rows that can't be mapped are dropped, which is what paging needs.
+    private func memberPage(
+        _ path: String, offset: Int = 0
+    ) async throws -> (members: [Representative], count: Int) {
         guard !apiKey.isEmpty, apiKey != Self.apiKeyPlaceholder else {
             throw ServiceError.missingAPIKey
         }
-
-        let pageSize = 250
-        var offset = 0
-        var members: [Representative] = []
-
-        while true {
-            var components = URLComponents(
-                string: "https://api.congress.gov/v3/member/congress/\(Self.currentCongress)"
-            )!
-            components.queryItems = [
+        let payload = try await getJSON(
+            MemberListResponse.self,
+            path: "member/congress/\(path)",
+            queryItems: [
                 URLQueryItem(name: "currentMember", value: "true"),
-                URLQueryItem(name: "limit", value: String(pageSize)),
+                URLQueryItem(name: "limit", value: String(Self.memberPageSize)),
                 URLQueryItem(name: "offset", value: String(offset)),
-                URLQueryItem(name: "format", value: "json"),
-                URLQueryItem(name: "api_key", value: apiKey),
             ]
-            guard let url = components.url else { throw URLError(.badURL) }
-
-            let (data, response) = try await session.data(from: url)
-            guard let http = response as? HTTPURLResponse, 200..<300 ~= http.statusCode else {
-                throw ServiceError.badResponse((response as? HTTPURLResponse)?.statusCode ?? -1)
-            }
-
-            let payload = try JSONDecoder().decode(MemberListResponse.self, from: data)
-            members += payload.members.compactMap(Representative.init(member:)).filter {
-                $0.office == .senator
-            }
-
-            guard payload.members.count == pageSize else { break }
-            offset += pageSize
-        }
-
-        return members
+        )
+        return (payload.members.compactMap(Representative.init(member:)), payload.members.count)
     }
 }

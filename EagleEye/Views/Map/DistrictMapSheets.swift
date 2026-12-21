@@ -42,23 +42,30 @@ struct DistrictDetailSheet: View {
     let universityDirectory: DistrictUniversityDirectory
 
     private var population: Int? {
-        populationDirectory.cachedPopulation(state: boundary.state, district: boundary.district ?? 0)
+        populationDirectory.cachedPopulation(for: boundary)
     }
 
     private var demographics: DistrictDemographics? {
-        demographicsDirectory.cachedDemographics(state: boundary.state, district: boundary.district ?? 0)
+        demographicsDirectory.cachedDemographics(for: boundary)
     }
 
     private var topIndustries: [IndustryShare]? {
-        industryDirectory.cachedTopIndustries(state: boundary.state, district: boundary.district ?? 0)
+        industryDirectory.cachedTopIndustries(for: boundary)
     }
 
     private var topCities: [String]? {
-        cityDirectory.cachedTopCities(state: boundary.state, district: boundary.district ?? 0)
+        cityDirectory.cachedTopCities(for: boundary)
     }
 
     private var topUniversities: [String]? {
-        universityDirectory.cachedTopUniversities(state: boundary.state, district: boundary.district ?? 0)
+        universityDirectory.cachedTopUniversities(for: boundary)
+    }
+
+    /// Whether the Census Bureau has published figures for this district as
+    /// drawn. A state that redrew since the newest edition would otherwise get
+    /// the old district's numbers, which describe another area.
+    private var hasCensusFigures: Bool {
+        CongressionalDistrictMap.acsVintage(for: boundary) != nil
     }
 
     private static let populationFormatter: NumberFormatter = {
@@ -196,7 +203,13 @@ struct DistrictDetailSheet: View {
                         }
 
                         // Demographics Section
-                        if let demographics {
+                        if !hasCensusFigures {
+                            Text("Census figures for these new district lines aren't out yet.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .padding(.vertical, 8)
+                        } else if let demographics {
                             demographicsSection(demographics)
                         } else if demographicsDirectory.isNotConfigured {
                             Text("Demographic data isn't available in this build.")
@@ -212,36 +225,39 @@ struct DistrictDetailSheet: View {
                                 .padding(.vertical, 8)
                         }
 
-                        // Industries Section
-                        if let topIndustries {
-                            if !topIndustries.isEmpty {
-                                Text("Top Industries")
-                                    .font(.subheadline.bold())
-                                    .accessibilityAddTraits(.isHeader)
-                                ForEach(topIndustries, id: \.name) { industry in
-                                    HStack {
-                                        Text(industry.name)
-                                        Spacer()
-                                        Text(industry.share, format: .percent.precision(.fractionLength(0)))
+                        // Industries Section, from the same Census figures as
+                        // the demographics (and left out with them).
+                        if hasCensusFigures {
+                            if let topIndustries {
+                                if !topIndustries.isEmpty {
+                                    Text("Top Industries")
+                                        .font(.subheadline.bold())
+                                        .accessibilityAddTraits(.isHeader)
+                                    ForEach(topIndustries, id: \.name) { industry in
+                                        HStack {
+                                            Text(industry.name)
+                                            Spacer()
+                                            Text(industry.share, format: .percent.precision(.fractionLength(0)))
+                                        }
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                        .flowGap(4)
+                                        .accessibilityElement(children: .combine)
                                     }
+                                }
+                            } else if industryDirectory.isNotConfigured {
+                                Text("Industry data isn't available in this build.")
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
-                                    .flowGap(4)
-                                    .accessibilityElement(children: .combine)
-                                }
+                                    .frame(maxWidth: .infinity, alignment: .center)
+                                    .padding(.vertical, 8)
+                            } else {
+                                ProgressView("Loading industries...")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .frame(maxWidth: .infinity, alignment: .center)
+                                    .padding(.vertical, 8)
                             }
-                        } else if industryDirectory.isNotConfigured {
-                            Text("Industry data isn't available in this build.")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .frame(maxWidth: .infinity, alignment: .center)
-                                .padding(.vertical, 8)
-                        } else {
-                            ProgressView("Loading industries...")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .frame(maxWidth: .infinity, alignment: .center)
-                                .padding(.vertical, 8)
                         }
 
                         // Universities Section
@@ -271,15 +287,15 @@ struct DistrictDetailSheet: View {
                     .task {
                         await withTaskGroup(of: Void.self) { group in
                             group.addTask {
-                                await populationDirectory.loadIfNeeded(state: boundary.state, district: boundary.district ?? 0)
+                                await populationDirectory.loadIfNeeded(for: boundary)
                             }
 
                             group.addTask {
-                                await demographicsDirectory.loadIfNeeded(state: boundary.state, district: boundary.district ?? 0)
+                                await demographicsDirectory.loadIfNeeded(for: boundary)
                             }
 
                             group.addTask {
-                                await industryDirectory.loadIfNeeded(state: boundary.state, district: boundary.district ?? 0)
+                                await industryDirectory.loadIfNeeded(for: boundary)
                             }
 
                             group.addTask {

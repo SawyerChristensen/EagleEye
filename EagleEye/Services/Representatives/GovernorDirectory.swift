@@ -16,12 +16,18 @@
 //
 //  The map (state-zoom governor pins + party-tinted state outlines) and
 //  `RepresentativesStore` both resolve entries from this table. Updating after
-//  an election: replace the affected state's entry below.
+//  an election: add each winner to `incoming` with the day they're sworn in,
+//  and the app hands over by itself on that day. Once they're in office, move
+//  them into `seated` with their NGA portrait.
 //
-//  Roster live-audited 2026-09-04 against the NGA governors directory and
-//  Wikipedia's "List of current United States governors": all 50 names,
-//  parties, two-letter state codes, and portrait URLs (each returning HTTP
-//  200) verified — no corrections were needed.
+//  Last audited 2026-12-20. `seated` matches the NGA's current-governors page
+//  for all 50 states. `incoming` is every governor-elect from November 2026
+//  who isn't the incumbent: winners from MultiState's certified results and
+//  Wikipedia, swearing-in dates from each one's Wikipedia entry checked against
+//  the day their state's constitution sets. Two needed settling: Georgia is
+//  Jan 12 (the inauguration its governor-elect announced) and Oklahoma Jan 11
+//  (the second Monday, as the constitution and the state's announced schedule have it;
+//  Wikipedia's Jan 14 is an error).
 //
 
 import Foundation
@@ -31,11 +37,13 @@ enum GovernorDirectory {
     /// governors directory and Wikipedia's "List of current United States
     /// governors" (see the file header). `CuratedDirectoryFreshnessTests`
     /// fails once this is more than six months stale, forcing a re-audit.
-    static let lastVerified = Calendar.current.date(from: DateComponents(year: 2026, month: 9, day: 4)) ?? .distantPast
+    static let lastVerified = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 20)) ?? .distantPast
 
-    static let all: [Governor] = [
+    /// Who was in office at the last audit. Read through `governors(on:)`, which
+    /// applies the handovers since.
+    static let seated: [Governor] = [
         Governor(name: "Kay Ivey", party: .republican, state: "AL", portraitURL: URL(string: "https://www.nga.org/wp-content/uploads/2018/01/Governor-Ivey-2019-Headshot-scaled.jpg")),
-        Governor(name: "Mike Dunleavy", party: .republican, state: "AK", portraitURL: URL(string: "https://www.nga.org/wp-content/uploads/2019/09/Gov_Dunleavy_Sep2023_square-scaled.jpg")),
+        Governor(name: "Jonathan Kreiss-Tomkins", party: .democrat, state: "AK", portraitURL: URL(string: "https://www.nga.org/wp-content/uploads/2026/12/Jonathan-Kreiss-Tomkins-in-Sitka2.jpg"), tookOffice: noon(2026, 12, 7)),
         Governor(name: "Katie Hobbs", party: .democrat, state: "AZ", portraitURL: URL(string: "https://www.nga.org/wp-content/uploads/2023/01/governor-katie-hobbs-scaled.jpeg")),
         Governor(name: "Sarah Huckabee Sanders", party: .republican, state: "AR", portraitURL: URL(string: "https://www.nga.org/wp-content/uploads/2023/01/Governor-Headshot-sanders-e1756131825437.jpg")),
         Governor(name: "Gavin Newsom", party: .democrat, state: "CA", portraitURL: URL(string: "https://www.nga.org/wp-content/uploads/2019/09/1200px-Gavin_Newsom_official_photo_square.jpg")),
@@ -86,8 +94,50 @@ enum GovernorDirectory {
         Governor(name: "Mark Gordon", party: .republican, state: "WY", portraitURL: URL(string: "https://www.nga.org/wp-content/uploads/2019/01/Wyoming-Mark-Gordon-November-2019.jpg")),
     ]
 
+    /// Governors-elect who take over from someone in `seated`, in the order
+    /// they're sworn in. No portraits: the NGA publishes one once a governor is
+    /// in office, and until it's added here the app shows initials.
+    static let incoming: [Governor] = [
+        Governor(name: "Jocelyn Benson", party: .democrat, state: "MI", tookOffice: noon(2027, 1, 1)),
+        Governor(name: "Deb Haaland", party: .democrat, state: "NM", tookOffice: noon(2027, 1, 1)),
+        Governor(name: "Xavier Becerra", party: .democrat, state: "CA", tookOffice: noon(2027, 1, 4)),
+        Governor(name: "Amy Klobuchar", party: .democrat, state: "MN", tookOffice: noon(2027, 1, 4)),
+        Governor(name: "Aaron Ford", party: .democrat, state: "NV", tookOffice: noon(2027, 1, 4)),
+        Governor(name: "David Crowley", party: .democrat, state: "WI", tookOffice: noon(2027, 1, 4)),
+        Governor(name: "Eric Barlow", party: .republican, state: "WY", tookOffice: noon(2027, 1, 4)),
+        Governor(name: "Byron Donalds", party: .republican, state: "FL", tookOffice: noon(2027, 1, 5)),
+        Governor(name: "Helena Foulkes", party: .democrat, state: "RI", tookOffice: noon(2027, 1, 5)),
+        Governor(name: "Hannah Pingree", party: .democrat, state: "ME", tookOffice: noon(2027, 1, 6)),
+        Governor(name: "Cindy Holscher", party: .democrat, state: "KS", tookOffice: noon(2027, 1, 11)),
+        Governor(name: "Amy Acton", party: .democrat, state: "OH", tookOffice: noon(2027, 1, 11)),
+        Governor(name: "Mike Mazzei", party: .republican, state: "OK", tookOffice: noon(2027, 1, 11)),
+        Governor(name: "Phil Weiser", party: .democrat, state: "CO", tookOffice: noon(2027, 1, 12)),
+        Governor(name: "Keisha Lance Bottoms", party: .democrat, state: "GA", tookOffice: noon(2027, 1, 12)),
+        Governor(name: "Rob Sand", party: .democrat, state: "IA", tookOffice: noon(2027, 1, 12)),
+        Governor(name: "Alan Wilson", party: .republican, state: "SC", tookOffice: noon(2027, 1, 13)),
+        Governor(name: "Marsha Blackburn", party: .republican, state: "TN", tookOffice: noon(2027, 1, 16)),
+        Governor(name: "Tommy Tuberville", party: .republican, state: "AL", tookOffice: noon(2027, 1, 18)),
+        Governor(name: "Gina Hinojosa", party: .democrat, state: "TX", tookOffice: noon(2027, 1, 19)),
+    ]
+
+    /// Every state's governor today.
+    static var all: [Governor] { governors(on: Date()) }
+
+    /// Every state's governor as of `date`, with each governor-elect in place
+    /// from the day they're sworn in.
+    static func governors(on date: Date) -> [Governor] {
+        let arrived = incoming.filter { ($0.tookOffice ?? .distantFuture) <= date }
+        return seated.map { governor in arrived.last { $0.state == governor.state } ?? governor }
+    }
+
     /// The governor of the given state, matched by two-letter postal code.
-    static func governor(forState state: String) -> Governor? {
-        all.first { $0.state.caseInsensitiveCompare(state) == .orderedSame }
+    static func governor(forState state: String, on date: Date = Date()) -> Governor? {
+        governors(on: date).first { $0.state.caseInsensitiveCompare(state) == .orderedSame }
+    }
+
+    /// Noon Eastern, around when most states swear a governor in.
+    private static func noon(_ year: Int, _ month: Int, _ day: Int) -> Date {
+        let components = DateComponents(year: year, month: month, day: day, hour: 12)
+        return CongressCalendarDirectory.easternCalendar.date(from: components) ?? .distantFuture
     }
 }

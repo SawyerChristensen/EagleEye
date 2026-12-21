@@ -33,6 +33,19 @@ struct ContentView: View {
     /// The Bioguide ID from an `eagleeye://representative` share link, forwarded
     /// to the "Your Reps" tab's navigation stack.
     @State private var deepLinkedRepresentativeID: String?
+    /// Early-voting sites and drop boxes near the user, looked up only while a
+    /// U.S. election is inside its ongoing window. Owned here because two tabs
+    /// read it: the home briefing lists the nearest few, the map dots them all.
+    @State private var votingFeed: VotingLocationFeed?
+
+    /// Keys the voting-location lookup: a coarse coordinate while an election
+    /// is ongoing, `nil` otherwise. Re-running on change means the sites fill
+    /// in the moment the delegation resolves, not only on the next launch.
+    private var votingLookupKey: String? {
+        guard let coordinate = store.cachedCoordinate,
+              ElectionDirectory.isElectionOngoing(forCountryID: "USA") else { return nil }
+        return String(format: "%.2f,%.2f", coordinate.latitude, coordinate.longitude)
+    }
     
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var hideOnboardingText = false
@@ -63,6 +76,19 @@ struct ContentView: View {
         if ElectionDirectory.isElectionOngoing(forCountryID: "USA") {
             _selection = State(initialValue: .map)
         }
+        #if DEBUG
+        // `-DebugTab reps|home|map` opens on that tab, so a scripted simulator
+        // run can screenshot a tab root without tapping the tab bar.
+        let arguments = ProcessInfo.processInfo.arguments
+        if let flag = arguments.firstIndex(of: "-DebugTab"), arguments.indices.contains(flag + 1) {
+            switch arguments[flag + 1] {
+            case "reps": _selection = State(initialValue: .representatives)
+            case "home": _selection = State(initialValue: .home)
+            case "map": _selection = State(initialValue: .map)
+            default: break
+            }
+        }
+        #endif
         let onboarded = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
         _showLaunchCover = State(initialValue: onboarded)
         hadCompletedOnboardingAtLaunch = onboarded
@@ -126,6 +152,18 @@ struct ContentView: View {
             // No feed to wait on here — drop the launch cover right away so the
             // prompt is interactive instead of sitting behind it for the timeout.
             .onAppear(perform: dismissLaunchCover)
+            #if DEBUG
+            // `-DebugZIP 84005` resolves the delegation for that ZIP at launch,
+            // so a scripted run reaches the main tabs (and caches a real
+            // delegation for later launches) without typing into the prompt.
+            .task {
+                let arguments = ProcessInfo.processInfo.arguments
+                if let flag = arguments.firstIndex(of: "-DebugZIP"),
+                   arguments.indices.contains(flag + 1) {
+                    await store.loadDelegation(forZIP: arguments[flag + 1])
+                }
+            }
+            #endif
         case .loading, .ready:
             mainTabs
                 .task {
@@ -158,6 +196,27 @@ struct ContentView: View {
                     // Both halves of the recap are fresh now; rewrite it.
                     await WeeklyRecap.reschedule(bills: billsStore.bills, representatives: store.representatives)
                 }
+                .task(id: votingLookupKey) {
+                    // `refreshIfNeeded` serves its own cache while that cache
+                    // is inside Google's 24-hour ceiling, so this is a no-op on
+                    // most launches, and returns nil (dropping the card and
+                    // the map's dots) once the data is older than we're
+                    // allowed to show.
+                    guard votingLookupKey != nil, let coordinate = store.cachedCoordinate else {
+                        votingFeed = nil
+                        return
+                    }
+                    #if DEBUG
+                    // `-DebugVotingSites` seeds a made-up feed so the map's
+                    // dots and the briefing card can be checked without a
+                    // Google Civic key.
+                    if ProcessInfo.processInfo.arguments.contains("-DebugVotingSites") {
+                        votingFeed = SampleData.votingFeed(around: coordinate)
+                        return
+                    }
+                    #endif
+                    votingFeed = await VotingLocationStore.refreshIfNeeded(to: coordinate)
+                }
         }
     }
 
@@ -170,8 +229,9 @@ struct ContentView: View {
                     governor: store.governor,
                     isLoading: store.loadState == .loading,
                     statusMessage: store.statusMessage,
+                    missingHouseMember: store.missingHouseMember,
                     onSubmitZIP: store.loadDelegation(forZIP:),
-                    onRefresh: store.refreshUsingCachedLocation,
+                    onRefresh: refreshDelegation,
                     politicaPlusStore: politicaPlusStore,
                     deepLinkedRepresentativeID: $deepLinkedRepresentativeID,
                     mapData: mapData
@@ -179,7 +239,7 @@ struct ContentView: View {
             }
 
             // Center tab: the home feed of bills in Congress.
-            Tab("Recent", systemImage: "building.columns", value: .home) {
+            Tab("Bills", systemImage: "building.columns", value: .home) {
                 HomeFeedView(
                     bills: billsStore.bills,
                     isLoading: billsStore.loadState == .loading,
@@ -188,13 +248,20 @@ struct ContentView: View {
                     onRefresh: refreshBills,
                     onLoadMore: billsStore.loadMore,
                     deepLinkedBill: $widgetDeepLinkedBill,
-                    politicaPlusStore: politicaPlusStore
+                    politicaPlusStore: politicaPlusStore,
+                    votingFeed: votingFeed
                 )
             }
 
-            // Right tab: a map of the representatives' offices.
+            // Right tab: the district map.
             Tab("Map", systemImage: "map", value: .map) {
-                DistrictMapView(representatives: store.representatives, userCoordinate: store.cachedCoordinate, mapData: mapData, politicaPlusStore: politicaPlusStore)
+                DistrictMapView(
+                    representatives: store.representatives,
+                    userCoordinate: store.cachedCoordinate,
+                    mapData: mapData,
+                    politicaPlusStore: politicaPlusStore,
+                    votingLocations: votingFeed?.locations ?? []
+                )
             }
         }
         // Make the user's delegation available to bill detail screens so each
@@ -248,7 +315,7 @@ struct ContentView: View {
                             .fontDesign(.serif)
                             .foregroundColor(.white)
                             .multilineTextAlignment(.center)
-                            .shadow(color: .black.opacity(0.4), radius: 4, x: 4, y: 4)
+                            .shadow(color: .black.opacity(0.25), radius: 8, y: 2)
                             .accessibilityAddTraits(.isHeader)
 
                         // Feature List
@@ -284,7 +351,7 @@ struct ContentView: View {
                             }
                         }
                         .foregroundColor(.white)
-                        .shadow(color: .black.opacity(0.4), radius: 4, x: 4, y: 4)
+                        .shadow(color: .black.opacity(0.25), radius: 8, y: 2)
                         // This padding brings the list inward slightly so it's centered nicely under the title
                         .padding(.horizontal, 40)
                         
@@ -300,7 +367,7 @@ struct ContentView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: geo.size.width)
-                        .shadow(color: .black.opacity(0.4), radius: 4, x: 4, y: 4)
+                        .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
                         .scaleEffect(dragOnboardingUp ? 2.75 : 1.0, anchor: .bottom)
                         .accessibilityHidden(true)
                 }
@@ -326,11 +393,14 @@ struct ContentView: View {
                             Image(systemName: "arrow.forward")
                                 .accessibilityHidden(true)
                         }
-                        .font(.title2)
-                        .fontWeight(.bold)
-                        .foregroundColor(Color(red: 17 / 255.0, green: 101 / 255.0, blue: 172 / 255.0))
+                        .font(.headline)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 28)
                     }
-                    //.padding(.top, 5)
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+                    .padding(.top, 4)
                     .opacity(hideOnboardingText ? 0 : 1)
                     .offset(y: dragOnboardingUp ? (geo.size.height * 1.5) : 0)
                 }
@@ -374,7 +444,7 @@ struct ContentView: View {
                         .fontWeight(.bold)
                         .fontDesign(.serif)
                         .foregroundColor(.white)
-                        .shadow(color: .black.opacity(0.4), radius: 4, x: 4, y: 4)
+                        .shadow(color: .black.opacity(0.25), radius: 8, y: 2)
                     ProgressView()
                         .tint(.white)
                     Spacer()
@@ -387,7 +457,7 @@ struct ContentView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: geo.size.width)
-                    .shadow(color: .black.opacity(0.4), radius: 4, x: 4, y: 4)
+                    .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
                     .scaleEffect(launchCoverDragUp ? 2.75 : 1.0, anchor: .bottom)
             }
             .frame(width: geo.size.width, height: geo.size.height)
@@ -449,12 +519,14 @@ struct ContentView: View {
     private func checkFloorSchedule() async {
         let tracked = bookmarksStore.bookmarkedKeys.union(stancesStore.records.keys)
         guard !tracked.isEmpty else { return }
+        // Fetched whatever the calendar says: a schedule for this week means
+        // the House meets this week, even one its calendar marks as away.
+        let schedule = await HouseFloorService().schedule()
         let isHouseAway: Bool = {
-            if case .recess = CongressCalendarDirectory.status(of: .house) { true } else { false }
+            if case .recess = CongressCalendarDirectory.houseStatus(floorSchedule: schedule) { true } else { false }
         }()
-        guard !isHouseAway else { return }
         await floorAlertNotifier.check(
-            schedule: await HouseFloorService().schedule(),
+            schedule: schedule,
             trackedKeys: tracked,
             alreadyActedOn: Bill.keysTheHouseHasActedOn(in: billsStore.bills + bookmarksStore.bookmarkedBills),
             isHouseAway: isHouseAway
@@ -484,6 +556,17 @@ struct ContentView: View {
     /// main tabs right away so the home feed can load while CoreLocation waits
     /// for a fix. Falls back to the location prompt if access is denied or no
     /// fix arrives.
+    /// Pull-to-refresh and "Try Again" on Your Reps. With no saved US location
+    /// (the first lookup failed, or happened abroad) there is nothing to
+    /// refresh, so ask for the location again instead.
+    private func refreshDelegation() async {
+        if store.hasCachedLocation {
+            await store.refreshUsingCachedLocation()
+        } else {
+            await resolveLocation()
+        }
+    }
+
     private func resolveLocation() async {
         do {
             try await location.requestAuthorizationIfNeeded()

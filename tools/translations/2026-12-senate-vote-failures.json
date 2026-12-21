@@ -1,0 +1,82 @@
+{
+ "Couldn't load %@'s votes, so there's nothing to compare yet.": {
+  "de": "Die Abstimmungen von %@ konnten nicht geladen werden, daher gibt es noch nichts zu vergleichen.",
+  "es": "No se pudieron cargar los votos de %@, así que aún no hay nada que comparar.",
+  "fr": "Impossible de charger les votes de %@, il n’y a donc rien à comparer pour l’instant.",
+  "fr-CA": "Impossible de charger les votes de %@, il n’y a donc rien à comparer pour l’instant.",
+  "nb": "Kunne ikke laste inn stemmene til %@, så det er ingenting å sammenligne ennå.",
+  "nl": "De stemmen van %@ konden niet worden geladen, dus er valt nog niets te vergelijken.",
+  "pt-BR": "Não foi possível carregar os votos de %@, então ainda não há nada para comparar.",
+  "sv": "Det gick inte att läsa in rösterna för %@, så det finns inget att jämföra än."
+ },
+ "Couldn't refresh from Senate.gov — these are the votes loaded earlier.": {
+  "de": "Aktualisierung von Senate.gov fehlgeschlagen – angezeigt werden die zuvor geladenen Abstimmungen.",
+  "es": "No se pudo actualizar desde Senate.gov; estos son los votos cargados anteriormente.",
+  "fr": "Impossible d’actualiser depuis Senate.gov — voici les votes chargés précédemment.",
+  "fr-CA": "Impossible d’actualiser depuis Senate.gov — voici les votes chargés précédemment.",
+  "nb": "Kunne ikke oppdatere fra Senate.gov – dette er stemmene som ble lastet inn tidligere.",
+  "nl": "Vernieuwen via Senate.gov is mislukt — dit zijn de eerder geladen stemmen.",
+  "pt-BR": "Não foi possível atualizar pelo Senate.gov — estes são os votos carregados anteriormente.",
+  "sv": "Det gick inte att uppdatera från Senate.gov – det här är rösterna som lästes in tidigare."
+ },
+ "Senate.gov couldn't be reached, so this senator's votes can't be shown right now.": {
+  "de": "Senate.gov ist nicht erreichbar, daher können die Abstimmungen dieses Senators gerade nicht angezeigt werden.",
+  "es": "No se pudo acceder a Senate.gov, así que ahora mismo no se pueden mostrar los votos de este senador.",
+  "fr": "Senate.gov est inaccessible, les votes de ce sénateur ne peuvent donc pas être affichés pour le moment.",
+  "fr-CA": "Senate.gov est inaccessible, les votes de ce sénateur ne peuvent donc pas être affichés pour le moment.",
+  "nb": "Får ikke kontakt med Senate.gov, så denne senatorens stemmer kan ikke vises akkurat nå.",
+  "nl": "Senate.gov is niet bereikbaar, dus de stemmen van deze senator kunnen nu niet worden getoond.",
+  "pt-BR": "Não foi possível acessar o Senate.gov, então os votos deste senador não podem ser exibidos agora.",
+  "sv": "Det går inte att nå Senate.gov, så den här senatorns röster kan inte visas just nu."
+ },
+ "Senate.gov turned away the request for this senator's votes. It blocks some networks, including many outside the United States.": {
+  "de": "Senate.gov hat die Anfrage nach den Abstimmungen dieses Senators abgelehnt. Die Website sperrt manche Netzwerke, darunter viele außerhalb der USA.",
+  "es": "Senate.gov rechazó la solicitud de los votos de este senador. El sitio bloquea algunas redes, entre ellas muchas fuera de Estados Unidos.",
+  "fr": "Senate.gov a refusé la demande des votes de ce sénateur. Le site bloque certains réseaux, dont beaucoup hors des États-Unis.",
+  "fr-CA": "Senate.gov a refusé la demande des votes de ce sénateur. Le site bloque certains réseaux, dont beaucoup hors des États-Unis.",
+  "nb": "Senate.gov avviste forespørselen om denne senatorens stemmer. Nettstedet blokkerer enkelte nettverk, blant annet mange utenfor USA.",
+  "nl": "Senate.gov heeft het verzoek om de stemmen van deze senator geweigerd. De site blokkeert sommige netwerken, waaronder veel buiten de Verenigde Staten.",
+  "pt-BR": "O Senate.gov recusou a solicitação dos votos deste senador. O site bloqueia algumas redes, incluindo muitas fora dos Estados Unidos.",
+  "sv": "Senate.gov avvisade begäran om den här senatorns röster. Webbplatsen blockerar vissa nätverk, bland annat många utanför USA."
+ },
+ "The Senate's roll call couldn't be loaded from Senate.gov.": {
+  "de": "Die namentliche Abstimmung im Senat konnte nicht von Senate.gov geladen werden.",
+  "es": "No se pudo cargar la votación nominal del Senado desde Senate.gov.",
+  "fr": "Impossible de charger le vote nominal du Sénat depuis Senate.gov.",
+  "fr-CA": "Impossible de charger le vote nominal du Sénat depuis Senate.gov.",
+  "nb": "Kunne ikke laste inn Senatets avstemning fra Senate.gov.",
+  "nl": "De hoofdelijke stemming in de Senaat kon niet worden geladen van Senate.gov.",
+  "pt-BR": "Não foi possível carregar a votação nominal do Senado pelo Senate.gov.",
+  "sv": "Det gick inte att läsa in senatens omröstning från Senate.gov."
+ },
+ "Votes couldn't be loaded": {
+  "de": "Abstimmungen konnten nicht geladen werden",
+  "es": "No se pudieron cargar los votos",
+  "fr": "Impossible de charger les votes",
+  "fr-CA": "Impossible de charger les votes",
+  "nb": "Kunne ikke laste inn stemmer",
+  "nl": "Stemmen konden niet worden geladen",
+  "pt-BR": "Não foi possível carregar os votos",
+  "sv": "Det gick inte att läsa in rösterna"
+ },
+ "U.S. Senate (senate.gov)": {
+  "de": "US-Senat (senate.gov)",
+  "es": "Senado de EE. UU. (senate.gov)",
+  "fr": "Sénat des États-Unis (senate.gov)",
+  "fr-CA": "Sénat des États-Unis (senate.gov)",
+  "nb": "USAs senat (senate.gov)",
+  "nl": "Amerikaanse Senaat (senate.gov)",
+  "pt-BR": "Senado dos EUA (senate.gov)",
+  "sv": "USA:s senat (senate.gov)"
+ },
+ "Senate roll-call votes, the Senate's floor schedule, and senators' financial disclosures, from the public records the U.S. Senate publishes on senate.gov. Congress.gov's roll-call votes cover only the House.": {
+  "de": "Namentliche Abstimmungen des Senats, der Sitzungskalender des Senats und die Finanzoffenlegungen der Senatoren, aus den öffentlichen Unterlagen, die der US-Senat auf senate.gov veröffentlicht. Die namentlichen Abstimmungen auf Congress.gov umfassen nur das Repräsentantenhaus.",
+  "es": "Votaciones nominales del Senado, el calendario de sesiones del Senado y las declaraciones financieras de los senadores, a partir de los registros públicos que el Senado de EE. UU. publica en senate.gov. Las votaciones nominales de Congress.gov solo abarcan la Cámara de Representantes.",
+  "fr": "Votes nominaux du Sénat, calendrier des séances du Sénat et déclarations financières des sénateurs, tirés des registres publics que le Sénat des États-Unis publie sur senate.gov. Les votes nominaux de Congress.gov ne couvrent que la Chambre des représentants.",
+  "fr-CA": "Votes nominaux du Sénat, calendrier des séances du Sénat et déclarations financières des sénateurs, tirés des registres publics que le Sénat des États-Unis publie sur senate.gov. Les votes nominaux de Congress.gov ne couvrent que la Chambre des représentants.",
+  "nb": "Senatets avstemninger, Senatets møtekalender og senatorenes økonomiske opplysninger, fra de offentlige dokumentene USAs senat publiserer på senate.gov. Avstemningene på Congress.gov gjelder bare Representantenes hus.",
+  "nl": "Hoofdelijke stemmingen in de Senaat, de vergaderkalender van de Senaat en de financiële openbaarmakingen van senatoren, uit de openbare stukken die de Amerikaanse Senaat op senate.gov publiceert. De hoofdelijke stemmingen op Congress.gov betreffen alleen het Huis van Afgevaardigden.",
+  "pt-BR": "Votações nominais do Senado, o calendário de sessões do Senado e as declarações financeiras dos senadores, a partir dos registros públicos que o Senado dos EUA publica em senate.gov. As votações nominais do Congress.gov cobrem apenas a Câmara dos Representantes.",
+  "sv": "Senatens omröstningar, senatens sammanträdeskalender och senatorernas ekonomiska redovisningar, från de offentliga handlingar som USA:s senat publicerar på senate.gov. Omröstningarna på Congress.gov gäller bara representanthuset."
+ }
+}

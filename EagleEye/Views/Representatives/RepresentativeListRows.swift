@@ -61,27 +61,30 @@ struct RepresentativeRow: View {
     var alignment: AlignmentScore? = nil
 
     var body: some View {
-        HStack(spacing: 16) {
-            RepresentativePortrait(representative: representative, size: 80, style: .shadow)
+        HStack(spacing: 14) {
+            RepresentativePortrait(representative: representative, size: 56)
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(representative.name)
-                    .font(.title2.weight(.semibold))
+                    .font(.headline)
                     .foregroundStyle(.primary)
-                RoleDescriptionText(representative.roleDescription)
+                Text(representative.roleDescription)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
             }
 
-            Spacer()
+            Spacer(minLength: 8)
 
             if let percent = alignment?.percent {
-                AlignmentRing(percent: percent, diameter: 44, lineWidth: 5)
+                AlignmentRing(percent: percent, diameter: 40, lineWidth: 4)
             }
 
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, 10)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
@@ -101,23 +104,26 @@ struct GovernorRow: View {
     let governor: Governor
 
     var body: some View {
-        HStack(spacing: 16) {
-            GovernorPortrait(governor: governor, size: 80, style: .shadow)
+        HStack(spacing: 14) {
+            GovernorPortrait(governor: governor, size: 56)
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(governor.name)
-                    .font(.title2.weight(.semibold))
+                    .font(.headline)
                     .foregroundStyle(.primary)
-                RoleDescriptionText(governor.roleDescription)
+                Text(governor.roleDescription)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
             }
 
-            Spacer()
+            Spacer(minLength: 8)
 
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, 10)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(governor.name), \(governor.roleDescription)")
@@ -132,31 +138,29 @@ struct StateLegislatureRow: View {
     let stateName: String
 
     var body: some View {
-        HStack(spacing: 16) {
-            ZStack {
-                Circle().fill(Color.accentColor.gradient)
-                Image(systemName: "building.columns.fill")
-                    .font(.system(size: 28))
-                    .foregroundStyle(.white)
-            }
-            .frame(width: 80, height: 80)
+        HStack(spacing: 14) {
+            Image(systemName: "building.columns.fill")
+                .font(.title2)
+                .foregroundStyle(.tint)
+                .frame(width: 56, height: 56)
+                .background(.tint.opacity(0.12), in: .circle)
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("\(stateName) Legislature")
-                    .font(.title2.weight(.semibold))
+                    .font(.headline)
                     .foregroundStyle(.primary)
                 Text("State senators & representatives")
-                    .font(.body)
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
 
-            Spacer()
+            Spacer(minLength: 8)
 
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, 10)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(stateName) Legislature, State senators & representatives")
@@ -171,31 +175,29 @@ struct StateBillsRow: View {
     let stateName: String
 
     var body: some View {
-        HStack(spacing: 16) {
-            ZStack {
-                Circle().fill(Color.accentColor.gradient)
-                Image(systemName: "doc.text.fill")
-                    .font(.system(size: 28))
-                    .foregroundStyle(.white)
-            }
-            .frame(width: 80, height: 80)
+        HStack(spacing: 14) {
+            Image(systemName: "doc.text.fill")
+                .font(.title2)
+                .foregroundStyle(.tint)
+                .frame(width: 56, height: 56)
+                .background(.tint.opacity(0.12), in: .circle)
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("\(stateName) Legislature Bills")
-                    .font(.title2.weight(.semibold))
+                    .font(.headline)
                     .foregroundStyle(.primary)
                 Text("Bills moving through the legislature")
-                    .font(.body)
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
 
-            Spacer()
+            Spacer(minLength: 8)
 
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, 10)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(stateName) Legislature Bills, Bills moving through the legislature")
@@ -962,88 +964,6 @@ struct OtherLegislaturesRow: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Other Legislatures, National legislatures around the world")
         .accessibilityAddTraits(.isButton)
-    }
-}
-
-/// The secondary "Senator, Democrat" / "Governor of California, Democrat"
-/// line under a name in `RepresentativeRow` and `GovernorRow`. Stays on one
-/// line; if it doesn't fit, the last ~14pt fades into transparency toward
-/// the chevron instead of wrapping or ending in SwiftUI's "…". Text short
-/// enough to fit renders with no fade at all.
-///
-/// A plain, compressible `Text` reports its own short natural width
-/// whenever the string comfortably fits — that's indistinguishable, by
-/// measurement alone, from "this is exactly the floor space available."
-/// So the width `.background` reads off the base `Text` below is only
-/// trustworthy as the true available width in the one case where the text
-/// is actually being squeezed: when the string's true, unconstrained width
-/// (computed directly from its `UIFont`) exceeds what got rendered. That
-/// comparison is what gates the fade; otherwise the base renders plain and
-/// un-faded, same as any other `Text`. Once gated on, the base is hidden
-/// and a second copy takes over in `.overlay` (which, like `.background`,
-/// can't influence the base's reported size): it draws the text at its own
-/// natural width via `.fixedSize` and clips it to the measured floor
-/// instead of letting `.lineLimit` truncate it with "…", so nothing but
-/// the fade itself ever marks the cut point.
-private struct RoleDescriptionText: View {
-    let text: String
-
-    @State private var isTruncated = false
-    @State private var renderedWidth: CGFloat = 0
-
-    init(_ text: String) {
-        self.text = text
-    }
-
-    private static let uiFont = UIFont.preferredFont(forTextStyle: .body)
-    private static let fadeWidth: CGFloat = 14
-
-    private var fadeStart: CGFloat {
-        guard renderedWidth > 0 else { return 1 }
-        return max(0, 1 - Self.fadeWidth / renderedWidth)
-    }
-
-    var body: some View {
-        Text(text)
-            .font(.body)
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
-            .opacity(isTruncated ? 0 : 1)
-            .background {
-                GeometryReader { proxy in
-                    Color.clear
-                        .onAppear { measure(renderedWidth: proxy.size.width) }
-                        .onChange(of: proxy.size.width) { _, newWidth in measure(renderedWidth: newWidth) }
-                }
-            }
-            .overlay(alignment: .leading) {
-                if isTruncated {
-                    Text(text)
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                        .frame(width: renderedWidth, alignment: .leading)
-                        .clipped()
-                        .mask(
-                            LinearGradient(
-                                stops: [
-                                    .init(color: .black, location: 0),
-                                    .init(color: .black, location: fadeStart),
-                                    .init(color: .clear, location: 1),
-                                ],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                }
-            }
-    }
-
-    private func measure(renderedWidth: CGFloat) {
-        self.renderedWidth = renderedWidth
-        let intrinsicWidth = (text as NSString).size(withAttributes: [.font: Self.uiFont]).width
-        isTruncated = intrinsicWidth > renderedWidth
     }
 }
 

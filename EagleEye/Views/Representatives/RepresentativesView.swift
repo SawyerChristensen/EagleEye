@@ -17,6 +17,8 @@ struct RepresentativesView: View {
     /// A user-facing note when the delegation failed to load, shown under
     /// "No representatives found".
     var statusMessage: String? = nil
+    /// Why there's no House member among `representatives`, if there isn't.
+    var missingHouseMember: RepresentativesStore.MissingHouseMember? = nil
     /// Looks up the delegation for a manually entered ZIP code, offered as a
     /// recovery path when the delegation failed to load.
     var onSubmitZIP: ((String) async -> Void)? = nil
@@ -103,6 +105,11 @@ struct RepresentativesView: View {
             }
         }
 
+        if let missingHouseMember {
+            RowDivider()
+            MissingHouseMemberRow(reason: missingHouseMember, onRetry: onRefresh)
+        }
+
         if let governor {
             if !orderedRepresentatives.isEmpty {
                 RowDivider()
@@ -152,9 +159,6 @@ struct RepresentativesView: View {
     var body: some View {
         NavigationStack(path: $path) {
             VStack(spacing: 0) {
-                RowDivider()
-                    .padding(.horizontal)
-
                 Group {
                     if representatives.isEmpty && isLoading {
                         ProgressView("Finding your representatives…")
@@ -185,16 +189,19 @@ struct RepresentativesView: View {
                                     }
                                 }
 
-                                if !orderedRepresentatives.isEmpty || governor != nil {
-                                    RowDivider()
-                                        .padding(.top, 4)
-                                        .padding(.bottom, 12)
-                                }
-
-                                otherLegislaturesRow
+                                // Other legislatures are parked for this
+                                // release (owner, 2026-10-20) — see
+                                // `otherLegislaturesRow`.
+                                // if !orderedRepresentatives.isEmpty || governor != nil {
+                                //     RowDivider()
+                                //         .padding(.top, 4)
+                                //         .padding(.bottom, 12)
+                                // }
+                                //
+                                // otherLegislaturesRow
                             }
                             .padding(.horizontal, 20)
-                            .padding(.vertical, 12)
+                            .padding(.bottom, 12)
                         }
                         .refreshable {
                             await onRefresh?()
@@ -202,16 +209,19 @@ struct RepresentativesView: View {
                     }
                 }
 
-                if representatives.isEmpty {
-                    RowDivider()
-                        .padding(.horizontal)
-
-                    otherLegislaturesRow
-                        .padding(.horizontal, 20)
-                }
+                // Parked with the row above.
+                // if representatives.isEmpty {
+                //     RowDivider()
+                //         .padding(.horizontal)
+                //
+                //     otherLegislaturesRow
+                //         .padding(.horizontal, 20)
+                // }
             }
-            .navigationTitle("Your Representatives")
-            .navigationBarTitleDisplayMode(.inline)
+            // Short enough to fit a large title in every shipped language;
+            // the tab label already says whose they are.
+            .navigationTitle("Representatives")
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 if mapData != nil {
                     ToolbarItem(placement: .navigationBarLeading) {
@@ -286,6 +296,11 @@ struct RepresentativesView: View {
     /// (`OtherLegislaturesView`). Shown independently of the U.S. delegation so
     /// a user outside the U.S. — or one whose delegation failed to load — can
     /// still reach the UK / Canada / Ireland content.
+    ///
+    /// Parked for this release (owner, 2026-10-20): both places in `body` that
+    /// showed it are commented out while the app focuses on the user's own
+    /// representatives, governor and map. The hub, its destinations and the
+    /// home feed's globe menu are all still built; uncommenting restores them.
     private var otherLegislaturesRow: some View {
         NavigationLink(value: OtherLegislaturesDestination()) {
             OtherLegislaturesRow()

@@ -11,8 +11,8 @@
 	  no Firebase / Crashlytics / Adjust / AppsFlyer / Facebook), so there are no
 	  tracking domains to declare.
 
-	  NSPrivacyCollectedDataTypes: empty. The app keeps every cache, bookmark and
-	  the Politica+ entitlement on-device only. The one thing that leaves the
+	  NSPrivacyCollectedDataTypes: empty. The app keeps every cache and bookmark
+	  on-device only. The one thing that leaves the
 	  device is a home ZIP code / coarse coordinate, sent to government lookup
 	  APIs (US Census geocoder, Congress.gov, LegiScan, and the equivalent
 	  foreign parliament APIs) solely to resolve which representatives serve that
@@ -23,7 +23,7 @@
 	  exempt and nothing is declared here.
 
 	  NSPrivacyAccessedAPITypes: the app reads and writes UserDefaults across its
-	  *Cache types, PoliticaPlusStore, BookmarksStore and its @AppStorage screens,
+	  *Cache types, BookmarksStore and its @AppStorage screens,
 	  all for data that is accessible only to the app itself - reason code CA92.1.
 	-->
 	<key>NSPrivacyTracking</key>

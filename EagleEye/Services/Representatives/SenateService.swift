@@ -10,6 +10,14 @@
 //  (with its question and the measure it concerned), and a per-vote file
 //  carrying the full member roster. Both are public — no API key is required.
 //
+//  Senate.gov's CDN (Akamai) refuses some networks outright: every page,
+//  XML or HTML, comes back 403 "Access Denied" whatever the User-Agent. On
+//  2026-12-21 the vote files answered 200 from probes in Los Angeles, Dallas,
+//  Atlanta, Miami, New York, Vancouver, Tokyo and several EU cities, and 403
+//  from others in Germany, the UK, Switzerland, Sweden, Poland and elsewhere —
+//  network by network, not country by country. So a failed read is reported
+//  (`VoteLoadFailure`) rather than passed off as a senator with no votes.
+//
 
 import Foundation
 
@@ -24,16 +32,20 @@ struct SenateService {
     /// leaves the Senate.gov title in place.
     var resolveTitle: (_ congress: Int, _ type: String, _ number: String) async -> String? = { _, _, _ in nil }
 
-    /// The Congress whose votes we read, kept in step with the rest of the app.
-    private var currentCongress: Int { CongressService.currentCongress }
+    /// The clock that decides which Congresses' votes are read; see
+    /// `CongressService.recentCongresses(on:)`. Replaced in tests.
+    var today: @Sendable () -> Date = { Date() }
 
     /// Returns the senator's most recent *significant* floor votes, newest first
     /// — final passage of a bill or resolution, not the cloture motions, motions
     /// to proceed, and amendment votes that make up the bulk of roll calls.
     ///
     /// Non-senators and members whose state can't be mapped to a postal code
-    /// (e.g. sample data) yield an empty list.
-    func votingHistory(for representative: Representative, limit: Int = 8) async -> [VoteRecord] {
+    /// (e.g. sample data) yield an empty list. Throws when Senate.gov couldn't
+    /// be read — no session's vote list loaded, or none of the kept votes'
+    /// rosters did — so a caller can tell "couldn't load" from "hasn't voted".
+    /// A roster that fails while others load is left out.
+    func votingHistory(for representative: Representative, limit: Int = 8) async throws(VoteLoadFailure) -> [VoteRecord] {
         guard representative.office == .senator,
               let stateCode = Self.stateCode(for: representative.state) else {
             return []
@@ -42,68 +54,109 @@ struct SenateService {
         // The per-session menu already carries each vote's question and measure,
         // so the significant ones can be picked without fetching every detail —
         // only the votes we keep need their full roster pulled.
-        let candidates = await significantVotes(limit: limit)
+        let candidates = try await significantVotes(limit: limit)
         guard !candidates.isEmpty else { return [] }
 
         // Resolve this senator's position on each kept vote concurrently,
         // restoring the newest-first ordering afterward.
-        return await withTaskGroup(of: (Int, VoteRecord?).self) { group in
+        let results = await withTaskGroup(of: (Int, Result<VoteRecord?, VoteLoadFailure>).self) { group in
             for (index, vote) in candidates.enumerated() {
                 group.addTask {
                     (index, await self.voteRecord(for: representative, stateCode: stateCode, on: vote))
                 }
             }
-            var collected: [(Int, VoteRecord)] = []
-            for await (index, record) in group {
-                if let record { collected.append((index, record)) }
-            }
+            var collected: [(Int, Result<VoteRecord?, VoteLoadFailure>)] = []
+            for await result in group { collected.append(result) }
             return collected.sorted { $0.0 < $1.0 }.map(\.1)
+        }
+
+        let failures = results.compactMap { result -> VoteLoadFailure? in
+            if case .failure(let failure) = result { return failure }
+            return nil
+        }
+        if failures.count == results.count, let failure = VoteLoadFailure.combined(failures) {
+            throw failure
+        }
+        return results.compactMap { result -> VoteRecord? in
+            if case .success(let record) = result { return record }
+            return nil
         }
     }
 
     // MARK: - Selecting significant votes
 
     /// Pulls both sessions' vote menus, keeps the significant measure votes, and
-    /// returns the newest `limit`, newest first. Ordering is by (session, vote
-    /// number) since both climb with time and the menu carries no full date.
-    private func significantVotes(limit: Int) async -> [MenuVote] {
-        async let secondSession = menu(session: 2)
-        async let firstSession = menu(session: 1)
-        let all = await secondSession + firstSession
+    /// returns the newest `limit`, newest first. Ordering is by (congress,
+    /// session, vote number) since all climb with time and the menu carries no
+    /// full date.
+    ///
+    /// A session yet to begin has no menu, but every Congress's first session
+    /// does — and the previous Congress is read through a new one's first weeks
+    /// — so when not one menu loads, Senate.gov couldn't be read, and it throws.
+    private func significantVotes(limit: Int) async throws(VoteLoadFailure) -> [MenuVote] {
+        let menus = await withTaskGroup(of: Result<[MenuVote], VoteLoadFailure>.self) { group in
+            for congress in CongressService.recentCongresses(on: today()) {
+                for session in 1...2 {
+                    group.addTask { await self.menu(congress: congress, session: session) }
+                }
+            }
+            var collected: [Result<[MenuVote], VoteLoadFailure>] = []
+            for await menu in group { collected.append(menu) }
+            return collected
+        }
+
+        var all: [MenuVote] = []
+        var failures: [VoteLoadFailure] = []
+        for menu in menus {
+            switch menu {
+            case .success(let votes): all += votes
+            case .failure(let failure): failures.append(failure)
+            }
+        }
+        if failures.count == menus.count {
+            throw VoteLoadFailure.combined(failures) ?? .unreachable
+        }
         return all
             .filter(\.isSignificant)
-            .sorted { ($0.session, $0.number) > ($1.session, $1.number) }
+            .sorted { ($0.congress, $0.session, $0.number) > ($1.congress, $1.session, $1.number) }
             .prefix(limit)
             .map { $0 }
     }
 
-    /// Loads and parses one session's vote menu. Returns an empty list for a
-    /// session that hasn't happened yet or on any failure.
-    private func menu(session: Int) async -> [MenuVote] {
+    /// Loads and parses one session's vote menu.
+    private func menu(congress: Int, session: Int) async -> Result<[MenuVote], VoteLoadFailure> {
         let url = URL(string:
-            "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_\(currentCongress)_\(session).xml"
+            "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_\(congress)_\(session).xml"
         )!
-        guard let data = await fetchXML(url) else { return [] }
-        return SenateMenuParser.parse(data, session: session)
+        return await fetchXML(url).flatMap { data in
+            SenateMenuParser.parse(data, congress: congress, session: session)
+                .map { .success($0) } ?? .failure(.unreachable)
+        }
     }
 
     // MARK: - Resolving a single vote
 
+    /// The address of one roll call's detail file, e.g.
+    /// `…/vote1192/vote_119_2_00270.xml`.
+    static func voteURL(congress: Int, session: Int, rollCall: Int) -> URL {
+        let padded = String(format: "%05d", rollCall)
+        return URL(string:
+            "https://www.senate.gov/legislative/LIS/roll_call_votes/vote\(congress)\(session)/vote_\(congress)_\(session)_\(padded).xml"
+        )!
+    }
+
     /// Fetches one roll call's full detail, finds how this senator voted, and
-    /// builds a record labelled with the measure's name. Returns nil when the
-    /// senator isn't on the roster or the lookup fails.
+    /// builds a record labelled with the measure's name. Succeeds with nil when
+    /// the senator isn't on the roster; fails when the detail couldn't be read.
     private func voteRecord(
         for representative: Representative,
         stateCode: String,
         on vote: MenuVote
-    ) async -> VoteRecord? {
-        let padded = String(format: "%05d", vote.number)
-        let url = URL(string:
-            "https://www.senate.gov/legislative/LIS/roll_call_votes/vote\(currentCongress)\(vote.session)/vote_\(currentCongress)_\(vote.session)_\(padded).xml"
-        )!
-        guard let data = await fetchXML(url),
-              let detail = SenateVoteParser.parse(data) else {
-            return nil
+    ) async -> Result<VoteRecord?, VoteLoadFailure> {
+        let detail: SenateVoteDetail
+        switch await fetchDetail(congress: vote.congress, session: vote.session, rollCall: vote.number) {
+        case .success(let loaded): detail = loaded
+        case .failure(let failure): return .failure(failure)
         }
 
         // Two senators share each state; pick the one whose surname appears in
@@ -112,19 +165,19 @@ struct SenateService {
             $0.state.caseInsensitiveCompare(stateCode) == .orderedSame
                 && representative.name.localizedCaseInsensitiveContains($0.lastName)
         }) else {
-            return nil
+            return .success(nil)
         }
 
         let measure = Self.measure(from: vote.issue)
-        return VoteRecord(
+        return .success(VoteRecord(
             billTitle: await title(for: vote, detail: detail),
             position: Self.position(fromCast: member.voteCast),
             date: detail.date ?? Date(),
             question: vote.question,
-            congress: currentCongress,
+            congress: vote.congress,
             type: measure?.type,
             number: measure?.number
-        )
+        ))
     }
 
     /// The measure's display title, matching the House feed's naming. Resolves
@@ -133,7 +186,7 @@ struct SenateService {
     /// when the measure can't be resolved.
     private func title(for vote: MenuVote, detail: SenateVoteDetail) async -> String {
         if let measure = Self.measure(from: vote.issue),
-           let resolved = await resolveTitle(currentCongress, measure.type, measure.number) {
+           let resolved = await resolveTitle(vote.congress, measure.type, measure.number) {
             return Bill.displayTitle(type: measure.type, number: measure.number, title: resolved)
         }
         return detail.measureTitle ?? vote.title
@@ -155,15 +208,14 @@ struct SenateService {
 
     /// Resolves a single Senate roll call to its full member roster for a bill's
     /// detail screen — the Senate counterpart to the House tally Congress.gov
-    /// provides. Returns nil on any failure or when the roster comes back empty.
-    func billTally(congress: Int, session: Int, rollCall: Int) async -> BillVoteTally? {
-        let padded = String(format: "%05d", rollCall)
-        let url = URL(string:
-            "https://www.senate.gov/legislative/LIS/roll_call_votes/vote\(congress)\(session)/vote_\(congress)_\(session)_\(padded).xml"
-        )!
-        guard let data = await fetchXML(url),
-              let detail = SenateVoteParser.parse(data) else {
-            return nil
+    /// provides. Returns nil when the roster comes back empty, and throws when
+    /// the roll call couldn't be read, so the bill screen doesn't take a
+    /// refused request for a bill the Senate never voted on.
+    func billTally(congress: Int, session: Int, rollCall: Int) async throws(VoteLoadFailure) -> BillVoteTally? {
+        let detail: SenateVoteDetail
+        switch await fetchDetail(congress: congress, session: session, rollCall: rollCall) {
+        case .success(let loaded): detail = loaded
+        case .failure(let failure): throw failure
         }
 
         let members = detail.members.map { member -> MemberVote in
@@ -193,17 +245,29 @@ struct SenateService {
 
     // MARK: - Networking
 
+    /// Fetches and parses one roll call's detail file.
+    private func fetchDetail(congress: Int, session: Int, rollCall: Int) async -> Result<SenateVoteDetail, VoteLoadFailure> {
+        await fetchXML(Self.voteURL(congress: congress, session: session, rollCall: rollCall)).flatMap { data in
+            SenateVoteParser.parse(data).map { .success($0) } ?? .failure(.unreachable)
+        }
+    }
+
     /// Fetches a Senate.gov XML document. A User-Agent is set because the site
-    /// rejects requests without one. Returns nil on any non-2xx or failure.
-    private func fetchXML(_ url: URL) async -> Data? {
+    /// rejects requests without one. A 401, 403 or 429 is a refusal — the
+    /// "Access Denied" Senate.gov's CDN gives the networks it turns away —
+    /// and any other failure means the site couldn't be reached.
+    private func fetchXML(_ url: URL) async -> Result<Data, VoteLoadFailure> {
         var request = URLRequest(url: url)
         request.setValue("EagleEye/1.0", forHTTPHeaderField: "User-Agent")
         guard let (data, response) = try? await session.data(for: request),
-              let http = response as? HTTPURLResponse,
-              200..<300 ~= http.statusCode else {
-            return nil
+              let http = response as? HTTPURLResponse else {
+            return .failure(.unreachable)
         }
-        return data
+        switch http.statusCode {
+        case 200..<300: return .success(data)
+        case 401, 403, 429: return .failure(.refused)
+        default: return .failure(.unreachable)
+        }
     }
 
     // MARK: - Mapping helpers
@@ -279,6 +343,7 @@ private let detailDateFormatter: DateFormatter = {
 /// One entry from a session's vote menu — enough to order the votes and decide
 /// which are worth resolving to a full roster.
 private struct MenuVote {
+    let congress: Int
     let session: Int
     let number: Int
     /// The measure voted on, e.g. "H.R. 21", "S.J.Res. 20", or "PN373" for a
@@ -352,14 +417,16 @@ private struct SenateVoteDetail {
 /// that are direct children of each `<vote>` are captured, so the nested
 /// `<en_bloc>`/`<matter>` entries of batch nomination votes don't leak in.
 private final class SenateMenuParser: NSObject, XMLParserDelegate {
-    static func parse(_ data: Data, session: Int) -> [MenuVote] {
-        let parser = SenateMenuParser(session: session)
+    /// `nil` when the document isn't well-formed XML (an HTML error page, say).
+    static func parse(_ data: Data, congress: Int, session: Int) -> [MenuVote]? {
+        let parser = SenateMenuParser(congress: congress, session: session)
         let xml = XMLParser(data: data)
         xml.delegate = parser
-        xml.parse()
+        guard xml.parse() else { return nil }
         return parser.votes
     }
 
+    private let congress: Int
     private let session: Int
     private var votes: [MenuVote] = []
     private var stack: [String] = []
@@ -370,7 +437,10 @@ private final class SenateMenuParser: NSObject, XMLParserDelegate {
     private var question = ""
     private var title = ""
 
-    private init(session: Int) { self.session = session }
+    private init(congress: Int, session: Int) {
+        self.congress = congress
+        self.session = session
+    }
 
     func parser(
         _ parser: XMLParser,
@@ -409,7 +479,7 @@ private final class SenateMenuParser: NSObject, XMLParserDelegate {
         }
         if elementName == "vote", let number = Int(number) {
             votes.append(MenuVote(
-                session: session, number: number,
+                congress: congress, session: session, number: number,
                 issue: issue, question: question, title: title
             ))
         }

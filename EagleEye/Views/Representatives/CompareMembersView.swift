@@ -73,7 +73,7 @@ struct CompareMembersView: View {
 
     private func memberHeader(_ member: Representative, selection: Binding<String?>, excluding other: String?) -> some View {
         VStack(spacing: 8) {
-            RepresentativePortrait(representative: member, size: 84, style: .shadow)
+            RepresentativePortrait(representative: member, size: 84, style: .elevated)
 
             // Only worth a picker when there's someone else to switch to.
             let choices = representatives.filter { $0.comparisonKey != other }
@@ -179,7 +179,7 @@ struct CompareMembersView: View {
             }
         }
         .padding(.horizontal)
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 16))
+        .cardBackground()
     }
 
     private func yearsInOffice(_ member: Representative) -> String {

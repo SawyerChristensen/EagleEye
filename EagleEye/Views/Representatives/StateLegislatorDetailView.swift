@@ -17,27 +17,35 @@ struct StateLegislatorDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                VStack(spacing: 12) {
+                VStack(spacing: 14) {
                     ZStack {
                         Circle().fill(legislator.party.color.gradient)
                         Text(initials)
-                            .font(.system(size: 48, weight: .semibold))
+                            .font(.system(size: 40, weight: .semibold))
                             .foregroundStyle(.white)
                     }
-                    .frame(width: 140, height: 140)
-                    .shadow(color: legislator.party.color.opacity(0.7), radius: 140 * 0.12)
+                    .frame(width: 120, height: 120)
+                    .shadow(color: .black.opacity(0.18), radius: 120 * 0.08, y: 120 * 0.03)
                     .accessibilityHidden(true)
 
-                    VStack(spacing: 4) {
+                    VStack(spacing: 6) {
                         Text(legislator.name)
                             .font(.title2.bold())
+                            .multilineTextAlignment(.center)
                             .accessibilityAddTraits(.isHeader)
-                        Text(legislator.roleDescription)
-                            .font(.headline)
-                            .foregroundStyle(legislator.party.color)
+                        HStack(spacing: 6) {
+                            Circle()
+                                .fill(legislator.party.color)
+                                .frame(width: 8, height: 8)
+                                .accessibilityHidden(true)
+                            Text(legislator.roleDescription)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity)
+                .padding(.top, 4)
 
                 districtSection
 
@@ -46,6 +54,7 @@ struct StateLegislatorDetailView: View {
                 }
             }
             .padding()
+            .readableContentWidth()
         }
         .navigationTitle(legislator.name)
         .navigationBarTitleDisplayMode(.inline)
@@ -73,7 +82,7 @@ struct StateLegislatorDetailView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
-            .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+            .cardBackground()
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -101,7 +110,7 @@ struct StateLegislatorDetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+        .cardBackground()
         .accessibilityElement(children: .combine)
     }
 }

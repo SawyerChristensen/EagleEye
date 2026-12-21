@@ -58,12 +58,27 @@ enum VotingLocationService {
 
     /// Looks up the voting locations for `coordinate`'s jurisdiction and
     /// returns the `limit` closest, nearest first.
-    ///
-    /// `geocode` and `session` are injectable so tests can drive the whole path
-    /// without a network or a CoreLocation daemon.
     static func nearest(
         _ limit: Int = 3,
         to coordinate: CLLocationCoordinate2D,
+        key: String = GoogleCivicAPIKey.configured,
+        geocode: (CLLocationCoordinate2D) async throws -> String? = Self.placeDescription(for:),
+        session: URLSession = NetworkingSession.shared
+    ) async throws -> VotingLocationFeed {
+        var feed = try await lookup(near: coordinate, key: key, geocode: geocode, session: session)
+        feed.locations = feed.locations.nearest(limit, to: coordinate)
+        return feed
+    }
+
+    /// Looks up every voting location in `coordinate`'s jurisdiction, in the
+    /// order the feed lists them. This is what the store caches: the map draws
+    /// all of them, and the briefing card picks its nearest few from the same
+    /// feed (`[VotingLocation].nearest`).
+    ///
+    /// `geocode` and `session` are injectable so tests can drive the whole path
+    /// without a network or a CoreLocation daemon.
+    static func lookup(
+        near coordinate: CLLocationCoordinate2D,
         key: String = GoogleCivicAPIKey.configured,
         geocode: (CLLocationCoordinate2D) async throws -> String? = Self.placeDescription(for:),
         session: URLSession = NetworkingSession.shared
@@ -89,9 +104,7 @@ enum VotingLocationService {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else { throw ServiceError.requestFailed(status: status) }
 
-        var feed = try decode(data)
-        feed.locations = feed.locations.nearest(limit, to: coordinate)
-        return feed
+        return try decode(data)
     }
 
     /// Reverse-geocodes to "City, ST ZIP" — deliberately no street line. Falls
@@ -194,7 +207,9 @@ private extension String {
 /// `cached()` read for view inits and a `refreshIfNeeded` that only touches the
 /// network when the cache has aged out.
 enum VotingLocationStore {
-    private static let storageKey = "votingLocations.feed.v1"
+    /// v2: the cached feed holds every site in the jurisdiction (for the map's
+    /// dots), not just the nearest three; a v1 cache would draw three dots.
+    private static let storageKey = "votingLocations.feed.v2"
     private static let refreshedAtKey = "votingLocations.refreshedAt"
 
     /// Google's data guidelines cap caching of voting-location data at 24
@@ -227,11 +242,12 @@ enum VotingLocationStore {
     /// Returns the cached feed when it's younger than `maxCacheAge` and was
     /// fetched near `coordinate`; otherwise refetches. Returns `nil` when
     /// there's no key or the lookup fails, leaving any stale cache in place so
-    /// a flaky connection doesn't blank the card.
+    /// a flaky connection doesn't blank the card. The feed holds every site in
+    /// the jurisdiction; callers that want the closest few take them with
+    /// `[VotingLocation].nearest`.
     @discardableResult
     static func refreshIfNeeded(
         to coordinate: CLLocationCoordinate2D,
-        limit: Int = 3,
         now: Date = Date(),
         session: URLSession = NetworkingSession.shared,
         defaults: UserDefaults = .standard
@@ -240,7 +256,7 @@ enum VotingLocationStore {
         if fresh, let cached = cached(for: coordinate, in: defaults) { return cached }
 
         guard GoogleCivicAPIKey.isConfigured else { return nil }
-        guard let feed = try? await VotingLocationService.nearest(limit, to: coordinate, session: session) else {
+        guard let feed = try? await VotingLocationService.lookup(near: coordinate, session: session) else {
             // Past the 24-hour ceiling with no replacement: the cache is no
             // longer ours to show, so drop it rather than serve stale sites.
             if !fresh { clear(in: defaults) }

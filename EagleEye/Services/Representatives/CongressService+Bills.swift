@@ -67,31 +67,17 @@ extension CongressService {
         // then enrich only the bills we'll show — keeping detail volume bounded.
         let poolLimit = min(250, max((limit + offset) * 5, 250))
 
-        var components = URLComponents(
-            string: "https://api.congress.gov/v3/bill/\(Self.currentCongress)"
-        )!
-        components.queryItems = [
-            URLQueryItem(name: "sort", value: "updateDate+desc"),
-            URLQueryItem(name: "limit", value: String(poolLimit)),
-            URLQueryItem(name: "format", value: "json"),
-            URLQueryItem(name: "api_key", value: apiKey),
-        ]
-
-        guard let url = components.url else {
-            throw URLError(.badURL)
+        var pool: [BillDTO] = []
+        for congress in Self.recentCongresses(on: today()) {
+            pool += try await getJSON(
+                BillListResponse.self,
+                path: "bill/\(congress)",
+                queryItems: [
+                    URLQueryItem(name: "sort", value: "updateDate+desc"),
+                    URLQueryItem(name: "limit", value: String(poolLimit)),
+                ]
+            ).bills
         }
-
-        let (data, response) = try await session.data(from: url)
-
-        guard let http = response as? HTTPURLResponse else {
-            throw ServiceError.badResponse(-1)
-        }
-
-        guard 200..<300 ~= http.statusCode else {
-            throw ServiceError.badResponse(http.statusCode)
-        }
-
-        let payload = try JSONDecoder().decode(BillListResponse.self, from: data)
 
         // Build base bills (latest-action text only) from the whole pool and
         // rank them by importance — legislative progress plus recency of the
@@ -99,7 +85,7 @@ extension CongressService {
         // win the limited slots regardless of when their record was last touched.
         // Ceremonial bills (post office renamings, etc.) are dropped before
         // ranking so they never displace substantive legislation in the feed.
-        let ranked = payload.bills
+        let ranked = pool
             .filter { !Self.isCeremonial(title: $0.title) }
             .compactMap { dto in Bill(dto: dto).map { (dto, $0) } }
             .sorted { $0.1.importance() > $1.1.importance() }

@@ -17,6 +17,7 @@
 
 import StoreKit
 import SwiftUI
+import UIKit
 import UserNotifications
 
 struct SettingsView: View {
@@ -60,8 +61,18 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    LabeledContent("Name", value: appName)
-                    LabeledContent("Version", value: versionString)
+                    HStack(spacing: 14) {
+                        AppIconView(side: 56)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(appName)
+                                .font(.headline)
+                            Text(versionString)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                    .accessibilityElement(children: .combine)
                 } header: {
                     Text("About")
                 }
@@ -78,74 +89,76 @@ struct SettingsView: View {
                     Text("No accounts, no analytics — everything stays on your device.")
                 }
 
-                Section {
-                    if politicaPlusStore.isUnlocked {
-                        HStack {
-                            Label {
-                                Text("Politica+")
-                            } icon: {
-                                Image(systemName: "checkmark.seal.fill")
-                                    .foregroundStyle(.green)
-                            }
-                            Spacer()
-                            Text("Unlocked")
-                                .foregroundStyle(.secondary)
-                        }
-                        .accessibilityElement(children: .combine)
-                    } else {
-                        HStack {
-                            Label("Politica+", systemImage: "seal")
-                            Spacer()
-                            Text("Not purchased")
-                                .foregroundStyle(.secondary)
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
-
-                    // SUBSCRIPTION (DORMANT) — Apple's own management sheet.
-                    // Guideline 3.1.2 expects a path to it from inside the
-                    // app, but only for a subscription; a non-consumable has
-                    // nothing to cancel and the sheet would open empty.
-                    //
-                    // if politicaPlusStore.activePlan != nil {
-                    //     Button("Manage Subscription") {
-                    //         isShowingManageSubscriptions = true
-                    //     }
-                    // }
-
-                    Button {
-                        Task {
-                            isRestoring = true
-                            await politicaPlusStore.restorePurchases()
-                            isRestoring = false
-                        }
-                    } label: {
-                        HStack {
-                            Text("Restore Purchases")
-                            if isRestoring {
+                if PoliticaPlusStore.isOffered {
+                    Section {
+                        if politicaPlusStore.isUnlocked {
+                            HStack {
+                                Label {
+                                    Text("Politica+")
+                                } icon: {
+                                    Image(systemName: "checkmark.seal.fill")
+                                        .foregroundStyle(.green)
+                                }
                                 Spacer()
-                                ProgressView()
+                                Text("Unlocked")
+                                    .foregroundStyle(.secondary)
+                            }
+                            .accessibilityElement(children: .combine)
+                        } else {
+                            HStack {
+                                Label("Politica+", systemImage: "seal")
+                                Spacer()
+                                Text("Not purchased")
+                                    .foregroundStyle(.secondary)
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
+
+                        // SUBSCRIPTION (DORMANT) — Apple's own management sheet.
+                        // Guideline 3.1.2 expects a path to it from inside the
+                        // app, but only for a subscription; a non-consumable has
+                        // nothing to cancel and the sheet would open empty.
+                        //
+                        // if politicaPlusStore.activePlan != nil {
+                        //     Button("Manage Subscription") {
+                        //         isShowingManageSubscriptions = true
+                        //     }
+                        // }
+
+                        Button {
+                            Task {
+                                isRestoring = true
+                                await politicaPlusStore.restorePurchases()
+                                isRestoring = false
+                            }
+                        } label: {
+                            HStack {
+                                Text("Restore Purchases")
+                                if isRestoring {
+                                    Spacer()
+                                    ProgressView()
+                                }
                             }
                         }
-                    }
-                    .disabled(isRestoring)
+                        .disabled(isRestoring)
 
-                    #if DEBUG
-                    // Not compiled into Release. Lets a debug build be viewed
-                    // as a non-purchaser sees it without editing code and
-                    // rebuilding — see `PoliticaPlusStore.debugUnlocksEverything`.
-                    Toggle(
-                        "Debug: unlock everything",
-                        isOn: Binding(
-                            get: { politicaPlusStore.debugUnlocksEverything },
-                            set: { politicaPlusStore.setDebugUnlocksEverything($0) }
+                        #if DEBUG
+                        // Not compiled into Release. Lets a debug build be viewed
+                        // as a non-purchaser sees it without editing code and
+                        // rebuilding — see `PoliticaPlusStore.debugUnlocksEverything`.
+                        Toggle(
+                            "Debug: unlock everything",
+                            isOn: Binding(
+                                get: { politicaPlusStore.debugUnlocksEverything },
+                                set: { politicaPlusStore.setDebugUnlocksEverything($0) }
+                            )
                         )
-                    )
-                    #endif
-                } header: {
-                    Text("Politica+")
-                } footer: {
-                    Text("Already bought Politica+? Restore it here after reinstalling or on a new device.")
+                        #endif
+                    } header: {
+                        Text("Politica+")
+                    } footer: {
+                        Text("Already bought Politica+? Restore it here after reinstalling or on a new device.")
+                    }
                 }
 
                 Section {
@@ -280,6 +293,17 @@ struct SettingsView: View {
         ),
         DataSource(
             name: LocalizedStringResource(
+                "U.S. Senate (senate.gov)",
+                comment: "Data Sources & Attributions row: provider name."
+            ),
+            attribution: LocalizedStringResource(
+                "Senate roll-call votes, the Senate's floor schedule, and senators' financial disclosures, from the public records the U.S. Senate publishes on senate.gov. Congress.gov's roll-call votes cover only the House.",
+                comment: "Data Sources & Attributions row: attribution text for the U.S. Senate (senate.gov)."
+            ),
+            url: URL(string: "https://www.senate.gov/legislative/votes_new.htm")
+        ),
+        DataSource(
+            name: LocalizedStringResource(
                 "LegiScan",
                 comment: "Data Sources & Attributions row: provider name (proper noun — leave as-is)."
             ),
@@ -400,6 +424,34 @@ struct SettingsView: View {
             url: URL(string: "https://data.gov.ie")
         )
     ]
+}
+
+/// The app's own icon, as the system renders it on the Home Screen, for the
+/// Settings header. Falls back to the Capitol mark on the brand blue if the
+/// icon can't be read from the bundle (it always can in a shipping build).
+private struct AppIconView: View {
+    let side: CGFloat
+
+    var body: some View {
+        Group {
+            if let icon = UIImage(named: "AppIcon") {
+                Image(uiImage: icon)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                ZStack {
+                    Color(red: 0.07, green: 0.24, blue: 0.48)
+                    Image("CongressIconExtended")
+                        .resizable()
+                        .scaledToFit()
+                        .padding(side * 0.12)
+                }
+            }
+        }
+        .frame(width: side, height: side)
+        .clipShape(RoundedRectangle(cornerRadius: side * 0.22, style: .continuous))
+        .accessibilityHidden(true)
+    }
 }
 
 #if DEBUG

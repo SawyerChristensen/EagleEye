@@ -17,6 +17,9 @@ final class NationalSenateDirectory {
     private(set) var members: [Representative] = []
 
     private let service: CongressService
+    /// The Congress the last fetched roster is for (the cached one's isn't kept).
+    private var congress: Int?
+    private var refresh = NationalRosterRefresh()
 
     init(service: CongressService = CongressService()) {
         self.service = service
@@ -24,16 +27,23 @@ final class NationalSenateDirectory {
 
     /// Fetches every current senator nationwide, once per app session — the
     /// roster doesn't change often enough to warrant refetching every time
-    /// the map appears. Leaves any cached roster in place on failure (e.g. no
-    /// API key configured).
+    /// the map appears — and again while the one on hand is from a Congress
+    /// that's no longer sitting (see `NationalRosterRefresh`). Leaves any
+    /// cached roster in place on failure (e.g. no API key configured).
     func loadIfNeeded() async {
-        guard members.isEmpty else { return }
         // Surface the persisted roster first (decoded off the main thread),
         // then refresh from the API.
-        if let cached = await Self.loadCacheOffMain() { members = cached }
-        guard let fetched = try? await service.allCurrentSenateMembers(), !fetched.isEmpty else { return }
-        members = fetched
-        Self.saveCache(fetched)
+        if members.isEmpty, let cached = await Self.loadCacheOffMain(), members.isEmpty { members = cached }
+        let now = service.today()
+        // A cached roster's Congress isn't kept; count it as the sitting one,
+        // so it's refreshed once a session as before.
+        let onHand = members.isEmpty ? nil : (congress ?? CongressService.congress(on: now))
+        guard refresh.shouldFetch(rosterCongress: onHand, now: now) else { return }
+        refresh.lastAttempt = now
+        guard let fetched = try? await service.currentSenateRoster(), !fetched.members.isEmpty else { return }
+        members = fetched.members
+        congress = fetched.congress
+        Self.saveCache(fetched.members)
     }
 
     /// The (up to) two senators representing a state, identified by its

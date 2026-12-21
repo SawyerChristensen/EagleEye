@@ -1,0 +1,42 @@
+{
+ "Representatives": {
+  "de": "Abgeordnete",
+  "es": "Representantes",
+  "fr": "Représentants",
+  "fr-CA": "Représentants",
+  "nb": "Representanter",
+  "nl": "Vertegenwoordigers",
+  "pt-BR": "Representantes",
+  "sv": "Företrädare"
+ },
+ "Couldn't Load Bills": {
+  "de": "Gesetzentwürfe konnten nicht geladen werden",
+  "es": "No se pudieron cargar los proyectos de ley",
+  "fr": "Impossible de charger les projets de loi",
+  "fr-CA": "Impossible de charger les projets de loi",
+  "nb": "Kunne ikke laste lovforslag",
+  "nl": "Kan wetsvoorstellen niet laden",
+  "pt-BR": "Não foi possível carregar os projetos de lei",
+  "sv": "Det gick inte att läsa in lagförslag"
+ },
+ "No Representatives Found": {
+  "de": "Keine Abgeordneten gefunden",
+  "es": "No se encontraron representantes",
+  "fr": "Aucun représentant trouvé",
+  "fr-CA": "Aucun représentant trouvé",
+  "nb": "Fant ingen representanter",
+  "nl": "Geen vertegenwoordigers gevonden",
+  "pt-BR": "Nenhum representante encontrado",
+  "sv": "Inga företrädare hittades"
+ },
+ "Enter your home ZIP code to find your representatives.": {
+  "de": "Gib die Postleitzahl deines Wohnorts ein, um deine Abgeordneten zu finden.",
+  "es": "Escribe el código postal de tu domicilio para encontrar a tus representantes.",
+  "fr": "Saisis le code postal de ton domicile pour trouver tes représentants.",
+  "fr-CA": "Saisis le code postal de ton domicile pour trouver tes représentants.",
+  "nb": "Skriv inn postnummeret der du bor for å finne representantene dine.",
+  "nl": "Voer de postcode van je woonplaats in om je vertegenwoordigers te vinden.",
+  "pt-BR": "Digite o código postal da sua residência para encontrar seus representantes.",
+  "sv": "Skriv in postnumret där du bor för att hitta dina företrädare."
+ }
+}

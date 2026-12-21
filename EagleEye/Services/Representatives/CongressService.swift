@@ -37,8 +37,47 @@ import Foundation
 
 /// Loads members of Congress from the Congress.gov API.
 struct CongressService {
-    /// The Congress currently in session (the 119th covers 2025–2026).
-    static let currentCongress = 119
+    /// The Congress in session right now. Worked out from the date rather than
+    /// written down, so the app moves to a new Congress the day it convenes.
+    static var currentCongress: Int { congress(on: Date()) }
+
+    /// The Congress in session at `date`: a new one convenes at noon Eastern on
+    /// January 3 of every odd year (the 119th in 2025, the 120th in 2027).
+    static func congress(on date: Date) -> Int {
+        let year = easternCalendar.component(.year, from: date)
+        let startYear = year.isMultiple(of: 2) ? year - 1 : year
+        let number = (startYear - 1787) / 2
+        return date < conveningDate(ofCongress: number) ? number - 1 : number
+    }
+
+    /// The first calendar year of a Congress, e.g. 2025 for the 119th.
+    static func firstYear(ofCongress congress: Int) -> Int { 1787 + 2 * congress }
+
+    /// Its own copy: this file is also built into the widget, which doesn't
+    /// have `CongressCalendarDirectory`.
+    private static let easternCalendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/New_York") ?? .current
+        return calendar
+    }()
+
+    private static func conveningDate(ofCongress congress: Int) -> Date {
+        let components = DateComponents(year: firstYear(ofCongress: congress), month: 1, day: 3, hour: 12)
+        return easternCalendar.date(from: components) ?? .distantPast
+    }
+
+    /// The Congresses worth reading at `date`, newest first: the one in session
+    /// and, for its first two months, the one before. A new Congress starts
+    /// with no votes, few bills, and a roster Congress.gov may not have
+    /// published yet, so on its own it would leave the app nearly empty.
+    static func recentCongresses(on date: Date = Date()) -> [Int] {
+        let current = congress(on: date)
+        let settled = conveningDate(ofCongress: current).addingTimeInterval(60 * 86_400)
+        return date < settled ? [current, current - 1] : [current]
+    }
+
+    /// The clock the above is read against. Replaced in tests.
+    var today: @Sendable () -> Date = { Date() }
 
     /// Placeholder used when no real key has been configured.
     static let apiKeyPlaceholder = "YOUR_CONGRESS_GOV_API_KEY"

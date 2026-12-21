@@ -56,7 +56,7 @@ struct BillStanceCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+        .cardBackground()
         .animation(.snappy, value: stance)
     }
 

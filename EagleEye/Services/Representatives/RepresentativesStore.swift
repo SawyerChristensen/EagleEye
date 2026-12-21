@@ -49,12 +49,48 @@ final class RepresentativesStore {
     private let financeService: OpenFECService
     private let disclosureService: FinancialDisclosureService
     private let marketService: MarketPerformanceService
+    /// Where the delegation is cached. Replaced in tests.
+    private let defaults: UserDefaults
 
     /// The last coordinate we successfully resolved a delegation for. Persisted
     /// so future launches can refresh without prompting for location again, and
     /// exposed so the map can center on it right away instead of waiting on the
     /// slower district-boundary lookup.
     private(set) var cachedCoordinate: CLLocationCoordinate2D?
+
+    /// The House district at `cachedCoordinate`, together with the Congress
+    /// whose map it's from. `nil` while the lookup hasn't succeeded.
+    private var resolvedDistrict: ResolvedDistrict?
+
+    struct ResolvedDistrict: Codable, Equatable {
+        let congress: Int
+        let number: Int
+    }
+
+    /// Why the delegation on screen has no House member in it.
+    enum MissingHouseMember: Equatable {
+        /// The district is still being looked up.
+        case lookingUp
+        /// The district lookup failed, so there's no telling whose it is.
+        case districtUnknown
+        /// The district is known but Congress.gov lists nobody in its seat: a
+        /// vacancy, or a new member not added yet.
+        case noMemberListed
+    }
+
+    /// Non-nil when the delegation loaded without a House member, so the list
+    /// can say so. It never fills the gap with another district's member.
+    var missingHouseMember: MissingHouseMember? {
+        guard !representatives.isEmpty, !Self.hasHouseMember(representatives) else { return nil }
+        if isFindingHouseMember { return .lookingUp }
+        return resolvedDistrict == nil ? .districtUnknown : .noMemberListed
+    }
+
+    /// True while the senators are on screen ahead of a slow district lookup.
+    private var isFindingHouseMember = false
+    /// How long a first load holds out for the House member before showing the
+    /// senators and governor without them.
+    private static let houseMemberPatience: Duration = .seconds(2)
 
     init(
         service: CongressService = CongressService(),
@@ -64,7 +100,8 @@ final class RepresentativesStore {
         contactService: MemberContactService = MemberContactService(),
         financeService: OpenFECService = OpenFECService(),
         disclosureService: FinancialDisclosureService = FinancialDisclosureService(),
-        marketService: MarketPerformanceService = MarketPerformanceService()
+        marketService: MarketPerformanceService = MarketPerformanceService(),
+        defaults: UserDefaults = .standard
     ) {
         self.service = service
         self.geocoder = geocoder
@@ -74,22 +111,26 @@ final class RepresentativesStore {
         self.financeService = financeService
         self.disclosureService = disclosureService
         self.marketService = marketService
+        self.defaults = defaults
 
         #if DEBUG
         // Pass "-ResetDelegationCache" as a launch argument in the Run scheme to
         // wipe the cached delegation on startup, so the location prompt shows
         // again without deleting the app. Off unless the argument is present.
-        if ProcessInfo.processInfo.arguments.contains("-ResetDelegationCache") {
-            UserDefaults.standard.removeObject(forKey: Self.cacheKey)
+        // The scheme hands its arguments to test runs too, so this leaves a
+        // test's own storage alone.
+        if defaults === UserDefaults.standard, ProcessInfo.processInfo.arguments.contains("-ResetDelegationCache") {
+            defaults.removeObject(forKey: Self.cacheKey)
         }
         #endif
 
         // If we resolved the delegation on a previous launch, show it right away
         // and skip the location prompt entirely.
-        if let cache = Self.loadCache(), !cache.representatives.isEmpty {
+        if let cache = Self.loadCache(from: defaults), !cache.representatives.isEmpty {
             representatives = cache.representatives
             cachedCoordinate = cache.coordinate
-            governor = cache.stateCode.flatMap(GovernorDirectory.governor(forState:))
+            resolvedDistrict = cache.district
+            governor = cache.stateCode.flatMap { GovernorDirectory.governor(forState: $0) }
             // Seed the on-demand profile cache from the persisted delegation so
             // opening one of these members from the map reuses it immediately,
             // even before the first background refresh.
@@ -109,6 +150,8 @@ final class RepresentativesStore {
     /// runs (and the cached delegation is kept on failure), so a background
     /// refresh never flashes a spinner or wipes out good data.
     func loadDelegation(at coordinate: CLLocationCoordinate2D, silent: Bool = false) async {
+        // Kept for a senator whose votes this refresh can't reach Senate.gov for.
+        let previous = representatives
         if !silent {
             // Clear any stale delegation (e.g. sample data shown after a
             // decline) so the grid is blank while we resolve the real members,
@@ -121,12 +164,31 @@ final class RepresentativesStore {
         await Task {
             do {
                 let stateCode = try await stateCode(for: coordinate)
+                let roster = try await service.currentRoster(forState: stateCode)
+
+                // The senators and governor don't depend on the district, so a
+                // slow lookup shouldn't keep them off the screen.
+                let showSenatorsFirst = silent ? nil : Task {
+                    try await Task.sleep(for: Self.houseMemberPatience)
+                    try Task.checkCancellation()
+                    isFindingHouseMember = true
+                    representatives = Self.delegation(from: roster.members, district: nil)
+                    governor = GovernorDirectory.governor(forState: stateCode)
+                    loadState = .ready
+                }
                 // A missing district just means we can't single out the House
                 // member; the senators are still correct.
-                let district = try? await geocoder.congressionalDistrict(at: coordinate)
+                let district = await houseDistrict(at: coordinate, in: roster)
+                showSenatorsFirst?.cancel()
+                isFindingHouseMember = false
+                let delegation = Self.delegation(from: roster.members, district: district?.number)
 
-                let members = try await service.currentMembers(forState: stateCode)
-                let delegation = Self.delegation(from: members, district: district)
+                // A background refresh that couldn't look the district up has
+                // nothing better than what's already on screen.
+                if silent, district == nil, Self.hasHouseMember(representatives), !Self.hasHouseMember(delegation) {
+                    return
+                }
+                resolvedDistrict = district
 
                 // Publish the basic roster right away — it already carries each
                 // member's name and portrait URL, everything the list needs to
@@ -137,9 +199,12 @@ final class RepresentativesStore {
                 // updates in place when they arrive. Skip this when a delegation
                 // is already on screen (a silent refresh over cached data) so we
                 // don't briefly strip the richer cached profiles back to basics.
-                if representatives.isEmpty {
+                if !silent || representatives.isEmpty {
                     representatives = delegation
                     governor = GovernorDirectory.governor(forState: stateCode)
+                    // Set now, not after the enrichment, so "Try Again" on a
+                    // failed district lookup has a place to look up.
+                    cachedCoordinate = coordinate
                     loadState = .ready
                 }
 
@@ -152,15 +217,27 @@ final class RepresentativesStore {
                     disclosureService: disclosureService,
                     marketService: marketService
                 )
-                representatives = enriched
+                representatives = Self.keepingLastKnownVotes(in: enriched, from: previous)
                 governor = GovernorDirectory.governor(forState: stateCode)
                 cachedCoordinate = coordinate
-                Self.saveCache(coordinate: coordinate, stateCode: stateCode, representatives: representatives)
+                saveCache(
+                    coordinate: coordinate, stateCode: stateCode,
+                    representatives: representatives, district: district
+                )
                 // Share the freshly enriched delegation with the on-demand
                 // profile cache so opening one of these members from the map
                 // reuses this data instead of fetching it all over again.
                 representatives.forEach(RepresentativeProfileCache.store)
                 loadState = .ready
+            } catch StateResolutionError.outsideUnitedStates {
+                // Not a failure to cover up: the place has no members of
+                // Congress. Never sample data here, in any build.
+                if !silent {
+                    statusMessage = StateResolutionError.outsideUnitedStates.localizedDescription
+                    representatives = []
+                    governor = nil
+                    loadState = .ready
+                }
             } catch CongressService.ServiceError.missingAPIKey {
                 // No key configured: keep any cached delegation on a silent
                 // refresh, otherwise show sample data.
@@ -245,26 +322,77 @@ final class RepresentativesStore {
 
     /// Narrows a state's full membership down to the three representatives the
     /// app shows: both senators and the single House member for the user's
-    /// district. When the district is unknown, falls back to the
-    /// lowest-numbered district so there's still a House member to show — which
-    /// is also what seats a non-voting delegate / resident commissioner for
-    /// D.C., Puerto Rico, and the four territories, whose one seat carries no
-    /// district number. Exposed (not `private`) so `NonVotingMemberTests` can
-    /// pin that behaviour; see `docs/NonVotingMembers.md`.
+    /// district. When the district is unknown, or nobody is listed for it,
+    /// there is no House member in the result: naming some other district's
+    /// would tell the user they're represented by someone they aren't. The one
+    /// exception is a lone at-large seat, which is everyone's whatever the
+    /// lookup said: six states, and the non-voting delegate / resident
+    /// commissioner for D.C., Puerto Rico, and the four territories. Exposed
+    /// (not `private`) so `NonVotingMemberTests` can pin that behaviour; see
+    /// `docs/NonVotingMembers.md`.
     nonisolated static func delegation(from members: [Representative], district: Int?) -> [Representative] {
         let senators = members.filter { $0.office == .senator }
         let houseMembers = members.filter { $0.office == .representative }
 
         let houseMember: Representative?
-        if let district,
-           let match = houseMembers.first(where: { ($0.district ?? 0) == district }) {
-            houseMember = match
+        if let atLarge = atLargeMember(of: members) {
+            houseMember = atLarge
         } else {
-            // Unknown district (or no exact match): show the first by district.
-            houseMember = houseMembers.min { ($0.district ?? 0) < ($1.district ?? 0) }
+            houseMember = houseMembers.first { $0.district != nil && $0.district == district }
         }
 
         return (senators + (houseMember.map { [$0] } ?? [])).sorted(by: delegationOrder)
+    }
+
+    /// The state's only House member, when its one seat covers the whole state.
+    nonisolated private static func atLargeMember(of members: [Representative]) -> Representative? {
+        let houseMembers = members.filter { $0.office == .representative }
+        guard houseMembers.count == 1, (houseMembers[0].district ?? 0) == 0 else { return nil }
+        return houseMembers[0]
+    }
+
+    nonisolated private static func hasHouseMember(_ members: [Representative]) -> Bool {
+        members.contains { $0.office == .representative }
+    }
+
+    /// `fresh`, except that a member whose votes couldn't be loaded this time
+    /// keeps the ones an earlier refresh found (still flagged with the failure,
+    /// so the profile can say they may be out of date). Senate.gov turns some
+    /// requests away; one refusal shouldn't wipe a senator's record, or silence
+    /// the alerts and recap built on it.
+    nonisolated static func keepingLastKnownVotes(
+        in fresh: [Representative], from previous: [Representative]
+    ) -> [Representative] {
+        fresh.map { member in
+            guard let failure = member.voteLoadFailure, member.keyVotes.isEmpty,
+                  let id = member.bioguideID,
+                  let earlier = previous.first(where: { $0.bioguideID == id }),
+                  !earlier.keyVotes.isEmpty else {
+                return member
+            }
+            return member.withVotes(earlier.keyVotes, failure: failure)
+        }
+    }
+
+    /// Looks up the House district at `coordinate` on the map of `roster`'s
+    /// Congress; a state with a single seat needs no looking up. If the lookup
+    /// fails, the last answer still holds for the same spot and the same
+    /// Congress, since a map doesn't change while its Congress sits.
+    private func houseDistrict(
+        at coordinate: CLLocationCoordinate2D, in roster: CongressService.StateRoster
+    ) async -> ResolvedDistrict? {
+        let congress = roster.congress
+        if Self.atLargeMember(of: roster.members) != nil {
+            return ResolvedDistrict(congress: congress, number: 0)
+        }
+        if let number = try? await geocoder.congressionalDistrict(at: coordinate, congress: congress) {
+            return ResolvedDistrict(congress: congress, number: number)
+        }
+        guard let resolvedDistrict, resolvedDistrict.congress == congress,
+              let cachedCoordinate,
+              cachedCoordinate.latitude == coordinate.latitude,
+              cachedCoordinate.longitude == coordinate.longitude else { return nil }
+        return resolvedDistrict
     }
 
     /// Fills in each member's profile: sponsored/cosponsored bills and office
@@ -446,6 +574,8 @@ final class RepresentativesStore {
         /// `GovernorDirectory` on load. Optional so caches saved before this
         /// field existed still decode.
         let stateCode: String?
+        /// Optional for the same reason.
+        let district: ResolvedDistrict?
 
         var coordinate: CLLocationCoordinate2D {
             CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
@@ -456,23 +586,25 @@ final class RepresentativesStore {
 
     /// Persists a freshly resolved delegation so the next launch can skip the
     /// location prompt.
-    private static func saveCache(
-        coordinate: CLLocationCoordinate2D, stateCode: String, representatives: [Representative]
+    private func saveCache(
+        coordinate: CLLocationCoordinate2D, stateCode: String,
+        representatives: [Representative], district: ResolvedDistrict?
     ) {
         let cache = DelegationCache(
             latitude: coordinate.latitude,
             longitude: coordinate.longitude,
             representatives: representatives,
-            stateCode: stateCode
+            stateCode: stateCode,
+            district: district
         )
         if let data = try? JSONEncoder().encode(cache) {
-            UserDefaults.standard.set(data, forKey: cacheKey)
+            defaults.set(data, forKey: Self.cacheKey)
         }
     }
 
     /// Loads the delegation saved on a previous launch, if any.
-    private static func loadCache() -> DelegationCache? {
-        guard let data = UserDefaults.standard.data(forKey: cacheKey) else { return nil }
+    private static func loadCache(from defaults: UserDefaults) -> DelegationCache? {
+        guard let data = defaults.data(forKey: cacheKey) else { return nil }
         return try? JSONDecoder().decode(DelegationCache.self, from: data)
     }
 }

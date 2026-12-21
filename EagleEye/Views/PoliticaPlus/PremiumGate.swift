@@ -58,8 +58,8 @@ struct LockedFeatureCard: View {
                     .accessibilityHidden(true)
             }
             .padding()
-            .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
-            .contentShape(.rect(cornerRadius: 14))
+            .cardBackground()
+            .contentShape(AppCard.shape)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)

@@ -95,7 +95,7 @@ struct ContactRepsSheet: View {
                 .padding(.vertical, 10)
         }
         .padding(.horizontal)
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+        .cardBackground()
     }
 }
 
@@ -181,7 +181,7 @@ private struct ContactRepCard: View {
             }
         }
         .padding()
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
+        .cardBackground()
     }
 }
 

@@ -233,23 +233,33 @@ struct RepresentativeDetailView: View {
     // MARK: - Header
 
     private var header: some View {
-        VStack(spacing: 12) {
-            RepresentativePortrait(representative: member, size: 140, style: .shadow)
+        VStack(spacing: 14) {
+            RepresentativePortrait(representative: member, size: 120, style: .elevated)
                 .accessibilityHidden(true)
 
-            VStack(spacing: 4) {
+            VStack(spacing: 6) {
                 Text(member.name)
                     .font(.title2.bold())
+                    .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
-                Text(member.roleDescription)
-                    .font(.headline)
-                    .foregroundStyle(partyColor)
+                // Party is a dot, not a tint on the whole line: the role reads
+                // as text, the dot carries the data.
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(partyColor)
+                        .frame(width: 8, height: 8)
+                        .accessibilityHidden(true)
+                    Text(member.roleDescription)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                }
                 Label(member.tenureDescription, systemImage: "clock")
-                    .font(.subheadline)
+                    .font(.caption)
                     .foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity)
+        .padding(.top, 4)
     }
 
     // The per-tab section builders live in the RepresentativeDetailView+AboutTab,
