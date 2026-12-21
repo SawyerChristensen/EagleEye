@@ -19,12 +19,13 @@
 //      435 portraits over 50 governors was a pile nobody could read.
 //
 //  Switching tiers never adds or removes an overlay: every tiered renderer
-//  stays attached and `TieredPolygonRenderer` flips its alpha (instant, a
-//  layer property) and stops drawing new tiles (`canDraw`) for the tier that's
-//  off. The outgoing tier hides in one pass; the incoming tier's renderers and
-//  pins come back nearest-the-viewport first and the rest a chunk per runloop
-//  tick, so the switch itself stays inside a 120 Hz frame mid-pinch (measured
-//  in `applyTier`'s DEBUG log).
+//  stays attached, and the two tiers' fills crossfade through
+//  `TieredPolygonRenderer`'s alpha, set once per renderer inside an animation
+//  block so MapKit animates it on its own render loop. A faded-out renderer
+//  stops drawing new tiles (`canDraw`). The pins fade out, come off the map a
+//  slice per frame, and the incoming tier's fade in, so neither the switch nor
+//  the swap blows a 120 Hz frame mid-pinch (measured in the DEBUG log, see
+//  `applyTier`).
 //
 
 import SwiftUI
@@ -342,6 +343,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             overlayRoles.removeAll()
             renderers.removeAll()
             tieredRenderers = [.district: [], .state: []]
+            lateRenderers.removeAll()
             countryOverlayList.removeAll()
             disputedBorderOverlayList.removeAll()
             subdivisionOverlayList.removeAll()
@@ -488,16 +490,16 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             switch role {
             case .districtFill(let party):
                 let r = TieredPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
-                r.fillColor = Self.partyUIColor(party, dark: parent.colorSchemeIsDark).withAlphaComponent(0.4)
-                r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.5)
+                r.fillColor = fixedColor(Self.partyUIColor(party, dark: parent.colorSchemeIsDark).withAlphaComponent(0.4))
+                r.strokeColor = fixedColor(UIColor.secondaryLabel.withAlphaComponent(0.5))
                 r.lineWidth = 1
-                r.setTierActive(tier == .district)
+                prepare(r, for: .district)
                 tieredRenderers[.district, default: []].append(r)
                 renderer = r
             case .stateBorder:
                 let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
                 r.fillColor = nil
-                r.strokeColor = UIColor.label.withAlphaComponent(0.7)
+                r.strokeColor = fixedColor(UIColor.label.withAlphaComponent(0.7))
                 r.lineWidth = 1.5
                 r.alpha = 1.0
                 renderer = r
@@ -508,13 +510,13 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 // governor is on record.
                 let r = TieredPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
                 if let party {
-                    r.fillColor = Self.partyUIColor(party, dark: parent.colorSchemeIsDark).withAlphaComponent(0.3)
+                    r.fillColor = fixedColor(Self.partyUIColor(party, dark: parent.colorSchemeIsDark).withAlphaComponent(0.3))
                 } else {
-                    r.fillColor = UIColor.systemGray.withAlphaComponent(0.12)
+                    r.fillColor = fixedColor(UIColor.systemGray.withAlphaComponent(0.12))
                 }
                 r.strokeColor = nil
                 r.lineWidth = 0
-                r.setTierActive(tier == .state)
+                prepare(r, for: .state)
                 tieredRenderers[.state, default: []].append(r)
                 renderer = r
             case .countryOutline(let countryID):
@@ -529,7 +531,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 } else {
                     r.fillColor = nil
                 }
-                r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.6)
+                r.strokeColor = fixedColor(UIColor.secondaryLabel.withAlphaComponent(0.6))
                 r.lineWidth = 1
                 r.alpha = 1.0
                 renderer = r
@@ -537,7 +539,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 // Dashed, mirroring how Google Maps distinguishes contested
                 // borders from settled ones.
                 let r = MKPolylineRenderer(polyline: overlay as! MKPolyline)
-                r.strokeColor = UIColor.systemOrange.withAlphaComponent(0.85)
+                r.strokeColor = fixedColor(UIColor.systemOrange.withAlphaComponent(0.85))
                 r.lineWidth = 1.5
                 r.lineDashPattern = [4, 3]
                 r.alpha = 1.0
@@ -549,7 +551,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                 // draws identically.
                 let r = MKMultiPolygonRenderer(multiPolygon: overlay as! MKMultiPolygon)
                 r.fillColor = nil
-                r.strokeColor = UIColor.secondaryLabel.withAlphaComponent(0.45)
+                r.strokeColor = fixedColor(UIColor.secondaryLabel.withAlphaComponent(0.45))
                 r.lineWidth = 0.75
                 r.alpha = 1.0
                 renderer = r
@@ -560,6 +562,17 @@ struct DistrictMapRepresentable: UIViewRepresentable {
 
         private static func partyUIColor(_ party: Party, dark: Bool) -> UIColor {
             UIColor(DistrictMapPalette.color(for: party, dark: dark))
+        }
+
+        /// `color` resolved for the map's current light/dark appearance. A
+        /// renderer re-reads its colors on every property change (each
+        /// `alpha` step of a crossfade checks them up to three times), and a
+        /// dynamic system color re-resolves against the trait collection on
+        /// every read, which profiled as most of the cost. The overlays are
+        /// rebuilt whenever the appearance changes, so a fixed color is
+        /// never stale.
+        private func fixedColor(_ color: UIColor) -> UIColor {
+            color.resolvedColor(with: UITraitCollection(userInterfaceStyle: parent.colorSchemeIsDark ? .dark : .light))
         }
 
         // MARK: - Tiers
@@ -588,17 +601,19 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             return threshold
         }
 
-        /// Switches the drawn tier: flips the tiered renderers' visibility and
-        /// swaps which held pin lists are on the map. The pins coming in fade
-        /// up in `mapView(_:didAdd:)`.
+        /// Switches the drawn tier. Nothing pops: the fills crossfade from one
+        /// tier to the other (`beginCrossfade`), and the outgoing pins fade
+        /// out before the incoming ones fade in (`swapPins`).
         private func applyTier(_ next: MapTier, on mapView: MKMapView) {
             let previous = tier
+            let isFirstEvaluation = !hasAppliedTier
             tier = next
             hasAppliedTier = true
+            tierGeneration &+= 1
             #if DEBUG
-            // The switch runs mid-gesture, so its main-thread cost is the one
-            // number that decides whether a pinch across the line stays
-            // smooth. Read it with:
+            // The switch runs mid-gesture, so its main-thread cost (and the
+            // pin swap's, logged when it lands) is what decides whether a
+            // pinch across the line stays smooth. Read it with:
             //   xcrun simctl spawn booted log stream --predicate 'subsystem == "Sawyer.EagleEye"'
             let started = ContinuousClock.now
             let span = mapView.region.span.latitudeDelta
@@ -609,117 +624,239 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             }
             #endif
 
-            tierGeneration &+= 1
-            #if DEBUG
-            var marks: [(String, ContinuousClock.Instant)] = [("start", .now)]
-            defer {
-                let steps = zip(marks, marks.dropFirst()).map { "\($1.0) \(String(format: "%.2f", ($1.1 - $0.1).inMilliseconds))" }
-                Self.logger.debug("  tier steps (ms): \(steps.joined(separator: ", "))")
+            guard previous != next else {
+                // The same tier again (its pins were rebuilt, or this is the
+                // first evaluation): just make sure its pins are on.
+                attachAnnotations(annotations(for: next), on: mapView)
+                return
             }
-            #endif
-
-            // Hiding a renderer is cheap (437 measured under 1 ms); showing
-            // one is not — MapKit measured ~13 µs per renderer coming back,
-            // 5.5 ms for all the districts at once. So the outgoing tier
-            // hides in one pass, and the incoming tier comes back nearest-
-            // the-viewport first with the rest spread over following ticks.
-            for renderer in tieredRenderers[previous, default: []] where previous != next {
-                renderer.setTierActive(false)
-            }
-            let incoming = tieredRenderers[next, default: []]
-            if previous != next {
-                activateRenderers(incoming, on: mapView)
-            } else {
-                for renderer in incoming { renderer.setTierActive(true) }
-            }
-            #if DEBUG
-            marks.append(("renderers", .now))
-            #endif
-
-            // Detach the outgoing tier's pins before attaching the incoming
-            // ones so MapKit never has both sets to lay out at once. Removing
-            // a pin a superseded partial attach never added is a harmless no-op.
-            if previous != next {
-                mapView.removeAnnotations(annotations(for: previous))
-            }
-            #if DEBUG
-            marks.append(("remove pins", .now))
-            #endif
-            attachAnnotations(annotations(for: next), on: mapView)
-            #if DEBUG
-            marks.append(("attach pins", .now))
-            #endif
+            // A map that opens (or rebuilds) already zoomed out starts in the
+            // state tier rather than fading into it.
+            beginCrossfade(from: previous, to: next, animated: !isFirstEvaluation, on: mapView)
+            swapPins(from: previous, to: next, on: mapView)
         }
 
-        /// How many renderers a tier switch brings back synchronously. Each
-        /// one MapKit re-shows costs ~13 µs; at the state→district crossing
-        /// well over a hundred districts touch the viewport.
-        private static let immediateActivationLimit = 40
+        // MARK: - Crossfade
 
-        /// Shows a tier's renderers: the ones nearest the middle of the
-        /// viewport immediately (up to `immediateActivationLimit`), the rest
-        /// in chunks on the runloop ticks that follow — the next few frames,
-        /// faster than a pan can reach them. Each renderer is also marked for
-        /// display, since tiles requested while it was off were skipped.
-        /// Stops if the tier switches again first; the outgoing pass of that
-        /// switch hides whatever this one had shown.
-        private func activateRenderers(_ renderers: [TieredPolygonRenderer], on mapView: MKMapView) {
-            let visible = mapView.visibleMapRect
-            let center = MKMapPoint(x: visible.midX, y: visible.midY)
-            func distance(_ renderer: TieredPolygonRenderer) -> Double {
-                let box = renderer.overlay.boundingMapRect
-                let dx = box.midX - center.x
-                let dy = box.midY - center.y
-                return dx * dx + dy * dy
-            }
-            var onScreen: [TieredPolygonRenderer] = []
-            var offScreen: [TieredPolygonRenderer] = []
-            for renderer in renderers {
-                if renderer.overlay.boundingMapRect.intersects(visible) {
-                    onScreen.append(renderer)
-                } else {
-                    offScreen.append(renderer)
+        /// How long a tier's pins take to fade out before they come off the
+        /// map.
+        private static let pinFadeOutDuration: TimeInterval = 0.15
+        /// How long an arriving pin takes to fade in (`mapView(_:didAdd:)`).
+        private static let pinFadeInDuration: TimeInterval = 0.2
+        /// How long the fills take to crossfade from one tier to the other:
+        /// the pins' fade-out and fade-in back to back, so fills and pins
+        /// settle together.
+        private static let crossfadeDuration: TimeInterval = pinFadeOutDuration + pinFadeInDuration
+
+        /// When the fill crossfade in flight lands. A renderer MapKit creates
+        /// for the incoming tier before then (an overlay coming into view for
+        /// the first time) fades in over what's left of it.
+        private var crossfadeEnd: CFTimeInterval = 0
+        /// Bumped by every crossfade, so a finished one only stops the
+        /// outgoing tier drawing if no newer crossfade has turned it around.
+        private var crossfadeGeneration = 0
+        /// Renderers MapKit created mid-crossfade for the incoming tier,
+        /// waiting one runloop turn (until MapKit has wired them up) to fade
+        /// in with the rest. Each with the tier it belongs to.
+        private var lateRenderers: [(renderer: TieredPolygonRenderer, tier: MapTier)] = []
+
+        /// Crossfades the fills from `previous`'s renderers to `next`'s.
+        /// Inside an animation block MapKit animates a renderer's alpha
+        /// itself, on its own render loop: one cheap call per renderer here
+        /// and nothing per frame. (Outside one, every alpha change rebuilds
+        /// that overlay's vector data: stepping the fade a frame at a time
+        /// from here cost 1.3–4 ms a frame.) Not `animated`, the fills jump
+        /// straight to `next`.
+        private func beginCrossfade(from previous: MapTier, to next: MapTier, animated: Bool, on mapView: MKMapView) {
+            #if DEBUG
+            let started = ContinuousClock.now
+            #endif
+            crossfadeGeneration &+= 1
+            let generation = crossfadeGeneration
+            let duration = animated ? Self.crossfadeDuration : 0
+            crossfadeEnd = CACurrentMediaTime() + duration
+            let outgoing = tieredRenderers[previous, default: []]
+            let incoming = tieredRenderers[next, default: []]
+            fade(in: incoming, out: outgoing, over: duration)
+            #if DEBUG
+            let elapsed = ContinuousClock.now - started
+            Self.logger.debug("  fills: \(incoming.count + outgoing.count) renderers in \(elapsed.inMilliseconds, format: .fixed(precision: 2)) ms")
+            #endif
+
+            // Once the outgoing tier is clear, MapKit stops drawing its tiles.
+            DispatchQueue.main.asyncAfter(deadline: .now() + duration) { [weak self] in
+                guard let self, generation == self.crossfadeGeneration else { return }
+                for renderer in self.tieredRenderers[previous, default: []] {
+                    renderer.stopDrawing()
                 }
             }
-            onScreen.sort { distance($0) < distance($1) }
-            let immediate = onScreen.prefix(Self.immediateActivationLimit)
-            for renderer in immediate {
-                renderer.setTierActive(true)
-                renderer.setNeedsDisplay()
-            }
-            let deferred = Array(onScreen.dropFirst(Self.immediateActivationLimit)) + offScreen
-            stepActivation(deferred, from: 0, generation: tierGeneration)
         }
 
-        private func stepActivation(_ renderers: [TieredPolygonRenderer], from index: Int, generation: Int) {
-            guard generation == tierGeneration, index < renderers.count else { return }
-            let end = min(index + Self.annotationChunkSize, renderers.count)
-            for renderer in renderers[index..<end] {
-                renderer.setTierActive(true)
-                renderer.setNeedsDisplay()
+        private func fade(in shown: [TieredPolygonRenderer], out hidden: [TieredPolygonRenderer], over duration: TimeInterval) {
+            let changes = {
+                for renderer in hidden { renderer.fadeOut() }
+                for renderer in shown { renderer.fadeIn() }
             }
+            guard duration > 0 else {
+                changes()
+                return
+            }
+            UIView.animate(withDuration: duration, delay: 0,
+                           options: [.curveEaseInOut, .allowUserInteraction, .beginFromCurrentState],
+                           animations: changes)
+        }
+
+        /// Sets up a renderer MapKit just asked for: shown if its tier is the
+        /// one drawn, hidden otherwise. One for the incoming tier mid-
+        /// crossfade starts hidden and fades in with the rest.
+        private func prepare(_ renderer: TieredPolygonRenderer, for rendererTier: MapTier) {
+            guard rendererTier == tier, CACurrentMediaTime() < crossfadeEnd else {
+                renderer.start(shown: rendererTier == tier)
+                return
+            }
+            renderer.start(shown: false)
+            lateRenderers.append((renderer, rendererTier))
+            guard lateRenderers.count == 1 else { return }
             DispatchQueue.main.async { [weak self] in
-                self?.stepActivation(renderers, from: end, generation: generation)
+                guard let self else { return }
+                let late = self.lateRenderers
+                self.lateRenderers.removeAll()
+                // Still the drawn tier? A newer crossfade the other way
+                // leaves them hidden, which is where they already are.
+                let shown = late.filter { $0.tier == self.tier }.map(\.renderer)
+                guard !shown.isEmpty else { return }
+                let remaining = self.crossfadeEnd - CACurrentMediaTime()
+                self.fade(in: shown, out: [], over: max(remaining, Self.pinFadeInDuration))
+            }
+        }
+
+        // MARK: - Pins
+
+        /// The tier pins on the map right now, so a swap only touches pins
+        /// that are actually on, and a reversed swap can tell which of its
+        /// pins are still there.
+        private var attachedPins: Set<ObjectIdentifier> = []
+
+        /// How many outgoing pins that have a view come off the map per frame.
+        /// Taking a pin's view out of the map is what removal costs: a whole
+        /// tier at once was 7–11 ms, a dropped frame mid-pinch. Pins without
+        /// a view come off together, almost free.
+        private static let pinViewRemovalsPerFrame = 24
+
+        /// Swaps the pins between tiers: the outgoing tier's visible pins fade
+        /// out, then come off the map, and only then do the incoming pins go
+        /// on, fading in through `mapView(_:didAdd:)`. One set at a time, so
+        /// MapKit never lays out (or collision-thins) both at once.
+        private func swapPins(from previous: MapTier, to next: MapTier, on mapView: MKMapView) {
+            let outgoing = annotations(for: previous)
+            let visible = mapView.visibleMapRect
+            let nearby = visible.insetBy(dx: -visible.width * 0.5, dy: -visible.height * 0.5)
+            var fading: [MKAnnotationView] = []
+            for annotation in outgoing
+            where attachedPins.contains(ObjectIdentifier(annotation)) && nearby.contains(MKMapPoint(annotation.coordinate)) {
+                if let view = mapView.view(for: annotation), view.alpha > 0 {
+                    fading.append(view)
+                }
+            }
+
+            let generation = tierGeneration
+            let finish = { [weak self, weak mapView] in
+                // A newer switch (or a pin rebuild) has moved the generation
+                // on: it decides what's on the map now.
+                guard let self, let mapView, generation == self.tierGeneration else { return }
+                self.replacePins(outgoing, with: next, generation: generation, on: mapView)
+            }
+            guard !fading.isEmpty else {
+                finish()
+                return
+            }
+            UIView.animate(withDuration: Self.pinFadeOutDuration, delay: 0,
+                           options: [.allowUserInteraction, .beginFromCurrentState, .curveEaseIn]) {
+                for view in fading { view.alpha = 0 }
+            } completion: { _ in
+                finish()
+            }
+        }
+
+        /// Takes the (now invisible) outgoing pins off the map, the ones with
+        /// a view `pinViewRemovalsPerFrame` a frame, then attaches `next`'s.
+        private func replacePins(_ outgoing: [MKAnnotation], with next: MapTier, generation: Int, on mapView: MKMapView) {
+            #if DEBUG
+            let started = ContinuousClock.now
+            var worstFrame: Duration = .zero
+            var frames = 0
+            #endif
+            var withViews: [MKAnnotation] = []
+            var withoutViews: [MKAnnotation] = []
+            for annotation in outgoing where attachedPins.contains(ObjectIdentifier(annotation)) {
+                if mapView.view(for: annotation) != nil {
+                    withViews.append(annotation)
+                } else {
+                    withoutViews.append(annotation)
+                }
+            }
+            detachAnnotations(withoutViews, from: mapView)
+            #if DEBUG
+            let firstPass = ContinuousClock.now - started
+            #endif
+
+            var index = 0
+            let step = { [weak self, weak mapView] () -> Bool in
+                guard let self, let mapView, generation == self.tierGeneration else { return false }
+                #if DEBUG
+                let frameStarted = ContinuousClock.now
+                defer {
+                    worstFrame = max(worstFrame, ContinuousClock.now - frameStarted)
+                    frames += 1
+                }
+                #endif
+                let end = min(index + Self.pinViewRemovalsPerFrame, withViews.count)
+                self.detachAnnotations(Array(withViews[index..<end]), from: mapView)
+                index = end
+                guard index == withViews.count else { return true }
+                self.attachAnnotations(self.annotations(for: next), on: mapView)
+                #if DEBUG
+                Self.logger.debug("  pins → \(String(describing: next)): \(withoutViews.count) without views in \(firstPass.inMilliseconds, format: .fixed(precision: 2)) ms, \(withViews.count) with views over \(frames + 1) frames (worst \(max(worstFrame, ContinuousClock.now - frameStarted).inMilliseconds, format: .fixed(precision: 2)) ms, incoming attach included)")
+                #endif
+                return false
+            }
+            if withViews.isEmpty {
+                _ = step()
+            } else {
+                FrameLoop.run(step)
             }
         }
 
         /// Attaches a tier's pins: the ones inside (or just beyond) the visible
         /// region immediately, so the switch is visible this frame, then the
         /// rest `annotationChunkSize` per runloop tick, so the main thread is
-        /// never blocked on one 400-pin `addAnnotations` mid-gesture.
+        /// never blocked on one 400-pin `addAnnotations` mid-gesture. Pins
+        /// still on the map from a swap this one reversed aren't added twice;
+        /// they fade back up from wherever their fade-out had got to.
         private func attachAnnotations(_ annotations: [MKAnnotation], on mapView: MKMapView) {
             let visible = mapView.visibleMapRect
             let nearby = visible.insetBy(dx: -visible.width * 0.5, dy: -visible.height * 0.5)
             var near: [MKAnnotation] = []
             var far: [MKAnnotation] = []
+            var returning: [MKAnnotationView] = []
             for annotation in annotations {
-                if nearby.contains(MKMapPoint(annotation.coordinate)) {
+                if attachedPins.contains(ObjectIdentifier(annotation)) {
+                    if let view = mapView.view(for: annotation) {
+                        returning.append(view)
+                    }
+                } else if nearby.contains(MKMapPoint(annotation.coordinate)) {
                     near.append(annotation)
                 } else {
                     far.append(annotation)
                 }
             }
-            mapView.addAnnotations(near)
+            if !returning.isEmpty {
+                UIView.animate(withDuration: Self.pinFadeInDuration, delay: 0,
+                               options: [.allowUserInteraction, .beginFromCurrentState, .curveEaseOut]) {
+                    for view in returning { view.alpha = self.restingAlpha(for: view) }
+                }
+            }
+            add(near, to: mapView)
             stepAnnotations(far, from: 0, generation: tierGeneration, on: mapView)
         }
 
@@ -727,11 +864,50 @@ struct DistrictMapRepresentable: UIViewRepresentable {
                                      generation: Int, on mapView: MKMapView) {
             guard generation == tierGeneration, index < annotations.count else { return }
             let end = min(index + Self.annotationChunkSize, annotations.count)
-            mapView.addAnnotations(Array(annotations[index..<end]))
+            add(Array(annotations[index..<end]), to: mapView)
             DispatchQueue.main.async { [weak self, weak mapView] in
                 guard let self, let mapView else { return }
                 self.stepAnnotations(annotations, from: end, generation: generation, on: mapView)
             }
+        }
+
+        private func add(_ annotations: [MKAnnotation], to mapView: MKMapView) {
+            guard !annotations.isEmpty else { return }
+            mapView.addAnnotations(annotations)
+            for annotation in annotations {
+                attachedPins.insert(ObjectIdentifier(annotation))
+            }
+        }
+
+        /// Takes whichever of `annotations` are on the map off it.
+        private func detachAnnotations(_ annotations: [MKAnnotation], from mapView: MKMapView) {
+            var attached: [MKAnnotation] = []
+            for annotation in annotations where attachedPins.remove(ObjectIdentifier(annotation)) != nil {
+                attached.append(annotation)
+            }
+            if !attached.isEmpty {
+                mapView.removeAnnotations(attached)
+            }
+        }
+
+        /// Whether a pin belongs to the tier being drawn. An outgoing tier's
+        /// pins stay on the map while they fade out; nothing may bring them
+        /// back up in that time.
+        private func belongsToCurrentTier(_ annotation: MKAnnotation) -> Bool {
+            switch annotation {
+            case is GovernorAnnotation:
+                return tier == .state
+            case is RepresentativeAnnotation, is VotingLocationAnnotation:
+                return tier == .district
+            default:
+                return true
+            }
+        }
+
+        /// The alpha a pin rests at: portraits honor the "hide pins" toggle,
+        /// voting dots always show.
+        private func restingAlpha(for view: MKAnnotationView) -> CGFloat {
+            view is RepresentativePortraitAnnotationView && !parent.showIcons ? 0 : 1
         }
 
         /// The pins a tier owns. The voting dots ride with the district tier:
@@ -759,6 +935,8 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             UIView.animate(withDuration: 0.25) {
                 for annotation in mapView.annotations {
                     if annotation is MKUserLocation || annotation is VotingLocationAnnotation { continue }
+                    // An outgoing tier's pins, still fading out, stay down.
+                    guard self.belongsToCurrentTier(annotation) else { continue }
                     mapView.view(for: annotation)?.alpha = shouldShow ? 1.0 : 0.0
                 }
             }
@@ -775,6 +953,7 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         func rebuildAnnotations(on mapView: MKMapView) {
             let stale = mapView.annotations.filter { !($0 is MKUserLocation) }
             mapView.removeAnnotations(stale)
+            attachedPins.removeAll()
             leaderAnnotationList.removeAll()
             representativeAnnotationList.removeAll()
             governorAnnotationList.removeAll()
@@ -892,15 +1071,22 @@ struct DistrictMapRepresentable: UIViewRepresentable {
         /// as a crossfade rather than a pop. Views MapKit recycles into place
         /// while panning fade the same way, which is fine — they're arriving.
         func mapView(_ mapView: MKMapView, didAdd views: [MKAnnotationView]) {
-            let fading = views.filter { view in
-                guard !(view.annotation is MKUserLocation) else { return false }
+            var fading: [MKAnnotationView] = []
+            for view in views {
+                guard let annotation = view.annotation, !(annotation is MKUserLocation) else { continue }
+                // An outgoing tier's pin panned into view while the tier
+                // fades out stays invisible until it comes off the map.
+                guard belongsToCurrentTier(annotation) else {
+                    view.alpha = 0
+                    continue
+                }
                 // Respect the "hide pins" toggle: those stay at 0.
-                if view is RepresentativePortraitAnnotationView, !parent.showIcons { return false }
-                return true
+                if view is RepresentativePortraitAnnotationView, !parent.showIcons { continue }
+                fading.append(view)
             }
             guard !fading.isEmpty else { return }
             for view in fading { view.alpha = 0 }
-            UIView.animate(withDuration: 0.2, delay: 0, options: [.allowUserInteraction, .curveEaseOut]) {
+            UIView.animate(withDuration: Self.pinFadeInDuration, delay: 0, options: [.allowUserInteraction, .curveEaseOut]) {
                 for view in fading { view.alpha = 1 }
             }
         }
@@ -1028,24 +1214,70 @@ private extension Duration {
 
 // MARK: - Tiered renderer
 
-/// An `MKMultiPolygonRenderer` that belongs to one map tier. Switching tiers
-/// flips `setTierActive`, which hides the renderer instantly through its
-/// `alpha` (a layer property — no redraw) and, via `canDraw`, stops MapKit
-/// rasterizing fresh tiles for it while it's off. The coordinator marks a
-/// re-activated renderer for display (`activateRenderers`) so tiles skipped
-/// while it was off are drawn again — spread over ticks, since 437 at once
-/// cost most of a frame.
+/// An `MKMultiPolygonRenderer` that belongs to one map tier. The coordinator
+/// crossfades the tiers with `fadeIn`/`fadeOut` inside an animation block,
+/// which MapKit animates itself. Once a renderer has faded out, `stopDrawing`
+/// makes `canDraw` refuse new tiles for it; coming back marks it for display,
+/// since tiles requested while it was off were skipped.
 final class TieredPolygonRenderer: MKMultiPolygonRenderer {
-    private(set) var isTierActive = true
+    /// Whether MapKit may draw tiles for it: off only once its tier is
+    /// hidden and its fade-out has finished.
+    private(set) var isDrawing = true
 
-    func setTierActive(_ active: Bool) {
-        guard active != isTierActive else { return }
-        isTierActive = active
-        alpha = active ? 1 : 0
+    /// Sets up a freshly made renderer, shown or hidden, without animation.
+    func start(shown: Bool) {
+        isDrawing = shown
+        alpha = shown ? 1 : 0
+    }
+
+    func fadeIn() {
+        if !isDrawing {
+            isDrawing = true
+            setNeedsDisplay()
+        }
+        if alpha != 1 { alpha = 1 }
+    }
+
+    func fadeOut() {
+        if alpha != 0 { alpha = 0 }
+    }
+
+    /// Stops MapKit drawing tiles for a renderer that has faded out.
+    func stopDrawing() {
+        guard alpha == 0 else { return }
+        isDrawing = false
     }
 
     override func canDraw(_ mapRect: MKMapRect, zoomScale: MKZoomScale) -> Bool {
-        isTierActive && super.canDraw(mapRect, zoomScale: zoomScale)
+        isDrawing && super.canDraw(mapRect, zoomScale: zoomScale)
+    }
+}
+
+// MARK: - Frame loop
+
+/// Calls `step` once a display frame until it returns false, so a batch of
+/// main-thread work lands a bounded slice per frame instead of in one hitch.
+/// The display link keeps the loop alive until then.
+private final class FrameLoop: NSObject {
+    private let step: () -> Bool
+    private var link: CADisplayLink?
+
+    static func run(_ step: @escaping () -> Bool) {
+        let loop = FrameLoop(step: step)
+        let link = CADisplayLink(target: loop, selector: #selector(tick))
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
+        link.add(to: .main, forMode: .common)
+        loop.link = link
+    }
+
+    private init(step: @escaping () -> Bool) {
+        self.step = step
+    }
+
+    @objc private func tick() {
+        guard !step() else { return }
+        link?.invalidate()
+        link = nil
     }
 }
 
