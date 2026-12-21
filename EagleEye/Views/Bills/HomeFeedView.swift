@@ -373,6 +373,8 @@ struct HomeFeedView: View {
                     }
                 }
                 .listStyle(.plain)
+                // The pinned topic band is opaque; so is the bar over it.
+                .solidTopBar()
                 .overlay {
                     // A persisted topic that matches nothing in the current
                     // feed leaves the list empty — offer a way back to "All".
@@ -448,7 +450,7 @@ struct HomeFeedView: View {
                         .padding(.leading, -8)
                     }
                     .padding(.vertical, 8)
-                    .background(.bar)
+                    .background(AppBar.fill)
                 }
         }
         // Headers in a plain list are otherwise typeset as small gray
@@ -493,7 +495,7 @@ private struct FeedStatusBanner: View {
         .foregroundStyle(.orange)
         .padding(.horizontal)
         .padding(.vertical, 8)
-        .background(.bar)
+        .background(AppBar.fill)
     }
 }
 

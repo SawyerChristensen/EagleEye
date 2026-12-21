@@ -88,6 +88,8 @@ struct BillSearchView: View {
             }
             .navigationTitle("Search Bills")
             .navigationBarTitleDisplayMode(.inline)
+            // The filter band is opaque; so is the bar over it.
+            .solidTopBar()
             .navigationDestination(for: Bill.self) { bill in
                 BillDetailView(bill: bill)
             }
@@ -126,7 +128,7 @@ struct BillSearchView: View {
             }
         }
         .padding(.vertical, 8)
-        .background(.bar)
+        .background(AppBar.fill)
     }
 
     private var searchField: some View {

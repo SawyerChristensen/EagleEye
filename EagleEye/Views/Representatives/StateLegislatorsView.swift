@@ -79,11 +79,13 @@ struct StateLegislatorsView: View {
                 searchField
                     .padding(.horizontal, 20)
                     .padding(.vertical, 8)
-                    .background(.bar)
+                    .background(AppBar.fill)
             }
         }
         .navigationTitle("\(MapBoundary.stateName(for: state)) Legislature")
         .navigationBarTitleDisplayMode(.inline)
+        // The search band is opaque; so is the bar over it.
+        .solidTopBar()
         .navigationDestination(for: StateLegislator.self) { legislator in
             StateLegislatorDetailView(legislator: legislator)
         }

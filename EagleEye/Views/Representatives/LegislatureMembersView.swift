@@ -121,11 +121,13 @@ struct LegislatureMembersView<Member: Identifiable & Hashable, House: Hashable, 
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 8)
-                .background(.bar)
+                .background(AppBar.fill)
             }
         }
         .navigationTitle(config.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
+        // The house picker and search band is opaque; so is the bar over it.
+        .solidTopBar()
         .navigationDestination(for: Member.self, destination: detail)
         .task(id: house) {
             await store.load { try await load(house) }

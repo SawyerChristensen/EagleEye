@@ -27,4 +27,24 @@ extension View {
     func cardBackground() -> some View {
         background(Color(.secondarySystemBackground), in: AppCard.shape)
     }
+
+    /// For a screen with a band pinned under the navigation bar (filter chips,
+    /// a search field) on `AppBar.fill`: the navigation bar takes the same
+    /// fill once content scrolls under it, so bar and band read as one solid
+    /// strip. Left alone, iOS 26 blurs the content under the bar instead: a
+    /// smeared strip over the band. (The `.hard` scroll-edge style is no fix:
+    /// it's a see-through blur too. Owner's pick, 2026-12-21: solid, over
+    /// letting the band join the blur.)
+    func solidTopBar() -> some View {
+        toolbarBackground(AppBar.fill, for: .navigationBar)
+    }
+}
+
+/// The fill of a solid top: the navigation bar once content scrolls under it
+/// (`solidTopBar()`) and the band pinned below it, so the two are one strip.
+/// Opaque on purpose: the `.bar` material frosts whatever passes under it, so
+/// a band on it took on the colours of the rows below (pink over a red
+/// avatar) while the bar above stayed plain, and the two never matched.
+enum AppBar {
+    static let fill = Color(.systemGray6)
 }
