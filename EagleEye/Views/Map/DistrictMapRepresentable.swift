@@ -601,9 +601,11 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             // smooth. Read it with:
             //   xcrun simctl spawn booted log stream --predicate 'subsystem == "Sawyer.EagleEye"'
             let started = ContinuousClock.now
+            let span = mapView.region.span.latitudeDelta
+            let threshold = stateTierThreshold ?? .nan
             defer {
                 let elapsed = ContinuousClock.now - started
-                Self.logger.debug("tier \(String(describing: previous)) → \(String(describing: next)) in \(elapsed.inMilliseconds, format: .fixed(precision: 2)) ms")
+                Self.logger.debug("tier \(String(describing: previous)) → \(String(describing: next)) at span \(span, format: .fixed(precision: 1))° (threshold \(threshold, format: .fixed(precision: 1))°) in \(elapsed.inMilliseconds, format: .fixed(precision: 2)) ms")
             }
             #endif
 

@@ -3,8 +3,9 @@
 //  EagleEyeTests
 //
 //  Pins the map's district ↔ state tier switching: the state tier must never
-//  begin inside the user's own district framing, and a camera hovering on the
-//  threshold must not flap between tiers.
+//  begin inside the user's own district framing, must always be reachable by
+//  zooming out, and a camera hovering on the threshold must not flap between
+//  tiers.
 //
 
 import Testing
@@ -24,12 +25,35 @@ struct MapTierPolicyTests {
     }
 
     @Test func thresholdRisesAboveALargeDistrictsFraming() {
-        // A Montana-sized district frames at ~7° on a phone; opening the map
-        // on it must still be the district tier.
-        let threshold = MapTierPolicy.stateTierThreshold(districtFrameSpan: 7)
-        #expect(threshold > 7)
-        #expect(threshold == 7 * MapTierPolicy.districtFrameMultiplier)
-        #expect(MapTierPolicy.tier(forLatitudeSpan: 7, threshold: threshold, current: .district) == .district)
+        // A large rural district framing at 11° doubles past the baseline
+        // (22°, under the cap); opening the map on it must still be the
+        // district tier.
+        let threshold = MapTierPolicy.stateTierThreshold(districtFrameSpan: 11)
+        #expect(threshold > MapTierPolicy.baselineStateTierSpan)
+        #expect(threshold == 11 * MapTierPolicy.districtFrameMultiplier)
+        #expect(MapTierPolicy.tier(forLatitudeSpan: 11, threshold: threshold, current: .district) == .district)
+    }
+
+    @Test func thresholdIsCappedSoGovernorsStayReachable() {
+        // Alaska frames at 21.5° on an iPhone 18 Pro. Doubled, that was 43°:
+        // past the furthest zoom-out over Alaska (27.6°, measured), so its
+        // governor never appeared.
+        let threshold = MapTierPolicy.stateTierThreshold(districtFrameSpan: 21.5)
+        #expect(threshold == MapTierPolicy.maximumStateTierSpan)
+        #expect(threshold < 27.6)
+        // Still wider than Alaska's own framing: the map opens on the district tier.
+        #expect(MapTierPolicy.tier(forLatitudeSpan: 21.5, threshold: threshold, current: .district) == .district)
+    }
+
+    @Test func baselineIsReachableAcrossTheLowerFortyEight() {
+        // The furthest zoom-out shows less latitude the further north the
+        // camera is: 37° at the northern border (49°N) on an iPhone 18 Pro.
+        #expect(MapTierPolicy.baselineStateTierSpan < 37)
+    }
+
+    @Test func capSitsAboveTheBaseline() {
+        #expect(MapTierPolicy.maximumStateTierSpan > MapTierPolicy.baselineStateTierSpan)
+        #expect(MapTierPolicy.stateTierThreshold(districtFrameSpan: 1_000) == MapTierPolicy.maximumStateTierSpan)
     }
 
     @Test func thresholdIgnoresNonsenseSpans() {

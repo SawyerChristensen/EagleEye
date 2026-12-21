@@ -450,25 +450,14 @@ struct DistrictMapView: View {
         return nil
     }
 
-    /// A region tightly framing a district's full extent, with a little padding.
+    /// A region tightly framing a district's full extent, with a little padding
+    /// (across the ±180° meridian for Alaska; see `MapFraming`).
     private func region(for boundary: MapBoundary) -> MKCoordinateRegion {
-        let points = boundary.rings.flatMap { $0 }
-        guard let minLat = points.map(\.latitude).min(),
-              let maxLat = points.map(\.latitude).max(),
-              let minLon = points.map(\.longitude).min(),
-              let maxLon = points.map(\.longitude).max()
-        else {
-            return MKCoordinateRegion(
+        MapFraming.region(enclosing: boundary.rings.flatMap { $0 })
+            ?? MKCoordinateRegion(
                 center: boundary.centroid,
                 span: MKCoordinateSpan(latitudeDelta: 1, longitudeDelta: 1)
             )
-        }
-        let center = CLLocationCoordinate2D(latitude: (minLat + maxLat) / 2, longitude: (minLon + maxLon) / 2)
-        let span = MKCoordinateSpan(
-            latitudeDelta: max((maxLat - minLat) * 1.3, 0.3),
-            longitudeDelta: max((maxLon - minLon) * 1.3, 0.3)
-        )
-        return MKCoordinateRegion(center: center, span: span)
     }
 
     /// A coarse, roughly metro-area-wide region around a coordinate.

@@ -31,14 +31,29 @@ enum MapTier: Equatable {
 
 enum MapTierPolicy {
     /// The latitude span (degrees) past which the camera is in the state tier
-    /// regardless of district size — a span this tall shows several states at
-    /// once on a phone, and districts have shrunk to slivers.
-    static let baselineStateTierSpan: Double = 6
+    /// regardless of district size. On a portrait phone 20° shows about 16° of
+    /// longitude: Nevada through Colorado, Arizona up to Idaho, a dozen states
+    /// at once. The owner asked twice in December 2026 for the governors to
+    /// need more zooming out: 6° put them up while one state filled the
+    /// screen, and 12° while Utah and half of each neighbor did. The furthest
+    /// zoom-out reaches at least 37° anywhere in the lower 48 (at 49°N), so
+    /// 20° is always reachable there.
+    static let baselineStateTierSpan: Double = 20
 
     /// How much wider than the user's own district framing the camera must be
-    /// before the state tier takes over. 1.6× means a pinch out that visibly
-    /// clears the district (not a nudge) is what brings the governor in.
-    static let districtFrameMultiplier: Double = 1.6
+    /// before the state tier takes over. 2× means the user has zoomed out well
+    /// past their own district (not a nudge) before the governor comes in.
+    static let districtFrameMultiplier: Double = 2
+
+    /// The highest the threshold may go, however large the district, so the
+    /// governors can always be reached by zooming out. Measured on an iPhone
+    /// 18 Pro (December 2026): the furthest zoom-out shows 27.6° of latitude
+    /// over Alaska but 47.7° further south, because Mercator stretches the far
+    /// north. Alaska, the largest district, frames at 21.5°; doubled, that was
+    /// 43°, out of reach, so its governor never appeared. 24° sits between
+    /// Alaska's framing and that limit with room on both sides. Not measured
+    /// on iPad or other phone sizes.
+    static let maximumStateTierSpan: Double = 24
 
     /// Once in the state tier, the camera must zoom back in past this fraction
     /// of the threshold before the district tier returns. The gap keeps a
@@ -50,13 +65,19 @@ enum MapTierPolicy {
     /// - Parameter districtFrameSpan: the latitude span the map actually shows
     ///   when framing the user's own district (after fitting that region to the
     ///   view's aspect ratio), or `nil` when the user's district isn't known.
-    ///   The threshold is never below `baselineStateTierSpan`, and never so low
-    ///   that the user's own district framing already counts as "zoomed out".
+    ///   The threshold is never below `baselineStateTierSpan`, never so low
+    ///   that the user's own district framing already counts as "zoomed out",
+    ///   and never above `maximumStateTierSpan`, so it can always be reached.
+    ///   (A district framing wider than that cap would open on the state tier;
+    ///   Alaska, at 21.5° on an iPhone 18 Pro, doesn't.)
     static func stateTierThreshold(districtFrameSpan: Double?) -> Double {
         guard let districtFrameSpan, districtFrameSpan.isFinite, districtFrameSpan > 0 else {
             return baselineStateTierSpan
         }
-        return max(baselineStateTierSpan, districtFrameSpan * districtFrameMultiplier)
+        return min(
+            max(baselineStateTierSpan, districtFrameSpan * districtFrameMultiplier),
+            maximumStateTierSpan
+        )
     }
 
     /// The tier for a camera whose visible latitude span is `span`, given the
