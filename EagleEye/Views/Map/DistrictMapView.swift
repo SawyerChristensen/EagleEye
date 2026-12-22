@@ -274,33 +274,12 @@ struct DistrictMapView: View {
                 isCentered: $isCenteredOnUserDistrict
             )
             .ignoresSafeArea()
-            // Replaces the default opaque nav-bar background (hidden below) with
-            // a glass scrim that is full material at the very top and fades to
-            // fully transparent lower down, so the map shows through underneath
-            // while the "District Map" title stays legible.
+            // The map has no scroll view for the bar's own edge effect to
+            // blur, so this stands in for it: material from the top of the
+            // screen to the bottom of the bar, fading out just below, so the
+            // title and buttons stay legible over any part of the map.
             .overlay(alignment: .top) {
-                Rectangle()
-                    .fill(.ultraThinMaterial)
-                    .mask(
-                        LinearGradient(
-                            stops: [
-                                .init(color: .black, location: 0),
-                                .init(color: .black, location: 0.5),
-                                .init(color: .clear, location: 1)
-                            ],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
-                    .frame(height: 96)
-                    .ignoresSafeArea(edges: .top)
-                    .allowsHitTesting(false)
-            }
-            // The recenter control lives outside the ignored safe area so it
-            // stays clear of the home indicator and nav bar.
-            .overlay(alignment: .topTrailing) {
-                glassToolbar
-                    .padding()
+                topBarScrim
             }
             .overlay(alignment: .top) {
                 if let ongoingElection {
@@ -314,9 +293,27 @@ struct DistrictMapView: View {
                     .padding()
                 }
             }
-            .navigationTitle("District Map")
-            .navigationBarTitleDisplayMode(.inline)
+            .tabRootTitle("District Map")
             .toolbarBackground(.hidden, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        withAnimation { showIcons.toggle() }
+                    } label: {
+                        TabRootIcon(showIcons ? "person" : "person.slash")
+                    }
+                    .accessibilityLabel(showIcons ? "Hide representative pins" : "Show representative pins")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        isCenteredOnUserDistrict = true
+                        recenterTrigger += 1
+                    } label: {
+                        TabRootIcon(isCenteredOnUserDistrict ? "location.fill" : "location")
+                    }
+                    .accessibilityLabel("Center on my district")
+                }
+            }
             .task {
                 if !hasSetInitialRegion, let userCoordinate {
                     hasSetInitialRegion = true
@@ -478,42 +475,31 @@ struct DistrictMapView: View {
         recenterTrigger += 1
     }
 
-    /// A floating "liquid glass" toolbar for map controls.
-    private var glassToolbar: some View {
-        HStack(spacing: 20) {
-            Button {
-                withAnimation { showIcons.toggle() }
-            } label: {
-                Image(systemName: showIcons ? "person" : "person.slash")
-                    .font(.system(size: 20, weight: .semibold))
-                    .frame(width: 24, height: 24)
+    /// Material behind the navigation bar, fading out just below it. Laid
+    /// out as a short strip under the bar whose background reaches up to the
+    /// top of the screen, so it fits whatever height the bar has (status bar,
+    /// orientation, iPad) without measuring it. It reaches past the side
+    /// insets too: on a folded iPhone Duo the status bar and the bar's
+    /// buttons sit in a column down the trailing edge, and a scrim stopped at
+    /// that inset left a hard edge across the top of the map.
+    private var topBarScrim: some View {
+        Color.clear
+            .frame(height: 28)
+            .frame(maxWidth: .infinity)
+            .background {
+                Rectangle()
+                    .fill(.ultraThinMaterial)
+                    .mask {
+                        VStack(spacing: 0) {
+                            Color.black
+                            LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
+                                .frame(height: 28)
+                        }
+                    }
+                    .ignoresSafeArea(edges: [.top, .horizontal])
             }
-            .foregroundStyle(showIcons ? Color.primary : Color.secondary)
-            .contentTransition(.symbolEffect(.replace))
-            .accessibilityLabel(showIcons ? "Hide representative pins" : "Show representative pins")
-
-            Divider()
-                .frame(height: 16)
-                .accessibilityHidden(true)
-
-            Button {
-                isCenteredOnUserDistrict = true
-                recenterTrigger += 1
-            } label: {
-                Image(systemName: isCenteredOnUserDistrict ? "location.fill" : "location")
-                    .font(.system(size: 20, weight: .semibold))
-                    .frame(width: 24, height: 24)
-            }
-            .foregroundStyle(Color.primary) //isCenteredOnUserDistrict ? Color.blue : Color.primary)
-            .contentTransition(.symbolEffect(.replace))
-            .accessibilityLabel("Center on my district")
-        }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 12)
-        .background(.ultraThinMaterial) // Liquid Glass effect
-        .clipShape(Capsule())
-        .overlay(Capsule().strokeBorder(.separator.opacity(0.4), lineWidth: 0.5))
-        .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     /// The House member who represents a given district, if any is on file

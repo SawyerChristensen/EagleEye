@@ -184,21 +184,23 @@ struct HomeFeedView: View {
                 //     legislatureMenu
                 // }
                 if legislature == .unitedStates && isLegislatureAvailable {
-                    ToolbarItem(placement: .navigationBarTrailing) {
-                        Button {
-                            isSavedBillsPresented = true
-                        } label: {
-                            Image(systemName: "bookmark")
-                        }
-                        .accessibilityLabel("Saved Bills")
-                    }
-                    ToolbarItem(placement: .navigationBarTrailing) {
+                    // Search first, then Saved Bills at the far right, the
+                    // same order as Your Reps' search and Settings.
+                    ToolbarItem(placement: .topBarTrailing) {
                         Button {
                             isSearchPresented = true
                         } label: {
-                            Image(systemName: "magnifyingglass")
+                            TabRootIcon("magnifyingglass")
                         }
                         .accessibilityLabel("Search Bills")
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            isSavedBillsPresented = true
+                        } label: {
+                            TabRootIcon("bookmark")
+                        }
+                        .accessibilityLabel("Saved Bills")
                     }
                 }
             }
@@ -266,8 +268,7 @@ struct HomeFeedView: View {
             Button("Unlock with Politica+") { isPaywallPresented = true }
                 .buttonStyle(.borderedProminent)
         }
-        .navigationTitle(legislature.menuTitle)
-        .navigationBarTitleDisplayMode(.inline)
+        .tabRootTitle(Text(verbatim: legislature.menuTitle))
     }
 
     /// The top-left globe menu that switches the feed between national
@@ -316,7 +317,6 @@ struct HomeFeedView: View {
                 errorCollectingBills
             } else {
                 List {
-                    Section {
                     // The personalized strip leads the unfiltered feed only —
                     // a topic filter is the user asking for just those bills.
                     if selectedTopic == nil {
@@ -365,12 +365,6 @@ struct HomeFeedView: View {
                         .listRowSeparator(.hidden)
                         .accessibilityLabel("Loading more bills")
                     }
-                    } header: {
-                        // Pinned by the plain list style; sits under the large
-                        // title at rest and under the inline one once scrolled.
-                        feedHeader
-                            .listRowInsets(EdgeInsets())
-                    }
                 }
                 .listStyle(.plain)
                 // The pinned topic band is opaque; so is the bar over it.
@@ -396,21 +390,28 @@ struct HomeFeedView: View {
                         }
                     }
                 }
+                // After the overlay, so an empty state centers in the list
+                // below the band, as in Search.
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    feedHeader
+                }
                 .refreshable {
                     await onRefresh?()
                 }
             }
         }
-        // A large title on the tab root, inline once a bill is pushed — the
-        // same rhythm as Apple's own tabbed apps.
-        .navigationTitle("Bills")
-        .navigationBarTitleDisplayMode(.large)
+        // Large, in the bar's row beside the glass buttons, like every tab
+        // root, and fixed as the feed scrolls; a pushed bill gets the usual
+        // inline title.
+        .tabRootTitle("Bills")
     }
 
-    /// The status banner and topic-filter chips that head the feed. Rendered
-    /// as the list's pinned section header rather than a top safe-area inset:
-    /// an inset covers the spot where iOS lays out the large title, so the
-    /// title never showed.
+    /// The status banner and topic-filter chips that head the feed, pinned
+    /// just under the bar as a top safe-area inset, like Search's filters, so
+    /// they start where they stay. They were the list's section header while
+    /// the title was a system large one (an inset covered where iOS laid it
+    /// out), but a plain list pads 22pt above its first header and drops it
+    /// once the header pins, so the chips jumped up on the first scroll.
     @ViewBuilder
     private var feedHeader: some View {
         VStack(spacing: 0) {
@@ -453,10 +454,6 @@ struct HomeFeedView: View {
                     .background(AppBar.fill)
                 }
         }
-        // Headers in a plain list are otherwise typeset as small gray
-        // captions; this one carries real controls.
-        .textCase(nil)
-        .font(.body)
     }
 
     /// Shown when the feed failed to load and there's nothing cached to fall

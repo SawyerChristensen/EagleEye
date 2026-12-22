@@ -1068,7 +1068,7 @@ struct NorwayCountyDetailSheet: View {
 }
 
 /// A floating banner surfaced over the map when `ElectionDirectory` reports
-/// an ongoing election, mirroring `glassToolbar`'s "liquid glass" styling.
+/// an ongoing election, on Liquid Glass like the bar buttons above it.
 /// Reveals the election's office/date only once Politica+ is unlocked — a
 /// locked viewer sees a generic teaser instead, matching how `PoliticaPlusGate`
 /// hides gated content elsewhere in the app.
@@ -1111,15 +1111,11 @@ struct ElectionBanner: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
-            .background(.ultraThinMaterial)
-            .clipShape(Capsule())
-            .overlay(Capsule().strokeBorder(.separator.opacity(0.4), lineWidth: 0.5))
-            .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+            .modifier(FloatingGlassCapsule())
         }
         .buttonStyle(.plain)
         // A Button already forms a single accessibility element and keeps its
-        // button trait; an explicit label (matching `glassToolbar`'s icon
-        // buttons) is all that's needed — `.accessibilityElement(children:)`
+        // button trait; an explicit label is all that's needed — `.accessibilityElement(children:)`
         // here would strip the trait so VoiceOver no longer announces it as
         // actionable.
         .accessibilityLabel(
@@ -1127,6 +1123,23 @@ struct ElectionBanner: View {
                 ? "\(election.localizedOffice), \(election.displayDate.formatted(date: .abbreviated, time: .omitted)). View election details."
                 : "An election is underway. Unlock election details with Politica+."
         )
+    }
+}
+
+/// Liquid Glass on iOS 26 and later; before that, the frosted capsule the
+/// banner always had.
+private struct FloatingGlassCapsule: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content
+                .glassEffect(.regular.interactive(), in: .capsule)
+        } else {
+            content
+                .background(.ultraThinMaterial)
+                .clipShape(Capsule())
+                .overlay(Capsule().strokeBorder(.separator.opacity(0.4), lineWidth: 0.5))
+                .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+        }
     }
 }
 

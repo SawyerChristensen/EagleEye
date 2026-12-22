@@ -110,59 +110,6 @@
         }
       }
     },
-    "Politica covers members of the U.S. Congress, and this location is outside the United States. Enter a U.S. ZIP code to see who represents it." : {
-      "comment" : "Shown in place of the user's representatives when their location is in another country.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politica zeigt Mitglieder des US-Kongresses, und dieser Standort liegt außerhalb der Vereinigten Staaten. Gib eine US-Postleitzahl ein, um die zuständigen Abgeordneten zu sehen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politica cubre a los miembros del Congreso de EE. UU., y esta ubicación está fuera de Estados Unidos. Ingresa un código postal de EE. UU. para ver quién lo representa."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politica couvre les membres du Congrès américain, et cet emplacement se trouve hors des États-Unis. Saisis un code postal américain pour voir qui le représente."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politica couvre les membres du Congrès américain, et cet emplacement se trouve hors des États-Unis. Saisis un code postal américain pour voir qui le représente."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politica dekker medlemmer av den amerikanske kongressen, og denne posisjonen er utenfor USA. Skriv inn et amerikansk postnummer for å se hvem som representerer det."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politica gaat over leden van het Amerikaanse Congres, en deze locatie ligt buiten de Verenigde Staten. Voer een Amerikaanse postcode in om te zien wie die vertegenwoordigt."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Politica abrange os membros do Congresso dos EUA, e esta localização fica fora dos Estados Unidos. Digite um código postal (ZIP) dos EUA para ver quem o representa."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politica täcker ledamöter i den amerikanska kongressen, och den här platsen ligger utanför USA. Ange ett amerikanskt postnummer för att se vem som representerar det."
-          }
-        }
-      }
-    },
     "·" : {
       "comment" : "Middot separating the Terms of Use and Privacy Policy links on the Politica+ paywall.",
       "localizations" : {
@@ -17055,6 +17002,58 @@
         }
       }
     },
+    "Know When Bills Become Law" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfahre, wenn Vorlagen Gesetz werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entérate cuando un proyecto se convierta en ley"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sache quand un texte devient loi"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sache quand un projet de loi devient loi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Få vite når saker blir lov"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weet wanneer wetsvoorstellen wet worden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saiba quando projetos viram lei"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Få veta när förslag blir lag"
+          }
+        }
+      }
+    },
     "Labor and Employment" : {
       "comment" : "A Library of Congress policy area assigned to a U.S. bill, shown as a topic chip.",
       "extractionState" : "manual",
@@ -25709,6 +25708,59 @@
         }
       }
     },
+    "Politica covers members of the U.S. Congress, and this location is outside the United States. Enter a U.S. ZIP code to see who represents it." : {
+      "comment" : "Shown in place of the user's representatives when their location is in another country.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica zeigt Mitglieder des US-Kongresses, und dieser Standort liegt außerhalb der Vereinigten Staaten. Gib eine US-Postleitzahl ein, um die zuständigen Abgeordneten zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica cubre a los miembros del Congreso de EE. UU., y esta ubicación está fuera de Estados Unidos. Ingresa un código postal de EE. UU. para ver quién lo representa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica couvre les membres du Congrès américain, et cet emplacement se trouve hors des États-Unis. Saisis un code postal américain pour voir qui le représente."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica couvre les membres du Congrès américain, et cet emplacement se trouve hors des États-Unis. Saisis un code postal américain pour voir qui le représente."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica dekker medlemmer av den amerikanske kongressen, og denne posisjonen er utenfor USA. Skriv inn et amerikansk postnummer for å se hvem som representerer det."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica gaat over leden van het Amerikaanse Congres, en deze locatie ligt buiten de Verenigde Staten. Voer een Amerikaanse postcode in om te zien wie die vertegenwoordigt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Politica abrange os membros do Congresso dos EUA, e esta localização fica fora dos Estados Unidos. Digite um código postal (ZIP) dos EUA para ver quem o representa."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica täcker ledamöter i den amerikanska kongressen, och den här platsen ligger utanför USA. Ange ett amerikanskt postnummer för att se vem som representerar det."
+          }
+        }
+      }
+    },
     "Politica does not knowingly collect any personal information from anyone, including children under 13." : {
       "comment" : "A description of the app's privacy policy.",
       "isCommentAutoGenerated" : true,
@@ -25866,6 +25918,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politica är inte anslutet till, rekommenderat av eller certifierat av någon av dessa leverantörer."
+          }
+        }
+      }
+    },
+    "Politica sends you a notification whenever a bill in Congress becomes law. You can choose which alerts you get anytime in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica benachrichtigt dich, sobald eine Vorlage im Kongress Gesetz wird. Welche Mitteilungen du bekommst, kannst du jederzeit in den Einstellungen festlegen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica te envía una notificación cada vez que un proyecto del Congreso se convierte en ley. Puedes elegir qué avisos recibes cuando quieras en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica t’envoie une notification chaque fois qu’un texte du Congrès devient loi. Tu peux choisir les alertes que tu reçois à tout moment dans Réglages."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica t’envoie une notification chaque fois qu’un projet de loi du Congrès devient loi. Tu peux choisir les alertes que tu reçois en tout temps dans Réglages."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica varsler deg hver gang en sak i Kongressen blir lov. Du kan når som helst velge hvilke varsler du får, i Innstillinger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica stuurt je een melding zodra een wetsvoorstel in het Congres wet wordt. In Instellingen kies je op elk moment welke meldingen je krijgt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Politica envia uma notificação sempre que um projeto do Congresso vira lei. Você pode escolher quais alertas recebe a qualquer momento em Ajustes."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politica skickar en notis varje gång ett förslag i kongressen blir lag. Du kan när som helst välja vilka notiser du får i Inställningar."
           }
         }
       }
@@ -30900,6 +31004,7 @@
     },
     "State Legislature" : {
       "comment" : "Section header for the state legislature rows on the Representatives tab.",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

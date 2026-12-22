@@ -25,8 +25,8 @@ struct RepresentativesView: View {
     /// Pull-to-refresh handler for the populated delegation list — a silent
     /// re-resolve of the cached location. Omitted in previews.
     var onRefresh: (() async -> Void)? = nil
-    /// Gates the State Legislature section, shown once a governor (and so a
-    /// state) is known.
+    /// Gates the U.S. delegation outside a U.S. region (and the State
+    /// Legislature section, parked for 1.1), and is handed to Settings.
     var politicaPlusStore: PoliticaPlusStore
     /// A Bioguide ID from an `eagleeye://representative` share link, pushed onto
     /// this tab's navigation stack. Consumed (set back to `nil`) once pushed, so
@@ -73,9 +73,9 @@ struct RepresentativesView: View {
     }
 
     /// The U.S. delegation: the congressional members, then — once a governor
-    /// (and so a state) is known — the governor row and the Politica+-gated
-    /// state legislature rows. Shown open for a U.S.-region device, wrapped in
-    /// a single `PoliticaPlusGate` otherwise.
+    /// (and so a state) is known — the governor row. (The state legislature
+    /// rows that followed it are parked for 1.1.) Shown open for a U.S.-region
+    /// device, wrapped in a single `PoliticaPlusGate` otherwise.
     @ViewBuilder
     private var usDelegationSection: some View {
         if !orderedRepresentatives.isEmpty {
@@ -124,35 +124,43 @@ struct RepresentativesView: View {
             }
             .buttonStyle(.plain)
 
-            RowDivider()
-                .padding(.top, 4)
-                .padding(.bottom, 12)
-
-            SectionSubheader(title: "State Legislature")
-
-            PoliticaPlusGate(
-                store: politicaPlusStore,
-                title: "\(MapBoundary.stateName(for: governor.state)) Legislature",
-                systemImage: "building.columns.fill"
-            ) {
-                NavigationLink(value: StateLegislatureDestination(state: governor.state)) {
-                    StateLegislatureRow(stateName: MapBoundary.stateName(for: governor.state))
-                }
-                .buttonStyle(.plain)
-            }
-
-            RowDivider()
-
-            PoliticaPlusGate(
-                store: politicaPlusStore,
-                title: "\(MapBoundary.stateName(for: governor.state)) Legislature Bills",
-                systemImage: "doc.text.fill"
-            ) {
-                NavigationLink(value: StateBillsDestination(state: governor.state)) {
-                    StateBillsRow(stateName: MapBoundary.stateName(for: governor.state))
-                }
-                .buttonStyle(.plain)
-            }
+            // Parked for this release (owner, 2026-12-21): the State
+            // Legislature section (roster + bill feed) is commented out for
+            // 1.1. The feeds work — LegiScan key configured, live-checked —
+            // and `StateLegislatorsView`, `StateBillsFeedView` and their
+            // `navigationDestination`s in `body` are still built, so
+            // uncommenting this block restores the section as it was. The
+            // governor's "Laws Passed" (also LegiScan) stays on.
+            //
+            // RowDivider()
+            //     .padding(.top, 4)
+            //     .padding(.bottom, 12)
+            //
+            // SectionSubheader(title: "State Legislature")
+            //
+            // PoliticaPlusGate(
+            //     store: politicaPlusStore,
+            //     title: "\(MapBoundary.stateName(for: governor.state)) Legislature",
+            //     systemImage: "building.columns.fill"
+            // ) {
+            //     NavigationLink(value: StateLegislatureDestination(state: governor.state)) {
+            //         StateLegislatureRow(stateName: MapBoundary.stateName(for: governor.state))
+            //     }
+            //     .buttonStyle(.plain)
+            // }
+            //
+            // RowDivider()
+            //
+            // PoliticaPlusGate(
+            //     store: politicaPlusStore,
+            //     title: "\(MapBoundary.stateName(for: governor.state)) Legislature Bills",
+            //     systemImage: "doc.text.fill"
+            // ) {
+            //     NavigationLink(value: StateBillsDestination(state: governor.state)) {
+            //         StateBillsRow(stateName: MapBoundary.stateName(for: governor.state))
+            //     }
+            //     .buttonStyle(.plain)
+            // }
         }
     }
 
@@ -220,22 +228,27 @@ struct RepresentativesView: View {
             }
             // Short enough to fit a large title in every shipped language;
             // the tab label already says whose they are.
-            .navigationTitle("Representatives")
-            .navigationBarTitleDisplayMode(.large)
+            // Every tab root sets its title the same way: large, in the
+            // bar's own row, with the tab's glass buttons on the trailing
+            // side, and fixed on scroll (see `tabRootTitle(_:)`).
+            .tabRootTitle("Representatives")
             .toolbar {
+                // Search first, then Settings at the far right, the same
+                // order as Bills' search and Saved Bills, so switching tabs
+                // keeps search in place.
                 if mapData != nil {
-                    ToolbarItem(placement: .navigationBarLeading) {
+                    ToolbarItem(placement: .topBarTrailing) {
                         NavigationLink(value: MemberSearchDestination()) {
-                            Image(systemName: "magnifyingglass")
+                            TabRootIcon("magnifyingglass")
                         }
                         .accessibilityLabel("Find a Member")
                     }
                 }
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         isSettingsPresented = true
                     } label: {
-                        Image(systemName: "gearshape")
+                        TabRootIcon("gearshape")
                     }
                     .accessibilityLabel("Settings")
                 }

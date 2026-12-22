@@ -1,0 +1,22 @@
+{
+ "Know When Bills Become Law": {
+  "de": "Erfahre, wenn Vorlagen Gesetz werden",
+  "es": "Entérate cuando un proyecto se convierta en ley",
+  "fr": "Sache quand un texte devient loi",
+  "fr-CA": "Sache quand un projet de loi devient loi",
+  "nb": "Få vite når saker blir lov",
+  "nl": "Weet wanneer wetsvoorstellen wet worden",
+  "pt-BR": "Saiba quando projetos viram lei",
+  "sv": "Få veta när förslag blir lag"
+ },
+ "Politica sends you a notification whenever a bill in Congress becomes law. You can choose which alerts you get anytime in Settings.": {
+  "de": "Politica benachrichtigt dich, sobald eine Vorlage im Kongress Gesetz wird. Welche Mitteilungen du bekommst, kannst du jederzeit in den Einstellungen festlegen.",
+  "es": "Politica te envía una notificación cada vez que un proyecto del Congreso se convierte en ley. Puedes elegir qué avisos recibes cuando quieras en Ajustes.",
+  "fr": "Politica t’envoie une notification chaque fois qu’un texte du Congrès devient loi. Tu peux choisir les alertes que tu reçois à tout moment dans Réglages.",
+  "fr-CA": "Politica t’envoie une notification chaque fois qu’un projet de loi du Congrès devient loi. Tu peux choisir les alertes que tu reçois en tout temps dans Réglages.",
+  "nb": "Politica varsler deg hver gang en sak i Kongressen blir lov. Du kan når som helst velge hvilke varsler du får, i Innstillinger.",
+  "nl": "Politica stuurt je een melding zodra een wetsvoorstel in het Congres wet wordt. In Instellingen kies je op elk moment welke meldingen je krijgt.",
+  "pt-BR": "O Politica envia uma notificação sempre que um projeto do Congresso vira lei. Você pode escolher quais alertas recebe a qualquer momento em Ajustes.",
+  "sv": "Politica skickar en notis varje gång ett förslag i kongressen blir lag. Du kan när som helst välja vilka notiser du får i Inställningar."
+ }
+}

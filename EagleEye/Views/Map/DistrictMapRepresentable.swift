@@ -233,10 +233,10 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             /// A state's border — a plain outline, drawn at both tiers so the
             /// district tier still shows where one state ends.
             case stateBorder
-            /// A state's flat governor-party tint (neutral grey when no
-            /// governor is on record). State tier only. Deliberately not the
-            /// old per-state clipped-flag bitmap — that's what made this zoom
-            /// slow.
+            /// States' flat governor-party tint (neutral grey when no
+            /// governor is on record), batched by party. State tier only.
+            /// Deliberately not the old per-state clipped-flag bitmap —
+            /// that's what made this zoom slow.
             case stateTint(Party?)
             case countryOutline(String)
             case disputedBorder
@@ -354,13 +354,16 @@ struct DistrictMapRepresentable: UIViewRepresentable {
 
             // The polygons themselves were already built off the main thread when
             // the boundaries loaded (see `MapBoundary.fillPolygons`). Here we only
-            // wrap each boundary's polygons in an `MKMultiPolygon` and hand them to
-            // MapKit — no vertex copying — then add them in one batch per level.
+            // wrap them in `MKMultiPolygon`s and hand those to MapKit — no vertex
+            // copying — then add them in one batch per layer.
             //
             // Everything sits above roads but below labels, so city names stay
             // crisp on top of the tints instead of being washed through them.
 
-            // District fills, colored by party. District tier.
+            // District fills, colored by party. District tier. One overlay per
+            // district: their outlines are stroked, which batching would
+            // lighten wherever two districts of a batch meet (see
+            // `OverlayBatcher`).
             var districtOverlays: [MKMultiPolygon] = []
             for boundary in parent.districtBoundaries {
                 let key = DistrictMapView.districtKey(state: boundary.state, district: boundary.district)
@@ -373,20 +376,24 @@ struct DistrictMapRepresentable: UIViewRepresentable {
             mapView.addOverlays(districtOverlays, level: .aboveRoads)
 
             // State tints (state tier) under state borders (both tiers). Two
-            // overlays per state rather than one whose fill is swapped: a tier
-            // switch then only touches renderer alpha, never a redraw.
-            var stateTintOverlays: [MKMultiPolygon] = []
+            // layers rather than one whose fill is swapped: a tier switch then
+            // only touches renderer alpha, never a redraw. The tints are only
+            // filled, so they're batched by the governor's party: a handful of
+            // overlays instead of 52. The borders, stroked, stay one per state.
+            var tintBatches = OverlayBatcher<Party?>()
             var stateBorderOverlays: [MKMultiPolygon] = []
             for boundary in parent.stateBoundaries {
                 guard !boundary.fillPolygons.isEmpty else { continue }
-                let tint = MKMultiPolygon(boundary.fillPolygons)
                 let party = GovernorDirectory.governor(forState: boundary.state)?.party
-                overlayRoles[ObjectIdentifier(tint)] = .stateTint(party)
-                stateTintOverlays.append(tint)
+                tintBatches.add(boundary.fillPolygons, to: party, alone: !boundary.isSimple)
 
                 let border = MKMultiPolygon(boundary.fillPolygons)
                 overlayRoles[ObjectIdentifier(border)] = .stateBorder
                 stateBorderOverlays.append(border)
+            }
+            let stateTintOverlays = tintBatches.overlays().map { party, overlay in
+                overlayRoles[ObjectIdentifier(overlay)] = .stateTint(party)
+                return overlay
             }
             mapView.addOverlays(stateTintOverlays, level: .aboveRoads)
             mapView.addOverlays(stateBorderOverlays, level: .aboveRoads)

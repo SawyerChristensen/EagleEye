@@ -35,13 +35,24 @@ struct MapBoundary: Identifiable {
     /// so the map can cheaply cull boundaries that don't intersect the
     /// visible viewport instead of handing every one to MapKit every frame.
     let boundingBox: MKMapRect
+    /// Whether every ring is free of self-crossings. MapKit can't build GPU
+    /// geometry for a ring that crosses itself and draws its whole overlay
+    /// on the CPU instead, so the map keeps a boundary that isn't simple in
+    /// an overlay of its own rather than batching it with others. Only a
+    /// few bundled districts cross themselves at full detail (see
+    /// `BoundaryLoader.simplifyWithoutCrossing`).
+    let isSimple: Bool
 
-    init(id: String, state: String, district: Int?, congress: Int? = nil, rings: [[CLLocationCoordinate2D]]) {
+    init(
+        id: String, state: String, district: Int?, congress: Int? = nil,
+        rings: [[CLLocationCoordinate2D]], isSimple: Bool = true
+    ) {
         self.id = id
         self.state = state
         self.district = district
         self.congress = congress
         self.rings = rings
+        self.isSimple = isSimple
         // Build the overlay polygons once, here, and keep both them and the
         // bounding box derived from them (MapKit computes `boundingMapRect` in
         // optimized C). Rings with fewer than three points can't form a polygon.
@@ -256,6 +267,9 @@ private struct BoundaryFeatureDTO: Codable {
     let state: String
     let district: Int?
     let rings: [[[Double]]]
+    /// Written only by the simplified cache, and only as `false`: absent
+    /// means simple. The bundled files don't carry it.
+    var simple: Bool? = nil
 }
 
 private struct BoundaryCollectionDTO: Codable {
@@ -289,7 +303,8 @@ enum BoundaryLoader {
 
     /// Bumped when the on-load simplification changes, so a stale cache from an
     /// older build is ignored rather than decoded into the wrong geometry.
-    private static let cacheVersion = 1
+    /// 2: rings that simplifying made cross themselves are thinned less.
+    private static let cacheVersion = 2
 
     /// Same as `loadStates()`, but decodes the persisted thinned geometry when
     /// available so later launches skip the expensive bundle parse + simplify.
@@ -340,7 +355,8 @@ enum BoundaryLoader {
             congress: congress,
             rings: feature.rings.map { ring in
                 ring.map { CLLocationCoordinate2D(latitude: $0[1], longitude: $0[0]) }
-            }
+            },
+            isSimple: feature.simple ?? true
         )
     }
 
@@ -374,7 +390,8 @@ enum BoundaryLoader {
                 id: boundary.id,
                 state: boundary.state,
                 district: boundary.district,
-                rings: boundary.rings.map { ring in ring.map { [$0.longitude, $0.latitude] } }
+                rings: boundary.rings.map { ring in ring.map { [$0.longitude, $0.latitude] } },
+                simple: boundary.isSimple ? nil : false
             )
         })
         if let data = try? JSONEncoder().encode(collection) {
@@ -390,19 +407,100 @@ enum BoundaryLoader {
             return []
         }
         return collection.features.map { feature in
-            MapBoundary(
+            let rings = feature.rings.map { ring in
+                simplifyWithoutCrossing(ring.map { CLLocationCoordinate2D(latitude: $0[1], longitude: $0[0]) })
+            }
+            return MapBoundary(
                 id: feature.id,
                 state: feature.state,
                 district: feature.district,
                 congress: congress,
-                rings: feature.rings.map { ring in
-                    simplify(
-                        ring.map { CLLocationCoordinate2D(latitude: $0[1], longitude: $0[0]) },
-                        tolerance: simplificationTolerance
-                    )
-                }
+                rings: rings.map(\.ring),
+                isSimple: rings.allSatisfy(\.isSimple)
             )
         }
+    }
+
+    /// Simplifies a ring at `simplificationTolerance`, unless that makes it
+    /// cross itself: Douglas-Peucker can fold a ring over where two stretches
+    /// of border run closer together than the tolerance (a narrow inlet, a
+    /// district that nearly pinches in two). MapKit can't build GPU geometry
+    /// for a ring that crosses itself and draws the whole overlay holding it
+    /// on the CPU, tile by tile, which is slow. Such a ring is thinned at a
+    /// finer tolerance instead, or kept at full detail; one that crosses
+    /// itself even at full detail (a few in the Census files do) comes back
+    /// simplified as usual and marked not simple.
+    static func simplifyWithoutCrossing(
+        _ ring: [CLLocationCoordinate2D]
+    ) -> (ring: [CLLocationCoordinate2D], isSimple: Bool) {
+        let simplified = simplify(ring, tolerance: simplificationTolerance)
+        guard ringCrossesItself(simplified) else { return (simplified, true) }
+        for tolerance in [simplificationTolerance / 2, simplificationTolerance / 4] {
+            let finer = simplify(ring, tolerance: tolerance)
+            if !ringCrossesItself(finer) { return (finer, true) }
+        }
+        if !ringCrossesItself(ring) { return (ring, true) }
+        return (simplified, false)
+    }
+
+    /// Whether two non-adjacent edges of `ring` properly cross: each passes
+    /// strictly through the other. Edges that only touch at a point don't
+    /// count. A closing point equal to the first is ignored, and the ring is
+    /// treated as closed either way. Edges are bucketed into a grid over the
+    /// ring's bounding box so only edges sharing a cell are compared.
+    static func ringCrossesItself(_ ring: [CLLocationCoordinate2D]) -> Bool {
+        var points = ring
+        if points.count > 1, let first = points.first, let last = points.last,
+           first.latitude == last.latitude, first.longitude == last.longitude {
+            points.removeLast()
+        }
+        let count = points.count
+        guard count > 3 else { return false }
+
+        var minX = Double.infinity, maxX = -Double.infinity
+        var minY = Double.infinity, maxY = -Double.infinity
+        for point in points {
+            minX = min(minX, point.longitude); maxX = max(maxX, point.longitude)
+            minY = min(minY, point.latitude); maxY = max(maxY, point.latitude)
+        }
+        // About one edge per cell on average, at most 256 cells a side.
+        let side = max(1, min(256, Int(Double(count).squareRoot())))
+        let cellWidth = max((maxX - minX) / Double(side), .leastNonzeroMagnitude)
+        let cellHeight = max((maxY - minY) / Double(side), .leastNonzeroMagnitude)
+        func column(_ x: Double) -> Int { min(side - 1, Int((x - minX) / cellWidth)) }
+        func row(_ y: Double) -> Int { min(side - 1, Int((y - minY) / cellHeight)) }
+
+        var cells = [[Int]](repeating: [], count: side * side)
+        for edge in 0..<count {
+            let a = points[edge], b = points[(edge + 1) % count]
+            for x in column(min(a.longitude, b.longitude))...column(max(a.longitude, b.longitude)) {
+                for y in row(min(a.latitude, b.latitude))...row(max(a.latitude, b.latitude)) {
+                    cells[y * side + x].append(edge)
+                }
+            }
+        }
+
+        func turn(_ p: CLLocationCoordinate2D, _ q: CLLocationCoordinate2D, _ r: CLLocationCoordinate2D) -> Int {
+            let cross = (q.longitude - p.longitude) * (r.latitude - p.latitude)
+                - (q.latitude - p.latitude) * (r.longitude - p.longitude)
+            return cross > 0 ? 1 : (cross < 0 ? -1 : 0)
+        }
+        for edges in cells where edges.count > 1 {
+            for i in 0..<(edges.count - 1) {
+                let e = edges[i]
+                let a = points[e], b = points[(e + 1) % count]
+                for f in edges[(i + 1)...] {
+                    // Neighbouring edges share an endpoint, so never cross.
+                    let gap = abs(e - f)
+                    guard gap > 1, gap < count - 1 else { continue }
+                    let c = points[f], d = points[(f + 1) % count]
+                    if turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0 {
+                        return true
+                    }
+                }
+            }
+        }
+        return false
     }
 
     /// Reduces a ring's vertex count with the Douglas-Peucker algorithm,

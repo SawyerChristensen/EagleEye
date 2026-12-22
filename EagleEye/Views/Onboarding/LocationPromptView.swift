@@ -11,14 +11,16 @@ import SwiftUI
 
 /// Anchors the explanatory text to the screen's vertical center so the icon and
 /// title float above it and the controls sit below, all relative to that line.
-private extension VerticalAlignment {
-    enum LocationDescription: AlignmentID {
+/// Shared with `NotificationPromptView`, so stepping from that screen to this
+/// one keeps the text on the same line.
+extension VerticalAlignment {
+    enum PromptDescription: AlignmentID {
         static func defaultValue(in context: ViewDimensions) -> CGFloat {
             context[VerticalAlignment.center]
         }
     }
 
-    static let locationDescription = VerticalAlignment(LocationDescription.self)
+    static let promptDescription = VerticalAlignment(PromptDescription.self)
 }
 
 /// Shown before the main tabs while the app resolves the user's location.
@@ -38,7 +40,7 @@ struct LocationPromptView: View {
     @State private var isLocating = false
 
     var body: some View {
-        ZStack(alignment: Alignment(horizontal: .center, vertical: .locationDescription)) {
+        ZStack(alignment: Alignment(horizontal: .center, vertical: .promptDescription)) {
             // A full-screen anchor whose center defines the line the description
             // text is pinned to; the content below aligns to that same guide.
             Color.clear
@@ -61,7 +63,7 @@ struct LocationPromptView: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         // This line is what lands on the screen's vertical center.
-                        .alignmentGuide(.locationDescription) { $0[VerticalAlignment.center] }
+                        .alignmentGuide(.promptDescription) { $0[VerticalAlignment.center] }
                 }
                 .padding(.horizontal)
 

@@ -4,6 +4,7 @@
 //
 //
 
+import StoreKit
 import SwiftUI
 
 /// The top-level tabs of the app.
@@ -62,11 +63,24 @@ struct ContentView: View {
 
     /// The one-time "What's New" sheet for existing users (see `WhatsNew`).
     @State private var isWhatsNewPresented = false
+    /// The screen explaining the new-law alerts (on by default) before iOS
+    /// asks for notification permission, while it hasn't asked yet: after the
+    /// welcome screen on first launch, or as the launch cover lifts for someone
+    /// updating from a version that never asked.
+    @State private var isAskingForNotifications = false
     /// Whether onboarding was already done when this launch began — i.e. this
     /// is an existing user, not someone who just finished onboarding.
     private let hadCompletedOnboardingAtLaunch: Bool
 
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
+
+    /// Spots each open of the app for `ReviewPrompt`.
+    @State private var openTracker = ReviewPrompt.OpenTracker()
+    /// The count of the current open while it should ask for a review, `nil`
+    /// otherwise. Keys the delayed ask, so each open starts its own clock and
+    /// leaving for the background cancels one still waiting.
+    @State private var reviewAskingOpen: Int?
 
     /// Defaults to the map tab when an election is ongoing (see
     /// `ElectionDirectory`) so users land somewhere relevant to what's
@@ -101,6 +115,8 @@ struct ContentView: View {
         ZStack {
             content
                 .onOpenURL(perform: handleDeepLink)
+                // Covered by the notification screen; keep VoiceOver off it.
+                .accessibilityHidden(isAskingForNotifications)
                 #if DEBUG
                 // `-DebugOpenURL eagleeye://…` routes a deep link through the
                 // normal handler at launch. `simctl openurl` raises a system
@@ -115,11 +131,30 @@ struct ContentView: View {
                 }
                 #endif
 
+            if isAskingForNotifications {
+                NotificationPromptView(onContinue: askForNotifications)
+                    .background(.background)
+                    .transition(.opacity)
+            }
+
             if !hasCompletedOnboarding {
                 onboardingView
             } else if showLaunchCover {
                 launchCoverView
             }
+        }
+        .task {
+            // If iOS hasn't asked about notifications yet, put the explainer
+            // under the welcome screen or the launch cover so it's next.
+            guard NotificationPromptView.mayShow(toExistingUser: hadCompletedOnboardingAtLaunch),
+                  await LocalNotifications.isPermissionUndecided() else { return }
+            // The answer normally takes milliseconds, but on a device still
+            // finishing its first boot it can take a minute or more. Arriving
+            // after the welcome screen or cover has gone, it would drop the
+            // explainer over the location step or the tabs mid-use, so skip it
+            // then: this runs again next launch, and saving a bill still asks.
+            guard !hasCompletedOnboarding || showLaunchCover else { return }
+            isAskingForNotifications = true
         }
         .sheet(isPresented: $isWhatsNewPresented) {
             WhatsNewView()
@@ -137,6 +172,45 @@ struct ContentView: View {
                 break
             }
         }
+        // `initial` so the launch itself counts as an open.
+        .onChange(of: scenePhase, initial: true) { _, newPhase in
+            noteOpen(enteringPhase: newPhase)
+        }
+        .task(id: reviewAskingOpen) {
+            guard reviewAskingOpen != nil else { return }
+            do {
+                try await Task.sleep(for: ReviewPrompt.delay)
+                // On a slow connection the launch cover is still sliding away
+                // (its timeout is 4 s, then 1.5 s to leave). Wait it out, so
+                // What's New, which it raises on leaving, is seen below.
+                var waits = 0
+                while showLaunchCover, waits < 8 {
+                    try await Task.sleep(for: .milliseconds(250))
+                    waits += 1
+                }
+            } catch { return }
+            // Still behind the onboarding, the location prompt, the launch
+            // cover or What's New? Let this open pass; the next one asks.
+            guard isClearForReviewPrompt else { return }
+            requestReview()
+        }
+    }
+
+    /// Counts an open for `ReviewPrompt` and, from the third on, sets up the
+    /// ask five seconds in. Going to the background drops an ask still waiting.
+    private func noteOpen(enteringPhase phase: ScenePhase) {
+        if phase == .background { reviewAskingOpen = nil }
+        guard openTracker.isNewOpen(enteringPhase: phase) else { return }
+        let count = ReviewPrompt.recordOpen()
+        if ReviewPrompt.isEnabledInThisBuild, ReviewPrompt.shouldAsk(onOpen: count) {
+            reviewAskingOpen = count
+        }
+    }
+
+    /// Whether the main tabs are on screen with nothing of ours over them.
+    private var isClearForReviewPrompt: Bool {
+        hasCompletedOnboarding && !showLaunchCover && !isWhatsNewPresented && !isAskingForNotifications
+            && (store.loadState == .loading || store.loadState == .ready)
     }
 
     @ViewBuilder
@@ -473,6 +547,25 @@ struct ContentView: View {
         }
     }
 
+    /// Shows the system notification prompt, then moves on to the location
+    /// step (or the tabs) whatever the answer.
+    private func askForNotifications() async {
+        await LocalNotifications.ensureAuthorized()
+        withAnimation(.easeInOut(duration: 0.3)) {
+            isAskingForNotifications = false
+        }
+        // Held back while the explainer was up (see `dismissLaunchCover`).
+        presentWhatsNewIfDue()
+    }
+
+    /// Introduces this release's features to people who were already using the
+    /// app, unless the notification explainer is up: then it waits its turn.
+    private func presentWhatsNewIfDue() {
+        guard !isAskingForNotifications,
+              WhatsNew.shouldPresent(hadCompletedOnboardingAtLaunch: hadCompletedOnboardingAtLaunch) else { return }
+        isWhatsNewPresented = true
+    }
+
     /// Slides the per-launch loading cover up and off, then removes it. Safe to
     /// call more than once — whichever of the feed refresh or the timeout
     /// finishes first wins and later calls no-op.
@@ -488,9 +581,7 @@ struct ContentView: View {
             showLaunchCover = false
             // Once the cover is gone and the feed is on screen, introduce this
             // release's features to people who were already using the app.
-            if WhatsNew.shouldPresent(hadCompletedOnboardingAtLaunch: hadCompletedOnboardingAtLaunch) {
-                isWhatsNewPresented = true
-            }
+            presentWhatsNewIfDue()
         }
     }
 

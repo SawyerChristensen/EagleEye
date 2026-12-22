@@ -13,6 +13,12 @@ import Foundation
 import UserNotifications
 
 enum LocalNotifications {
+    /// Whether iOS has yet to ask the user about notifications: the first-launch
+    /// explainer (`NotificationPromptView`) only shows while this is true.
+    static func isPermissionUndecided() async -> Bool {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined
+    }
+
     /// Returns whether the app may currently post user-visible notifications,
     /// showing the system permission prompt once if the user hasn't been asked
     /// yet and awaiting their answer.
