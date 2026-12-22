@@ -30,6 +30,9 @@ struct CensusGeocoder {
     /// How long to wait before each further attempt. Shortened in tests.
     var retryPauses: [Duration] = [.milliseconds(500), .seconds(2)]
 
+    /// How long TIGERweb gets alone before the geocoder is asked as well.
+    var backupDelay: Duration = .seconds(2)
+
     /// Returns the number of the district `coordinate` falls in on the map used
     /// by `congress`, or `nil` if that map can't be had or the point isn't in a
     /// district on it. At-large districts come back as `0`.
@@ -41,22 +44,48 @@ struct CensusGeocoder {
     /// with a sitting member names the wrong person. When "current" has moved
     /// on, the edition from the first year of the wanted Congress still has it.
     ///
-    /// Two of the Bureau's services have these maps. TIGERweb is asked first:
-    /// the geocoder's server only speaks HTTP/1.1, and URLSession can spend ten
-    /// seconds trying it over HTTP/3 before falling back (measured 2026-12-20).
+    /// Two of the Bureau's services have these maps. TIGERweb is asked first,
+    /// as it's usually the quicker. Either can stall: URLSession may try a
+    /// server over HTTP/3 for about ten seconds before falling back. So if
+    /// TIGERweb hasn't answered within `backupDelay` the geocoder is asked too,
+    /// and the first to have the map wins, rather than waiting out every
+    /// TIGERweb retry (24-36 s in the simulator, 2026-12-22).
     func congressionalDistrict(
         at coordinate: CLLocationCoordinate2D,
         congress: Int = CongressService.currentCongress
     ) async throws -> Int? {
         let firstYear = CongressService.firstYear(ofCongress: congress)
-        let layer = try? await firstLayer(of: congress, in: ["tigerWMS_Current", "tigerWMS_ACS\(firstYear)"]) {
-            try await tigerwebLayer(at: coordinate, service: $0, congress: congress)
+        return try await withThrowingTaskGroup(of: Result<DistrictLayer?, Error>.self) { group in
+            group.addTask {
+                do {
+                    return .success(try await firstLayer(
+                        of: congress, in: ["tigerWMS_Current", "tigerWMS_ACS\(firstYear)"]
+                    ) {
+                        try await tigerwebLayer(at: coordinate, service: $0, congress: congress)
+                    })
+                } catch { return .failure(error) }
+            }
+            group.addTask {
+                do {
+                    try await Task.sleep(for: backupDelay)
+                    return .success(try await firstLayer(
+                        of: congress, in: ["Current_Current", "ACS\(firstYear)_Current"]
+                    ) {
+                        try await geocoderLayer(at: coordinate, vintage: $0)
+                    })
+                } catch { return .failure(error) }
+            }
+            defer { group.cancelAll() }
+            var failure: Error?
+            for try await result in group {
+                switch result {
+                case .success(let layer): if let layer { return layer.district }
+                case .failure(let error): failure = error
+                }
+            }
+            if let failure { throw failure }
+            return nil
         }
-        if let layer { return layer.district }
-        try Task.checkCancellation()
-        return try await firstLayer(of: congress, in: ["Current_Current", "ACS\(firstYear)_Current"]) {
-            try await geocoderLayer(at: coordinate, vintage: $0)
-        }?.district
     }
 
     /// Asks every edition at once and takes the first that has `congress`'s map,

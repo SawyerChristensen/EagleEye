@@ -37,6 +37,8 @@ Usage (shapely and pyshp are the only dependencies):
 Then update `CongressionalDistrictMap` (newestCongress, olderCongresses and
 `redrawnStates`, which this script prints) and the tests that pin them
 (`CongressionalDistrictBoundaryLoaderTests`, `CongressionalDistrictMapTests`).
+The app also looks people's districts up in these files (`BundledDistrictLookup`), so
+compare the new lines with TIGERweb's and update its `margin` and `unreliableStates`.
 The 2026-12-21 run took about three minutes, most of it TIGERweb.
 """
 

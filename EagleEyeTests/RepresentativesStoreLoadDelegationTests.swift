@@ -85,7 +85,8 @@ struct RepresentativesStoreLoadDelegationTests {
         apiKey: String = "test-key",
         resolver: CoordinateStateResolver = FixedStateResolver(resolved: "CA"),
         on today: Date = RepresentativesStoreLoadDelegationTests.december2026,
-        retryPauses: [Duration] = [.milliseconds(1), .milliseconds(1)]
+        retryPauses: [Duration] = [.milliseconds(1), .milliseconds(1)],
+        bundledDistrict: @escaping RepresentativesStore.BundledDistrict = { _, _, _ in nil }
     ) -> RepresentativesStore {
         let session = StubURLProtocol.makeSession()
 
@@ -98,6 +99,7 @@ struct RepresentativesStoreLoadDelegationTests {
         var geocoder = CensusGeocoder()
         geocoder.session = session
         geocoder.retryPauses = retryPauses
+        geocoder.backupDelay = .milliseconds(20)
 
         var committee = CommitteeService();            committee.session = session
         var contact = MemberContactService();          contact.session = session
@@ -108,6 +110,7 @@ struct RepresentativesStoreLoadDelegationTests {
         return RepresentativesStore(
             service: congress,
             geocoder: geocoder,
+            bundledDistrict: bundledDistrict,
             stateResolver: resolver,
             committeeService: committee,
             contactService: contact,
@@ -311,6 +314,21 @@ struct RepresentativesStoreLoadDelegationTests {
         #expect(store.missingHouseMember == .districtUnknown)
     }
 
+    /// The lines in the app answer without the Census Bureau, for the Congress
+    /// the roster is from.
+    @Test @MainActor
+    func theBundledLinesAnswerWithoutTheCensusBureau() async {
+        Self.defaults.removeObject(forKey: "cachedDelegation")
+        let roster = californiaRoster
+        installRoutes(census: { _ in nil }, roster: { _ in roster })
+        defer { tearDown() }
+
+        let store = makeStore(bundledDistrict: { _, state, congress in state == "CA" && congress == 119 ? 11 : nil })
+        await store.loadDelegation(at: coordinate)
+        #expect(store.representatives.last?.district == 11)
+        #expect(store.missingHouseMember == nil)
+    }
+
     @Test @MainActor
     func aStateWithOneSeatNeedsNoLookup() async {
         Self.defaults.removeObject(forKey: "cachedDelegation")
@@ -396,6 +414,20 @@ struct RepresentativesStoreLoadDelegationTests {
         installRoutes(tigerweb: false, census: { $0 == "ACS2025_Current" ? sitting : next }, roster: { _ in "{}" })
         #expect(try await geocoder.congressionalDistrict(at: coordinate, congress: 119) == 37)
         #expect(try await geocoder.congressionalDistrict(at: coordinate, congress: 120) == 10)
+    }
+
+    /// A stalled TIGERweb doesn't hold the geocoder's answer back.
+    @Test func theGeocoderDoesNotWaitForAStalledTIGERweb() async throws {
+        defer { tearDown() }
+        var geocoder = CensusGeocoder()
+        geocoder.session = StubURLProtocol.makeSession()
+        geocoder.retryPauses = [.seconds(30)]
+        geocoder.backupDelay = .milliseconds(20)
+        let sitting = layer(119, 37)
+        installRoutes(tigerweb: false, census: { _ in sitting }, roster: { _ in "{}" })
+        let start = ContinuousClock.now
+        #expect(try await geocoder.congressionalDistrict(at: coordinate, congress: 119) == 37)
+        #expect(ContinuousClock.now - start < .seconds(10))
     }
 
     // MARK: - House votes

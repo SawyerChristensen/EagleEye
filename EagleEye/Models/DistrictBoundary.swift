@@ -347,6 +347,37 @@ enum BoundaryLoader {
         return boundaries
     }
 
+    // MARK: - Full detail
+
+    /// A district's lines exactly as bundled, for `BundledDistrictLookup`.
+    struct DistrictLines: Sendable {
+        let district: Int
+        let rings: [[CLLocationCoordinate2D]]
+    }
+
+    /// One state's districts on `congress`'s map, not thinned any further than
+    /// the bundled file is: the map's own copy is, for drawing.
+    static func fullDetailDistricts(inState state: String, congress: Int) -> [DistrictLines] {
+        func lines(_ edition: Int) -> [DistrictLines] {
+            guard let url = Bundle.main.url(
+                      forResource: CongressionalDistrictMap.resource(for: edition), withExtension: "json"),
+                  let data = try? Data(contentsOf: url),
+                  let collection = try? JSONDecoder().decode(BoundaryCollectionDTO.self, from: data) else { return [] }
+            return collection.features.filter { $0.state == state }.compactMap { feature in
+                feature.district.map { number in
+                    DistrictLines(district: number, rings: feature.rings.map { ring in
+                        ring.map { CLLocationCoordinate2D(latitude: $0[1], longitude: $0[0]) }
+                    })
+                }
+            }
+        }
+        // An older Congress's file holds only the states that redrew since.
+        let edition = CongressionalDistrictMap.edition(forRosterOf: congress)
+        let own = lines(edition)
+        guard own.isEmpty, edition != CongressionalDistrictMap.newestCongress else { return own }
+        return lines(CongressionalDistrictMap.newestCongress)
+    }
+
     private static func makeBoundary(from feature: BoundaryFeatureDTO, congress: Int?) -> MapBoundary {
         MapBoundary(
             id: feature.id,

@@ -43,6 +43,12 @@ final class RepresentativesStore {
 
     private let service: CongressService
     private let geocoder: CensusGeocoder
+    /// Looks a district up in the lines that ship with the app; `nil` where
+    /// they can't say for certain. Replaced in tests.
+    private let bundledDistrict: BundledDistrict
+    typealias BundledDistrict = @Sendable (
+        _ coordinate: CLLocationCoordinate2D, _ state: String, _ congress: Int
+    ) async -> Int?
     private let stateResolver: CoordinateStateResolver
     private let committeeService: CommitteeService
     private let contactService: MemberContactService
@@ -95,6 +101,9 @@ final class RepresentativesStore {
     init(
         service: CongressService = CongressService(),
         geocoder: CensusGeocoder = CensusGeocoder(),
+        bundledDistrict: @escaping BundledDistrict = {
+            await BundledDistrictLookup.district(at: $0, state: $1, congress: $2)
+        },
         stateResolver: CoordinateStateResolver = CoreLocationStateResolver(),
         committeeService: CommitteeService = CommitteeService(),
         contactService: MemberContactService = MemberContactService(),
@@ -105,6 +114,7 @@ final class RepresentativesStore {
     ) {
         self.service = service
         self.geocoder = geocoder
+        self.bundledDistrict = bundledDistrict
         self.stateResolver = stateResolver
         self.committeeService = committeeService
         self.contactService = contactService
@@ -178,7 +188,7 @@ final class RepresentativesStore {
                 }
                 // A missing district just means we can't single out the House
                 // member; the senators are still correct.
-                let district = await houseDistrict(at: coordinate, in: roster)
+                let district = await houseDistrict(at: coordinate, state: stateCode, in: roster)
                 showSenatorsFirst?.cancel()
                 isFindingHouseMember = false
                 let delegation = Self.delegation(from: roster.members, district: district?.number)
@@ -375,15 +385,19 @@ final class RepresentativesStore {
     }
 
     /// Looks up the House district at `coordinate` on the map of `roster`'s
-    /// Congress; a state with a single seat needs no looking up. If the lookup
+    /// Congress; a state with a single seat needs no looking up. The bundled
+    /// lines answer first, and the Census Bureau near a border. If that lookup
     /// fails, the last answer still holds for the same spot and the same
     /// Congress, since a map doesn't change while its Congress sits.
     private func houseDistrict(
-        at coordinate: CLLocationCoordinate2D, in roster: CongressService.StateRoster
+        at coordinate: CLLocationCoordinate2D, state: String, in roster: CongressService.StateRoster
     ) async -> ResolvedDistrict? {
         let congress = roster.congress
         if Self.atLargeMember(of: roster.members) != nil {
             return ResolvedDistrict(congress: congress, number: 0)
+        }
+        if let number = await bundledDistrict(coordinate, state, congress) {
+            return ResolvedDistrict(congress: congress, number: number)
         }
         if let number = try? await geocoder.congressionalDistrict(at: coordinate, congress: congress) {
             return ResolvedDistrict(congress: congress, number: number)
