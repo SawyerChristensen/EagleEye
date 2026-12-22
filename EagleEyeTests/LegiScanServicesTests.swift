@@ -9,7 +9,11 @@
 //
 //    • the mixed-in `"session"` entry, unknown status codes, and rows missing a
 //      title/date are dropped; `status` decodes as either an Int or a String;
-//    • `signedLaws` keeps only status 4, newest first, capped by `limit`;
+//    • `signedLaws` keeps only status-4 bills, newest first, capped by `limit`,
+//      dropping resolutions (by number or by an "adopted" last action) and
+//      dates still to come; it reads back past a session with no laws yet,
+//      skips sessions that ended before its oldest law, and reads a session's
+//      master list again only once its `session_hash` changes;
 //      `masterList` keeps every known status, newest first;
 //    • LegiScan's HTTP-200 `"status": "ERROR"` body throws instead of reading as
 //      an empty state, and its alert text (which echoes the API key) is
@@ -71,6 +75,69 @@ struct LegiScanServicesTests {
     }}
     """
 
+    /// `masterList` alone, as Oregon's only session.
+    private static let singleSession = """
+    {"status":"OK","sessions":[{"session_id":2252,"year_start":2026,"year_end":2026,"session_hash":"h2252"}]}
+    """
+
+    /// Oregon's sessions in December 2026, out of order: the 2027 session is
+    /// on file with prefiled bills only, ahead of the 2026 and 2025 ones that
+    /// hold laws.
+    private static let sessionsAfterPrefiling = """
+    {"status":"OK","sessions":[
+      {"session_id":2160,"year_start":2025,"year_end":2025,"session_hash":"h2160","session_name":"2025 Regular Session"},
+      {"session_id":2311,"year_start":2027,"year_end":2027,"session_hash":"h2311","session_name":"2027 Legislative Measures"},
+      {"session_id":2252,"year_start":2026,"year_end":2026,"session_hash":"h2252","session_name":"2026 Legislative Measures"}
+    ]}
+    """
+
+    private static let prefiledOnly = """
+    {"status":"OK","masterlist":{
+      "session":{"session_id":2311,"year_start":2027},
+      "0":{"bill_id":20,"number":"HB2001","status_date":"2026-12-10","status":1,"title":"Prefiled.","description":"x"}
+    }}
+    """
+
+    private static let session2025 = """
+    {"status":"OK","masterlist":{
+      "0":{"bill_id":30,"number":"HB3000","status_date":"2025-06-30","status":4,"title":"Relating to bridges.","description":"Bridges.","last_action":"Chapter 400, (2025 Laws)"},
+      "1":{"bill_id":31,"number":"SB30","status_date":"2025-05-01","status":4,"title":"Relating to roads.","description":"Roads."}
+    }}
+    """
+
+    /// A 2026 special session listed first, the 2025–26 regular session it
+    /// overlaps, and a 2024 session that ended before either.
+    private static let overlappingSessions = """
+    {"status":"OK","sessions":[
+      {"session_id":2252,"year_start":2026,"year_end":2026,"session_hash":"a"},
+      {"session_id":2160,"year_start":2025,"year_end":2026,"session_hash":"b"},
+      {"session_id":2100,"year_start":2024,"year_end":2024,"session_hash":"c"}
+    ]}
+    """
+
+    private static let regularSession2025to26 = """
+    {"status":"OK","masterlist":{
+      "0":{"bill_id":40,"number":"HB4","status_date":"2026-05-01","status":4,"title":"Relating to budgets.","description":"Budget."}
+    }}
+    """
+
+    /// Status-4 items as different states number and describe them (taken
+    /// from live 2026 master lists): three laws, then resolutions and a law
+    /// whose effective date is still to come.
+    private static let mixedEnacted = """
+    {"status":"OK","masterlist":{
+      "0":{"bill_id":50,"number":"HB10","status_date":"2026-06-01","status":4,"title":"A law.","description":"x","last_action":"Signed by Governor"},
+      "1":{"bill_id":51,"number":"SBX11","status_date":"2026-05-01","status":4,"title":"An extraordinary-session law.","description":"x","last_action":"Chaptered by Secretary of State. Chapter 3, Statutes of 2026."},
+      "2":{"bill_id":52,"number":"LB1","status_date":"2026-02-25","status":4,"title":"A unicameral law.","description":"x","last_action":"Approved by Governor on February 25, 2026"},
+      "3":{"bill_id":53,"number":"HR654","status_date":"2026-06-02","status":4,"title":"Recognizing a day.","description":"x","last_action":"Adopted"},
+      "4":{"bill_id":54,"number":"K00010","status_date":"2026-06-03","status":4,"title":"Memorializing the governor.","description":"x","last_action":"adopted"},
+      "5":{"bill_id":55,"number":"H3691","status_date":"2026-06-04","status":4,"title":"Archery champions.","description":"x","last_action":"Introduced and adopted"},
+      "6":{"bill_id":56,"number":"S7001","status_date":"2026-06-05","status":4,"title":"Senate resolution of condolence.","description":"x","last_action":"Senate read and passed"},
+      "7":{"bill_id":57,"number":"H1248","status_date":"2026-06-06","status":4,"title":"An appointment.","description":"x","last_action":"Ch. Res 2026-9"},
+      "8":{"bill_id":58,"number":"HB58","status_date":"2999-03-12","status":4,"title":"Takes effect later.","description":"x","last_action":"Effective"}
+    }}
+    """
+
     private static let apiError = """
     {"status":"ERROR","alert":{"message":"Invalid API key format -- 172.56.155.58 -- /?key=SECRETKEY123&op=getMasterList&state=OR"}}
     """
@@ -102,13 +169,37 @@ struct LegiScanServicesTests {
         }
     }
 
+    /// Answers `getSessionList` with `sessions` and `getMasterList` with the
+    /// list for the session ID asked for, reporting each ID read in order.
+    private func respond(sessions: String, masterLists: [String: String], onRead: @escaping (String) -> Void = { _ in }) {
+        LegiScanStubProtocol.handler = { request in
+            let items = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            if items.contains(URLQueryItem(name: "op", value: "getSessionList")) {
+                return (200, Data(sessions.utf8))
+            }
+            let id = items.first { $0.name == "id" }?.value ?? ""
+            onRead(id)
+            return (200, Data((masterLists[id] ?? #"{"status":"OK","masterlist":{}}"#).utf8))
+        }
+    }
+
     private func operation(of request: URLRequest) -> String? {
         URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?
             .queryItems?.first { $0.name == "op" }?.value
     }
 
+    /// A service with an empty law cache of its own, so no earlier test's
+    /// sessions answer for this one's. The suite runs serially, so emptying
+    /// the shared test domain here is safe.
     private var lawService: LegiScanService {
-        LegiScanService(apiKey: "test-key", session: LegiScanStubProtocol.makeSession())
+        let suite = "LegiScanServicesTests"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        return LegiScanService(
+            apiKey: "test-key",
+            session: LegiScanStubProtocol.makeSession(),
+            lawCache: LegiScanSessionLawCache(defaults: defaults)
+        )
     }
 
     private var rosterService: StateLegislatorService {
@@ -118,7 +209,7 @@ struct LegiScanServicesTests {
     // MARK: - LegiScanService
 
     @Test func signedLawsKeepsOnlyPassedBillsNewestFirst() async throws {
-        respond { _ in (200, Self.masterList) }
+        respond(sessions: Self.singleSession, masterLists: ["2252": Self.masterList])
         let laws = try await lawService.signedLaws(forState: "OR")
 
         #expect(laws.map(\.title) == ["Relating to measures. — SB1502", "Relating to hospice licensure. — SB1575"])
@@ -130,9 +221,81 @@ struct LegiScanServicesTests {
     }
 
     @Test func signedLawsHonorsTheLimit() async throws {
-        respond { _ in (200, Self.masterList) }
+        respond(sessions: Self.singleSession, masterLists: ["2252": Self.masterList])
         let laws = try await lawService.signedLaws(forState: "OR", limit: 1)
         #expect(laws.map(\.title) == ["Relating to measures. — SB1502"])
+    }
+
+    /// The bug this guards: with only the current session read, a state whose
+    /// 2027 session was on file with prefiled bills showed no laws at all.
+    @Test func signedLawsReadsBackPastASessionWithNoLawsYet() async throws {
+        nonisolated(unsafe) var read: [String] = []
+        respond(
+            sessions: Self.sessionsAfterPrefiling,
+            masterLists: ["2311": Self.prefiledOnly, "2252": Self.masterList, "2160": Self.session2025]
+        ) { read.append($0) }
+        let laws = try await lawService.signedLaws(forState: "OR")
+
+        #expect(read == ["2311", "2252", "2160"])
+        #expect(laws.map(\.title) == [
+            "Relating to measures. — SB1502",
+            "Relating to hospice licensure. — SB1575",
+            "Relating to bridges. — HB3000",
+            "Relating to roads. — SB30",
+        ])
+    }
+
+    @Test func signedLawsReadsAnOverlappingSessionButSkipsOnesThatEndedEarlier() async throws {
+        nonisolated(unsafe) var read: [String] = []
+        respond(
+            sessions: Self.overlappingSessions,
+            masterLists: ["2252": Self.masterList, "2160": Self.regularSession2025to26, "2100": Self.session2025]
+        ) { read.append($0) }
+        let laws = try await lawService.signedLaws(forState: "OR", limit: 2)
+
+        // Two laws from 2026 are in hand after the first session; the regular
+        // session ran into 2026 and has a newer one, while 2024's ended first.
+        #expect(read == ["2252", "2160"])
+        #expect(laws.map(\.title) == ["Relating to budgets. — HB4", "Relating to measures. — SB1502"])
+    }
+
+    @Test func signedLawsDropsResolutionsAndDatesStillToCome() async throws {
+        respond(
+            sessions: #"{"status":"OK","sessions":[{"session_id":9,"year_start":2026,"year_end":2026,"session_hash":"m"}]}"#,
+            masterLists: ["9": Self.mixedEnacted]
+        )
+        let laws = try await lawService.signedLaws(forState: "OR")
+        #expect(laws.map(\.title) == [
+            "A law. — HB10",
+            "An extraordinary-session law. — SBX11",
+            "A unicameral law. — LB1",
+        ])
+    }
+
+    @Test func signedLawsReadsASessionAgainOnlyOnceItsHashChanges() async throws {
+        let service = lawService
+        let masterLists = ["2311": Self.prefiledOnly, "2252": Self.masterList, "2160": Self.session2025]
+        nonisolated(unsafe) var read: [String] = []
+        respond(sessions: Self.sessionsAfterPrefiling, masterLists: masterLists) { read.append($0) }
+
+        let first = try await service.signedLaws(forState: "OR")
+        let second = try await service.signedLaws(forState: "OR")
+        #expect(read == ["2311", "2252", "2160"])
+        #expect(second.map(\.title) == first.map(\.title))
+
+        // More bills prefiled for 2027: only that session is read again.
+        read = []
+        respond(
+            sessions: Self.sessionsAfterPrefiling.replacingOccurrences(of: "h2311", with: "h2311-v2"),
+            masterLists: masterLists
+        ) { read.append($0) }
+        _ = try await service.signedLaws(forState: "OR")
+        #expect(read == ["2311"])
+
+        // Asking for more laws than were stored reads the sessions again.
+        read = []
+        _ = try await service.signedLaws(forState: "OR", limit: 30)
+        #expect(read == ["2311", "2252", "2160"])
     }
 
     @Test func masterListKeepsEveryKnownStatusAndDropsUnusableRows() async throws {

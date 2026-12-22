@@ -26,6 +26,15 @@ struct GovernorDetailView: View {
     /// Only consulted when `laws` is empty — a stale cached list still shows.
     @State private var lawsLoadFailure: LawsLoadFailure?
 
+    /// True while `loadLaws()` runs. With nothing cached that can take a few
+    /// seconds (a first visit reads back through the state's sessions), and
+    /// the empty section must not claim "No signed laws on record" meanwhile.
+    @State private var isLoadingLaws = true
+
+    /// Height of the collapsed Laws Passed list: about two and a half laws
+    /// (title, summary, date) before the fade, scaled with Dynamic Type.
+    @ScaledMetric(relativeTo: .subheadline) private var collapsedLawsHeight: CGFloat = 300
+
     private enum LawsLoadFailure {
         /// No LegiScan key in this build — the section's emptiness is about the
         /// build, not the state.
@@ -82,7 +91,9 @@ struct GovernorDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: governor.state) {
             laws = signedByThisGovernor(StateLawCache.cachedLaws(forState: governor.state) ?? [])
+            isLoadingLaws = true
             await loadLaws()
+            isLoadingLaws = false
         }
     }
 
@@ -120,21 +131,46 @@ struct GovernorDetailView: View {
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
 
-            if laws.isEmpty {
+            if laws.isEmpty, isLoadingLaws {
+                loadingNote
+            } else if laws.isEmpty {
                 Text(emptyLawsMessage)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-            } else {
-                VStack(alignment: .leading, spacing: 14) {
-                    ForEach(laws) { law in
-                        StateLawRow(law: law)
-                    }
+            } else if laws.count > Self.lawsShownUncollapsed {
+                Collapsible(collapsedHeight: collapsedLawsHeight, accessibilityNoun: "laws passed") {
+                    lawRows
                 }
+            } else {
+                lawRows
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .cardBackground()
+    }
+
+    /// Up to this many laws show in full; past it the list collapses behind a
+    /// fade with a chevron to expand it, like a member's sponsored bills.
+    private static let lawsShownUncollapsed = 3
+
+    private var lawRows: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            ForEach(laws) { law in
+                StateLawRow(law: law)
+            }
+        }
+    }
+
+    /// Stands in for the law list while it loads, matching
+    /// `RepresentativeDetailView.loadingNote`.
+    private var loadingNote: some View {
+        HStack(spacing: 8) {
+            ProgressView()
+            Text("Loading…")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
     }
 
     /// The line shown in place of the law list when it's empty — a factual

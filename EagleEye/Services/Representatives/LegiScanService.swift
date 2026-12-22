@@ -5,8 +5,9 @@
 //  A thin client for the LegiScan API (https://legiscan.com/legiscan), the one
 //  free source that aggregates bill status uniformly across all 50 state
 //  legislatures the way Congress.gov does for Congress. Powers a governor's
-//  "Laws Passed" section (see `GovernorDetailView`) with the bills the state's
-//  current legislative session master list marks as enacted.
+//  "Laws Passed" section (see `GovernorDetailView`) with the newest bills the
+//  state's sessions mark as enacted, reading back past the current session
+//  when that one hasn't produced a law yet (see `signedLaws`).
 //
 //  LegiScan's status codes don't separately flag "governor signed" — status 4
 //  ("Passed") covers both a signature and a bill that became law without one,
@@ -46,6 +47,14 @@ struct LegiScanService {
 
     var apiKey: String = LegiScanService.configuredAPIKey
     var session: URLSession = NetworkingSession.shared
+    /// Each session's laws from the last time it was read, so `signedLaws`
+    /// asks for a session's master list again only once it has changed.
+    var lawCache = LegiScanSessionLawCache()
+
+    /// The most sessions one `signedLaws` call reads, so a state with a run
+    /// of short special sessions (Texas held four in 2023) can't turn a first
+    /// visit into a dozen requests.
+    static let maxSessionsPerLookup = 6
 
     enum ServiceError: LocalizedError {
         case missingAPIKey
@@ -65,43 +74,109 @@ struct LegiScanService {
         }
     }
 
-    /// Bills the current session's master list marks as passed (status 4),
-    /// for the given two-letter state code, most recently enacted first.
-    /// `GovernorDetailView` shows the newest handful of these as "Laws Passed".
+    /// The state's newest enacted laws (status 4, bills only), most recent
+    /// first. `GovernorDetailView` shows these as "Laws Passed".
+    ///
+    /// Reads the state's sessions newest first, not just the one LegiScan
+    /// calls current. A state's next session goes on file as soon as bills
+    /// are prefiled for it, weeks before it convenes, and has no law until
+    /// the governor signs its first. Reading only that one, 41 of the 50
+    /// governors showed "No signed laws on record" on 2026-12-21. Older
+    /// sessions are read until there are `limit` laws, and after that only
+    /// one that ran late enough to hold a newer law (a special session
+    /// started later can end before the regular session it overlaps).
+    ///
+    /// A session's master list is downloaded the first time and then only
+    /// when its `session_hash` changes, so a repeat visit costs one
+    /// `getSessionList` call, plus the current session's list if it moved.
     func signedLaws(forState state: String, limit: Int = 15) async throws -> [StateLaw] {
-        // Map before capping: a row that can't be shown (malformed date, no
-        // title) must not take up one of the `limit` slots and then vanish.
-        try await fetchMasterList(forState: state)
-            .filter { $0.bill_id != nil && $0.statusCode == 4 }
-            .compactMap { StateLaw(masterListEntry: $0, state: state) }
-            .sorted { $0.dateSigned > $1.dateSigned }
-            .prefix(limit)
-            .map { $0 }
+        guard limit > 0 else { return [] }
+
+        var laws: [StateLaw] = []
+        var sessionsRead = 0
+        for session in try await sessions(forState: state) where sessionsRead < Self.maxSessionsPerLookup {
+            if laws.count >= limit, let yearEnd = session.year_end,
+               yearEnd < legiScanCalendar.component(.year, from: laws[limit - 1].dateSigned) {
+                continue
+            }
+            laws += try await enactedLaws(in: session, state: state, limit: limit)
+            laws.sort { $0.dateSigned > $1.dateSigned }
+            sessionsRead += 1
+        }
+        return Array(laws.prefix(limit))
+    }
+
+    /// A session's newest `limit` laws, from `lawCache` while LegiScan reports
+    /// the session unchanged.
+    private func enactedLaws(in session: SessionDTO, state: String, limit: Int) async throws -> [StateLaw] {
+        let now = Date()
+        let laws: [StateLaw]
+        if let hash = session.session_hash,
+           let cached = lawCache.laws(forSession: session.session_id, hash: hash, limit: limit) {
+            laws = cached
+        } else {
+            // Map before capping: a row that can't be shown (malformed date, no
+            // title) must not take up one of the `limit` slots and then vanish.
+            let all = try await fetchMasterList(URLQueryItem(name: "id", value: String(session.session_id)))
+                .filter(\.isEnactedLaw)
+                .compactMap { StateLaw(masterListEntry: $0, state: state) }
+                .sorted { $0.dateSigned > $1.dateSigned }
+            // Ohio gives a law's effective date, which can be months away,
+            // and a date that hasn't come yet can't be when it was signed.
+            // Those are kept for later: once their date passes they belong
+            // among the newest, and the session's hash needn't change by then.
+            laws = all.filter { $0.dateSigned > now } + all.filter { $0.dateSigned <= now }.prefix(limit)
+            if let hash = session.session_hash {
+                lawCache.store(laws, forSession: session.session_id, hash: hash, limit: limit)
+            }
+        }
+        return Array(laws.filter { $0.dateSigned <= now }.prefix(limit))
+    }
+
+    /// The state's sessions, newest first: latest start year, then highest
+    /// ID. IDs rise over time, so among sessions that start the same year
+    /// (Texas's 2025 regular session and its two special ones) the one
+    /// opened last comes first.
+    private func sessions(forState state: String) async throws -> [SessionDTO] {
+        let payload = try await request(SessionListResponse.self, [
+            URLQueryItem(name: "op", value: "getSessionList"),
+            URLQueryItem(name: "state", value: state),
+        ])
+        return (payload.sessions ?? []).sorted {
+            ($0.year_start ?? 0, $0.session_id) > ($1.year_start ?? 0, $1.session_id)
+        }
     }
 
     /// Every bill on the state's current session master list, at whatever
     /// stage it's currently at — unlike `signedLaws`, which filters to
     /// passed-only. Powers `StateBillsFeedView`.
     func masterList(forState state: String, limit: Int = 150) async throws -> [StateBill] {
-        try await fetchMasterList(forState: state)
+        try await fetchMasterList(URLQueryItem(name: "state", value: state))
             .compactMap { StateBill(masterListEntry: $0, state: state) }
             .sorted { $0.statusDate > $1.statusDate }
             .prefix(limit)
             .map { $0 }
     }
 
-    /// The raw `getMasterList` entries for a state's current session.
-    private func fetchMasterList(forState state: String) async throws -> [MasterListBillDTO] {
+    /// The raw `getMasterList` entries for one session: a state's current one
+    /// (`state=XX`) or a given one (`id=NNNN`).
+    private func fetchMasterList(_ session: URLQueryItem) async throws -> [MasterListBillDTO] {
+        let payload = try await request(MasterListResponse.self, [
+            URLQueryItem(name: "op", value: "getMasterList"),
+            session,
+        ])
+        return Array((payload.masterlist ?? [:]).values)
+    }
+
+    /// Sends one request to LegiScan and decodes its reply, throwing unless
+    /// it is HTTP 2xx with `"status": "OK"`.
+    private func request<Payload: LegiScanResponse>(_ type: Payload.Type, _ query: [URLQueryItem]) async throws -> Payload {
         guard !apiKey.isEmpty, apiKey != Self.apiKeyPlaceholder else {
             throw ServiceError.missingAPIKey
         }
 
         var components = URLComponents(string: "https://api.legiscan.com/")!
-        components.queryItems = [
-            URLQueryItem(name: "key", value: apiKey),
-            URLQueryItem(name: "op", value: "getMasterList"),
-            URLQueryItem(name: "state", value: state),
-        ]
+        components.queryItems = [URLQueryItem(name: "key", value: apiKey)] + query
         guard let url = components.url else { throw URLError(.badURL) }
 
         let (data, response) = try await session.data(from: url)
@@ -113,7 +188,7 @@ struct LegiScanService {
             throw ServiceError.badResponse(http.statusCode)
         }
 
-        let payload = try JSONDecoder().decode(MasterListResponse.self, from: data)
+        let payload = try JSONDecoder().decode(Payload.self, from: data)
 
         // LegiScan reports failures — a bad or exhausted key, an unknown state —
         // as HTTP 200 with `"status": "ERROR"` and no master list. Treated as
@@ -123,7 +198,7 @@ struct LegiScanService {
             throw ServiceError.apiError(Self.sanitized(payload.alert?.message))
         }
 
-        return Array((payload.masterlist ?? [:]).values)
+        return payload
     }
 
     /// LegiScan's alert text echoes the request back — caller IP and the full
@@ -154,14 +229,36 @@ struct LegiScanService {
 
 // MARK: - Wire format
 
-private struct MasterListResponse: Decodable {
+/// What every LegiScan reply carries: `"OK"` or `"ERROR"`, and on an error an
+/// alert saying why.
+private protocol LegiScanResponse: Decodable {
+    var status: String { get }
+    var alert: LegiScanAlert? { get }
+}
+
+private struct LegiScanAlert: Decodable {
+    let message: String?
+}
+
+private struct MasterListResponse: LegiScanResponse {
     let status: String
     let masterlist: [String: MasterListBillDTO]?
-    let alert: Alert?
+    let alert: LegiScanAlert?
+}
 
-    struct Alert: Decodable {
-        let message: String?
-    }
+private struct SessionListResponse: LegiScanResponse {
+    let status: String
+    let sessions: [SessionDTO]?
+    let alert: LegiScanAlert?
+}
+
+/// One of a state's sessions, as `getSessionList` reports it.
+private struct SessionDTO: Decodable {
+    let session_id: Int
+    let year_start: Int?
+    let year_end: Int?
+    /// Changes whenever anything in the session does.
+    let session_hash: String?
 }
 
 /// A single master-list entry. LegiScan mixes a non-bill `session` object into
@@ -177,9 +274,46 @@ private struct MasterListBillDTO: Decodable {
     let title: String?
     let description: String?
     let url: String?
+    let last_action: String?
     private let status: LegiScanStatusValue?
 
     var statusCode: Int? { status?.intValue }
+
+    /// Enacted (status 4) and a bill. Resolutions reach status 4 too, once
+    /// adopted, and a governor doesn't sign them: on 2026-12-21 all ten of
+    /// California's status-4 items in its new session were resolutions like
+    /// the Assembly's standing rules. The master list has no bill type, so
+    /// `isResolution` reads it from the number and the last action.
+    var isEnactedLaw: Bool {
+        bill_id != nil && statusCode == 4 && !isResolution
+    }
+
+    /// Letters that start a bill's number: HB/SB, California's and Nevada's
+    /// AB, plain H/S/A in the states that number bills that way, Iowa's and
+    /// Minnesota's HF/SF, Nebraska's LB and Maine's LD. Everything else is a
+    /// resolution, memorial or constitutional amendment (HR, SCR, HJR, ACA,
+    /// LR, Vermont's JRS, New York's J, K, B and C, and so on).
+    private static let billPrefixes: Set<String> = ["H", "S", "A", "HB", "SB", "AB", "HF", "SF", "LB", "LD"]
+
+    /// Checked against every status-4 item in each state's latest sessions on
+    /// 2026-12-21: this dropped no law.
+    private var isResolution: Bool {
+        if let number {
+            var letters = String(number.prefix(while: \.isLetter)).uppercased()
+            // California's extraordinary-session bills: ABX, SBX.
+            if letters.count > 1, letters.hasSuffix("X") { letters.removeLast() }
+            if !letters.isEmpty, !Self.billPrefixes.contains(letters) { return true }
+        }
+        // Rhode Island, the Carolinas and Florida number resolutions H and S
+        // like bills, but say in the last action that they were adopted
+        // ("Introduced and adopted", "House read and passed", North
+        // Carolina's "Ch. Res 2026-9"). An enacted bill's last action is its
+        // signing, chapter or effective date instead.
+        return last_action?.range(
+            of: #"adopted|read and passed|ceremonial reading|\bres\b"#,
+            options: [.regularExpression, .caseInsensitive]
+        ) != nil
+    }
 }
 
 /// LegiScan's `status` field is a JSON string in `getMasterList` responses
@@ -209,6 +343,14 @@ private let legiScanDateFormatter: DateFormatter = {
     formatter.timeZone = TimeZone(identifier: "America/New_York")
     formatter.dateFormat = "yyyy-MM-dd"
     return formatter
+}()
+
+/// Reads the year of a date parsed by `legiScanDateFormatter` in that same
+/// time zone, so a law dated January 1 counts toward its own year anywhere.
+private let legiScanCalendar: Calendar = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = legiScanDateFormatter.timeZone
+    return calendar
 }()
 
 private extension StateLaw {

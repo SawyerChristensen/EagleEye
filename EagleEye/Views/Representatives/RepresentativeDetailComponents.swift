@@ -111,8 +111,8 @@ struct BillGroup: View {
 }
 
 /// Wraps a tall list so it collapses to a few rows behind a fading edge, with a
-/// chevron to expand or collapse. Shared by the bills and voting-history
-/// sections so they animate and look identical.
+/// chevron to expand or collapse. Shared by a member's bill lists and a
+/// governor's Laws Passed list so they animate and look identical.
 struct Collapsible<Content: View>: View {
     let collapsedHeight: CGFloat
     /// Plural noun used in the expand/collapse accessibility label, e.g. "votes".
