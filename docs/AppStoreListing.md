@@ -65,8 +65,8 @@ of their bills passes a chamber or becomes law.
 - Home Screen and Lock Screen widgets
 
 **Private by design.**
-No account. No analytics. Your location, your stances, and the topics you follow
-never leave your device.
+No account. No analytics. Your stances and the topics you follow never leave your
+device, and your location is used only to find your representatives.
 
 **Free.**
 Everything in the app is included. No purchases, no subscription, no ads.
@@ -76,7 +76,8 @@ Dutch, Swedish, and Norwegian.
 
 *Politica is independent and nonpartisan. It is not affiliated with any government
 body, party, or campaign. Data comes from official public sources including
-Congress.gov, senate.gov, the House Clerk, the FEC, the Census Bureau, and LegiScan.*
+Congress.gov, senate.gov, the House Clerk, the FEC, and the Census Bureau,
+as well as from LegiScan.*
 
 ## What's New (1.1, as set in App Store Connect on 2026-12-21)
 
