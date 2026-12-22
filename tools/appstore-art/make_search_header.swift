@@ -1,29 +1,36 @@
-// Renders the App Store search-results header image: the app's brand gradient,
-// the embossed white Capitol logo, and a bold serif "Politica" title to its right.
+// Renders Politica's App Store creative assets: the app's brand gradient, the
+// embossed white Capitol logo, and a bold serif "Politica" title to its right.
 //
-//   swift tools/appstore-art/make_search_header.swift [output.png] [--guides]
+//   swift tools/appstore-art/make_search_header.swift [output.png] [--header] [--guides]
 //
-// Spec (App Store Connect › Creative assets, checked 2026-12-21): search results
-// are 3:2, 1920×1280 to 3840×2560, JPEG or PNG, no alpha. Key art stays inside
-// the 2168×1030 safe area at (836, 765) on the 3840×2560 canvas. --guides draws
-// that safe area in red so the layout can be checked; never upload that version.
+// Default is the search results image; --header makes the product page header.
+// Specs (App Store Connect › Creative assets and GET /v1/appAssetLibraryRefData,
+// checked 2026-12-21), no alpha in either:
+// - Search results (APP_STORE_SEARCH_RESULTS_ASSET): 3:2, up to 3840×2560, JPEG or PNG.
+//   Key art inside the 2168×1030 safe area at (836, 765).
+// - Product page header (PRODUCT_PAGE_HEADER_ASSET): 21:9, exactly 3840×1646, PNG.
+//   Key art inside the 1646×661 safe area at (1097, 493).
+// --guides draws the safe area in red so the layout can be checked; never upload that version.
 
 import AppKit
 import CoreText
 
 let args = CommandLine.arguments.dropFirst()
 let showGuides = args.contains("--guides")
-let output = args.first { !$0.hasPrefix("--") } ?? "search-header.png"
+let isHeader = args.contains("--header")
+let output = args.first { !$0.hasPrefix("--") } ?? (isHeader ? "product-page-header.png" : "search-header.png")
 
 let repo = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 let logoURL = repo.appendingPathComponent("EagleEye/PoliticaAppIcon.icon/Assets/CongressIconEmbossed 2.png")
 
-let W = 3840, H = 2560
-let safe = CGRect(x: 836, y: 765, width: 2168, height: 1030) // top-left origin
+let W = 3840, H = isHeader ? 1646 : 2560
+let safe = isHeader                                           // top-left origin
+    ? CGRect(x: 1097, y: 493, width: 1646, height: 661)
+    : CGRect(x: 836, y: 765, width: 2168, height: 1030)
 
-// Layout, in pixels.
-let fontSize: CGFloat = 320
+// Layout, in pixels. The lockup fills the same share of each safe area's width.
+let fontSize: CGFloat = 320 * safe.width / 2168
 let logoToCapHeight: CGFloat = 2.4    // logo height as a multiple of the title's cap height
 let gapToCapHeight: CGFloat = 0.5     // space between logo and title, same unit
 // The system serif picks New York's high-contrast display cut at this size, and its

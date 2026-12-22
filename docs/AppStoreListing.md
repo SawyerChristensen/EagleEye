@@ -59,7 +59,6 @@ of their bills passes a chamber or becomes law.
 **The whole picture.**
 - Search every member of Congress by name, state, or party
 - Compare two of your members: how often they vote together, and where they split
-- Your state legislature: who serves in it, and the bills it's working on
 - An interactive map of every congressional district, with demographics
 - Know when Congress is in recess and when it's back
 - Election countdown, weekly recap, and alerts when your representatives vote
@@ -79,34 +78,51 @@ Dutch, Swedish, and Norwegian.
 body, party, or campaign. Data comes from official public sources including
 Congress.gov, senate.gov, the House Clerk, the FEC, the Census Bureau, and LegiScan.*
 
-## What's New (for the release that ships this branch)
+## What's New (1.1, as set in App Store Connect on 2026-12-21)
 
-**Do your reps vote your way?** Mark bills Support or Oppose and Politica scores each
-of your representatives against where you stand.
+Written against everything since 1.0 (build 3, released 2026-07-21), leaving out the
+parked features (Politica+, state legislatures, other countries). Plain text: App Store
+Connect doesn't render bold. The es-MX localization carries a Spanish version that uses
+the app's own Spanish labels; edit both if a line changes.
+
+```
+Do your reps vote your way? Mark any bill Support or Oppose, and Politica scores each of your representatives on how often they vote the way you would. See your whole delegation on Your Scorecard, and share it.
+
+Ready for the new Congress: when it's sworn in on January 3, Politica switches to the new members and district lines on its own, and each new governor appears on their swearing-in day.
 
 Also new:
-- On the House floor this week — see what's coming to a vote, and get alerted when a
-  bill you follow is scheduled
-- Contact Your Reps: office numbers and a ready-to-read script on every bill
-- Follow topics, with a "Following" filter and alerts when their bills pass
-- Every bill now shows its sponsors, a milestone timeline, and links to the full text
-  and cost estimate
-- Plain-English bill explanations, generated on your device
-- Find any member of Congress, and compare two of yours side by side
-- See when Congress is in recess and when it returns
-- Election Countdown widget, a weekly recap, and alerts when your representatives vote
-- Better on iPad, with larger text, and with VoiceOver
-- Fixed election dates showing a day early in U.S. time zones, and a hang on launch
+• On the House floor this week: see what's coming to a vote, and get an alert when a bill you follow is scheduled
+• Contact Your Reps: office numbers and a ready-to-read call script on every bill
+• Every bill's sponsors and cosponsors by party, a milestone timeline, and links to the full text and the CBO cost estimate
+• Explain in Plain English: a bill's summary restated simply, generated on your iPhone (on supported devices)
+• Follow any of 32 topics, filter the feed to them, and get an alert when their bills pass
+• Alerts when your representatives vote, plus a weekly recap of what Congress did
+• Find any member of Congress by name, state, or party, and compare two of yours side by side
+• Know when Congress is in recess and when it's back
+• Search bills, keep your saved bills in one list, and share any bill or member
+• A clearer map: zoom out to see each state's governor
+• New widgets, including for the Lock Screen and StandBy
+• Better with VoiceOver, larger text, and on iPad
+• Now in German, French, Brazilian Portuguese, Dutch, Swedish, and Norwegian
 
-## Search results image
+Fixed: the wrong House member showing in some districts, House votes after mid-September missing from voting records, new-law alerts arriving twice, and a blank screen on launch.
+```
 
-[`AppStoreSearchHeader.png`](AppStoreSearchHeader.png): 3840×2560, the embossed Capitol
-beside "Politica" on the brand gradient. Placed once, as the `APP_STORE_SEARCH_RESULTS_ASSET`,
-on 1.1 en-US only (es-MX has no placement of its own), through the App Store Connect API
-on 2026-12-21.
-Regenerate with `swift tools/appstore-art/make_search_header.swift docs/AppStoreSearchHeader.png`
-(`--guides` outlines Apple's safe area; don't upload that version). A changed image means a
-new asset library upload and a new placement, since placements can't be edited.
+## Product page header and search results images
+
+Both show the embossed Capitol beside "Politica" on the brand gradient, drawn by
+`tools/appstore-art/make_search_header.swift` (`--header` for the header; `--guides`
+outlines Apple's safe area, don't upload that version).
+
+- [`AppStoreProductPageHeader.png`](AppStoreProductPageHeader.png): 3840×1646 (21:9), the
+  `PRODUCT_PAGE_HEADER_ASSET` at the top of the listing. Placed on 1.1 en-US through the
+  App Store Connect API on 2026-12-21.
+- [`AppStoreSearchHeader.png`](AppStoreSearchHeader.png): 3840×2560 (3:2), for the
+  `APP_STORE_SEARCH_RESULTS_ASSET`. It's in the asset library but not placed on 1.1: it was
+  placed by mistake, and by the time the header went in, that placement no longer existed.
+
+English (en-US) only; es-MX has no placements of its own. A changed image means a new asset
+library upload and a new placement, since placements can't be edited.
 
 ## Screenshot plan (6.9" iPhone; order matters — the first three show in search)
 

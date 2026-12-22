@@ -6,13 +6,33 @@ app with the best-reviewed civic apps on the App Store (IssueVoter, Ground News,
 Pocket Congress, 5 Calls); they are deliberately few.
 
 ## Structure
-- **Tab roots use large navigation titles** ("Bills", "Representatives"); every
-  pushed screen is inline. The map keeps an inline title over its glass scrim.
-  Keep root titles short enough for a large title in every shipped language —
-  "Your Representatives" truncated, "Representatives" does not.
-- A pinned control bar on a list (the feed's topic chips) is the list's first
-  `Section` header, not a top `safeAreaInset`: an inset covers where iOS lays
-  out the large title.
+- **Every tab root has the same top** ("Representatives", "Bills", "District
+  Map"): `.tabRootTitle(_:)` (`DesignSystem.swift`), a large title in the
+  navigation bar's own row, leading, that stays exactly as it is while the
+  content scrolls; every pushed screen is inline. It sets the navigation title
+  itself, so don't call `navigationTitle` alongside it. (It used to be the
+  system's `.inlineLarge` title, which shrank to a small centered one on
+  scroll. Owner, 2026-12-21: titles don't change on scroll.) The tab's actions
+  sit trailing as one glass group of two buttons, so switching tabs keeps the
+  glass in place and only the icons change. Label each with `TabRootIcon`
+  (one fixed width, so search never shifts between tabs). The icons change
+  outright on a tab switch, as in Apple's apps: each tab has its own bar and
+  SwiftUI can't morph buttons across bars (a faked morph glitched; see
+  `TabRootIcon`). Put actions in the toolbar, not
+  in a floating overlay: the system morphs them into the next screen's
+  buttons on push, which a hand-drawn group can't do. The map, with no scroll
+  view under the bar, draws its own material scrim behind it.
+  Keep root titles short enough to sit beside the buttons in every shipped
+  language: the title gets the bar's width less room for a two-button group
+  and shrinks (to half size at most) to fit; any wider and iOS folds the
+  buttons into a "…" menu. "Representatives" already shrinks a little on an
+  iPhone 18 Pro, and "Your Representatives" was too long even as a plain
+  large title.
+- A pinned control bar on a list (the feed's topic chips, Search's filters) is
+  a `.safeAreaInset(edge: .top, spacing: 0)` on `AppBar.fill` under a
+  `.solidTopBar()`, so it starts right under the bar and never moves. Not a
+  `Section` header: a plain list pads 22pt above its first header and drops
+  the padding once the header pins, so the band jumps up on the first scroll.
 - Long-form scroll screens apply `.readableContentWidth()` so iPad doesn't
   stretch them edge to edge.
 
