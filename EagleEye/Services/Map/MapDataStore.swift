@@ -137,30 +137,36 @@ final class MapDataStore {
         async let states = Task.detached(priority: .utility) {
             BoundaryLoader.loadStatesCached()
         }.value
-        async let countries = Task.detached(priority: .utility) {
-            CountryBoundaryLoader.loadCountriesCached()
-        }.value
-        async let disputed = Task.detached(priority: .utility) {
-            DisputedBorderLoader.loadDisputedBorders()
-        }.value
-        // The five world-map subdivision layers load together in one detached
-        // task, iterating `subdivisionLoaders` — a country is a line in that
-        // array rather than another `async let` here. Each loader is
-        // disk-cache-backed after the first launch, so this loop is a fast
-        // JSON decode on every run but the first.
-        let loaders = MapDataStore.subdivisionLoaders
-        async let subdivisions = Task.detached(priority: .utility) { () -> [SubdivisionLayerKind: [any SubdivisionBoundary]] in
-            var result: [SubdivisionLayerKind: [any SubdivisionBoundary]] = [:]
-            for entry in loaders {
-                result[entry.kind] = entry.load()
-            }
-            return result
-        }.value
+        // Parked for this release (owner, 2026-12-22): the world map is off
+        // (`DistrictMapView.showWorldMap`), so its layers aren't loaded, and
+        // Release builds leave their JSON out of the app
+        // (`EXCLUDED_SOURCE_FILE_NAMES` on the Politica target). Restore both
+        // together, along with the assignments below: a loader that finds no
+        // file saves an empty layer to its disk cache and reuses it from then on.
+        // async let countries = Task.detached(priority: .utility) {
+        //     CountryBoundaryLoader.loadCountriesCached()
+        // }.value
+        // async let disputed = Task.detached(priority: .utility) {
+        //     DisputedBorderLoader.loadDisputedBorders()
+        // }.value
+        // // The five world-map subdivision layers load together in one detached
+        // // task, iterating `subdivisionLoaders` — a country is a line in that
+        // // array rather than another `async let` here. Each loader is
+        // // disk-cache-backed after the first launch, so this loop is a fast
+        // // JSON decode on every run but the first.
+        // let loaders = MapDataStore.subdivisionLoaders
+        // async let subdivisions = Task.detached(priority: .utility) { () -> [SubdivisionLayerKind: [any SubdivisionBoundary]] in
+        //     var result: [SubdivisionLayerKind: [any SubdivisionBoundary]] = [:]
+        //     for entry in loaders {
+        //         result[entry.kind] = entry.load()
+        //     }
+        //     return result
+        // }.value
         await districts
         stateBoundaries = await states
-        countryBoundaries = await countries
-        disputedBorders = await disputed
-        subdivisionBoundaries = await subdivisions
+        // countryBoundaries = await countries
+        // disputedBorders = await disputed
+        // subdivisionBoundaries = await subdivisions
     }
 
     private func loadDistrictMapForCachedRoster() async {

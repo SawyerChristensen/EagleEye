@@ -774,6 +774,21 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 4X76DT8A23;
 				ENABLE_PREVIEWS = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					Secrets.example.plist,
+					WorldBoundaries.json,
+					DisputedBorders.json,
+					UKConstituencyBoundaries.json,
+					CanadaRidingBoundaries.json,
+					IrelandConstituencyBoundaries.json,
+					AustraliaElectorateBoundaries.json,
+					GermanyWahlkreisBoundaries.json,
+					BrazilStateBoundaries.json,
+					NetherlandsProvinceBoundaries.json,
+					SwedenConstituencyBoundaries.json,
+					NorwayCountyBoundaries.json,
+					FranceConstituencyBoundaries.json,
+				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = EagleEye/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Politica;
